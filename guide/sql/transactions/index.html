@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -765,10 +765,66 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#vi-du-chuyen-trang-thai-on-hang" class="md-nav__link">
+  <a href="#tong-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Ví dụ chuyển trạng thái đơn hàng
+        Tổng quan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tổng quan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#snapshot-mvcc-va-lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshot, MVCC và lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phan-loai-transaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân loại transaction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phân loại transaction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#isolation-level-trong-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Isolation level trong PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cu-phap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cú pháp
       
     </span>
   </a>
@@ -776,10 +832,82 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iem-can-nho" class="md-nav__link">
+  <a href="#vi-du" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Điểm cần nhớ
+        Ví dụ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ví dụ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#xac-nhan-thanh-toan-va-ghi-transactional-outbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xác nhận thanh toán và ghi transactional outbox
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quay-lui-mot-phan-bang-savepoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quay lui một phần bằng savepoint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quan-sat-write-skew-voi-hai-phien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quan sát write skew với hai phiên
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luu-y-khi-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu ý khi vận hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van-ky-thuat-cap-senior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn kỹ thuật cấp Senior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
       
     </span>
   </a>
@@ -1722,10 +1850,66 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#vi-du-chuyen-trang-thai-on-hang" class="md-nav__link">
+  <a href="#tong-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Ví dụ chuyển trạng thái đơn hàng
+        Tổng quan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tổng quan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#snapshot-mvcc-va-lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshot, MVCC và lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phan-loai-transaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân loại transaction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phân loại transaction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#isolation-level-trong-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Isolation level trong PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cu-phap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cú pháp
       
     </span>
   </a>
@@ -1733,10 +1917,82 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iem-can-nho" class="md-nav__link">
+  <a href="#vi-du" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Điểm cần nhớ
+        Ví dụ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ví dụ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#xac-nhan-thanh-toan-va-ghi-transactional-outbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xác nhận thanh toán và ghi transactional outbox
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quay-lui-mot-phan-bang-savepoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quay lui một phần bằng savepoint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quan-sat-write-skew-voi-hai-phien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quan sát write skew với hai phiên
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luu-y-khi-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu ý khi vận hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van-ky-thuat-cap-senior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn kỹ thuật cấp Senior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
       
     </span>
   </a>
@@ -1761,22 +2017,330 @@
 
 
 <h1 id="transaction-mvcc">Transaction &amp; MVCC<a class="headerlink" href="#transaction-mvcc" title="Permanent link">&para;</a></h1>
-<p>PostgreSQL sử dụng <strong>MVCC</strong> (Multiversion Concurrency Control) để các transaction có thể quan sát snapshot dữ liệu phù hợp mức cách ly.</p>
-<h2 id="vi-du-chuyen-trang-thai-on-hang">Ví dụ chuyển trạng thái đơn hàng<a class="headerlink" href="#vi-du-chuyen-trang-thai-on-hang" title="Permanent link">&para;</a></h2>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">orders</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1001</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">;</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1">-- Ứng dụng cần kiểm tra số dòng bị cập nhật.</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">COMMIT</span><span class="p">;</span>
-</span></code></pre></div>
-<h2 id="iem-can-nho">Điểm cần nhớ<a class="headerlink" href="#iem-can-nho" title="Permanent link">&para;</a></h2>
+<p>Transaction là một đơn vị công việc gồm một hoặc nhiều câu lệnh SQL. Bài này giải thích PostgreSQL quyết định phiên bản dữ liệu nào mỗi truy vấn nhìn thấy, cách chọn isolation level và cách xử lý tranh chấp khi nhiều phiên cùng thao tác.</p>
+<h2 id="tong-quan">Tổng quan<a class="headerlink" href="#tong-quan" title="Permanent link">&para;</a></h2>
+<p>Khi xác nhận thanh toán, ứng dụng cần đổi trạng thái đơn hàng và ghi sự kiện cho hệ thống giao hàng. Nếu thao tác ghi sự kiện thất bại, trạng thái đơn hàng cần quay về giá trị cũ. Đặt hai thao tác trong cùng transaction giúp chúng có chung kết quả commit hoặc rollback.</p>
+<table>
+<thead>
+<tr>
+<th>Thuộc tính ACID</th>
+<th>Ý nghĩa trong PostgreSQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Atomicity</strong></td>
+<td>Các thay đổi có tính giao dịch được xác nhận cùng nhau khi <code>COMMIT</code>, hoặc bị hủy khi <code>ROLLBACK</code>.</td>
+</tr>
+<tr>
+<td><strong>Consistency</strong></td>
+<td>PostgreSQL kiểm tra constraint như <code>UNIQUE</code>, <code>CHECK</code> và foreign key. Ứng dụng vẫn cần thiết kế cách bảo vệ các quy tắc nghiệp vụ chưa được biểu diễn bằng constraint.</td>
+</tr>
+<tr>
+<td><strong>Isolation</strong></td>
+<td>Isolation level quyết định transaction nhìn thấy thay đổi nào của các phiên khác và PostgreSQL xử lý những xung đột nào.</td>
+</tr>
+<tr>
+<td><strong>Durability</strong></td>
+<td>Với <code>fsync = on</code> và <code>synchronous_commit = on</code>, PostgreSQL đợi bản ghi WAL cần thiết được flush xuống lưu trữ cục bộ trước khi xác nhận commit của transaction ghi thông thường. Các trang dữ liệu có thể được ghi xuống đĩa sau đó.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="snapshot-mvcc-va-lock">Snapshot, MVCC và lock<a class="headerlink" href="#snapshot-mvcc-va-lock" title="Permanent link">&para;</a></h3>
+<p>Khi <code>UPDATE</code>, PostgreSQL tạo phiên bản mới của dòng. MVCC (Multiversion Concurrency Control) dùng <strong>snapshot</strong> để chọn phiên bản mà truy vấn được phép nhìn thấy. Transaction thấy các thay đổi do chính nó thực hiện trước đó. Phiên khác có thể tiếp tục thấy phiên bản cũ nếu đang dùng snapshot được lấy trước khi thay đổi commit.</p>
+<p><code>SELECT</code> thông thường có thể đọc phiên bản đã commit trong lúc transaction khác đang sửa dòng đó. Hai lệnh ghi cùng dòng có thể phải chờ nhau. Lệnh khóa chủ động như <code>SELECT ... FOR UPDATE</code> cũng có thể chờ và giữ row lock đến khi transaction kết thúc. Một số table lock, chẳng hạn <code>ACCESS EXCLUSIVE</code> của nhiều lệnh DDL, có thể chặn cả <code>SELECT</code> thông thường.</p>
+<h2 id="phan-loai-transaction">Phân loại transaction<a class="headerlink" href="#phan-loai-transaction" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Theo</th>
+<th>Các chế độ</th>
+<th>Khi dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ranh giới thực thi</td>
+<td>Ngầm định với autocommit hoặc tường minh với <code>BEGIN</code></td>
+<td>Một câu lệnh gửi riêng khi bật autocommit vẫn chạy trong transaction. Dùng <code>BEGIN</code> khi nhiều câu lệnh cần commit hoặc rollback cùng nhau. Driver có thể tự mở transaction, tùy cấu hình.</td>
+</tr>
+<tr>
+<td>Quyền truy cập</td>
+<td><code>READ WRITE</code> hoặc <code>READ ONLY</code></td>
+<td>Dùng <code>READ WRITE</code> cho nghiệp vụ có ghi dữ liệu. Dùng <code>READ ONLY</code> để ngăn ghi vào bảng thường trong tác vụ đọc. Chế độ này có một số ngoại lệ, chẳng hạn DML trên bảng tạm đã tồn tại.</td>
+</tr>
+<tr>
+<td>Isolation level</td>
+<td><code>READ UNCOMMITTED</code>, <code>READ COMMITTED</code>, <code>REPEATABLE READ</code>, <code>SERIALIZABLE</code></td>
+<td>Chọn theo phạm vi dữ liệu cần bảo vệ và khả năng retry của ứng dụng.</td>
+</tr>
+<tr>
+<td>Phạm vi commit</td>
+<td>Transaction cục bộ hoặc two-phase commit (2PC) với bộ điều phối</td>
+<td>Với 2PC, bộ điều phối dùng <code>PREPARE TRANSACTION</code> rồi quyết định <code>COMMIT PREPARED</code> hoặc <code>ROLLBACK PREPARED</code>. PostgreSQL cần bật <code>max_prepared_transactions</code>. Transaction đã prepare có thể giữ lock cho đến khi được giải quyết.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="isolation-level-trong-postgresql">Isolation level trong PostgreSQL<a class="headerlink" href="#isolation-level-trong-postgresql" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>READ COMMITTED</code> là transaction isolation mặc định của PostgreSQL.</li>
-<li><code>UPDATE</code> có thể phải chờ row lock; transaction dài làm tăng thời gian chờ và gây khó khăn cho VACUUM.</li>
-<li>Khi nhiều transaction cập nhật cùng bản ghi, cần thiết kế retry có kiểm soát ở tầng ứng dụng.</li>
+<li><strong>Dirty read</strong> xảy ra khi đọc dữ liệu chưa commit của phiên khác.</li>
+<li><strong>Non-repeatable read</strong> xảy ra khi đọc lại cùng dòng và thấy giá trị đã được phiên khác thay đổi rồi commit.</li>
+<li><strong>Phantom read</strong> xảy ra khi chạy lại cùng điều kiện lọc và thấy tập dòng khớp điều kiện thay đổi do phiên khác commit.</li>
+<li><strong>Serialization anomaly</strong> xảy ra khi kết quả của các transaction đồng thời không thể thu được bằng bất kỳ thứ tự chạy tuần tự nào của các transaction đó.</li>
 </ul>
-<p>Tham khảo: <a href="https://www.postgresql.org/docs/current/transaction-iso.html">Transaction isolation</a>, <a href="https://www.postgresql.org/docs/current/mvcc.html">MVCC</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Isolation level</th>
+<th>Snapshot</th>
+<th>Dirty read</th>
+<th>Non-repeatable read</th>
+<th>Phantom read</th>
+<th>Serialization anomaly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>READ UNCOMMITTED</code></td>
+<td>Như <code>READ COMMITTED</code></td>
+<td>Không</td>
+<td>Có thể</td>
+<td>Có thể</td>
+<td>Có thể</td>
+</tr>
+<tr>
+<td><code>READ COMMITTED</code> (mặc định)</td>
+<td><code>SELECT</code> thường lấy snapshot mới ở đầu mỗi câu lệnh</td>
+<td>Không</td>
+<td>Có thể</td>
+<td>Có thể</td>
+<td>Có thể</td>
+</tr>
+<tr>
+<td><code>REPEATABLE READ</code></td>
+<td>Dùng snapshot từ câu lệnh đầu tiên ngoài nhóm lệnh điều khiển transaction</td>
+<td>Không</td>
+<td>Không</td>
+<td>Không</td>
+<td>Có thể</td>
+</tr>
+<tr>
+<td><code>SERIALIZABLE</code></td>
+<td>Dùng snapshot như <code>REPEATABLE READ</code> và theo dõi phụ thuộc đọc–ghi bằng SSI</td>
+<td>Không</td>
+<td>Không</td>
+<td>Không</td>
+<td>Không với các transaction <code>SERIALIZABLE</code> đã commit</td>
+</tr>
+</tbody>
+</table>
+<p>Ở <code>READ COMMITTED</code>, nếu <code>UPDATE</code> chờ một phiên khác commit thay đổi trên cùng dòng, PostgreSQL kiểm tra lại <code>WHERE</code> trên phiên bản mới trước khi cập nhật. Vì vậy, điều kiện như <code>status = 'PENDING'</code> có thể loại dòng khỏi kết quả sau khi chờ. Ở <code>REPEATABLE READ</code>, thao tác ghi có thể báo <code>40001</code> nếu dòng cần sửa đã bị transaction khác thay đổi sau khi lấy snapshot. Ở <code>SERIALIZABLE</code>, PostgreSQL còn có thể báo <code>40001</code> khi phát hiện các phụ thuộc đồng thời có nguy cơ tạo kết quả không tuần tự, ngay cả khi các phiên ghi vào những dòng khác nhau.</p>
+<h2 id="cu-phap">Cú pháp<a class="headerlink" href="#cu-phap" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Lệnh</th>
+<th>Tác dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BEGIN</code></td>
+<td>Mở transaction tường minh. Có thể đặt chế độ ngay khi mở, ví dụ <code>BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY</code>.</td>
+</tr>
+<tr>
+<td><code>COMMIT</code></td>
+<td>Xác nhận transaction đang hợp lệ. Ứng dụng chỉ báo nghiệp vụ thành công sau khi biết commit đã thành công.</td>
+</tr>
+<tr>
+<td><code>ROLLBACK</code></td>
+<td>Hủy toàn bộ transaction.</td>
+</tr>
+<tr>
+<td><code>SAVEPOINT ten</code></td>
+<td>Đánh dấu một điểm để có thể quay lại trong transaction hiện tại. PostgreSQL dùng savepoint để xử lý rollback từng phần.</td>
+</tr>
+<tr>
+<td><code>ROLLBACK TO SAVEPOINT ten</code></td>
+<td>Hủy các thay đổi sau savepoint và tiếp tục transaction hiện tại.</td>
+</tr>
+<tr>
+<td><code>RELEASE SAVEPOINT ten</code></td>
+<td>Xóa mốc savepoint. Các thay đổi vẫn phụ thuộc vào commit của transaction bên ngoài.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Khôi phục sau lỗi SQL</p>
+<p>Sau một lỗi trong transaction tường minh, các câu lệnh thông thường tiếp theo có thể gặp <code>25P02</code> (<code>in_failed_sql_transaction</code>). Dùng <code>ROLLBACK</code> để kết thúc hoặc <code>ROLLBACK TO SAVEPOINT</code> nếu đã đặt savepoint trước câu lệnh lỗi. Driver cần hoàn tất việc khôi phục trước khi trả kết nối về pool.</p>
+</div>
+<h2 id="vi-du">Ví dụ<a class="headerlink" href="#vi-du" title="Permanent link">&para;</a></h2>
+<h3 id="xac-nhan-thanh-toan-va-ghi-transactional-outbox">Xác nhận thanh toán và ghi transactional outbox<a class="headerlink" href="#xac-nhan-thanh-toan-va-ghi-transactional-outbox" title="Permanent link">&para;</a></h3>
+<p>Chạy phần thiết lập trong một phiên trên database thử nghiệm. Bảng tạm giữ dữ liệu mẫu trong phiên đó. Trong ứng dụng, dùng bảng thường để tiến trình phát sự kiện có thể đọc outbox sau commit.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'PENDING'</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">))</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">);</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tx_outbox</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">order_id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">),</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">event_type</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">event_type</span><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">);</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1001</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Trong luồng mẫu, mỗi đơn hàng chỉ phát sinh một sự kiện <code>order.paid</code>. Dùng <code>UPDATE ... RETURNING</code> để chỉ ghi sự kiện khi đơn thực sự chuyển trạng thái.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">COMMITTED</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">WITH</span><span class="w"> </span><span class="n">paid_order</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">tx_orders</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1001</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PENDING'</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">)</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_outbox</span><span class="w"> </span><span class="p">(</span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">event_type</span><span class="p">)</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="s1">'order.paid'</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">FROM</span><span class="w"> </span><span class="n">paid_order</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">event_type</span><span class="p">;</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Lần đầu trả về một dòng <code>(1001, order.paid)</code>. Chạy lại cả khối trả về 0 dòng vì đơn đã ở trạng thái <code>PAID</code>. Với API thực tế, kết quả 0 dòng có thể do đơn không tồn tại hoặc đã ở trạng thái khác. Ứng dụng cần phân loại theo quy tắc nghiệp vụ trước khi trả kết quả.</p>
+<p>Lệnh <code>WITH ... INSERT</code> là một câu lệnh, nên bản thân nó đã chạy nguyên tử khi bật autocommit. Khối <code>BEGIN</code> và <code>COMMIT</code> trong ví dụ thể hiện ranh giới để có thể thêm các câu lệnh khác thuộc cùng nghiệp vụ.</p>
+<p>Tiến trình phát sự kiện đọc bản ghi outbox đã commit rồi gửi đến message broker. Nếu tiến trình dừng sau khi gửi nhưng trước khi ghi nhận đã gửi, sự kiện có thể được phát lại. Consumer cần xử lý idempotent theo định danh sự kiện, ví dụ cặp <code>(order_id, event_type)</code> trong mô hình này. <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">Transactional outbox pattern</a></p>
+<h3 id="quay-lui-mot-phan-bang-savepoint">Quay lui một phần bằng savepoint<a class="headerlink" href="#quay-lui-mot-phan-bang-savepoint" title="Permanent link">&para;</a></h3>
+<p>Tiếp tục trên cùng phiên sau ví dụ thanh toán. Chạy lần lượt từng câu lệnh trong client cho phép tiếp tục sau lỗi. Ví dụ giữ đơn <code>1002</code> và bỏ qua dòng nhập trùng ID.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1002</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">);</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">before_optional_row</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1001</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">);</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c1">-- Lỗi dự kiến 23505 do khóa chính 1001 đã tồn tại.</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">ROLLBACK</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">before_optional_row</span><span class="p">;</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">RELEASE</span><span class="w"> </span><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">before_optional_row</span><span class="p">;</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1002</span><span class="p">;</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="c1">-- Kết quả: 1002 | PENDING</span>
+</span></code></pre></div>
+<h3 id="quan-sat-write-skew-voi-hai-phien">Quan sát write skew với hai phiên<a class="headerlink" href="#quan-sat-write-skew-voi-hai-phien" title="Permanent link">&para;</a></h3>
+<p>Quy tắc nghiệp vụ yêu cầu mỗi ca có ít nhất một bác sĩ trực. Hai bác sĩ có thể cùng đọc thấy hai người đang trực rồi lần lượt tự bỏ trực. Mỗi transaction sửa một dòng riêng, nên row lock của hai lệnh <code>UPDATE</code> không xung đột.</p>
+<p>Tạo bảng thường và commit dữ liệu mẫu trên database thử nghiệm để cả hai phiên cùng truy cập được.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tx_demo_on_call</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">doctor_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">on_call</span><span class="w"> </span><span class="nb">boolean</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">);</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_demo_on_call</span><span class="w"> </span><span class="p">(</span><span class="n">doctor_id</span><span class="p">,</span><span class="w"> </span><span class="n">on_call</span><span class="p">)</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Mở hai phiên trên cùng database. Chạy từng dòng của bảng theo thứ tự từ trên xuống và chỉ chuyển bước sau khi cả hai phiên chạy xong bước hiện tại. Trong ví dụ, mỗi bác sĩ chỉ chạy <code>UPDATE</code> nếu kết quả đếm ở bước 2 lớn hơn 1.</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Phiên A</th>
+<th>Phiên B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>BEGIN ISOLATION LEVEL REPEATABLE READ;</code></td>
+<td><code>BEGIN ISOLATION LEVEL REPEATABLE READ;</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>SELECT count(*) FROM tx_demo_on_call WHERE on_call;</code> → <code>2</code></td>
+<td><code>SELECT count(*) FROM tx_demo_on_call WHERE on_call;</code> → <code>2</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>UPDATE tx_demo_on_call SET on_call = false WHERE doctor_id = 1;</code></td>
+<td><code>UPDATE tx_demo_on_call SET on_call = false WHERE doctor_id = 2;</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>COMMIT;</code></td>
+<td><code>COMMIT;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Sau khi cả hai phiên commit, đếm lại trong transaction mới sẽ được <code>0</code>. Chạy <code>UPDATE tx_demo_on_call SET on_call = true;</code> và commit để đặt lại dữ liệu. Lặp lại với <code>SERIALIZABLE</code> ở cả hai phiên. Ít nhất một transaction nhận <code>40001</code> ở lúc ghi hoặc commit nếu cả hai đi theo lịch trên. Nếu lỗi xảy ra ở bước ghi, chạy <code>ROLLBACK</code> tại phiên gặp lỗi. Khi thử lại toàn bộ nghiệp vụ sau khi transaction kia commit, bước đếm trả về <code>1</code> và ứng dụng phải từ chối bỏ trực.</p>
+<h2 id="luu-y-khi-van-hanh">Lưu ý khi vận hành<a class="headerlink" href="#luu-y-khi-van-hanh" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trừ tồn kho trên một dòng</td>
+<td>Dùng một <code>UPDATE</code> với điều kiện <code>available &gt;= số_lượng</code> và <code>RETURNING</code> để biết có giữ hàng thành công hay không. Kết hợp <code>CHECK (available &gt;= 0)</code> và kiểm tra số lượng yêu cầu lớn hơn 0.</td>
+</tr>
+<tr>
+<td>Chuyển tiền giữa hai tài khoản</td>
+<td>Thực hiện ghi nợ và ghi có trong cùng transaction. Khóa hai tài khoản theo cùng thứ tự ID ở mọi luồng chuyển tiền, kiểm tra số dư sau khi lấy lock và rollback nếu dữ liệu không hợp lệ.</td>
+</tr>
+<tr>
+<td>Báo cáo gồm nhiều câu <code>SELECT</code></td>
+<td>Dùng <code>REPEATABLE READ READ ONLY</code> khi các truy vấn cần dùng cùng snapshot. Đóng transaction ngay khi đọc xong để tránh giữ snapshot trong lúc xuất file hoặc gọi dịch vụ khác.</td>
+</tr>
+<tr>
+<td>Serialization failure (<code>40001</code>) hoặc deadlock (<code>40P01</code>)</td>
+<td>Rollback nếu transaction còn mở, rồi chạy lại toàn bộ nghiệp vụ trên transaction mới, gồm cả các bước đọc và ra quyết định. Giới hạn số lần thử và dùng backoff có jitter để giảm xung đột lặp lại.</td>
+</tr>
+<tr>
+<td>Mất kết nối trong khi <code>COMMIT</code></td>
+<td>Kết quả có thể chưa xác định ở phía client. Đọc lại theo idempotency key trên primary và dùng cùng key nếu cần gửi lại. Lưu key dưới unique constraint cùng kết quả nghiệp vụ trong một transaction.</td>
+</tr>
+<tr>
+<td>Phiên <code>idle in transaction</code></td>
+<td>Kiểm tra <code>pg_stat_activity</code> qua <code>state</code>, <code>xact_start</code>, <code>backend_xmin</code> và dùng <code>pg_blocking_pids(pid)</code> khi có lock wait. Transaction bỏ mở có thể giữ lock. Nếu giữ snapshot cũ, nó có thể trì hoãn việc dọn các phiên bản dòng mà <code>VACUUM</code> cần loại bỏ.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Phạm vi của ROLLBACK</p>
+<p>Giá trị sequence đã lấy qua <code>nextval()</code> không được thu hồi khi rollback. HTTP request hoặc message đã gửi ra hệ thống bên ngoài cũng nằm ngoài phạm vi rollback của PostgreSQL.</p>
+</div>
+<h2 id="cau-hoi-phong-van-ky-thuat-cap-senior">Câu hỏi phỏng vấn kỹ thuật cấp Senior<a class="headerlink" href="#cau-hoi-phong-van-ky-thuat-cap-senior" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Hai request cùng chuyển một đơn từ PENDING sang PAID. READ COMMITTED có đủ không?</summary>
+<p>Đủ cho bước chuyển trạng thái trên một dòng nếu điều kiện <code>status = 'PENDING'</code> nằm trong chính <code>UPDATE</code>. Request thứ hai có thể chờ lock. Sau khi request đầu commit, PostgreSQL kiểm tra lại điều kiện và request thứ hai cập nhật 0 dòng. Dùng <code>RETURNING</code> để quyết định có ghi sự kiện hay xử lý yêu cầu lặp. Nếu quy tắc phụ thuộc vào dữ liệu ở nhiều dòng, cần đánh giá thêm cách bảo vệ quy tắc đó.</p>
+</details>
+<details class="question">
+<summary>REPEATABLE READ chặn phantom read ở PostgreSQL. Vì sao vẫn có write skew?</summary>
+<p>Snapshot ổn định bảo đảm mỗi phiên đọc lại cùng tập dữ liệu, nhưng hai phiên vẫn có thể dựa trên cùng trạng thái cũ rồi cập nhật hai dòng khác nhau. Ví dụ ca trực vi phạm quy tắc tối thiểu một bác sĩ. Có thể dùng <code>SERIALIZABLE</code> kèm retry cho các luồng cùng thực thi quy tắc, hoặc buộc chúng khóa cùng một dòng đại diện ca trực trước khi kiểm tra dưới <code>READ COMMITTED</code>.</p>
+</details>
+<details class="question">
+<summary>Khi nào dùng SELECT FOR UPDATE và khi nào dùng SERIALIZABLE?</summary>
+<p>Dùng <code>SELECT ... FOR UPDATE</code> khi có tập dòng hiện hữu xác định và cần đọc dữ liệu trước khi quyết định ghi. Các luồng liên quan phải tuân thủ cùng quy ước khóa. Nếu quy tắc trải trên một tập dòng theo điều kiện, kể cả các dòng chưa tồn tại, khóa các dòng hiện có có thể bỏ sót bản ghi được chèn đồng thời. <code>SERIALIZABLE</code> phù hợp khi các luồng liên quan có thể dùng cùng isolation level và chịu được việc chạy lại.</p>
+</details>
+<details class="question">
+<summary>Deadlock khác lock wait và serialization failure ở điểm nào?</summary>
+<p>Lock wait xảy ra khi một phiên cần lock do phiên khác giữ. Deadlock có vòng chờ, PostgreSQL hủy một transaction với <code>40P01</code> để phá vòng. Serialization failure báo <code>40001</code> khi PostgreSQL không thể cho transaction tiếp tục dưới isolation level đã chọn. Lấy lock theo thứ tự nhất quán giúp giảm deadlock. Với cả hai lỗi, retry phải chạy lại các bước đọc và ghi trong transaction mới.</p>
+</details>
+<details class="question">
+<summary>Client mất kết nối ngay sau khi gửi COMMIT. Làm sao tránh trừ tiền hai lần?</summary>
+<p>Việc mất phản hồi để ngỏ khả năng server đã commit. Client gửi lại cùng idempotency key. Server dùng unique constraint để gắn key với đúng một kết quả nghiệp vụ, trong cùng transaction với thao tác ghi nợ. Khi nhận lại key đã xử lý, server trả kết quả đã lưu và kiểm tra payload khớp với yêu cầu gốc.</p>
+</details>
+<details class="question">
+<summary>COMMIT đã trả thành công nhưng primary bị crash. Giao dịch có thể mất không?</summary>
+<p>Cần hỏi cấu hình durability và máy chủ nào sẽ phục vụ sau sự cố. Với <code>fsync = on</code> và <code>synchronous_commit = on</code>, WAL cần thiết đã được flush cục bộ trước khi xác nhận commit của transaction ghi thông thường. Với <code>synchronous_commit = off</code>, một số transaction đã được xác nhận có thể mất khi crash. Nếu failover sang standby bất đồng bộ, standby có thể chưa nhận WAL của transaction dù WAL đã được flush trên primary.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../../operations/high-level-database-concepts/co-che-mvcc/">Cơ chế MVCC</a> và <a href="../../../operations/high-level-database-concepts/co-che-write-ahead-log-wal/">Write-Ahead Log</a></li>
+<li><a href="../../../best-practices/issues/xu-ly-bay-idle-in-transaction/">Xử lý idle in transaction</a> và <a href="../../../troubleshooting/locking/">Chẩn đoán lock</a></li>
+<li>PostgreSQL Documentation — <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html">Transactions</a>, <a href="https://www.postgresql.org/docs/current/transaction-iso.html">Transaction Isolation</a> và <a href="https://www.postgresql.org/docs/current/sql-set-transaction.html">SET TRANSACTION</a></li>
+<li>PostgreSQL Documentation — <a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a>, <a href="https://www.postgresql.org/docs/current/mvcc-serialization-failure-handling.html">Serialization Failure Handling</a>, <a href="https://www.postgresql.org/docs/current/runtime-config-wal.html">WAL settings</a> và <a href="https://www.postgresql.org/docs/current/sql-prepare-transaction.html">PREPARE TRANSACTION</a></li>
+</ul>
 
 
 
