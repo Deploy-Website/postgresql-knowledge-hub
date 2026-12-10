@@ -33,7 +33,6 @@ theme:
   features:
     - navigation.tabs
     - navigation.tabs.sticky
-    - navigation.sections
     - navigation.indexes
     - navigation.instant
     - navigation.tracking
@@ -83,28 +82,231 @@ nav:
   - Home: index.md
   - Guide:
       - Tổng quan: guide/index.md
-      - Bắt đầu:
-          - Kết nối bằng psql: guide/getting-started/psql.md
-          - PostgreSQL với Docker: guide/getting-started/docker.md
-      - SQL:
-          - Truy vấn dữ liệu: guide/sql/queries.md
-          - "Transaction & MVCC": guide/sql/transactions.md
-      - Hiệu năng:
-          - EXPLAIN ANALYZE: guide/performance/explain.md
-          - Indexing: guide/performance/indexes.md
+      - Getting Started:
+          - Tổng quan: guide/getting-started/index.md
+          - Installation: guide/getting-started/installation.md
+          - Architectural Fundamentals: guide/getting-started/architectural-fundamentals.md
+          - Creating a Database: guide/getting-started/creating-a-database.md
+          - Accessing a Database: guide/getting-started/psql.md
+      - "The SQL Language & Advanced Features":
+          - Tổng quan: guide/sql/language-and-advanced-features/index.md
+          - "CRUD & Joins": guide/sql/queries.md
+          - Views: guide/sql/language-and-advanced-features/views.md
+          - Foreign Keys: guide/sql/language-and-advanced-features/foreign-keys.md
+          - Transactions: guide/sql/transactions.md
+          - ACID: operations/high-level-database-concepts/aicd-concepts.md
+          - Window Functions: guide/sql/language-and-advanced-features/window-functions.md
+      - Data Definition (DDL):
+          - Tổng quan: guide/sql/data-definition/index.md
+          - Tables: guide/sql/data-definition/tables.md
+          - Identity Columns: guide/sql/data-definition/identity-columns.md
+          - Constraints: guide/sql/data-definition/constraints.md
+          - Privileges: guide/sql/data-definition/privileges.md
+          - Row Security Policies: guide/sql/data-definition/row-security-policies.md
+          - Schemas: guide/sql/data-definition/schemas.md
+          - Table Partitioning: guide/sql/data-definition/table-partitioning.md
+          - Normalization: guide/sql/data-definition/normalization.md
+      - "Data Manipulation & Queries":
+          - Tổng quan: guide/sql/data-manipulation-and-queries/index.md
+          - INSERT: guide/sql/data-manipulation-and-queries/insert.md
+          - UPDATE: guide/sql/data-manipulation-and-queries/update.md
+          - DELETE: guide/sql/data-manipulation-and-queries/delete.md
+          - RETURNING: guide/sql/data-manipulation-and-queries/returning.md
+          - Subqueries: guide/sql/data-manipulation-and-queries/subqueries.md
+          - "Table Expressions & LATERAL": guide/sql/data-manipulation-and-queries/table-expressions-lateral.md
+          - "CTEs & Recursive CTEs": guide/sql/data-manipulation-and-queries/ctes-recursive-ctes.md
+          - Set Operations: guide/sql/data-manipulation-and-queries/set-operations.md
+      - Data Types:
+          - Tổng quan: guide/sql/data-types/index.md
+          - Numeric Types: guide/sql/data-types/numeric-types.md
+          - Character Types: guide/sql/data-types/character-types.md
+          - Date/Time Types: guide/sql/data-types/datetime-types.md
+          - UUID: guide/sql/data-types/uuid.md
+          - "JSON & JSONB": guide/sql/data-types/json-jsonb.md
+          - Arrays: guide/sql/data-types/arrays.md
+          - NULL Values: guide/sql/data-types/null-values.md
+      - Indexes:
+          - Tổng quan: guide/performance/indexes/index.md
+          - Index Types: guide/performance/indexes.md
+          - Multicolumn Indexes: guide/performance/indexes/multicolumn-indexes.md
+          - Expression Indexes: guide/performance/indexes/expression-indexes.md
+          - Partial Indexes: guide/performance/indexes/partial-indexes.md
+          - Covering Indexes: guide/performance/indexes/covering-indexes.md
+          - Examining Index Usage: guide/performance/indexes/examining-index-usage.md
+      - Concurrency Control:
+          - Tổng quan: guide/sql/concurrency-control/index.md
+          - Introduction to MVCC: operations/high-level-database-concepts/co-che-mvcc.md
+          - Transaction Isolation: guide/sql/concurrency-control/transaction-isolation.md
+          - Explicit Locking: guide/sql/concurrency-control/explicit-locking.md
+          - Deadlocks: guide/sql/concurrency-control/deadlocks.md
+          - Data Consistency: guide/sql/concurrency-control/data-consistency.md
+          - Page-Level Locking: guide/sql/concurrency-control/page-level-locking.md
+      - "Performance Tips & Parallel Query":
+          - Tổng quan: guide/performance/performance-and-parallel-query/index.md
+          - Using EXPLAIN: guide/performance/explain.md
+          - Statistics Used by the Planner: guide/performance/performance-and-parallel-query/statistics-used-by-the-planner.md
+          - Populating a Database with COPY: guide/performance/performance-and-parallel-query/populating-a-database-with-copy.md
+          - How Parallel Query Works: guide/performance/performance-and-parallel-query/how-parallel-query-works.md
+          - Visualizing Execution Plans: guide/performance/performance-and-parallel-query/visualizing-execution-plans.md
           - Quy trình tối ưu truy vấn: guide/performance/query-tuning.md
   - Operations:
       - Giới thiệu: operations/index.md
-      - Theo dõi truy vấn: operations/monitoring.md
-      - "VACUUM & ANALYZE": operations/vacuum.md
-      - "Backup & Restore": operations/backup-restore.md
-      - "Roles & Security": operations/security.md
-      - High Level Database Concepts:
-          - AICD: operations/high-level-database-concepts/aicd-concepts.md
-          - Cơ chế MVCC: operations/high-level-database-concepts/co-che-mvcc.md
-          - Cơ chế Write-Ahead Log (WAL): operations/high-level-database-concepts/co-che-write-ahead-log-wal.md
+      - "Installation & Server Setup":
+          - Tổng quan: operations/server-administration/installation-and-server-setup/index.md
+          - Installation from Binaries: operations/server-administration/installation-and-server-setup/installation-from-binaries.md
+          - PostgreSQL với Docker: guide/getting-started/docker.md
+          - Creating a Cluster with initdb: operations/server-administration/installation-and-server-setup/creating-a-cluster-with-initdb.md
+          - Starting the Server: operations/server-administration/installation-and-server-setup/starting-the-server.md
+          - Managing Kernel Resources: operations/server-administration/installation-and-server-setup/managing-kernel-resources.md
+          - SSL: operations/server-administration/installation-and-server-setup/ssl.md
+      - Server Configuration:
+          - Tổng quan: operations/server-administration/server-configuration/index.md
+          - Setting Parameters: operations/server-administration/server-configuration/setting-parameters.md
+          - Connections: operations/server-administration/server-configuration/connections.md
+          - Resource Consumption: operations/server-administration/server-configuration/resource-consumption.md
+          - Write-Ahead Log Configuration: operations/server-administration/server-configuration/write-ahead-log-configuration.md
+          - Query Tuning: operations/server-administration/server-configuration/query-tuning.md
+          - Logging: operations/server-administration/server-configuration/logging.md
+      - "Client Authentication & Database Roles":
+          - Tổng quan: operations/server-administration/client-authentication-and-database-roles/index.md
+          - The pg_hba.conf File: operations/server-administration/client-authentication-and-database-roles/the-pg_hbaconf-file.md
+          - Authentication Methods: operations/server-administration/client-authentication-and-database-roles/authentication-methods.md
+          - "Roles, Attributes & Membership": operations/security.md
+          - Default Privileges: operations/server-administration/client-authentication-and-database-roles/default-privileges.md
+          - SELinux: operations/server-administration/client-authentication-and-database-roles/selinux.md
+      - Routine Database Maintenance Tasks:
+          - Tổng quan: operations/server-administration/routine-database-maintenance/index.md
+          - Routine Vacuuming: operations/vacuum.md
+          - Autovacuum: operations/server-administration/routine-database-maintenance/autovacuum.md
+          - Transaction ID Wraparound: operations/server-administration/routine-database-maintenance/transaction-id-wraparound.md
+          - Routine Reindexing: operations/server-administration/routine-database-maintenance/routine-reindexing.md
+          - Log File Maintenance: operations/server-administration/routine-database-maintenance/log-file-maintenance.md
+      - Backup and Restore:
+          - Tổng quan: operations/server-administration/backup-and-restore/index.md
+          - SQL Dump: operations/backup-restore.md
+          - File System Level Backup: operations/server-administration/backup-and-restore/file-system-level-backup.md
+          - Physical Backup with pg_basebackup: operations/server-administration/backup-and-restore/physical-backup-with-pg_basebackup.md
+          - Continuous Archiving: operations/server-administration/backup-and-restore/continuous-archiving.md
+          - Point-in-Time Recovery (PITR): operations/server-administration/backup-and-restore/point-in-time-recovery-pitr.md
+          - Restore Testing: operations/server-administration/backup-and-restore/restore-testing.md
+      - "High Availability, Replication & Logical Replication":
+          - Tổng quan: operations/server-administration/replication-and-high-availability/index.md
+          - Log Shipping: operations/server-administration/replication-and-high-availability/log-shipping.md
+          - Streaming Replication: operations/server-administration/replication-and-high-availability/streaming-replication.md
+          - Hot Standby: operations/server-administration/replication-and-high-availability/hot-standby.md
+          - Publication: operations/server-administration/replication-and-high-availability/publication.md
+          - Subscription: operations/server-administration/replication-and-high-availability/subscription.md
+          - Logical Replication Conflicts: operations/server-administration/replication-and-high-availability/logical-replication-conflicts.md
+      - Monitoring Database Activity:
+          - Tổng quan: operations/server-administration/monitoring-database-activity/index.md
+          - Standard Unix Tools: operations/server-administration/monitoring-database-activity/standard-unix-tools.md
+          - The Cumulative Statistics System: operations/monitoring.md
+          - Dynamic Tracing: operations/server-administration/monitoring-database-activity/dynamic-tracing.md
+          - "USE, RED & Golden Signals": operations/server-administration/monitoring-database-activity/use-red-golden-signals.md
+      - Reliability and the Write-Ahead Log:
+          - Tổng quan: operations/server-administration/reliability-and-wal/index.md
+          - Reliability: operations/server-administration/reliability-and-wal/reliability.md
+          - Write-Ahead Logging (WAL): operations/high-level-database-concepts/co-che-write-ahead-log-wal.md
+          - Asynchronous Commit: operations/server-administration/reliability-and-wal/asynchronous-commit.md
+          - "WAL Configuration & Checkpoints": operations/server-administration/reliability-and-wal/wal-configuration-checkpoints.md
+          - Background Writer: operations/server-administration/reliability-and-wal/background-writer.md
+      - Connection Pooling:
+          - Tổng quan: operations/production-ecosystem/connection-pooling/index.md
+          - PgBouncer: operations/production-ecosystem/connection-pooling/pgbouncer.md
+          - Pgpool-II: operations/production-ecosystem/connection-pooling/pgpool-ii.md
+          - Odyssey: operations/production-ecosystem/connection-pooling/odyssey.md
+      - High Availability (HA):
+          - Tổng quan: operations/production-ecosystem/high-availability-tools/index.md
+          - Patroni: operations/production-ecosystem/high-availability-tools/patroni.md
+          - etcd: operations/production-ecosystem/high-availability-tools/etcd.md
+          - Consul: operations/production-ecosystem/high-availability-tools/consul.md
+          - HAProxy: operations/production-ecosystem/high-availability-tools/haproxy.md
+          - Keepalived: operations/production-ecosystem/high-availability-tools/keepalived.md
+      - Backup Enterprise:
+          - Tổng quan: operations/production-ecosystem/backup-tools/index.md
+          - pgBackRest: operations/production-ecosystem/backup-tools/pgbackrest.md
+          - Barman: operations/production-ecosystem/backup-tools/barman.md
+          - WAL-G: operations/production-ecosystem/backup-tools/wal-g.md
+      - "Monitoring & Log":
+          - Tổng quan: operations/production-ecosystem/monitoring-and-logging/index.md
+          - Prometheus: operations/production-ecosystem/monitoring-and-logging/prometheus.md
+          - postgres_exporter: operations/production-ecosystem/monitoring-and-logging/postgres_exporter.md
+          - Grafana: operations/production-ecosystem/monitoring-and-logging/grafana.md
+          - pgBadger: operations/production-ecosystem/monitoring-and-logging/pgbadger.md
+          - pgcenter: operations/production-ecosystem/monitoring-and-logging/pgcenter.md
+      - "Automation & Cloud":
+          - Tổng quan: operations/production-ecosystem/automation-and-cloud/index.md
+          - Ansible: operations/production-ecosystem/automation-and-cloud/ansible.md
+          - Terraform: operations/production-ecosystem/automation-and-cloud/terraform.md
+          - Kubernetes Operators: operations/production-ecosystem/automation-and-cloud/kubernetes-operators.md
+          - CloudNativePG: operations/production-ecosystem/automation-and-cloud/cloudnativepg.md
+          - Zalando Postgres Operator: operations/production-ecosystem/automation-and-cloud/zalando-postgres-operator.md
+  - "Lập trình & Kiến trúc":
+      - Tổng quan: advanced/index.md
+      - The Information Schema:
+          - Tổng quan: advanced/programming/information-schema/index.md
+          - The Schema: advanced/programming/information-schema/the-schema.md
+          - Columns: advanced/programming/information-schema/columns.md
+          - Tables: advanced/programming/information-schema/tables.md
+          - Views: advanced/programming/information-schema/views.md
+      - "Extending SQL, Triggers & Event Triggers":
+          - Tổng quan: advanced/programming/extensions-and-triggers/index.md
+          - Packaging Related Objects into an Extension: advanced/programming/extensions-and-triggers/packaging-related-objects-into-an-extension.md
+          - Managing PostgreSQL Extensions: advanced/programming/extensions-and-triggers/managing-postgresql-extensions.md
+          - Triggers: advanced/programming/extensions-and-triggers/triggers.md
+          - Event Triggers: advanced/programming/extensions-and-triggers/event-triggers.md
+      - "Procedural Languages & PL/pgSQL":
+          - Tổng quan: advanced/programming/plpgsql/index.md
+          - PL/pgSQL Overview: advanced/programming/plpgsql/plpgsql-overview.md
+          - Basic Statements: advanced/programming/plpgsql/basic-statements.md
+          - Control Structures: advanced/programming/plpgsql/control-structures.md
+          - Cursors: advanced/programming/plpgsql/cursors.md
+          - Trigger Functions: advanced/programming/plpgsql/trigger-functions.md
+      - "Client & Server Applications":
+          - Tổng quan: advanced/reference-and-internals/client-and-server-applications/index.md
+          - psql: advanced/reference-and-internals/client-and-server-applications/psql.md
+          - pg_dump: advanced/reference-and-internals/client-and-server-applications/pg_dump.md
+          - pg_restore: advanced/reference-and-internals/client-and-server-applications/pg_restore.md
+          - pg_basebackup: advanced/reference-and-internals/client-and-server-applications/pg_basebackup.md
+          - pg_ctl: advanced/reference-and-internals/client-and-server-applications/pg_ctl.md
+          - pg_upgrade: advanced/reference-and-internals/client-and-server-applications/pg_upgrade.md
+          - initdb: advanced/reference-and-internals/client-and-server-applications/initdb.md
+          - pgbench: advanced/reference-and-internals/client-and-server-applications/pgbench.md
+      - "Internals Overview, System Catalogs & Views":
+          - Tổng quan: advanced/reference-and-internals/system-catalogs-and-views/index.md
+          - Query Path: advanced/reference-and-internals/system-catalogs-and-views/query-path.md
+          - System Catalogs: advanced/reference-and-internals/system-catalogs-and-views/system-catalogs.md
+          - System Views: advanced/reference-and-internals/system-catalogs-and-views/system-views.md
+      - "Storage, Index Internals & Planner Statistics":
+          - Tổng quan: advanced/reference-and-internals/storage-index-and-planner-statistics/index.md
+          - Built-in Index Access Methods: advanced/reference-and-internals/storage-index-and-planner-statistics/built-in-index-access-methods.md
+          - Database Physical Storage: advanced/reference-and-internals/storage-index-and-planner-statistics/database-physical-storage.md
+          - Transaction Processing: advanced/reference-and-internals/storage-index-and-planner-statistics/transaction-processing.md
+          - Planner Statistics: advanced/reference-and-internals/storage-index-and-planner-statistics/planner-statistics.md
   - Best Practices:
       - Tổng quan: best-practices/index.md
+      - Giai đoạn 1 · Nền tảng SQL và cài đặt:
+          - Tổng quan: best-practices/learning-path/01-sql-and-setup/index.md
+          - Cài PostgreSQL trên Linux hoặc Docker: best-practices/learning-path/01-sql-and-setup/cai-postgresql-tren-linux-hoac-docker.md
+          - Thực hành lệnh psql: best-practices/learning-path/01-sql-and-setup/thuc-hanh-lenh-psql.md
+          - Truy vấn với CTE và Window Functions: best-practices/learning-path/01-sql-and-setup/truy-van-voi-cte-va-window-functions.md
+          - Thiết kế bảng và kiểm tra ràng buộc: best-practices/learning-path/01-sql-and-setup/thiet-ke-bang-va-kiem-tra-rang-buoc.md
+      - Giai đoạn 2 · Tối ưu truy vấn và kiểm soát đồng thời:
+          - Tổng quan: best-practices/learning-path/02-query-tuning-and-concurrency/index.md
+          - Tạo dữ liệu thử nghiệm quy mô lớn: best-practices/learning-path/02-query-tuning-and-concurrency/tao-du-lieu-thu-nghiem-quy-mo-lon.md
+          - Đọc EXPLAIN (ANALYZE, BUFFERS): best-practices/learning-path/02-query-tuning-and-concurrency/doc-explain-analyze-buffers.md
+          - So sánh B-Tree, GIN và BRIN: best-practices/learning-path/02-query-tuning-and-concurrency/so-sanh-b-tree-gin-va-brin.md
+          - Quan sát lock và deadlock qua hai phiên: best-practices/learning-path/02-query-tuning-and-concurrency/quan-sat-lock-va-deadlock-qua-hai-phien.md
+      - Giai đoạn 3 · Vận hành, backup và bảo mật:
+          - Tổng quan: best-practices/learning-path/03-operations-backup-and-security/index.md
+          - Tinh chỉnh postgresql.conf và pg_hba.conf: best-practices/learning-path/03-operations-backup-and-security/tinh-chinh-postgresqlconf-va-pg_hbaconf.md
+          - Khôi phục bảng đã xóa bằng PITR: best-practices/learning-path/03-operations-backup-and-security/khoi-phuc-bang-da-xoa-bang-pitr.md
+          - Theo dõi Autovacuum và pg_stat_statements: best-practices/learning-path/03-operations-backup-and-security/theo-doi-autovacuum-va-pg_stat_statements.md
+      - Giai đoạn 4 · HA, mở rộng và kiến trúc lõi:
+          - Tổng quan: best-practices/learning-path/04-ha-scaling-and-internals/index.md
+          - Dựng cụm Primary – Standby và kết nối qua PgBouncer: best-practices/learning-path/04-ha-scaling-and-internals/dung-cum-primary-standby-va-ket-noi-qua-pgbouncer.md
+          - Diễn tập failover với Patroni: best-practices/learning-path/04-ha-scaling-and-internals/dien-tap-failover-voi-patroni.md
+          - Nâng cấp PostgreSQL bằng pg_upgrade: best-practices/learning-path/04-ha-scaling-and-internals/nang-cap-postgresql-bang-pg_upgrade.md
       - Pagination: best-practices/pagination.md
       - Issues:
           - Xử lý bẫy Idle in Transaction: best-practices/issues/xu-ly-bay-idle-in-transaction.md
