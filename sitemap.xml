@@ -2,798 +2,798 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/extensions-and-triggers/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/extensions-and-triggers/event-triggers/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/extensions-and-triggers/managing-postgresql-extensions/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/extensions-and-triggers/packaging-related-objects-into-an-extension/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/extensions-and-triggers/triggers/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/information-schema/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/information-schema/columns/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/information-schema/tables/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/information-schema/the-schema/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/information-schema/views/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/plpgsql/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/plpgsql/basic-statements/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/plpgsql/control-structures/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/plpgsql/cursors/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/plpgsql/plpgsql-overview/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/programming/plpgsql/trigger-functions/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/client-and-server-applications/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/client-and-server-applications/initdb/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/client-and-server-applications/pg_basebackup/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/client-and-server-applications/pg_ctl/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/client-and-server-applications/pg_dump/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/client-and-server-applications/pg_restore/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/client-and-server-applications/pg_upgrade/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/client-and-server-applications/pgbench/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/client-and-server-applications/psql/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/storage-index-and-planner-statistics/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/storage-index-and-planner-statistics/built-in-index-access-methods/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/storage-index-and-planner-statistics/database-physical-storage/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/storage-index-and-planner-statistics/planner-statistics/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/storage-index-and-planner-statistics/transaction-processing/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/system-catalogs-and-views/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/system-catalogs-and-views/query-path/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/system-catalogs-and-views/system-catalogs/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/advanced/reference-and-internals/system-catalogs-and-views/system-views/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/pagination/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/issues/xu-ly-bay-idle-in-transaction/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/01-sql-and-setup/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/01-sql-and-setup/cai-postgresql-tren-linux-hoac-docker/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/01-sql-and-setup/thiet-ke-bang-va-kiem-tra-rang-buoc/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/01-sql-and-setup/thuc-hanh-lenh-psql/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/01-sql-and-setup/truy-van-voi-cte-va-window-functions/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/02-query-tuning-and-concurrency/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/02-query-tuning-and-concurrency/doc-explain-analyze-buffers/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/02-query-tuning-and-concurrency/quan-sat-lock-va-deadlock-qua-hai-phien/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/02-query-tuning-and-concurrency/so-sanh-b-tree-gin-va-brin/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/02-query-tuning-and-concurrency/tao-du-lieu-thu-nghiem-quy-mo-lon/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/03-operations-backup-and-security/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/03-operations-backup-and-security/khoi-phuc-bang-da-xoa-bang-pitr/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/03-operations-backup-and-security/theo-doi-autovacuum-va-pg_stat_statements/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/03-operations-backup-and-security/tinh-chinh-postgresqlconf-va-pg_hbaconf/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/04-ha-scaling-and-internals/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/04-ha-scaling-and-internals/dien-tap-failover-voi-patroni/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/04-ha-scaling-and-internals/dung-cum-primary-standby-va-ket-noi-qua-pgbouncer/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/best-practices/learning-path/04-ha-scaling-and-internals/nang-cap-postgresql-bang-pg_upgrade/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/getting-started/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/getting-started/architectural-fundamentals/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/getting-started/creating-a-database/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/getting-started/docker/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/getting-started/installation/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/getting-started/psql/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/explain/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/indexes/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/query-tuning/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/indexes/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/indexes/covering-indexes/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/indexes/examining-index-usage/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/indexes/expression-indexes/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/indexes/multicolumn-indexes/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/indexes/partial-indexes/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/performance-and-parallel-query/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/performance-and-parallel-query/how-parallel-query-works/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/performance-and-parallel-query/populating-a-database-with-copy/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/performance-and-parallel-query/statistics-used-by-the-planner/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/performance-and-parallel-query/visualizing-execution-plans/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/queries/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/transactions/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/concurrency-control/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/concurrency-control/data-consistency/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/concurrency-control/deadlocks/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/concurrency-control/explicit-locking/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/concurrency-control/page-level-locking/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/concurrency-control/transaction-isolation/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-definition/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-definition/constraints/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-definition/identity-columns/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-definition/normalization/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-definition/privileges/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-definition/row-security-policies/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-definition/schemas/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-definition/table-partitioning/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-definition/tables/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-manipulation-and-queries/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-manipulation-and-queries/ctes-recursive-ctes/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-manipulation-and-queries/delete/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-manipulation-and-queries/insert/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-manipulation-and-queries/returning/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-manipulation-and-queries/set-operations/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-manipulation-and-queries/subqueries/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-manipulation-and-queries/table-expressions-lateral/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-manipulation-and-queries/update/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-types/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-types/arrays/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-types/character-types/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-types/datetime-types/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-types/json-jsonb/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-types/null-values/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-types/numeric-types/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/data-types/uuid/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/language-and-advanced-features/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/language-and-advanced-features/foreign-keys/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/language-and-advanced-features/views/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/sql/language-and-advanced-features/window-functions/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/backup-restore/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/monitoring/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/security/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/vacuum/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/high-level-database-concepts/aicd-concepts/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/high-level-database-concepts/co-che-mvcc/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/high-level-database-concepts/co-che-write-ahead-log-wal/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/automation-and-cloud/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/automation-and-cloud/ansible/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/automation-and-cloud/cloudnativepg/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/automation-and-cloud/kubernetes-operators/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/automation-and-cloud/terraform/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/automation-and-cloud/zalando-postgres-operator/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/backup-tools/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/backup-tools/barman/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/backup-tools/pgbackrest/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/backup-tools/wal-g/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/connection-pooling/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/connection-pooling/odyssey/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/connection-pooling/pgbouncer/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/connection-pooling/pgpool-ii/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/high-availability-tools/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/high-availability-tools/consul/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/high-availability-tools/etcd/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/high-availability-tools/haproxy/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/high-availability-tools/keepalived/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/high-availability-tools/patroni/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/monitoring-and-logging/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/monitoring-and-logging/grafana/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/monitoring-and-logging/pgbadger/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/monitoring-and-logging/pgcenter/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/monitoring-and-logging/postgres_exporter/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/production-ecosystem/monitoring-and-logging/prometheus/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/backup-and-restore/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/backup-and-restore/continuous-archiving/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/backup-and-restore/file-system-level-backup/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/backup-and-restore/physical-backup-with-pg_basebackup/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/backup-and-restore/point-in-time-recovery-pitr/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/backup-and-restore/restore-testing/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/client-authentication-and-database-roles/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/client-authentication-and-database-roles/authentication-methods/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/client-authentication-and-database-roles/default-privileges/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/client-authentication-and-database-roles/selinux/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/client-authentication-and-database-roles/the-pg_hbaconf-file/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/installation-and-server-setup/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/installation-and-server-setup/creating-a-cluster-with-initdb/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/installation-and-server-setup/installation-from-binaries/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/installation-and-server-setup/managing-kernel-resources/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/installation-and-server-setup/ssl/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/installation-and-server-setup/starting-the-server/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/monitoring-database-activity/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/monitoring-database-activity/dynamic-tracing/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/monitoring-database-activity/standard-unix-tools/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/monitoring-database-activity/use-red-golden-signals/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/reliability-and-wal/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/reliability-and-wal/asynchronous-commit/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/reliability-and-wal/background-writer/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/reliability-and-wal/reliability/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/reliability-and-wal/wal-configuration-checkpoints/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/replication-and-high-availability/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/replication-and-high-availability/hot-standby/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/replication-and-high-availability/log-shipping/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/replication-and-high-availability/logical-replication-conflicts/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/replication-and-high-availability/publication/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/replication-and-high-availability/streaming-replication/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/replication-and-high-availability/subscription/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/routine-database-maintenance/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/routine-database-maintenance/autovacuum/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/routine-database-maintenance/log-file-maintenance/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/routine-database-maintenance/routine-reindexing/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/routine-database-maintenance/transaction-id-wraparound/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/server-configuration/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/server-configuration/connections/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/server-configuration/logging/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/server-configuration/query-tuning/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/server-configuration/resource-consumption/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/server-configuration/setting-parameters/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/operations/server-administration/server-configuration/write-ahead-log-configuration/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/troubleshooting/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/troubleshooting/components-share/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/troubleshooting/connections/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/troubleshooting/locking/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
 </urlset>
