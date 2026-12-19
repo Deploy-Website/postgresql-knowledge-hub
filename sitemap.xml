@@ -269,10 +269,6 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/indexes/</loc>
-         <lastmod>2026-12-19</lastmod>
-    </url>
-    <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/indexes/covering-indexes/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -286,6 +282,10 @@
     </url>
     <url>
          <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/indexes/multicolumn-indexes/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://deploy-website.github.io/postgresql-knowledge-hub/guide/performance/indexes/overview/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
