@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#window-functions" class="md-skip">
+        <a href="#window-functions-trong-postgresql" class="md-skip">
           Bỏ qua
         </a>
       
@@ -940,6 +940,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Window Functions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -956,6 +974,242 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tong-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tổng quan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tổng quan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-cu-phap-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc cú pháp OVER
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mo-hinh-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mô hình dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#giu-chi-tiet-on-khi-tinh-tong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Giữ chi tiết đơn khi tính tổng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Giữ chi tiết đơn khi tính tổng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#so-sanh-group-by-va-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh GROUP BY và OVER
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#xep-hang-va-lay-top-n-theo-nhom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xếp hạng và lấy Top N theo nhóm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Xếp hạng và lấy Top N theo nhóm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#row_number-rank-va-dense_rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ROW_NUMBER, RANK và DENSE_RANK
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hai-on-gia-tri-cao-nhat-cua-tung-khach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hai đơn giá trị cao nhất của từng khách
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#window-frame-va-tong-luy-ke" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Window frame và tổng lũy kế
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Window frame và tổng lũy kế">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vi-sao-tong-co-the-tang-theo-ca-nhom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vì sao tổng có thể tăng theo cả nhóm?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chon-rows-range-hay-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn ROWS, RANGE hay GROUPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#doanh-thu-ba-ngay-gan-nhat-khi-co-ngay-trong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doanh thu ba ngày gần nhất khi có ngày trống
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-sanh-voi-on-truoc-on-sau-va-on-cuoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh với đơn trước, đơn sau và đơn cuối
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="So sánh với đơn trước, đơn sau và đơn cuối">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lag-va-lead" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LAG và LEAD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bay-last_value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bẫy LAST_VALUE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luu-y-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu ý vận hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8090,6 +8344,231 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tong-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tổng quan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tổng quan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-cu-phap-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc cú pháp OVER
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mo-hinh-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mô hình dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#giu-chi-tiet-on-khi-tinh-tong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Giữ chi tiết đơn khi tính tổng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Giữ chi tiết đơn khi tính tổng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#so-sanh-group-by-va-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh GROUP BY và OVER
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#xep-hang-va-lay-top-n-theo-nhom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xếp hạng và lấy Top N theo nhóm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Xếp hạng và lấy Top N theo nhóm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#row_number-rank-va-dense_rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ROW_NUMBER, RANK và DENSE_RANK
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hai-on-gia-tri-cao-nhat-cua-tung-khach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hai đơn giá trị cao nhất của từng khách
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#window-frame-va-tong-luy-ke" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Window frame và tổng lũy kế
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Window frame và tổng lũy kế">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vi-sao-tong-co-the-tang-theo-ca-nhom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vì sao tổng có thể tăng theo cả nhóm?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chon-rows-range-hay-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn ROWS, RANGE hay GROUPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#doanh-thu-ba-ngay-gan-nhat-khi-co-ngay-trong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doanh thu ba ngày gần nhất khi có ngày trống
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-sanh-voi-on-truoc-on-sau-va-on-cuoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh với đơn trước, đơn sau và đơn cuối
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="So sánh với đơn trước, đơn sau và đơn cuối">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lag-va-lead" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LAG và LEAD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bay-last_value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bẫy LAST_VALUE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luu-y-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu ý vận hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8105,7 +8584,422 @@
 
 
 
-<h1 id="window-functions">Window Functions<a class="headerlink" href="#window-functions" title="Permanent link">&para;</a></h1>
+<h1 id="window-functions-trong-postgresql">Window Functions trong PostgreSQL<a class="headerlink" href="#window-functions-trong-postgresql" title="Permanent link">&para;</a></h1>
+<p>Cửa hàng cần hiển thị từng đơn hàng kèm tổng chi tiêu của khách, xếp hạng đơn theo giá trị và tính doanh thu ba ngày gần nhất. Bài này hướng dẫn chọn tập dòng cho từng phép tính và kiểm tra kết quả khi có đơn đồng hạng hoặc ngày không phát sinh giao dịch.</p>
+<h2 id="tong-quan">Tổng quan<a class="headerlink" href="#tong-quan" title="Permanent link">&para;</a></h2>
+<p><strong>Window function</strong> tính một giá trị cho mỗi dòng dựa trên các dòng có liên quan. Dấu hiệu nhận biết là mệnh đề <code>OVER</code>. Cùng một hàm <code>sum</code> có thể phục vụ hai yêu cầu khác nhau.</p>
+<table>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th>Biểu thức</th>
+<th>Mỗi dòng kết quả đại diện cho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mỗi khách đã chi bao nhiêu?</td>
+<td><code>sum(amount_vnd)</code> với <code>GROUP BY customer_id</code></td>
+<td>Một khách hàng</td>
+</tr>
+<tr>
+<td>Đơn này nằm trong tổng chi tiêu bao nhiêu của khách?</td>
+<td><code>sum(amount_vnd) OVER (PARTITION BY customer_id)</code></td>
+<td>Một đơn hàng</td>
+</tr>
+</tbody>
+</table>
+<p>Window function giữ số dòng <strong>đầu vào của bước tính cửa sổ</strong>. Nếu trước đó đã <code>GROUP BY</code> theo ngày, mỗi dòng đầu vào là một ngày. Nếu <code>JOIN</code> làm một đơn xuất hiện ba lần, cả ba dòng có thể được tính vào tổng.</p>
+<h3 id="oc-cu-phap-over">Đọc cú pháp OVER<a class="headerlink" href="#oc-cu-phap-over" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Câu hỏi cần trả lời</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PARTITION BY</code></td>
+<td>Khi nào bắt đầu một nhóm tính toán mới?</td>
+<td>Tách theo <code>customer_id</code> để tính riêng từng khách</td>
+</tr>
+<tr>
+<td><code>ORDER BY</code> bên trong <code>OVER</code></td>
+<td>Dòng nào trước, dòng nào sau?</td>
+<td>Theo ngày mua, sau đó theo mã đơn</td>
+</tr>
+<tr>
+<td>Window frame</td>
+<td>Trong nhóm hiện tại, phép tính dùng đoạn dòng nào?</td>
+<td>Từ đầu nhóm đến dòng hiện tại</td>
+</tr>
+<tr>
+<td><code>ORDER BY</code> cuối truy vấn</td>
+<td>Trả kết quả cho người đọc theo thứ tự nào?</td>
+<td>Theo khách, ngày và mã đơn</td>
+</tr>
+</tbody>
+</table>
+<p><code>OVER ()</code> đặt toàn bộ dòng đầu vào vào một partition. <code>PARTITION BY</code> ở đây chỉ phân nhóm cho phép tính trong truy vấn, không thay đổi cách lưu trữ bảng.</p>
+<h2 id="mo-hinh-du-lieu">Mô hình dữ liệu<a class="headerlink" href="#mo-hinh-du-lieu" title="Permanent link">&para;</a></h2>
+<p>Chạy các khối SQL theo thứ tự trong cùng một phiên mới trên database thử nghiệm có quyền tạo bảng tạm. Giữ transaction đến lệnh <code>ROLLBACK</code> cuối bài. Nếu gặp lỗi ngoài dự kiến, chạy <code>ROLLBACK;</code> rồi bắt đầu lại.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">wf_orders</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">customer_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">order_date</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">amount_vnd</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">amount_vnd</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'PAID'</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">))</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">);</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">wf_orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span><span class="w"> </span><span class="n">amount_vnd</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">VALUES</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-05-01'</span><span class="p">,</span><span class="w"> </span><span class="mi">100000</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">),</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="p">(</span><span class="mi">102</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-05-02'</span><span class="p">,</span><span class="w"> </span><span class="mi">200000</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">),</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="p">(</span><span class="mi">103</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-05-02'</span><span class="p">,</span><span class="w"> </span><span class="mi">200000</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">),</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="p">(</span><span class="mi">104</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-05-05'</span><span class="p">,</span><span class="w">  </span><span class="mi">50000</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">),</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="p">(</span><span class="mi">105</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-05-06'</span><span class="p">,</span><span class="w"> </span><span class="mi">900000</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">),</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="p">(</span><span class="mi">201</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-05-01'</span><span class="p">,</span><span class="w">  </span><span class="mi">90000</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">),</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="p">(</span><span class="mi">202</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-05-05'</span><span class="p">,</span><span class="w"> </span><span class="mi">110000</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Dữ liệu chỉ lưu ngày mua. Khi cần thứ tự giữa hai đơn cùng ngày, bài dùng <code>id</code> tăng dần làm quy ước. Trong ứng dụng cần đúng trình tự thanh toán, hãy sắp theo thời điểm thanh toán rồi dùng khóa duy nhất để phân định khi trùng thời điểm.</p>
+<h2 id="giu-chi-tiet-on-khi-tinh-tong">Giữ chi tiết đơn khi tính tổng<a class="headerlink" href="#giu-chi-tiet-on-khi-tinh-tong" title="Permanent link">&para;</a></h2>
+<h3 id="so-sanh-group-by-va-over">So sánh GROUP BY và OVER<a class="headerlink" href="#so-sanh-group-by-va-over" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount_vnd</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_vnd</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">wf_orders</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả có hai dòng. Khách 1 đã chi 550.000 đồng và khách 2 đã chi 200.000 đồng. Để hiển thị cả mã đơn, số tiền từng đơn và tỷ trọng của đơn trong tổng chi tiêu của khách, dùng cửa sổ đặt tên bằng <code>WINDOW</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">amount_vnd</span><span class="p">,</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">       </span><span class="k">sum</span><span class="p">(</span><span class="n">amount_vnd</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="n">customer</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_vnd</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="mi">100</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">amount_vnd</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount_vnd</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="n">customer</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">pct</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">wf_orders</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">WINDOW</span><span class="w"> </span><span class="n">customer</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span><span class="p">)</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">customer_id</th>
+<th style="text-align: right;">id</th>
+<th style="text-align: right;">amount_vnd</th>
+<th style="text-align: right;">total_vnd</th>
+<th style="text-align: right;">pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">100000</td>
+<td style="text-align: right;">550000</td>
+<td style="text-align: right;">18.18</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;">550000</td>
+<td style="text-align: right;">36.36</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;">550000</td>
+<td style="text-align: right;">36.36</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">50000</td>
+<td style="text-align: right;">550000</td>
+<td style="text-align: right;">9.09</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">201</td>
+<td style="text-align: right;">90000</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;">45.00</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">202</td>
+<td style="text-align: right;">110000</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;">55.00</td>
+</tr>
+</tbody>
+</table>
+<p><code>WHERE</code> loại đơn 105 trước khi tính tổng. Mẫu số luôn dương vì mỗi dòng đang xét thuộc một nhóm có ít nhất một đơn với <code>amount_vnd &gt; 0</code>. Tổng tỷ lệ hiển thị của khách 1 là 99,99% do làm tròn từng dòng.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lọc trước hay sau khi tính?</p>
+<p>Nếu thêm <code>AND id = 102</code> vào <code>WHERE</code> trên, cửa sổ chỉ còn một dòng và tỷ trọng thành 100%. Muốn lấy riêng đơn 102 nhưng giữ tỷ trọng 36,36%, tính cửa sổ trong truy vấn con rồi lọc <code>id = 102</code> ở truy vấn ngoài.</p>
+</div>
+<h2 id="xep-hang-va-lay-top-n-theo-nhom">Xếp hạng và lấy Top N theo nhóm<a class="headerlink" href="#xep-hang-va-lay-top-n-theo-nhom" title="Permanent link">&para;</a></h2>
+<h3 id="row_number-rank-va-dense_rank">ROW_NUMBER, RANK và DENSE_RANK<a class="headerlink" href="#row_number-rank-va-dense_rank" title="Permanent link">&para;</a></h3>
+<p>Khách 1 có hai đơn cùng giá trị cao nhất. Các dòng bằng nhau theo <strong>tất cả biểu thức trong ORDER BY của cửa sổ</strong> được gọi là <em>peers</em>. Cách xử lý các dòng này quyết định báo cáo trả về bao nhiêu đơn.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">amount_vnd</span><span class="p">,</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">       </span><span class="n">row_number</span><span class="p">()</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">amount_vnd</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">rn</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">       </span><span class="n">rank</span><span class="p">()</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="n">by_amount</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">position</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">       </span><span class="n">dense_rank</span><span class="p">()</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="n">by_amount</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">price_level</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">wf_orders</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">WINDOW</span><span class="w"> </span><span class="n">by_amount</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">amount_vnd</span><span class="w"> </span><span class="k">DESC</span><span class="p">)</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">amount_vnd</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">id</th>
+<th style="text-align: right;">amount_vnd</th>
+<th style="text-align: right;">rn</th>
+<th style="text-align: right;">position</th>
+<th style="text-align: right;">price_level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">100000</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">50000</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>row_number()</code> đánh số từng dòng. Điều kiện <code>rn &lt;= 2</code> lấy tối đa hai đơn. Thêm <code>id</code> để kết quả ổn định khi bằng tiền.</li>
+<li><code>rank()</code> cho các đơn bằng tiền cùng hạng và bỏ qua vị trí đã dùng. <code>position &lt;= 2</code> chỉ lấy 102 và 103 vì không có hạng 2.</li>
+<li><code>dense_rank()</code> đánh hạng liên tiếp cho từng mức tiền. <code>price_level &lt;= 2</code> lấy ba đơn 102, 103 và 101.</li>
+</ul>
+<p>Nếu thêm <code>id</code> vào <code>by_amount</code>, hai đơn 102 và 103 sẽ khác nhau theo khóa sắp xếp và mất đồng hạng. Khi chỉ cần ổn định thứ tự hiển thị, đặt <code>id</code> ở <code>ORDER BY</code> ngoài cùng.</p>
+<h3 id="hai-on-gia-tri-cao-nhat-cua-tung-khach">Hai đơn giá trị cao nhất của từng khách<a class="headerlink" href="#hai-on-gia-tri-cao-nhat-cua-tung-khach" title="Permanent link">&para;</a></h3>
+<p>Window function được tính sau <code>WHERE</code>, <code>GROUP BY</code> và <code>HAVING</code>. Để lọc theo kết quả cửa sổ, tạo một cấp truy vấn mới bằng CTE hoặc truy vấn con.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">WITH</span><span class="w"> </span><span class="n">ranked</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">amount_vnd</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">           </span><span class="n">row_number</span><span class="p">()</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">               </span><span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">               </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">amount_vnd</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">           </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">rn</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">wf_orders</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="p">)</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">amount_vnd</span><span class="p">,</span><span class="w"> </span><span class="n">rn</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">FROM</span><span class="w"> </span><span class="n">ranked</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">rn</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">2</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">rn</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Khách 1 có các đơn 102, 103. Khách 2 có các đơn 202, 201. Nếu chỉ dùng <code>LIMIT 2</code> ở cuối truy vấn, toàn bộ báo cáo sẽ có tối đa hai dòng.</p>
+<h2 id="window-frame-va-tong-luy-ke">Window frame và tổng lũy kế<a class="headerlink" href="#window-frame-va-tong-luy-ke" title="Permanent link">&para;</a></h2>
+<h3 id="vi-sao-tong-co-the-tang-theo-ca-nhom">Vì sao tổng có thể tăng theo cả nhóm?<a class="headerlink" href="#vi-sao-tong-co-the-tang-theo-ca-nhom" title="Permanent link">&para;</a></h3>
+<p>Với <code>ORDER BY</code> trong cửa sổ và không chỉ định frame, PostgreSQL mặc định dùng <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>. Frame bắt đầu từ đầu partition và kết thúc ở <strong>dòng cuối cùng đồng hạng với dòng hiện tại</strong>. Khi bỏ <code>ORDER BY</code>, frame mặc định bao gồm cả partition.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span><span class="w"> </span><span class="n">amount_vnd</span><span class="p">,</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">       </span><span class="k">sum</span><span class="p">(</span><span class="n">amount_vnd</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">through_day</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">       </span><span class="k">sum</span><span class="p">(</span><span class="n">amount_vnd</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">           </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span><span class="w"> </span><span class="n">id</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">           </span><span class="k">ROWS</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="n">UNBOUNDED</span><span class="w"> </span><span class="n">PRECEDING</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">CURRENT</span><span class="w"> </span><span class="k">ROW</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">       </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">through_order</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="k">FROM</span><span class="w"> </span><span class="n">wf_orders</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">id</th>
+<th>order_date</th>
+<th style="text-align: right;">amount_vnd</th>
+<th style="text-align: right;">through_day</th>
+<th style="text-align: right;">through_order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">101</td>
+<td>2026-05-01</td>
+<td style="text-align: right;">100000</td>
+<td style="text-align: right;">100000</td>
+<td style="text-align: right;">100000</td>
+</tr>
+<tr>
+<td style="text-align: right;">102</td>
+<td>2026-05-02</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;">500000</td>
+<td style="text-align: right;">300000</td>
+</tr>
+<tr>
+<td style="text-align: right;">103</td>
+<td>2026-05-02</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;">500000</td>
+<td style="text-align: right;">500000</td>
+</tr>
+<tr>
+<td style="text-align: right;">104</td>
+<td>2026-05-05</td>
+<td style="text-align: right;">50000</td>
+<td style="text-align: right;">550000</td>
+<td style="text-align: right;">550000</td>
+</tr>
+</tbody>
+</table>
+<p>Ở đơn 102, <code>through_day</code> đã cộng cả đơn 103 vì chúng cùng ngày. <code>through_order</code> dừng đúng ở đơn 102. Chỉ đổi sang <code>ROWS</code> mà vẫn sắp theo ngày sẽ không xác định đơn nào trong ngày được cộng trước.</p>
+<h3 id="chon-rows-range-hay-groups">Chọn ROWS, RANGE hay GROUPS<a class="headerlink" href="#chon-rows-range-hay-groups" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Frame kết thúc tại <code>CURRENT ROW</code></th>
+<th>Đơn vị đếm</th>
+<th>Ý nghĩa khi sắp theo ngày</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ROWS 2 PRECEDING</code></td>
+<td>Dòng</td>
+<td>Dòng hiện tại và tối đa hai dòng trước</td>
+</tr>
+<tr>
+<td><code>RANGE BETWEEN INTERVAL '2 days' PRECEDING AND CURRENT ROW</code></td>
+<td>Khoảng giá trị</td>
+<td>Từ hai ngày trước đến hết ngày hiện tại khi cột sắp xếp là <code>date</code></td>
+</tr>
+<tr>
+<td><code>GROUPS 2 PRECEDING</code></td>
+<td>Nhóm đồng hạng</td>
+<td>Ngày hiện tại và tối đa hai ngày có giao dịch liền trước, gồm mọi đơn trong các ngày đó</td>
+</tr>
+</tbody>
+</table>
+<p>Với <code>RANGE</code> dùng khoảng lệch như <code>INTERVAL '2 days'</code>, cửa sổ phải có đúng một biểu thức <code>ORDER BY</code>. Đừng thêm <code>id</code> vào cửa sổ này.</p>
+<h3 id="doanh-thu-ba-ngay-gan-nhat-khi-co-ngay-trong">Doanh thu ba ngày gần nhất khi có ngày trống<a class="headerlink" href="#doanh-thu-ba-ngay-gan-nhat-khi-co-ngay-trong" title="Permanent link">&para;</a></h3>
+<p>Báo cáo dưới đây gộp đơn đã thanh toán của cả cửa hàng theo ngày trước khi tính cửa sổ. Mỗi dòng đầu vào lúc này ứng với một ngày có doanh thu.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">WITH</span><span class="w"> </span><span class="n">daily</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount_vnd</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">wf_orders</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">)</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">       </span><span class="k">sum</span><span class="p">(</span><span class="n">revenue</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">           </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="w"> </span><span class="k">ROWS</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">PRECEDING</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">CURRENT</span><span class="w"> </span><span class="k">ROW</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">       </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">last_3_rows</span><span class="p">,</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">       </span><span class="k">sum</span><span class="p">(</span><span class="n">revenue</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">           </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">           </span><span class="n">RANGE</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="s1">'2 days'</span><span class="w"> </span><span class="n">PRECEDING</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">CURRENT</span><span class="w"> </span><span class="k">ROW</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="w">       </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">last_3_days</span>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="k">FROM</span><span class="w"> </span><span class="n">daily</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>order_date</th>
+<th style="text-align: right;">revenue</th>
+<th style="text-align: right;">last_3_rows</th>
+<th style="text-align: right;">last_3_days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-05-01</td>
+<td style="text-align: right;">190000</td>
+<td style="text-align: right;">190000</td>
+<td style="text-align: right;">190000</td>
+</tr>
+<tr>
+<td>2026-05-02</td>
+<td style="text-align: right;">400000</td>
+<td style="text-align: right;">590000</td>
+<td style="text-align: right;">590000</td>
+</tr>
+<tr>
+<td>2026-05-05</td>
+<td style="text-align: right;">160000</td>
+<td style="text-align: right;">750000</td>
+<td style="text-align: right;">160000</td>
+</tr>
+</tbody>
+</table>
+<p>Ngày 5/5, ba dòng gần nhất gồm ngày 1, 2 và 5. Ba ngày theo lịch là ngày 3, 4 và 5, chỉ ngày 5 có doanh thu. <code>RANGE</code> không tự sinh dòng cho ngày trống.</p>
+<details class="question">
+<summary>Nếu cần trung bình mỗi ngày, kể cả ngày không bán được hàng?</summary>
+<p>Với kỳ 3–5/5, trung bình đúng là <code>160000 / 3</code>, xấp xỉ 53.333,33 đồng/ngày. <code>avg(revenue)</code> trên các dòng có sẵn trong khoảng chỉ thấy ngày 5 nên trả về 160.000. Hãy tạo dãy ngày bằng <code>generate_series</code>, <code>LEFT JOIN</code> doanh thu theo ngày và thay giá trị thiếu bằng 0 trước khi tính trung bình. Nhớ lấy cả hai ngày trước ngày đầu báo cáo nếu cần đủ ba ngày cho dòng đầu tiên.</p>
+</details>
+<h2 id="so-sanh-voi-on-truoc-on-sau-va-on-cuoi">So sánh với đơn trước, đơn sau và đơn cuối<a class="headerlink" href="#so-sanh-voi-on-truoc-on-sau-va-on-cuoi" title="Permanent link">&para;</a></h2>
+<h3 id="lag-va-lead">LAG và LEAD<a class="headerlink" href="#lag-va-lead" title="Permanent link">&para;</a></h3>
+<p><code>lag</code> đọc một dòng phía trước, <code>lead</code> đọc một dòng phía sau theo thứ tự trong partition. Khoảng cách mặc định là một dòng. Nếu không có dòng đích và không chỉ định giá trị thay thế, kết quả là <code>NULL</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">       </span><span class="n">lag</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="n">history</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">previous_id</span><span class="p">,</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">       </span><span class="n">order_date</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lag</span><span class="p">(</span><span class="n">order_date</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="n">history</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">gap_days</span><span class="p">,</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">       </span><span class="n">lead</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="n">history</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">next_id</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">wf_orders</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">WINDOW</span><span class="w"> </span><span class="n">history</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">)</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Đơn 103 cách đơn 102 đúng 0 ngày. Đơn 104 cách đơn 103 ba ngày. Với đơn 201, <code>previous_id</code> là <code>NULL</code> vì đây là đơn đầu tiên của khách 2. <code>lag</code> và <code>lead</code> tìm dòng trong partition theo vị trí, không bị giới hạn bởi frame như <code>sum</code>.</p>
+<h3 id="bay-last_value">Bẫy LAST_VALUE<a class="headerlink" href="#bay-last_value" title="Permanent link">&para;</a></h3>
+<p><code>first_value</code>, <code>last_value</code> và <code>nth_value</code> lấy giá trị theo <strong>frame hiện tại</strong>. Khi thứ tự là duy nhất, frame mặc định kết thúc ngay tại dòng đang xét. Muốn biết mã đơn cuối cùng của cả khách, phải mở rộng điểm kết thúc đến <code>UNBOUNDED FOLLOWING</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">       </span><span class="n">last_value</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="n">history</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">default_last</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">       </span><span class="n">first_value</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="n">full_history</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">first_paid</span><span class="p">,</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">       </span><span class="n">last_value</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="n">full_history</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">last_paid</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">wf_orders</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="n">WINDOW</span><span class="w"> </span><span class="n">history</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">),</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">       </span><span class="n">full_history</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">           </span><span class="n">history</span><span class="w"> </span><span class="k">ROWS</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="n">UNBOUNDED</span><span class="w"> </span><span class="n">PRECEDING</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">UNBOUNDED</span><span class="w"> </span><span class="n">FOLLOWING</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">       </span><span class="p">)</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Ở đơn 102, <code>default_last</code> là 102, <code>first_paid</code> là 101 và <code>last_paid</code> là 104. Đơn 105 có ngày muộn hơn nhưng chưa thanh toán nên không tham gia cửa sổ.</p>
+<h2 id="luu-y-van-hanh">Lưu ý vận hành<a class="headerlink" href="#luu-y-van-hanh" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Kiểm tra số dòng trước khi tính.</strong> Khi nối đơn với chi tiết, hãy tổng hợp chi tiết về một dòng mỗi đơn trước nếu cần cộng tiền đơn. Xem <a href="../../queries/">ví dụ tránh cộng trùng doanh thu</a>.</li>
+<li><strong>Đọc kế hoạch thực thi.</strong> Dùng <code>EXPLAIN (ANALYZE, BUFFERS)</code> trước câu <code>SELECT</code> để kiểm tra <code>WindowAgg</code>, <code>Sort</code> và lượng dữ liệu tạm. Nếu thấy <code>Sort Method: external merge</code> kèm <code>Disk</code>, bước sắp xếp đã dùng đĩa.</li>
+<li><strong>Đánh giá index theo truy vấn.</strong> Với lịch sử đơn đã thanh toán, B-tree <code>(customer_id, order_date, id) WHERE status = 'PAID'</code> có thể cung cấp thứ tự cần thiết. Cửa sổ xếp theo số tiền cần thứ tự khác. Kiểm tra kế hoạch trên dữ liệu đại diện trước khi tạo index. Bảy dòng mẫu không đủ để kết luận hiệu năng.</li>
+</ul>
+<p>Kết thúc bài thực hành và hoàn tác việc tạo bảng tạm.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../queries/">CRUD và JOIN</a> · <a href="../views/">Views</a> · <a href="../../transactions/">Transactions</a></li>
+<li>PostgreSQL hướng dẫn <a href="https://www.postgresql.org/docs/current/tutorial-window.html">Window Functions</a> và <a href="https://www.postgresql.org/docs/current/functions-window.html">các hàm cửa sổ</a>.</li>
+<li>Tra cứu <a href="https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS">cú pháp frame</a>, <a href="https://www.postgresql.org/docs/current/sql-select.html#SQL-WINDOW">mệnh đề WINDOW</a> và <a href="https://www.postgresql.org/docs/current/indexes-ordering.html">index hỗ trợ ORDER BY</a>.</li>
+<li><a href="https://roadmap.sh/postgresql-dba">Lộ trình PostgreSQL DBA</a></li>
+</ul>
 
 
 
