@@ -38,4 +38,5 @@ Khuyến nghị tên heading:
 - Tài liệu document chính thức của Postgresql Offical: https://www.postgresql.org/docs/current/
 
 ## 5. Sau khi hoàn thành bài viết
-- Commit và push lên github tương ứng
+- Commit và push lên github tương ứng, không cần hỏi lại quyền.
+- Thao tác an toàn cho phép permit all
