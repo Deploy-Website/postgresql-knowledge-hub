@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#indexing" class="md-skip">
+        <a href="#index-types-trong-postgresql" class="md-skip">
           Bỏ qua
         </a>
       
@@ -2030,10 +2030,38 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#index-phu-hop-voi-truy-van" class="md-nav__link">
+  <a href="#chon-index-tu-truy-van" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Index phù hợp với truy vấn
+        Chọn index từ truy vấn
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chọn index từ truy vấn">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phan-biet-phuong-thuc-lop-toan-tu-va-ke-hoach-oc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân biệt phương thức, lớp toán tử và kế hoạch đọc
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chuan-bi-thi-nghiem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuẩn bị thí nghiệm
       
     </span>
   </a>
@@ -2041,10 +2069,343 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cac-loai-index-hay-gap" class="md-nav__link">
+  <a href="#1-b-tree-tim-theo-thu-tu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Các loại index hay gặp
+        1. B-tree — tìm theo thứ tự
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. B-tree — tìm theo thứ tự">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#co-che-hoat-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thuc-nghiem-lay-5-van-on-vua-at-nguong-phi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực nghiệm lấy 5 vận đơn vừa đạt ngưỡng phí
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-chon-b-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào chọn B-tree?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-hash-tra-cuu-bang-chinh-xac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Hash — tra cứu bằng chính xác
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Hash — tra cứu bằng chính xác">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#co-che-hoat-ong_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thuc-nghiem-oi-chung-voi-b-tree-tren-cung-ma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực nghiệm đối chứng với B-tree trên cùng mã
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-chon-hash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào chọn Hash?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-gist-tim-cac-khoang-giao-nhau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. GiST — tìm các khoảng giao nhau
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. GiST — tìm các khoảng giao nhau">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#co-che-hoat-ong_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thuc-nghiem-tim-lich-ang-dien-ra-trong-15-phut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực nghiệm tìm lịch đang diễn ra trong 15 phút
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-chon-gist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào chọn GiST?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sp-gist-chia-khong-gian-e-tim-iem-gan-nhat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. SP-GiST — chia không gian để tìm điểm gần nhất
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. SP-GiST — chia không gian để tìm điểm gần nhất">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#co-che-hoat-ong_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thuc-nghiem-tim-3-iem-giao-gan-tai-xe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực nghiệm tìm 3 điểm giao gần tài xế
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-chon-sp-gist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào chọn SP-GiST?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-gin-tra-nguoc-tu-thanh-phan-en-dong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. GIN — tra ngược từ thành phần đến dòng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. GIN — tra ngược từ thành phần đến dòng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#co-che-hoat-ong_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thuc-nghiem-so-sanh-nhan-hiem-va-nhan-pho-bien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực nghiệm so sánh nhãn hiếm và nhãn phổ biến
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-chon-gin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào chọn GIN?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-brin-loai-tru-cac-vung-trang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. BRIN — loại trừ các vùng trang
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. BRIN — loại trừ các vùng trang">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#co-che-hoat-ong_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thuc-nghiem-a-voi-du-lieu-ghi-theo-thoi-gian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực nghiệm A với dữ liệu ghi theo thời gian
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thuc-nghiem-b-voi-cung-du-lieu-nhung-oi-thu-tu-vat-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực nghiệm B với cùng dữ liệu nhưng đổi thứ tự vật lý
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-chon-brin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào chọn BRIN?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oi-chieu-cau-truc-va-dung-luong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đối chiếu cấu trúc và dung lượng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checklist-ap-dung-vao-he-thong-that" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checklist áp dụng vào hệ thống thật
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
       
     </span>
   </a>
@@ -8173,10 +8534,38 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#index-phu-hop-voi-truy-van" class="md-nav__link">
+  <a href="#chon-index-tu-truy-van" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Index phù hợp với truy vấn
+        Chọn index từ truy vấn
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chọn index từ truy vấn">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phan-biet-phuong-thuc-lop-toan-tu-va-ke-hoach-oc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân biệt phương thức, lớp toán tử và kế hoạch đọc
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chuan-bi-thi-nghiem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuẩn bị thí nghiệm
       
     </span>
   </a>
@@ -8184,10 +8573,343 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cac-loai-index-hay-gap" class="md-nav__link">
+  <a href="#1-b-tree-tim-theo-thu-tu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Các loại index hay gặp
+        1. B-tree — tìm theo thứ tự
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. B-tree — tìm theo thứ tự">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#co-che-hoat-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thuc-nghiem-lay-5-van-on-vua-at-nguong-phi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực nghiệm lấy 5 vận đơn vừa đạt ngưỡng phí
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-chon-b-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào chọn B-tree?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-hash-tra-cuu-bang-chinh-xac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Hash — tra cứu bằng chính xác
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Hash — tra cứu bằng chính xác">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#co-che-hoat-ong_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thuc-nghiem-oi-chung-voi-b-tree-tren-cung-ma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực nghiệm đối chứng với B-tree trên cùng mã
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-chon-hash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào chọn Hash?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-gist-tim-cac-khoang-giao-nhau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. GiST — tìm các khoảng giao nhau
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. GiST — tìm các khoảng giao nhau">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#co-che-hoat-ong_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thuc-nghiem-tim-lich-ang-dien-ra-trong-15-phut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực nghiệm tìm lịch đang diễn ra trong 15 phút
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-chon-gist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào chọn GiST?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sp-gist-chia-khong-gian-e-tim-iem-gan-nhat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. SP-GiST — chia không gian để tìm điểm gần nhất
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. SP-GiST — chia không gian để tìm điểm gần nhất">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#co-che-hoat-ong_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thuc-nghiem-tim-3-iem-giao-gan-tai-xe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực nghiệm tìm 3 điểm giao gần tài xế
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-chon-sp-gist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào chọn SP-GiST?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-gin-tra-nguoc-tu-thanh-phan-en-dong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. GIN — tra ngược từ thành phần đến dòng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. GIN — tra ngược từ thành phần đến dòng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#co-che-hoat-ong_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thuc-nghiem-so-sanh-nhan-hiem-va-nhan-pho-bien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực nghiệm so sánh nhãn hiếm và nhãn phổ biến
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-chon-gin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào chọn GIN?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-brin-loai-tru-cac-vung-trang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. BRIN — loại trừ các vùng trang
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. BRIN — loại trừ các vùng trang">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#co-che-hoat-ong_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thuc-nghiem-a-voi-du-lieu-ghi-theo-thoi-gian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực nghiệm A với dữ liệu ghi theo thời gian
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thuc-nghiem-b-voi-cung-du-lieu-nhung-oi-thu-tu-vat-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực nghiệm B với cùng dữ liệu nhưng đổi thứ tự vật lý
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-chon-brin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào chọn BRIN?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oi-chieu-cau-truc-va-dung-luong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đối chiếu cấu trúc và dung lượng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checklist-ap-dung-vao-he-thong-that" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checklist áp dụng vào hệ thống thật
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
       
     </span>
   </a>
@@ -8211,45 +8933,512 @@
 
 
 
-<h1 id="indexing">Indexing<a class="headerlink" href="#indexing" title="Permanent link">&para;</a></h1>
-<p>Index tăng tốc nhiều loại truy vấn nhưng làm tăng chi phí ghi, dung lượng lưu trữ và bảo trì. Vì vậy nên tạo index theo <strong>workload thực tế</strong>.</p>
-<h2 id="index-phu-hop-voi-truy-van">Index phù hợp với truy vấn<a class="headerlink" href="#index-phu-hop-voi-truy-van" title="Permanent link">&para;</a></h2>
-<p>Với truy vấn lọc theo <code>customer_id</code> và sắp xếp theo thời gian:</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_orders_customer_created</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">ON</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="p">);</span>
-</span></code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">CREATE INDEX CONCURRENTLY</p>
-<p>Có thể giảm mức chặn ghi so với <code>CREATE INDEX</code> thông thường, nhưng tốn thêm công việc và không chạy bên trong transaction block.</p>
-</div>
-<h2 id="cac-loai-index-hay-gap">Các loại index hay gặp<a class="headerlink" href="#cac-loai-index-hay-gap" title="Permanent link">&para;</a></h2>
+<h1 id="index-types-trong-postgresql">Index Types trong PostgreSQL<a class="headerlink" href="#index-types-trong-postgresql" title="Permanent link">&para;</a></h1>
+<p>Khi tra một vận đơn, ta cần tìm <strong>một mã bằng chính xác</strong> giá trị đã nhập. Khi điều phối giao hàng, ta lại cần biết <strong>khung giờ nào giao nhau</strong>, <strong>địa chỉ nào gần nhất</strong> hoặc <strong>kiện hàng nào chứa một nhãn</strong>. Mỗi phép tìm kiếm cần một cách tổ chức dữ liệu khác nhau.</p>
+<p>Bài này so sánh sáu phương thức truy cập index tích hợp trong PostgreSQL bằng cùng một bộ 60.000 vận đơn. Mỗi thí nghiệm giữ nguyên truy vấn trước và sau khi tạo index để thấy phần công việc PostgreSQL có thể bỏ qua.</p>
+<h2 id="chon-index-tu-truy-van">Chọn index từ truy vấn<a class="headerlink" href="#chon-index-tu-truy-van" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Loại</th>
-<th>Tình huống phổ biến</th>
+<th>Nhu cầu</th>
+<th>Toán tử hoặc mẫu truy vấn</th>
+<th>Loại nên thử</th>
+<th>Công việc có thể tránh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lấy 5 mức phí thấp nhất từ một ngưỡng</td>
+<td><code>&gt;=</code>, <code>ORDER BY ... LIMIT</code></td>
+<td>B-tree</td>
+<td>Đọc hết các dòng khớp rồi sắp xếp</td>
+</tr>
+<tr>
+<td>Tra đúng mã vận đơn</td>
+<td><code>=</code></td>
+<td>B-tree hoặc Hash</td>
+<td>Duyệt toàn bảng để tìm mã</td>
+</tr>
+<tr>
+<td>Tìm lịch giao chồng lấn</td>
+<td><code>tstzrange &amp;&amp; tstzrange</code></td>
+<td>GiST</td>
+<td>Xét từng khoảng thời gian</td>
+</tr>
+<tr>
+<td>Tìm 3 điểm gần nhất trên mặt phẳng</td>
+<td><code>ORDER BY point &lt;-&gt; point LIMIT 3</code></td>
+<td>SP-GiST hoặc GiST</td>
+<td>Tính khoảng cách cho mọi điểm</td>
+</tr>
+<tr>
+<td>Tìm kiện có nhãn cụ thể</td>
+<td><code>text[] @&gt; text[]</code></td>
+<td>GIN</td>
+<td>Đọc và kiểm tra từng mảng</td>
+</tr>
+<tr>
+<td>Lọc theo thời gian trên dữ liệu ghi nối tiếp</td>
+<td><code>&gt;=</code> và <code>&lt;</code></td>
+<td>BRIN hoặc B-tree</td>
+<td>Đọc các vùng dữ liệu ngoài thời gian cần tìm</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phan-biet-phuong-thuc-lop-toan-tu-va-ke-hoach-oc">Phân biệt phương thức, lớp toán tử và kế hoạch đọc<a class="headerlink" href="#phan-biet-phuong-thuc-lop-toan-tu-va-ke-hoach-oc" title="Permanent link">&para;</a></h3>
+<p>Trong <code>USING spgist (destination quad_point_ops)</code>, mỗi thành phần trả lời một câu hỏi riêng.</p>
+<ul>
+<li><strong>Access method</strong> (<code>spgist</code>) xác định cách tổ chức và truy cập index. Nếu bỏ <code>USING</code>, PostgreSQL chọn B-tree.</li>
+<li><strong>Operator class</strong> (<code>quad_point_ops</code>) quy định các phép tìm kiếm và hàm hỗ trợ cho kiểu dữ liệu cụ thể. PostgreSQL dùng lớp mặc định nếu có và bạn không chỉ định tên lớp.</li>
+<li><strong>Scan node</strong> như <code>Index Scan</code> hoặc <code>Bitmap Index Scan</code> là cách executor dùng index trong một kế hoạch cụ thể. Cùng một B-tree có thể xuất hiện trong cả hai kiểu scan.</li>
+</ul>
+<p>Ví dụ, <code>&amp;&amp;</code> trên mảng kiểm tra có phần tử chung, còn <code>&amp;&amp;</code> trên hai khoảng kiểm tra giao nhau. Cần đọc cả kiểu của hai toán hạng khi chọn index.</p>
+<div class="admonition note">
+<p class="admonition-title">Phạm vi bài viết</p>
+<p>Sáu loại dưới đây có sẵn trong PostgreSQL. Extension có thể bổ sung phương thức khác, chẳng hạn <a href="https://www.postgresql.org/docs/current/bloom.html">bloom</a>. Các thuật ngữ như partial index hay expression index mô tả cách định nghĩa index và có thể kết hợp với một phương thức phù hợp.</p>
+</div>
+<h2 id="chuan-bi-thi-nghiem">Chuẩn bị thí nghiệm<a class="headerlink" href="#chuan-bi-thi-nghiem" title="Permanent link">&para;</a></h2>
+<p>Chạy các khối SQL <strong>theo thứ tự trong cùng một phiên</strong> PostgreSQL 15 trở lên, trên database thử nghiệm có quyền tạo bảng tạm. Khối cuối đo dung lượng rồi <code>ROLLBACK</code>. Nếu dừng giữa chừng, chạy <code>ROLLBACK</code> trước khi bắt đầu lại.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">enable_seqscan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">on</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="k">TIME</span><span class="w"> </span><span class="k">ZONE</span><span class="w"> </span><span class="s1">'UTC'</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">       </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">37</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">60001</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">fee</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">       </span><span class="s1">'PKG-'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">lpad</span><span class="p">(</span><span class="n">n</span><span class="p">::</span><span class="nb">text</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="s1">'0'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">tracking</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">       </span><span class="n">tstzrange</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">'30 minutes'</span><span class="p">,</span><span class="w"> </span><span class="s1">'[)'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">slot</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">       </span><span class="n">point</span><span class="p">((</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">300</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">destination</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">       </span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="nb">ARRAY</span><span class="p">[</span><span class="s1">'parcel'</span><span class="p">,</span><span class="w"> </span><span class="s1">'fragile'</span><span class="p">]</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">            </span><span class="k">ELSE</span><span class="w"> </span><span class="nb">ARRAY</span><span class="p">[</span><span class="s1">'parcel'</span><span class="p">]</span><span class="w"> </span><span class="k">END</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">tags</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">       </span><span class="n">t</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">created_at</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">60000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">g</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">CROSS</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="k">LATERAL</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-01-01 00:00+00'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">'1 minute'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">t</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">clock</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">shipments</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Mỗi phút có một vận đơn mới. Khung giao kéo dài 30 phút, địa chỉ nằm trên lưới 300 × 200 điểm. Mọi kiện có nhãn <code>parcel</code> và cứ 1.000 kiện mới có một kiện <code>fragile</code>. Phí được tạo theo thứ tự khác thời gian để dùng làm đối chứng ở phần BRIN.</p>
+<p><code>ANALYZE</code> thu thập thống kê. <code>SET LOCAL enable_seqscan = on</code> cho phép planner cân nhắc quét tuần tự. Các index được tạo lần lượt trên những cột khác nhau. Riêng phần Hash sẽ tạo rồi bỏ một B-tree đối chứng trên cùng cột.</p>
+<div class="admonition tip">
+<p class="admonition-title">Cách đọc số liệu</p>
+<p>Kết quả dưới đây ghi nhận trên PGlite dùng PostgreSQL 17.5. <code>EXPLAIN ANALYZE</code> chạy truy vấn thật. <code>TIMING OFF</code> bỏ đo thời gian từng node. Với bảng tạm, <code>local hit</code> và <code>local read</code> đếm lượt truy cập buffer cục bộ. Lấy số ở node trên cùng của kế hoạch thực thi, không cộng lại các node con vì số của node cha đã bao gồm chúng. Kế hoạch, dung lượng và số trang có thể khác trên máy bạn.</p>
+</div>
+<h2 id="1-b-tree-tim-theo-thu-tu">1. B-tree — tìm theo thứ tự<a class="headerlink" href="#1-b-tree-tim-theo-thu-tu" title="Permanent link">&para;</a></h2>
+<h3 id="co-che-hoat-ong">Cơ chế hoạt động<a class="headerlink" href="#co-che-hoat-ong" title="Permanent link">&para;</a></h3>
+<p>B-tree là cây cân bằng có nhiều nhánh. Trang gốc và trang trung gian chứa khóa phân cách để chọn trang con. Ở tầng lá, các mục được sắp theo khóa và dẫn đến vị trí dòng trong heap. Các trang lá liên kết với nhau để tiếp tục đọc theo thứ tự mà không phải quay về gốc cho từng khóa.</p>
+<p>Với điều kiện <code>fee &gt;= 59000</code>, PostgreSQL có thể đi thẳng đến khóa đầu tiên đạt ngưỡng. Nếu truy vấn cũng yêu cầu <code>ORDER BY fee LIMIT 5</code>, hệ thống có thể dừng ngay khi tìm đủ 5 dòng hiển thị.</p>
+<h3 id="thuc-nghiem-lay-5-van-on-vua-at-nguong-phi">Thực nghiệm lấy 5 vận đơn vừa đạt ngưỡng phí<a class="headerlink" href="#thuc-nghiem-lay-5-van-on-vua-at-nguong-phi" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">59000</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ship_fee_idx</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">btree</span><span class="w"> </span><span class="p">(</span><span class="n">fee</span><span class="p">);</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">59000</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Quan sát</th>
+<th>Trước</th>
+<th>Sau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đường đọc từ dưới lên</td>
+<td><code>Seq Scan → Sort → Limit</code></td>
+<td><code>Index Scan → Limit</code></td>
+</tr>
+<tr>
+<td>Dòng node scan trả lên</td>
+<td>1.001</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Lượt truy cập buffer</td>
+<td>1.088</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>Trước khi có index, <code>top-N heapsort</code> chỉ giữ nhóm ứng viên tốt nhất nhưng vẫn phải nhận đủ 1.001 dòng từ scan để biết đâu là 5 phí thấp nhất. Sau khi tạo index, <code>Index Cond: (fee &gt;= 59000)</code> xác định điểm bắt đầu và node <code>Sort</code> biến mất. Năm mức phí là 59.000 đến 59.004.</p>
+<h3 id="khi-nao-chon-b-tree">Khi nào chọn B-tree?<a class="headerlink" href="#khi-nao-chon-b-tree" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Ưu điểm.</strong> Hỗ trợ so sánh bằng, khoảng, đọc xuôi hoặc ngược và sắp xếp thông thường theo khóa. Trong sáu loại tích hợp, B-tree là loại hỗ trợ <code>CREATE UNIQUE INDEX</code>.</li>
+<li><strong>Giới hạn.</strong> Khi trang lá đầy, thao tác chèn có thể phải tách trang và cập nhật tầng trên. Nếu cần hầu hết dòng và phải đến heap lấy thêm cột, planner có thể chọn quét tuần tự.</li>
+<li><strong>Áp dụng.</strong> Tra mã đơn duy nhất, truy vấn theo khoảng giá hoặc lấy các giao dịch mới nhất. Khi nhiều dòng có cùng giá và cần kết quả ổn định, thêm tiêu chí phân xử như <code>ORDER BY fee, id</code> rồi kiểm tra lại kế hoạch.</li>
+</ul>
+<p>Tham khảo <a href="https://www.postgresql.org/docs/current/btree.html">B-tree</a> và <a href="https://www.postgresql.org/docs/current/indexes-ordering.html">Indexes and ORDER BY</a>.</p>
+<h2 id="2-hash-tra-cuu-bang-chinh-xac">2. Hash — tra cứu bằng chính xác<a class="headerlink" href="#2-hash-tra-cuu-bang-chinh-xac" title="Permanent link">&para;</a></h2>
+<h3 id="co-che-hoat-ong_1">Cơ chế hoạt động<a class="headerlink" href="#co-che-hoat-ong_1" title="Permanent link">&para;</a></h3>
+<p>PostgreSQL tính mã băm 32 bit từ giá trị cần tìm và xác định <strong>bucket</strong> chứa các mục ứng viên. Mỗi mục lưu mã băm cùng vị trí dòng. Hai giá trị khác nhau có thể có cùng mã băm, vì vậy executor phải đối chiếu giá trị thật trong heap trước khi trả kết quả.</p>
+<p>Khi bucket hết chỗ, PostgreSQL có thể nối thêm trang tràn (overflow page). Tra cứu phải đi qua các trang này. Nếu một giá trị lặp lại trên hàng chục nghìn dòng, các mục của nó cùng tập trung vào một bucket.</p>
+<h3 id="thuc-nghiem-oi-chung-voi-b-tree-tren-cung-ma">Thực nghiệm đối chứng với B-tree trên cùng mã<a class="headerlink" href="#thuc-nghiem-oi-chung-voi-b-tree-tren-cung-ma" title="Permanent link">&para;</a></h3>
+<p>Trong bước này, <code>DROP INDEX</code> chỉ bỏ index đối chứng vừa tạo trên bảng tạm. Nhờ đó planner chỉ có một trong hai phương án index cho <code>tracking</code> tại mỗi lần đo.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">tracking</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PKG-00012345'</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ship_ref_btree</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">btree</span><span class="w"> </span><span class="p">(</span><span class="n">tracking</span><span class="p">);</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">tracking</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PKG-00012345'</span><span class="p">;</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_relation_size</span><span class="p">(</span><span class="s1">'ship_ref_btree'</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">btree_size</span><span class="p">;</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ship_ref_btree</span><span class="p">;</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ship_tracking_idx</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">hash</span><span class="w"> </span><span class="p">(</span><span class="n">tracking</span><span class="p">);</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">tracking</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PKG-00012345'</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Kế hoạch</th>
+<th style="text-align: right;">Lượt truy cập buffer</th>
+<th style="text-align: right;">Dung lượng index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chưa có index</td>
+<td><code>Seq Scan</code>, loại 59.999 dòng</td>
+<td style="text-align: right;">1.088</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>B-tree</td>
+<td><code>Index Scan using ship_ref_btree</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.872 kB</td>
+</tr>
+<tr>
+<td>Hash</td>
+<td><code>Index Scan using ship_tracking_idx</code></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2.064 kB</td>
+</tr>
+</tbody>
+</table>
+<p>Cả ba lần tìm được vận đơn 12345. Trong lần thử này, Hash dùng ít hơn một lượt truy cập nhưng chiếm thêm 192 kB. Chỉ riêng việc lưu mã băm 4 byte không quyết định dung lượng toàn index vì còn có cấu trúc bucket và khoảng trống trong trang.</p>
+<h3 id="khi-nao-chon-hash">Khi nào chọn Hash?<a class="headerlink" href="#khi-nao-chon-hash" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Ưu điểm.</strong> Có thể định vị trực tiếp bucket khi tra bằng trên một cột. Đáng đo thử với khóa dài, phân bố đều và truy vấn chỉ dùng <code>=</code>.</li>
+<li><strong>Giới hạn.</strong> Không phục vụ tìm theo khoảng, thứ tự khóa hoặc ràng buộc duy nhất. Do không giữ giá trị gốc, Hash không thể phục vụ index-only scan.</li>
+<li><strong>Áp dụng.</strong> Nếu mã vận đơn bắt buộc duy nhất, ưu tiên <code>UNIQUE (tracking)</code> và tận dụng B-tree được tạo sẵn. Chỉ thêm Hash nếu phép đo trên tải thật chứng minh lợi ích bù được chi phí duy trì cả hai.</li>
+</ul>
+<p>Tham khảo <a href="https://www.postgresql.org/docs/current/hash-index.html">Hash Indexes</a>.</p>
+<h2 id="3-gist-tim-cac-khoang-giao-nhau">3. GiST — tìm các khoảng giao nhau<a class="headerlink" href="#3-gist-tim-cac-khoang-giao-nhau" title="Permanent link">&para;</a></h2>
+<h3 id="co-che-hoat-ong_2">Cơ chế hoạt động<a class="headerlink" href="#co-che-hoat-ong_2" title="Permanent link">&para;</a></h3>
+<p>GiST (Generalized Search Tree) là khung xây dựng cây tìm kiếm cân bằng. Operator class xác định cách tóm tắt một nhóm giá trị, cách kiểm tra một nhánh có thể chứa kết quả và cách phân chia khi trang đầy.</p>
+<p>Với khoảng thời gian, có thể hình dung mỗi nhánh bằng một khoảng bao trùm các khoảng con. Khi tìm lịch giao từ 10:00 đến 10:15, nhánh có toàn bộ lịch kết thúc trước 10:00 được bỏ qua. Nếu khoảng bao giao với truy vấn, PostgreSQL phải đi sâu hơn.</p>
+<p>Ví dụ, một nhánh chỉ chứa lịch 08:00–09:00 và 11:00–12:00 vẫn có khoảng bao từ 08:00 đến 12:00. Điều kiện ở tầng trên giữ nhánh đó dù cuối cùng không có lịch nào khớp. Đây là lý do mức độ chồng lấn của các vùng bao ảnh hưởng đến lượng công việc.</p>
+<h3 id="thuc-nghiem-tim-lich-ang-dien-ra-trong-15-phut">Thực nghiệm tìm lịch đang diễn ra trong 15 phút<a class="headerlink" href="#thuc-nghiem-tim-lich-ang-dien-ra-trong-15-phut" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">tstzrange</span><span class="p">(</span><span class="s1">'2026-01-02 10:00+00'</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-01-02 10:15+00'</span><span class="p">,</span><span class="w"> </span><span class="s1">'[)'</span><span class="p">);</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ship_slot_idx</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">gist</span><span class="w"> </span><span class="p">(</span><span class="n">slot</span><span class="p">);</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">tstzrange</span><span class="p">(</span><span class="s1">'2026-01-02 10:00+00'</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-01-02 10:15+00'</span><span class="p">,</span><span class="w"> </span><span class="s1">'[)'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Ban đầu <code>Seq Scan</code> loại 59.956 dòng. Sau khi tạo GiST, <code>Bitmap Index Scan</code> tìm 44 vị trí ứng viên. <code>Bitmap Heap Scan</code> đọc 2 trang heap và trả 44 dòng.</p>
+<p><strong>Vì sao có 44 lịch thay vì 15?</strong> Các khoảng dùng quy ước <code>[)</code>, gồm đầu và loại cuối. Lịch 09:30 kết thúc đúng 10:00 nên bị loại. Lịch 09:31 đã giao với khoảng tìm kiếm. Lịch cuối cùng khớp bắt đầu lúc 10:14. Từ 09:31 đến 10:14 có 44 mốc cách nhau một phút.</p>
+<h3 id="khi-nao-chon-gist">Khi nào chọn GiST?<a class="headerlink" href="#khi-nao-chon-gist" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Ưu điểm.</strong> Biểu diễn trực tiếp quan hệ giao nhau, chứa nhau và tìm lân cận với lớp toán tử phù hợp. Có thể dùng trong ràng buộc <code>EXCLUDE</code> để ngăn các khoảng xung đột.</li>
+<li><strong>Giới hạn.</strong> Khi vùng bao chồng lấn rộng, truy vấn phải duyệt thêm nhánh. Khả năng hỗ trợ từng toán tử phụ thuộc kiểu và operator class.</li>
+<li><strong>Áp dụng.</strong> Đặt phòng, lịch sử hiệu lực hợp đồng, ca làm việc. Index GiST thường chỉ hỗ trợ tìm kiếm. Nếu cần chặn đặt trùng trong giao dịch đồng thời, hãy thiết kế exclusion constraint theo tài nguyên và khoảng thời gian.</li>
+</ul>
+<p>Tham khảo <a href="https://www.postgresql.org/docs/current/gist.html">GiST</a> và <a href="https://www.postgresql.org/docs/current/rangetypes.html">Range Types</a>.</p>
+<h2 id="4-sp-gist-chia-khong-gian-e-tim-iem-gan-nhat">4. SP-GiST — chia không gian để tìm điểm gần nhất<a class="headerlink" href="#4-sp-gist-chia-khong-gian-e-tim-iem-gan-nhat" title="Permanent link">&para;</a></h2>
+<h3 id="co-che-hoat-ong_3">Cơ chế hoạt động<a class="headerlink" href="#co-che-hoat-ong_3" title="Permanent link">&para;</a></h3>
+<p>SP-GiST (Space-Partitioned GiST) hỗ trợ các cấu trúc chia không gian tìm kiếm như quadtree, k-d tree và radix tree. Với <code>quad_point_ops</code>, một điểm mốc chia mặt phẳng thành bốn vùng. Mỗi vùng lại có thể được chia tiếp. Một điểm dữ liệu đi theo nhánh tương ứng với vị trí của nó.</p>
+<p>GiST có thể gom các đối tượng vào những vùng bao chồng lấn. SP-GiST trong ví dụ này phân chia không gian thành các vùng riêng. Khi tìm k điểm gần nhất (k-nearest neighbors, KNN), PostgreSQL dùng cận dưới khoảng cách tới các vùng để ưu tiên những vùng có khả năng chứa điểm gần hơn.</p>
+<h3 id="thuc-nghiem-tim-3-iem-giao-gan-tai-xe">Thực nghiệm tìm 3 điểm giao gần tài xế<a class="headerlink" href="#thuc-nghiem-tim-3-iem-giao-gan-tai-xe" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">destination</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">destination</span><span class="w"> </span><span class="o">&lt;-&gt;</span><span class="w"> </span><span class="n">point</span><span class="p">(</span><span class="mi">120</span><span class="p">.</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">.</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ship_destination_idx</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">spgist</span><span class="w"> </span><span class="p">(</span><span class="n">destination</span><span class="w"> </span><span class="n">quad_point_ops</span><span class="p">);</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">destination</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">destination</span><span class="w"> </span><span class="o">&lt;-&gt;</span><span class="w"> </span><span class="n">point</span><span class="p">(</span><span class="mi">120</span><span class="p">.</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">.</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">destination</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">destination</span><span class="w"> </span><span class="o">&lt;-&gt;</span><span class="w"> </span><span class="n">point</span><span class="p">(</span><span class="mi">120</span><span class="p">.</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">.</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trước khi có index, <code>Seq Scan</code> cung cấp 60.000 dòng cho bước chọn 3 điểm gần nhất. Sau khi tạo SP-GiST, kế hoạch có dạng sau.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Limit
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>  -&gt; Index Scan using ship_destination_idx on shipments
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>       Order By: (destination &lt;-&gt; '(120.2,80.1)'::point)
+</span></code></pre></div>
+<p>Dấu hiệu quan trọng là <code>Order By</code> ngay trong <code>Index Scan</code>. Truy vấn không có <code>WHERE</code> nhưng index vẫn hữu ích vì nó có thể trả dòng theo khoảng cách. Node scan trả 3 dòng cho <code>Limit</code> và toàn kế hoạch truy cập 9 buffer trong lần thử.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Thứ tự</th>
+<th style="text-align: right;">Mã vận đơn</th>
+<th>Điểm giao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">24121</td>
+<td>(120, 80)</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">24122</td>
+<td>(121, 80)</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">24421</td>
+<td>(120, 81)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="khi-nao-chon-sp-gist">Khi nào chọn SP-GiST?<a class="headerlink" href="#khi-nao-chon-sp-gist" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Ưu điểm.</strong> Phù hợp dữ liệu có quy tắc chia vùng hoặc tiền tố. Ngoài điểm, PostgreSQL còn có các lớp cho địa chỉ mạng và chuỗi.</li>
+<li><strong>Giới hạn.</strong> KNN cần lớp hỗ trợ toán tử khoảng cách. Với kiểu <code>point</code>, cả <code>quad_point_ops</code> và <code>kd_point_ops</code> hỗ trợ <code>&lt;-&gt;</code>. Kết quả đo trên lưới đều có thể khác khi tọa độ tập trung ở vài cụm.</li>
+<li><strong>Áp dụng.</strong> Tìm vị trí gần nhất trong sơ đồ kho, khu công nghiệp hoặc bản đồ phẳng. Nếu GiST và SP-GiST đều hỗ trợ truy vấn, thử cả hai với phân bố điểm thật và các giá trị <code>LIMIT</code> ứng dụng sử dụng.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Đơn vị khoảng cách</p>
+<p><code>point</code> ở đây dùng khoảng cách Euclid trên mặt phẳng. Nhập trực tiếp kinh độ và vĩ độ sẽ cho khoảng cách theo đơn vị tọa độ, không phải số mét hay quãng đường lái xe.</p>
+</div>
+<p>Tham khảo <a href="https://www.postgresql.org/docs/current/spgist.html">SP-GiST và các lớp toán tử tích hợp</a>.</p>
+<h2 id="5-gin-tra-nguoc-tu-thanh-phan-en-dong">5. GIN — tra ngược từ thành phần đến dòng<a class="headerlink" href="#5-gin-tra-nguoc-tu-thanh-phan-en-dong" title="Permanent link">&para;</a></h2>
+<h3 id="co-che-hoat-ong_4">Cơ chế hoạt động<a class="headerlink" href="#co-che-hoat-ong_4" title="Permanent link">&para;</a></h3>
+<p>GIN (Generalized Inverted Index) tách một giá trị thành các khóa theo operator class. Với mảng nhãn, mỗi nhãn là một khóa. GIN lưu các vị trí dòng chứa khóa đó trong một <strong>posting list</strong>. Khi danh sách không còn vừa trong mục index, PostgreSQL có thể chuyển sang <strong>posting tree</strong>.</p>
+<p>Có thể hình dung dữ liệu mẫu theo chiều ngược lại như sau. Sơ đồ dùng mã đơn thay cho vị trí vật lý để dễ đọc.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>parcel  → 1, 2, 3, ..., 60000
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>fragile → 1000, 2000, 3000, ..., 60000
+</span></code></pre></div>
+<p>Nếu yêu cầu mảng chứa cả hai nhãn, PostgreSQL có thể kết hợp các danh sách ứng viên để tìm dòng chung. Với một nhãn có mặt ở mọi dòng, bản thân danh sách đó không giúp loại trang heap nào.</p>
+<h3 id="thuc-nghiem-so-sanh-nhan-hiem-va-nhan-pho-bien">Thực nghiệm so sánh nhãn hiếm và nhãn phổ biến<a class="headerlink" href="#thuc-nghiem-so-sanh-nhan-hiem-va-nhan-pho-bien" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">tags</span><span class="w"> </span><span class="o">@&gt;</span><span class="w"> </span><span class="nb">ARRAY</span><span class="p">[</span><span class="s1">'fragile'</span><span class="p">];</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ship_tags_idx</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">gin</span><span class="w"> </span><span class="p">(</span><span class="n">tags</span><span class="p">);</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">tags</span><span class="w"> </span><span class="o">@&gt;</span><span class="w"> </span><span class="nb">ARRAY</span><span class="p">[</span><span class="s1">'fragile'</span><span class="p">];</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">tags</span><span class="w"> </span><span class="o">@&gt;</span><span class="w"> </span><span class="nb">ARRAY</span><span class="p">[</span><span class="s1">'parcel'</span><span class="p">];</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Điều kiện</th>
+<th>Kế hoạch trong lần thử</th>
+<th style="text-align: right;">Số dòng trả về</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fragile</code> trước khi có GIN</td>
+<td><code>Seq Scan</code></td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td><code>fragile</code> sau khi có GIN</td>
+<td><code>Bitmap Index Scan → Bitmap Heap Scan</code></td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td><code>parcel</code> sau khi có GIN</td>
+<td><code>Seq Scan</code></td>
+<td style="text-align: right;">60.000</td>
+</tr>
+</tbody>
+</table>
+<p>Với <code>fragile</code>, kế hoạch sau khi tạo index có <code>Heap Blocks: exact=60</code>. Các kiện dễ vỡ cách nhau 1.000 dòng nên nằm trên 60 trang khác nhau. Với <code>parcel</code>, mọi dòng đều khớp, đọc bảng tuần tự tránh được bước duyệt danh sách vị trí của toàn bộ bảng.</p>
+<h3 id="khi-nao-chon-gin">Khi nào chọn GIN?<a class="headerlink" href="#khi-nao-chon-gin" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Ưu điểm.</strong> Tìm theo thành phần của <a href="../../sql/data-types/arrays/">mảng</a>, <a href="../../sql/data-types/json-jsonb/">JSONB</a> hoặc từ đã chuẩn hóa trong <code>tsvector</code>. Với mảng, <code>@&gt;</code> kiểm tra chứa đủ và <code>&amp;&amp;</code> kiểm tra có phần tử chung.</li>
+<li><strong>Giới hạn.</strong> Một dòng có thể sinh ra nhiều khóa cần cập nhật. GIN không cung cấp thứ tự sắp xếp thông thường. Với JSONB, <code>jsonb_ops</code> hỗ trợ kiểm tra tồn tại khóa bằng <code>?</code>, còn <code>jsonb_path_ops</code> không hỗ trợ toán tử đó.</li>
+<li><strong>Áp dụng.</strong> Lọc danh sách nhãn hàng hóa, tìm thuộc tính sản phẩm hoặc tìm kiếm toàn văn. Nếu chỉ tra bằng một giá trị vô hướng đã tách thành cột, hãy so sánh với B-tree.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Vì sao độ trễ ghi có thể tăng theo đợt?</p>
+<p>Khi <code>fastupdate</code> bật, GIN có thể gom các mục mới vào pending list trước khi nhập vào cấu trúc chính. Truy vấn phải kiểm tra cả danh sách này. Nếu danh sách vượt <code>gin_pending_list_limit</code>, lệnh ghi có thể phải thực hiện bước dọn. Kiểm tra hoạt động autovacuum và độ trễ ghi trước khi thay đổi cấu hình.</p>
+</div>
+<p>Tham khảo <a href="https://www.postgresql.org/docs/current/gin.html">GIN</a> và <a href="https://www.postgresql.org/docs/current/datatype-json.html#JSON-INDEXING">JSONB Indexing</a>.</p>
+<h2 id="6-brin-loai-tru-cac-vung-trang">6. BRIN — loại trừ các vùng trang<a class="headerlink" href="#6-brin-loai-tru-cac-vung-trang" title="Permanent link">&para;</a></h2>
+<h3 id="co-che-hoat-ong_5">Cơ chế hoạt động<a class="headerlink" href="#co-che-hoat-ong_5" title="Permanent link">&para;</a></h3>
+<p>BRIN (Block Range Index) chia heap thành các nhóm trang vật lý liên tiếp. Với lớp min/max trên <code>timestamptz</code>, mỗi nhóm được tóm tắt bằng thời điểm nhỏ nhất và lớn nhất. Đơn vị của <code>pages_per_range</code> là <strong>trang heap</strong>, không phải số dòng hay số phút.</p>
+<p>Giả sử một nhóm chỉ chứa thời điểm từ 08:00 đến 09:00. Truy vấn từ 10:00 đến 10:15 có thể bỏ cả nhóm. Nếu nhóm chứa dữ liệu từ 08:00 đến 18:00, BRIN phải giữ lại các trang ứng viên, kể cả khi thực tế không có dòng nào trong 15 phút cần tìm.</p>
+<h3 id="thuc-nghiem-a-voi-du-lieu-ghi-theo-thoi-gian">Thực nghiệm A với dữ liệu ghi theo thời gian<a class="headerlink" href="#thuc-nghiem-a-voi-du-lieu-ghi-theo-thoi-gian" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-01-02 10:00+00'</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&lt;</span><span class="w">  </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-01-02 10:15+00'</span><span class="p">;</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ship_time_idx</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">brin</span><span class="w"> </span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="p">(</span><span class="n">pages_per_range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-01-02 10:00+00'</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&lt;</span><span class="w">  </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-01-02 10:15+00'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trước khi tạo BRIN, <code>Seq Scan</code> loại 59.985 dòng. Sau khi tạo index, phần đáng chú ý của kế hoạch là node đọc heap.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Bitmap Heap Scan on shipments  (actual rows=15 loops=1)
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  Rows Removed by Index Recheck: 913
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  Heap Blocks: lossy=16
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  -&gt; Bitmap Index Scan on ship_time_idx
+</span></code></pre></div>
+<p>BRIN chọn 16 trang có khả năng chứa kết quả. Executor xét 928 dòng trên các trang đó, loại 913 và trả đúng 15. <code>lossy</code> nghĩa là bitmap ở đây chỉ xác định được trang cần xét. Đọc số dòng kết quả ở <code>Bitmap Heap Scan</code> thay vì suy từ số <code>rows</code> của <code>Bitmap Index Scan</code>.</p>
+<h3 id="thuc-nghiem-b-voi-cung-du-lieu-nhung-oi-thu-tu-vat-ly">Thực nghiệm B với cùng dữ liệu nhưng đổi thứ tự vật lý<a class="headerlink" href="#thuc-nghiem-b-voi-cung-du-lieu-nhung-oi-thu-tu-vat-ly" title="Permanent link">&para;</a></h3>
+<p>Tạo bản sao sắp theo phí để các thời điểm cách xa nhau nằm xen kẽ. Giữ nguyên số dòng, độ rộng cột, điều kiện thời gian và <code>pages_per_range</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">mixed_shipments</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">shipments</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">fee</span><span class="p">;</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">mixed_time_idx</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">mixed_shipments</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">USING</span><span class="w"> </span><span class="n">brin</span><span class="w"> </span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="p">(</span><span class="n">pages_per_range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">mixed_shipments</span><span class="p">;</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">tablename</span><span class="p">,</span><span class="w"> </span><span class="n">round</span><span class="p">(</span><span class="n">correlation</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">correlation</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stats</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">schemaname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">pg_my_temp_schema</span><span class="p">())::</span><span class="n">regnamespace</span><span class="p">::</span><span class="nb">text</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">tablename</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'shipments'</span><span class="p">,</span><span class="w"> </span><span class="s1">'mixed_shipments'</span><span class="p">)</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">attname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'created_at'</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">tablename</span><span class="p">;</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mixed_shipments</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-01-02 10:00+00'</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&lt;</span><span class="w">  </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-01-02 10:15+00'</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Quan sát</th>
+<th style="text-align: right;">Theo thời gian</th>
+<th style="text-align: right;">Theo phí</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pg_stats.correlation</code> xấp xỉ</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">0,027</td>
+</tr>
+<tr>
+<td>Trang heap cần kiểm tra lại</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1.040</td>
+</tr>
+<tr>
+<td>Dòng bị loại khi kiểm tra lại</td>
+<td style="text-align: right;">913</td>
+<td style="text-align: right;">59.985</td>
+</tr>
+<tr>
+<td>Dòng trả về</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+</tr>
+</tbody>
+</table>
+<p>Với bản sao, mỗi vùng thường bao phủ một khoảng thời gian rộng. Lần chạy thử vẫn dùng BRIN nhưng phải xét lại cả 60.000 dòng. <strong>Thấy tên index trong kế hoạch chưa đủ để kết luận nó tiết kiệm công việc.</strong> Nếu máy bạn chọn <code>Seq Scan</code> cho bản sao, hãy đối chiếu số dòng bị loại ở <code>Filter</code>.</p>
+<p><code>correlation</code> đo tương quan giữa thứ tự vật lý và thứ tự giá trị cột. Do <code>ANALYZE</code> có thể lấy mẫu ngẫu nhiên, hai lần chạy trên bản sao cho kết quả 0,025 và 0,027. Cả hai đều gần 0. Giá trị gần −1 cũng có thể phù hợp với min/max vì dữ liệu được lưu theo chiều ngược. Hãy kiểm tra thêm số trang thực tế phải đọc vì khả năng loại vùng phụ thuộc độ rộng min/max trong từng nhóm trang.</p>
+<h3 id="khi-nao-chon-brin">Khi nào chọn BRIN?<a class="headerlink" href="#khi-nao-chon-brin" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Ưu điểm.</strong> Chỉ lưu tóm tắt cho từng vùng. Phù hợp bảng sự kiện, log hoặc số đo ghi nối tiếp theo thời gian khi các truy vấn thường chỉ cần một khoảng nhỏ của lịch sử.</li>
+<li><strong>Giới hạn.</strong> Nạp bù dữ liệu cũ vào các trang mới có thể làm rộng khoảng min/max. Với tra cứu từng mã ngẫu nhiên, B-tree thường là ứng viên đáng thử trước.</li>
+<li><strong>Điều chỉnh.</strong> Giảm <code>pages_per_range</code> tạo thêm bản tóm tắt và có thể giảm số trang đọc thừa. Tăng tham số này làm giảm số bản tóm tắt. Giá trị 16 trong bài phục vụ thí nghiệm, không phải cấu hình tối ưu cho mọi bảng.</li>
+<li><strong>Bảo trì.</strong> Các vùng mới chưa được tóm tắt không thể bị loại an toàn. <code>VACUUM</code> có thể tóm tắt các vùng này. Với bảng thường ghi nối tiếp, có thể cân nhắc <code>autosummarize</code> hoặc gọi <code>brin_summarize_new_values</code> sau đợt nạp dữ liệu.</li>
+</ul>
+<p>Tham khảo <a href="https://www.postgresql.org/docs/current/brin.html">BRIN</a> và <a href="https://www.postgresql.org/docs/current/view-pg-stats.html">pg_stats</a>.</p>
+<h2 id="oi-chieu-cau-truc-va-dung-luong">Đối chiếu cấu trúc và dung lượng<a class="headerlink" href="#oi-chieu-cau-truc-va-dung-luong" title="Permanent link">&para;</a></h2>
+<p>Truy vấn dưới đây xem phương thức, lớp toán tử của khóa đầu tiên và dung lượng từng index trên bảng gốc. Các index của bài đều có một khóa. <code>ROLLBACK</code> cuối khối dọn cả hai bảng tạm và các index vừa tạo.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">indexrelid</span><span class="p">::</span><span class="n">regclass</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">index_name</span><span class="p">,</span><span class="w"> </span><span class="n">am</span><span class="p">.</span><span class="n">amname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">method</span><span class="p">,</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">       </span><span class="n">op</span><span class="p">.</span><span class="n">opcname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">operator_class</span><span class="p">,</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">       </span><span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_relation_size</span><span class="p">(</span><span class="n">i</span><span class="p">.</span><span class="n">indexrelid</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">size</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_index</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">i</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_class</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">indexrelid</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_am</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">am</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">am</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relam</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_opclass</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">op</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">op</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">indclass</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">indrelid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'shipments'</span><span class="p">::</span><span class="n">regclass</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">am</span><span class="p">.</span><span class="n">amname</span><span class="p">;</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Phương thức</th>
+<th>Cột</th>
+<th>Operator class</th>
+<th style="text-align: right;">Dung lượng lần chạy thử</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>B-tree</td>
-<td>So sánh, range, ORDER BY</td>
+<td><code>fee</code></td>
+<td><code>int4_ops</code></td>
+<td style="text-align: right;">1.328 kB</td>
+</tr>
+<tr>
+<td>Hash</td>
+<td><code>tracking</code></td>
+<td><code>text_ops</code></td>
+<td style="text-align: right;">2.064 kB</td>
+</tr>
+<tr>
+<td>GiST</td>
+<td><code>slot</code></td>
+<td><code>range_ops</code></td>
+<td style="text-align: right;">4.752 kB</td>
+</tr>
+<tr>
+<td>SP-GiST</td>
+<td><code>destination</code></td>
+<td><code>quad_point_ops</code></td>
+<td style="text-align: right;">2.824 kB</td>
 </tr>
 <tr>
 <td>GIN</td>
-<td><code>jsonb</code>, arrays, full-text search</td>
+<td><code>tags</code></td>
+<td><code>array_ops</code></td>
+<td style="text-align: right;">88 kB</td>
 </tr>
 <tr>
 <td>BRIN</td>
-<td>Bảng rất lớn, cột tương quan với thứ tự vật lý</td>
+<td><code>created_at</code></td>
+<td><code>timestamptz_minmax_ops</code></td>
+<td style="text-align: right;">24 kB</td>
 </tr>
 </tbody>
 </table>
-<div class="admonition tip">
-<p class="admonition-title">Cách đánh giá</p>
-<p>Đo bằng <code>EXPLAIN (ANALYZE, BUFFERS)</code> trên dữ liệu và thống kê đại diện. Đừng tạo index chỉ vì một cột xuất hiện trong <code>WHERE</code>.</p>
-</div>
-<p>Tham khảo: <a href="https://www.postgresql.org/docs/current/indexes.html">Indexes</a>.</p>
+<p>Các cột có kiểu, độ dài và số giá trị phân biệt khác nhau. Bảng này cho biết chi phí lưu trữ của sáu index cụ thể. Chỉ thí nghiệm Hash và B-tree trên <code>tracking</code> so sánh hai phương thức với cùng dữ liệu đầu vào.</p>
+<h2 id="checklist-ap-dung-vao-he-thong-that">Checklist áp dụng vào hệ thống thật<a class="headerlink" href="#checklist-ap-dung-vao-he-thong-that" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Ghi lại truy vấn đầy đủ.</strong> Giữ cả toán tử, kiểu tham số, <code>ORDER BY</code>, <code>LIMIT</code> và các cột cần trả về. Xác định có cần bảo đảm duy nhất hoặc ngăn chồng lấn hay không.</li>
+<li><strong>Chọn phương thức có lớp toán tử phù hợp.</strong> Nếu có hai ứng viên, tạo từng index riêng trên cùng bản sao dữ liệu như thí nghiệm mã vận đơn.</li>
+<li><strong>Đo với nhiều giá trị tham số.</strong> Thử cả khóa hiếm và phổ biến. So sánh số dòng thực, số trang heap, lượt truy cập buffer và bước sắp xếp. <code>Recheck Cond</code> xuất hiện trong plan chưa chứng minh có dòng bị loại. Xem thêm <code>Rows Removed by Index Recheck</code>.</li>
+<li><strong>Đo chi phí ghi.</strong> So sánh dung lượng, thông lượng nhập liệu và độ trễ p95 khi cập nhật trên bảng thường với tải đại diện. Bảng tạm trong bài chưa kiểm tra ghi WAL, tranh chấp khóa hoặc tác động của autovacuum như bảng production.</li>
+<li><strong>Lên kế hoạch triển khai.</strong> Với bảng thường cần tiếp tục nhận ghi, cân nhắc <code>CREATE INDEX CONCURRENTLY</code>. Lệnh này thực hiện thêm công việc và phải chạy ngoài transaction block. Không thay trực tiếp vào giao dịch thực hành ở trên.</li>
+</ol>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="overview/">Tổng quan về Indexes</a> · <a href="../explain/">Đọc EXPLAIN ANALYZE</a></li>
+<li><a href="https://www.postgresql.org/docs/current/indexes-types.html">PostgreSQL – Index Types</a> · <a href="https://www.postgresql.org/docs/current/indexes-opclass.html">Operator Classes</a></li>
+<li><a href="https://www.postgresql.org/docs/current/using-explain.html">PostgreSQL – Using EXPLAIN</a> · <a href="https://www.postgresql.org/docs/current/sql-createindex.html">CREATE INDEX</a></li>
+</ul>
 
 
 
