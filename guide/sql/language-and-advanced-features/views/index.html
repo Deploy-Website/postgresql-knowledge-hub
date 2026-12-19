@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#views" class="md-skip">
+        <a href="#views-trong-postgresql" class="md-skip">
           Bỏ qua
         </a>
       
@@ -828,6 +828,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Views
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -844,6 +862,208 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tong-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tổng quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mo-hinh-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mô hình dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tao-view-bao-cao-theo-khach-hang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tạo view báo cáo theo khách hàng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ghi-du-lieu-qua-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ghi dữ liệu qua view
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ghi dữ liệu qua view">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-postgresql-tu-chuyen-lenh-ghi-xuong-bang-goc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào PostgreSQL tự chuyển lệnh ghi xuống bảng gốc?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-va-with-check-option-kiem-tra-gi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WHERE và WITH CHECK OPTION kiểm tra gì?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-sanh-du-lieu-truoc-va-sau-thanh-toan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh dữ liệu trước và sau thanh toán
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="So sánh dữ liệu trước và sau thanh toán">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#luu-bao-cao-tai-thoi-iem-hien-tai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu báo cáo tại thời điểm hiện tại
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xac-nhan-thanh-toan-va-oi-chieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xác nhận thanh toán và đối chiếu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lam-moi-bao-cao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Làm mới báo cáo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-va-bao-tri-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra và bảo trì view
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kiểm tra và bảo trì view">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#xem-inh-nghia-va-kha-nang-cap-nhat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xem định nghĩa và khả năng cập nhật
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thay-oi-cau-truc-ma-khong-lam-hong-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thay đổi cấu trúc mà không làm hỏng ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phan-quyen-va-hieu-nang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân quyền và hiệu năng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8090,6 +8310,197 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tong-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tổng quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mo-hinh-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mô hình dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tao-view-bao-cao-theo-khach-hang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tạo view báo cáo theo khách hàng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ghi-du-lieu-qua-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ghi dữ liệu qua view
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ghi dữ liệu qua view">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#khi-nao-postgresql-tu-chuyen-lenh-ghi-xuong-bang-goc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào PostgreSQL tự chuyển lệnh ghi xuống bảng gốc?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-va-with-check-option-kiem-tra-gi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WHERE và WITH CHECK OPTION kiểm tra gì?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-sanh-du-lieu-truoc-va-sau-thanh-toan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh dữ liệu trước và sau thanh toán
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="So sánh dữ liệu trước và sau thanh toán">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#luu-bao-cao-tai-thoi-iem-hien-tai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu báo cáo tại thời điểm hiện tại
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xac-nhan-thanh-toan-va-oi-chieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xác nhận thanh toán và đối chiếu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lam-moi-bao-cao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Làm mới báo cáo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-va-bao-tri-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra và bảo trì view
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kiểm tra và bảo trì view">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#xem-inh-nghia-va-kha-nang-cap-nhat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xem định nghĩa và khả năng cập nhật
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thay-oi-cau-truc-ma-khong-lam-hong-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thay đổi cấu trúc mà không làm hỏng ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phan-quyen-va-hieu-nang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân quyền và hiệu năng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8105,7 +8516,293 @@
 
 
 
-<h1 id="views">Views<a class="headerlink" href="#views" title="Permanent link">&para;</a></h1>
+<h1 id="views-trong-postgresql">Views trong PostgreSQL<a class="headerlink" href="#views-trong-postgresql" title="Permanent link">&para;</a></h1>
+<p>Cửa hàng cần dùng chung cách tính doanh thu cho API và báo cáo cuối ngày. Bài này hướng dẫn cách đóng gói truy vấn bằng view, kiểm tra khi nào có thể ghi qua view và chọn thời điểm làm mới dữ liệu báo cáo.</p>
+<h2 id="tong-quan">Tổng quan<a class="headerlink" href="#tong-quan" title="Permanent link">&para;</a></h2>
+<p><strong>View thường</strong> lưu định nghĩa của một truy vấn <code>SELECT</code>. Khi bạn đọc view, PostgreSQL xử lý truy vấn đó cùng câu SQL bên ngoài. Dữ liệu bạn thấy tuân theo quy tắc hiển thị của transaction, nên thay đổi chưa commit từ phiên khác sẽ không xuất hiện.</p>
+<p><strong>Materialized view</strong> lưu cả kết quả truy vấn. Khi bảng nguồn thay đổi, kết quả đã lưu giữ nguyên cho đến khi được làm mới bằng <code>REFRESH MATERIALIZED VIEW</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Nhu cầu</th>
+<th>Lựa chọn</th>
+<th>Điều cần cân nhắc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dùng một truy vấn phụ trong một câu SQL</td>
+<td>CTE với <code>WITH</code></td>
+<td>Tên CTE chỉ có hiệu lực trong câu lệnh đó</td>
+</tr>
+<tr>
+<td>Dùng chung quy tắc tính doanh thu giữa các ứng dụng</td>
+<td>View thường</td>
+<td>Chi phí tính toán phát sinh khi đọc</td>
+</tr>
+<tr>
+<td>Đọc lại báo cáo đã tổng hợp tại một thời điểm</td>
+<td>Materialized view</td>
+<td>Cần dung lượng lưu trữ và kế hoạch làm mới</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mo-hinh-du-lieu">Mô hình dữ liệu<a class="headerlink" href="#mo-hinh-du-lieu" title="Permanent link">&para;</a></h2>
+<p>Bài thực hành dùng lại tình huống trong <a href="../../queries/">CRUD và JOIN</a> với ba khách hàng và ba đơn. Bạn có thể chạy độc lập, không cần giữ dữ liệu của bài trước.</p>
+<div class="admonition note">
+<p class="admonition-title">Chuẩn bị phiên SQL</p>
+<p>Chạy các khối SQL theo thứ tự trong cùng một phiên trên database thử nghiệm có quyền tạo schema. Schema <code>view_lab</code> phải chưa tồn tại. Chạy đến <code>ROLLBACK</code> cuối bài để dọn các đối tượng vừa tạo. Nếu gặp lỗi, chạy <code>ROLLBACK;</code> trước khi thử lại.</p>
+</div>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">view_lab</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">customers</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">);</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="n">customer_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">customers</span><span class="p">(</span><span class="n">id</span><span class="p">),</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'PENDING'</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">)),</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="n">amount_vnd</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">amount_vnd</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">);</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">customers</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'An'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'Bình'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s1">'Chi'</span><span class="p">);</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">amount_vnd</span><span class="p">)</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">,</span><span class="w"> </span><span class="mi">120000</span><span class="p">),</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">       </span><span class="p">(</span><span class="mi">102</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">,</span><span class="w"> </span><span class="mi">80000</span><span class="p">),</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">       </span><span class="p">(</span><span class="mi">103</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">,</span><span class="w"> </span><span class="mi">150000</span><span class="p">);</span>
+</span></code></pre></div>
+<h2 id="tao-view-bao-cao-theo-khach-hang">Tạo view báo cáo theo khách hàng<a class="headerlink" href="#tao-view-bao-cao-theo-khach-hang" title="Permanent link">&para;</a></h2>
+<p>Quy ước <strong>mỗi dòng ứng với một khách hàng</strong>. Chỉ đơn <code>PAID</code> đóng góp vào doanh thu. Đặt điều kiện trạng thái trong <code>ON</code> để giữ cả Bình đang chờ thanh toán và Chi chưa đặt đơn.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">customer_revenue</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">       </span><span class="k">c</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">customer_name</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">       </span><span class="k">count</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">paid_orders</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">       </span><span class="k">coalesce</span><span class="p">(</span><span class="k">sum</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">amount_vnd</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue_vnd</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">customers</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">o</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">       </span><span class="k">ON</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">name</span><span class="p">;</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_name</span><span class="p">,</span><span class="w"> </span><span class="n">paid_orders</span><span class="p">,</span><span class="w"> </span><span class="n">revenue_vnd</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="k">FROM</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">customer_revenue</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">customer_id</th>
+<th>customer_name</th>
+<th style="text-align: right;">paid_orders</th>
+<th style="text-align: right;">revenue_vnd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>An</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">120000</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Bình</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Chi</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Ứng dụng có thể lọc theo cột đã tính mà không cần viết lại phép nối. Ví dụ, truy vấn sau lấy khách đã chi từ 100.000 đồng. Đặt <code>ORDER BY</code> ở truy vấn ngoài cùng để xác định thứ tự trả về.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_name</span><span class="p">,</span><span class="w"> </span><span class="n">revenue_vnd</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">customer_revenue</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">revenue_vnd</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">100000</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">revenue_vnd</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Hiện chỉ có An đạt ngưỡng. Nếu hai ứng dụng cùng đọc view này, bạn có thể sửa cách tính doanh thu tại một nơi. Trước khi sửa, hãy kiểm tra các ứng dụng có cùng yêu cầu nghiệp vụ hay không.</p>
+<h2 id="ghi-du-lieu-qua-view">Ghi dữ liệu qua view<a class="headerlink" href="#ghi-du-lieu-qua-view" title="Permanent link">&para;</a></h2>
+<h3 id="khi-nao-postgresql-tu-chuyen-lenh-ghi-xuong-bang-goc">Khi nào PostgreSQL tự chuyển lệnh ghi xuống bảng gốc?<a class="headerlink" href="#khi-nao-postgresql-tu-chuyen-lenh-ghi-xuong-bang-goc" title="Permanent link">&para;</a></h3>
+<p>View <code>customer_revenue</code> dùng <code>JOIN</code>, <code>GROUP BY</code> và hàm tổng hợp nên không tự động cập nhật được. Nếu tăng tổng doanh thu của An thêm 80.000 đồng, PostgreSQL không thể suy ra cần sửa đơn nào hay thêm đơn mới.</p>
+<p>Với hàng đợi xử lý thanh toán, mỗi dòng đại diện cho đúng một đơn. Tạo view đơn giản trên một bảng rồi sửa số tiền của đơn 103 qua view.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">pending_orders</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">amount_vnd</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">orders</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PENDING'</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">WITH</span><span class="w"> </span><span class="k">CASCADED</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="k">OPTION</span><span class="p">;</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">pending_orders</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">SET</span><span class="w"> </span><span class="n">amount_vnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">155000</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">103</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">amount_vnd</span><span class="p">;</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">amount_vnd</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="k">FROM</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">orders</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">103</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Cả hai kết quả đều là <code>103 | 155000</code>. PostgreSQL đã sửa dòng trong <code>orders</code>. View không giữ bản sao riêng của đơn.</p>
+<p>Để nhận biết một view tự động cập nhật được, hãy kiểm tra các điều kiện chính sau.</p>
+<ul>
+<li><code>FROM</code> chỉ tham chiếu một bảng hoặc một view khác có thể cập nhật.</li>
+<li>Cấp truy vấn ngoài cùng không dùng <code>WITH</code>, <code>DISTINCT</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>LIMIT</code>, <code>OFFSET</code> hay phép tập hợp như <code>UNION</code>.</li>
+<li>Danh sách <code>SELECT</code> không có hàm tổng hợp, hàm cửa sổ hay hàm trả về tập hợp. Cột tính bằng biểu thức như <code>amount_vnd / 1000</code> chỉ đọc được, dù các cột ánh xạ trực tiếp vẫn có thể ghi.</li>
+</ul>
+<h3 id="where-va-with-check-option-kiem-tra-gi">WHERE và WITH CHECK OPTION kiểm tra gì?<a class="headerlink" href="#where-va-with-check-option-kiem-tra-gi" title="Permanent link">&para;</a></h3>
+<p><code>WHERE</code> quyết định dòng <strong>trước khi sửa</strong> có xuất hiện trong view hay không. <code>WITH CHECK OPTION</code> buộc dòng <strong>sau khi thêm hoặc sửa qua view</strong> vẫn thỏa điều kiện. Hai tình huống sau giúp phân biệt kết quả.</p>
+<table>
+<thead>
+<tr>
+<th>Thao tác qua <code>pending_orders</code></th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sửa số tiền đơn 101</td>
+<td>0 dòng vì đơn đã là <code>PAID</code></td>
+</tr>
+<tr>
+<td>Đổi đơn 102 từ <code>PENDING</code> sang <code>PAID</code></td>
+<td>Lỗi <code>44000</code> vì dòng mới vi phạm <code>CHECK OPTION</code></td>
+</tr>
+</tbody>
+</table>
+<p>Không có <code>CHECK OPTION</code>, thao tác thứ hai có thể thành công và đơn sẽ biến mất khỏi hàng đợi. Với các view lồng nhau, <code>CASCADED</code> kiểm tra cả điều kiện của các view bên dưới có thể tự động cập nhật. <code>LOCAL</code> chỉ bổ sung kiểm tra cho view hiện tại, còn các kiểm tra đã khai báo ở tầng dưới vẫn có hiệu lực.</p>
+<div class="admonition warning">
+<p class="admonition-title">Giới hạn của CHECK OPTION</p>
+<p>Ghi trực tiếp vào bảng gốc không đi qua kiểm tra của view. Tùy chọn này cũng không ngăn <code>DELETE</code>. Nếu nhân viên chỉ được sửa số tiền, hãy giới hạn quyền <code>UPDATE</code> theo cột và kiểm tra cả quyền được kế thừa từ role khác.</p>
+</div>
+<h2 id="so-sanh-du-lieu-truoc-va-sau-thanh-toan">So sánh dữ liệu trước và sau thanh toán<a class="headerlink" href="#so-sanh-du-lieu-truoc-va-sau-thanh-toan" title="Permanent link">&para;</a></h2>
+<h3 id="luu-bao-cao-tai-thoi-iem-hien-tai">Lưu báo cáo tại thời điểm hiện tại<a class="headerlink" href="#luu-bao-cao-tai-thoi-iem-hien-tai" title="Permanent link">&para;</a></h3>
+<p><code>CREATE MATERIALIZED VIEW</code> mặc định chạy truy vấn và lưu kết quả ngay khi tạo. Dùng lại view doanh thu để hai báo cáo áp dụng cùng quy tắc.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">MATERIALIZED</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">revenue_snapshot</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">paid_orders</span><span class="p">,</span><span class="w"> </span><span class="n">revenue_vnd</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">customer_revenue</span><span class="p">;</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">revenue_snapshot_customer_idx</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">ON</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">revenue_snapshot</span><span class="w"> </span><span class="p">(</span><span class="n">customer_id</span><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="xac-nhan-thanh-toan-va-oi-chieu">Xác nhận thanh toán và đối chiếu<a class="headerlink" href="#xac-nhan-thanh-toan-va-oi-chieu" title="Permanent link">&para;</a></h3>
+<p>Luồng xác nhận thanh toán có quyền cập nhật bảng gốc. Sau khi thanh toán đơn 102, so sánh hai nguồn trong cùng một câu lệnh.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">orders</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">102</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PENDING'</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">customer_name</span><span class="p">,</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">       </span><span class="n">v</span><span class="p">.</span><span class="n">revenue_vnd</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">live_vnd</span><span class="p">,</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">       </span><span class="n">s</span><span class="p">.</span><span class="n">revenue_vnd</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">snapshot_vnd</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="k">FROM</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">customer_revenue</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">v</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">revenue_snapshot</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="p">(</span><span class="n">customer_id</span><span class="p">)</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>customer_name</th>
+<th style="text-align: right;">live_vnd</th>
+<th style="text-align: right;">snapshot_vnd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;">120000</td>
+</tr>
+</tbody>
+</table>
+<p>Phiên hiện tại thấy thay đổi của chính nó ngay cả trước <code>COMMIT</code>. Đơn 102 đã rời <code>pending_orders</code>, còn báo cáo đã lưu vẫn thiếu 80.000 đồng.</p>
+<h3 id="lam-moi-bao-cao">Làm mới báo cáo<a class="headerlink" href="#lam-moi-bao-cao" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">REFRESH</span><span class="w"> </span><span class="n">MATERIALIZED</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">revenue_snapshot</span><span class="p">;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">paid_orders</span><span class="p">,</span><span class="w"> </span><span class="n">revenue_vnd</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">revenue_snapshot</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả là <code>1 | 2 | 200000</code>. Lệnh <code>REFRESH</code> chạy lại truy vấn và thay thế kết quả đã lưu. PostgreSQL không tự lập lịch cho lệnh này.</p>
+<div class="admonition tip">
+<p class="admonition-title">Chọn cách refresh khi có người đọc báo cáo</p>
+<p><code>REFRESH</code> thông thường có thể chặn các phiên đang muốn đọc báo cáo. <code>REFRESH MATERIALIZED VIEW CONCURRENTLY view_lab.revenue_snapshot;</code> cho phép tiếp tục đọc trong lúc làm mới. Cách này yêu cầu view đã có dữ liệu được nạp và có ít nhất một unique index chỉ dùng tên cột, bao phủ mọi dòng, như index trên <code>customer_id</code> ở trên. Mỗi materialized view chỉ chạy được một lần refresh tại một thời điểm.</p>
+<p>Nếu báo cáo phải cập nhật trong vòng 15 phút, hãy tính cả thời gian chạy truy vấn và độ trễ của lịch chạy. Ghi nhận lần refresh thành công gần nhất để phát hiện khi tác vụ thất bại.</p>
+</div>
+<h2 id="kiem-tra-va-bao-tri-view">Kiểm tra và bảo trì view<a class="headerlink" href="#kiem-tra-va-bao-tri-view" title="Permanent link">&para;</a></h2>
+<h3 id="xem-inh-nghia-va-kha-nang-cap-nhat">Xem định nghĩa và khả năng cập nhật<a class="headerlink" href="#xem-inh-nghia-va-kha-nang-cap-nhat" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">is_updatable</span><span class="p">,</span><span class="w"> </span><span class="n">is_insertable_into</span><span class="p">,</span><span class="w"> </span><span class="n">check_option</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">views</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">table_schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'view_lab'</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">table_name</span><span class="p">;</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_get_viewdef</span><span class="p">(</span><span class="s1">'view_lab.customer_revenue'</span><span class="p">::</span><span class="n">regclass</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>table_name</th>
+<th>is_updatable</th>
+<th>is_insertable_into</th>
+<th>check_option</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>customer_revenue</td>
+<td>NO</td>
+<td>NO</td>
+<td>NONE</td>
+</tr>
+<tr>
+<td>pending_orders</td>
+<td>YES</td>
+<td>YES</td>
+<td>CASCADED</td>
+</tr>
+</tbody>
+</table>
+<p><code>pg_get_viewdef</code> dựng lại câu <code>SELECT</code> từ định nghĩa đã lưu. Để tra cứu materialized view, dùng <code>pg_matviews</code>. Khả năng cập nhật trong metadata không thay thế việc kiểm tra quyền của role thực thi.</p>
+<h3 id="thay-oi-cau-truc-ma-khong-lam-hong-ung-dung">Thay đổi cấu trúc mà không làm hỏng ứng dụng<a class="headerlink" href="#thay-oi-cau-truc-ma-khong-lam-hong-ung-dung" title="Permanent link">&para;</a></h3>
+<p><code>CREATE OR REPLACE VIEW</code> cho phép đổi biểu thức truy vấn nếu các cột hiện có giữ nguyên tên, thứ tự và kiểu dữ liệu. Bạn có thể thêm cột ở cuối. Ví dụ, thêm cờ nhận biết khách đã thanh toán mà vẫn giữ bốn cột đầu.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">customer_revenue</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">       </span><span class="k">c</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">customer_name</span><span class="p">,</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">       </span><span class="k">count</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">paid_orders</span><span class="p">,</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">       </span><span class="k">coalesce</span><span class="p">(</span><span class="k">sum</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">amount_vnd</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue_vnd</span><span class="p">,</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">       </span><span class="k">count</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">has_paid</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="k">FROM</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">customers</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">o</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">       </span><span class="k">ON</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">name</span><span class="p">;</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">customer_name</span><span class="p">,</span><span class="w"> </span><span class="n">has_paid</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="k">FROM</span><span class="w"> </span><span class="n">view_lab</span><span class="p">.</span><span class="n">customer_revenue</span>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>An có <code>has_paid = true</code>, Bình và Chi có <code>false</code>. Materialized view vẫn chỉ có ba cột đã chọn khi tạo. Ngay cả <code>SELECT *</code> trong định nghĩa view cũng chỉ lấy danh sách cột tại thời điểm tạo. Hãy liệt kê cột để người đọc biết dữ liệu nào được cung cấp.</p>
+<p>Nếu cần đổi tên cột, dùng <code>ALTER VIEW ... RENAME COLUMN</code> và cập nhật bên sử dụng. Khi cần đổi kiểu dữ liệu mà ứng dụng cũ vẫn đang chạy, có thể tạo view phiên bản mới rồi chuyển dần các truy vấn. Tránh <code>DROP VIEW ... CASCADE</code> khi chưa kiểm tra phụ thuộc vì lệnh có thể xóa cả báo cáo phụ thuộc.</p>
+<h3 id="phan-quyen-va-hieu-nang">Phân quyền và hiệu năng<a class="headerlink" href="#phan-quyen-va-hieu-nang" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Mặc định</strong>, người đọc cần <code>USAGE</code> trên schema chứa view và <code>SELECT</code> trên view. PostgreSQL kiểm tra quyền trên bảng nguồn theo chủ sở hữu view. Có thể dùng cách này để chỉ cung cấp các cột báo cáo cho role không có quyền đọc trực tiếp bảng.</li>
+<li><strong>Từ PostgreSQL 15</strong>, tùy chọn <code>WITH (security_invoker = true)</code> yêu cầu người gọi có quyền tương ứng trên cả view và bảng nguồn. Khi bảng bật Row-Level Security, chính sách của người gọi được áp dụng thay cho chính sách của chủ view. Hãy kiểm thử bằng role ứng dụng thực tế.</li>
+<li><strong>Khi truy vấn chậm</strong>, dùng <code>EXPLAIN (ANALYZE, BUFFERS)</code> với câu <code>SELECT</code> thực tế để xem PostgreSQL đọc bao nhiêu dòng và tổng hợp ở đâu. View thường không có index riêng. Có thể tạo index trên bảng nguồn hoặc trên materialized view tùy kế hoạch thực thi.</li>
+</ul>
+<p>Kết thúc phiên thực hành và hoàn tác mọi thay đổi từ <code>BEGIN</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../queries/">CRUD và JOIN</a> · <a href="../../transactions/">Transactions</a> · <a href="../../data-definition/row-security-policies/">Row Security Policies</a></li>
+<li>PostgreSQL hướng dẫn <a href="https://www.postgresql.org/docs/current/tutorial-views.html">sử dụng view</a>, <a href="https://www.postgresql.org/docs/current/sql-createview.html">CREATE VIEW</a> và <a href="https://www.postgresql.org/docs/current/infoschema-views.html">information_schema.views</a>.</li>
+<li>PostgreSQL giải thích <a href="https://www.postgresql.org/docs/current/rules-materializedviews.html">Materialized Views</a> và <a href="https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html">REFRESH MATERIALIZED VIEW</a>.</li>
+<li><a href="https://roadmap.sh/postgresql-dba">Lộ trình PostgreSQL DBA</a></li>
+</ul>
 
 
 
