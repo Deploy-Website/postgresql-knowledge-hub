@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#foreign-keys" class="md-skip">
+        <a href="#foreign-keys-trong-postgresql" class="md-skip">
           Bỏ qua
         </a>
       
@@ -856,6 +856,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foreign Keys
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -872,6 +890,175 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tong-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tổng quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mo-hinh-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mô hình dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-quy-tac-khi-them-va-xoa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra quy tắc khi thêm và xóa
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kiểm tra quy tắc khi thêm và xóa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vi-sao-postgresql-tu-choi-thao-tac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vì sao PostgreSQL từ chối thao tác?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xoa-on-nhap-va-kiem-tra-cascade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xóa đơn nháp và kiểm tra CASCADE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chon-on-delete-va-on-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn ON DELETE và ON UPDATE
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chọn ON DELETE và ON UPDATE">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hoan-kiem-tra-en-cuoi-transaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hoãn kiểm tra đến cuối transaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#khoa-ngoai-nhieu-cot-trong-he-thong-nhieu-cua-hang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khóa ngoại nhiều cột trong hệ thống nhiều cửa hàng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luu-y-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu ý vận hành
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lưu ý vận hành">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kiem-tra-index-o-phia-bang-con" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra index ở phía bảng con
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#them-khoa-ngoai-khi-bang-a-co-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thêm khóa ngoại khi bảng đã có dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8090,6 +8277,164 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tong-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tổng quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mo-hinh-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mô hình dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-quy-tac-khi-them-va-xoa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra quy tắc khi thêm và xóa
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kiểm tra quy tắc khi thêm và xóa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vi-sao-postgresql-tu-choi-thao-tac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vì sao PostgreSQL từ chối thao tác?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xoa-on-nhap-va-kiem-tra-cascade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xóa đơn nháp và kiểm tra CASCADE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chon-on-delete-va-on-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn ON DELETE và ON UPDATE
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chọn ON DELETE và ON UPDATE">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hoan-kiem-tra-en-cuoi-transaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hoãn kiểm tra đến cuối transaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#khoa-ngoai-nhieu-cot-trong-he-thong-nhieu-cua-hang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khóa ngoại nhiều cột trong hệ thống nhiều cửa hàng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luu-y-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu ý vận hành
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lưu ý vận hành">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kiem-tra-index-o-phia-bang-con" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra index ở phía bảng con
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#them-khoa-ngoai-khi-bang-a-co-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thêm khóa ngoại khi bảng đã có dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8105,7 +8450,290 @@
 
 
 
-<h1 id="foreign-keys">Foreign Keys<a class="headerlink" href="#foreign-keys" title="Permanent link">&para;</a></h1>
+<h1 id="foreign-keys-trong-postgresql">Foreign Keys trong PostgreSQL<a class="headerlink" href="#foreign-keys-trong-postgresql" title="Permanent link">&para;</a></h1>
+<p>Một đơn hàng phải thuộc về một khách hàng có thật. Khi xóa đơn nháp, cửa hàng muốn xóa luôn các dòng chi tiết, nhưng khi xóa khách đã mua hàng, cửa hàng cần giữ lịch sử đơn. Bài này hướng dẫn dùng khóa ngoại để thực thi các quy tắc đó và kiểm tra điều gì xảy ra khi dữ liệu không hợp lệ.</p>
+<h2 id="tong-quan">Tổng quan<a class="headerlink" href="#tong-quan" title="Permanent link">&para;</a></h2>
+<p><strong>Foreign key (khóa ngoại)</strong> là ràng buộc đảm bảo giá trị ở bảng tham chiếu (bảng con) khớp với một khóa ở bảng được tham chiếu (bảng cha), trừ trường hợp được phép bỏ trống. PostgreSQL kiểm tra cả khi ghi dữ liệu ở bảng con và khi xóa hoặc đổi khóa ở bảng cha.</p>
+<table>
+<thead>
+<tr>
+<th>Quan hệ</th>
+<th>Bảng con và cột tham chiếu</th>
+<th>Bảng cha và khóa đích</th>
+<th>Khi xóa dòng cha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Khách hàng có thể có nhiều đơn</td>
+<td><code>orders.customer_id</code></td>
+<td><code>customers.id</code></td>
+<td>Chặn nếu còn đơn</td>
+</tr>
+<tr>
+<td>Đơn hàng có thể có nhiều dòng chi tiết</td>
+<td><code>order_items.order_id</code></td>
+<td><code>orders.id</code></td>
+<td>Xóa các dòng chi tiết của đơn</td>
+</tr>
+</tbody>
+</table>
+<p><code>orders</code> vừa là bảng con của <code>customers</code>, vừa là bảng cha của <code>order_items</code>. Vai trò phụ thuộc vào từng quan hệ.</p>
+<ul>
+<li><strong>Khóa đích</strong> thường là <code>PRIMARY KEY</code> hoặc <code>UNIQUE</code> không hoãn kiểm tra được (<code>NOT DEFERRABLE</code>). PostgreSQL cũng chấp nhận các cột của unique index phù hợp bao phủ toàn bộ bảng.</li>
+<li><strong>Khóa ngoại</strong> không bắt buộc duy nhất. Hai đơn có thể cùng tham chiếu khách số 1. Thêm <code>UNIQUE</code> ở phía con nếu mỗi khách chỉ được có tối đa một dòng tương ứng.</li>
+<li><strong><code>NOT NULL</code></strong> bắt buộc có giá trị. Với khóa ngoại một cột cho phép <code>NULL</code>, một đơn có thể không gắn với khách nào.</li>
+<li><strong><code>JOIN</code></strong> ghép dữ liệu khi truy vấn. Bạn vẫn phải viết điều kiện nối. Khóa ngoại bảo vệ quan hệ ngay cả khi dữ liệu đến từ nhiều ứng dụng.</li>
+</ul>
+<h2 id="mo-hinh-du-lieu">Mô hình dữ liệu<a class="headerlink" href="#mo-hinh-du-lieu" title="Permanent link">&para;</a></h2>
+<p>Chạy tuần tự các khối SQL trong cùng một phiên mới trên database thử nghiệm có quyền tạo bảng tạm. Bài dùng mã cố định để dễ đối chiếu. <code>ROLLBACK</code> cuối bài hoàn tác cả việc tạo bảng. Nếu gặp lỗi ngoài dự kiến, chạy <code>ROLLBACK;</code> rồi bắt đầu lại.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="n">customer_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'DRAFT'</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">)),</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">orders_customer_fk</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">        </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">customer_id</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">        </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">RESTRICT</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">);</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">order_items</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="n">order_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="n">line_no</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="n">product</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="n">quantity</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">quantity</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">line_no</span><span class="p">),</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">items_order_fk</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">        </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">order_id</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">        </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">CASCADE</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="p">);</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'An'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'Bình'</span><span class="p">);</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">102</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'DRAFT'</span><span class="p">);</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">order_items</span><span class="w"> </span><span class="p">(</span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">line_no</span><span class="p">,</span><span class="w"> </span><span class="n">product</span><span class="p">,</span><span class="w"> </span><span class="n">quantity</span><span class="p">)</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'Bút'</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">       </span><span class="p">(</span><span class="mi">102</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'Vở'</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">       </span><span class="p">(</span><span class="mi">102</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'Thước'</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Mỗi bảng con khai báo <code>FOREIGN KEY</code> ở phía chứa giá trị tham chiếu. Đặt tên bằng <code>CONSTRAINT</code> giúp nhận biết quan hệ gây lỗi trong log. Khóa chính <code>(order_id, line_no)</code> cho phép hai đơn cùng có dòng số 1, nhưng một đơn không thể có hai dòng cùng số.</p>
+<h2 id="kiem-tra-quy-tac-khi-them-va-xoa">Kiểm tra quy tắc khi thêm và xóa<a class="headerlink" href="#kiem-tra-quy-tac-khi-them-va-xoa" title="Permanent link">&para;</a></h2>
+<h3 id="vi-sao-postgresql-tu-choi-thao-tac">Vì sao PostgreSQL từ chối thao tác?<a class="headerlink" href="#vi-sao-postgresql-tu-choi-thao-tac" title="Permanent link">&para;</a></h3>
+<p>Cả hai thao tác dưới đây đều vi phạm <code>orders_customer_fk</code>. Khi thêm đơn với mã khách không tồn tại, PostgreSQL trả về SQLSTATE <code>23503</code> (<code>foreign_key_violation</code>). Khi xóa khách bị <code>RESTRICT</code> chặn, <a href="https://www.postgresql.org/docs/18/release-18.html">từ PostgreSQL 18</a> mã lỗi là <code>23001</code> (<code>restrict_violation</code>). Các phiên bản trước dùng <code>23503</code> cho cả hai trường hợp.</p>
+<table>
+<thead>
+<tr>
+<th>Thao tác</th>
+<th>Nguyên nhân</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tạo đơn 103 cho khách 99</td>
+<td>Khách 99 chưa tồn tại</td>
+<td>Kiểm tra mã khách hoặc nhập khách trước khi nhập đơn</td>
+</tr>
+<tr>
+<td>Xóa khách 1</td>
+<td>Đơn 101 và 102 vẫn tham chiếu khách 1</td>
+<td>Giữ khách hoặc chuyển sang trạng thái ngừng hoạt động nếu cần bảo toàn lịch sử</td>
+</tr>
+</tbody>
+</table>
+<p>Khối <code>DO</code> sau bắt riêng lỗi khóa ngoại để bạn có thể chạy tiếp trong cùng transaction. Mỗi khối con có <code>EXCEPTION</code> hoàn tác thao tác bị lỗi và phát một thông báo <code>NOTICE</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">DO</span><span class="w"> </span><span class="err">$$</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">BEGIN</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="k">BEGIN</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">        </span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">103</span><span class="p">,</span><span class="w"> </span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="s1">'DRAFT'</span><span class="p">);</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="k">EXCEPTION</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">foreign_key_violation</span><span class="w"> </span><span class="k">THEN</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">        </span><span class="n">RAISE</span><span class="w"> </span><span class="n">NOTICE</span><span class="w"> </span><span class="s1">'Không thể tạo đơn 103 (%).'</span><span class="p">,</span><span class="w"> </span><span class="k">SQLSTATE</span><span class="p">;</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="k">END</span><span class="p">;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="k">BEGIN</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="k">EXCEPTION</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">restrict_violation</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">foreign_key_violation</span><span class="w"> </span><span class="k">THEN</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">        </span><span class="n">RAISE</span><span class="w"> </span><span class="n">NOTICE</span><span class="w"> </span><span class="s1">'Không thể xóa khách 1 (%).'</span><span class="p">,</span><span class="w"> </span><span class="k">SQLSTATE</span><span class="p">;</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="k">END</span><span class="p">;</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="k">END</span><span class="p">;</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="err">$$</span><span class="p">;</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả vẫn có hai đơn 101 và 102 của An. Trong ứng dụng, hãy xử lý theo SQLSTATE và tên constraint do driver cung cấp. Nếu thực thi trực tiếp một câu lệnh bị lỗi trong transaction, cần <code>ROLLBACK</code> hoặc quay lại <code>SAVEPOINT</code> đã tạo trước đó để tiếp tục.</p>
+<h3 id="xoa-on-nhap-va-kiem-tra-cascade">Xóa đơn nháp và kiểm tra CASCADE<a class="headerlink" href="#xoa-on-nhap-va-kiem-tra-cascade" title="Permanent link">&para;</a></h3>
+<p><code>ON DELETE CASCADE</code> truyền thao tác xóa từ cha xuống con. Xóa một dòng chi tiết không làm mất đơn hàng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">102</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'DRAFT'</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">line_no</span><span class="p">,</span><span class="w"> </span><span class="n">product</span><span class="p">,</span><span class="w"> </span><span class="n">quantity</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">order_items</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">line_no</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>RETURNING</code> chỉ trả về mã đơn 102. Cả hai dòng chi tiết của đơn đó đã bị xóa. Bảng <code>order_items</code> chỉ còn <code>101 | 1 | Bút | 2</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">CASCADE không kiểm tra trạng thái đơn</p>
+<p>Điều kiện <code>status = 'DRAFT'</code> nằm trong câu <code>DELETE</code>. Nếu một role có quyền xóa trực tiếp đơn 101, khóa ngoại cũng sẽ xóa chi tiết đơn đã thanh toán. Để bảo vệ lịch sử, hãy giới hạn quyền xóa và kiểm soát thao tác qua luồng nghiệp vụ được phép.</p>
+</div>
+<h2 id="chon-on-delete-va-on-update">Chọn ON DELETE và ON UPDATE<a class="headerlink" href="#chon-on-delete-va-on-update" title="Permanent link">&para;</a></h2>
+<p><code>ON DELETE</code> áp dụng khi xóa dòng cha. <code>ON UPDATE</code> áp dụng khi thay đổi giá trị khóa được tham chiếu, chẳng hạn đổi mã khách. Hai hành động được cấu hình độc lập và mặc định đều là <code>NO ACTION</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Hành động</th>
+<th>Điều xảy ra ở bảng con</th>
+<th>Khi nào phù hợp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NO ACTION</code></td>
+<td>Báo lỗi nếu vẫn còn tham chiếu không hợp lệ tại thời điểm kiểm tra</td>
+<td>Có thể cần sửa quan hệ trong cùng transaction</td>
+</tr>
+<tr>
+<td><code>RESTRICT</code></td>
+<td>Chặn thao tác trên khóa cha đang được tham chiếu, không cho hoãn hành động này</td>
+<td>Giữ lịch sử đơn khi xóa khách</td>
+</tr>
+<tr>
+<td><code>CASCADE</code></td>
+<td>Xóa dòng con theo cha hoặc cập nhật khóa ngoại theo khóa mới</td>
+<td>Chi tiết chỉ có ý nghĩa khi đơn còn tồn tại</td>
+</tr>
+<tr>
+<td><code>SET NULL</code></td>
+<td>Đặt khóa ngoại về <code>NULL</code></td>
+<td>Giữ phiếu hỗ trợ khi nhân viên phụ trách bị xóa</td>
+</tr>
+<tr>
+<td><code>SET DEFAULT</code></td>
+<td>Gán giá trị mặc định cho khóa ngoại</td>
+<td>Chuyển phiếu sang nhóm mặc định đã tồn tại</td>
+</tr>
+</tbody>
+</table>
+<p><code>SET NULL</code> sẽ thất bại nếu cột phải có giá trị. Với <code>SET DEFAULT</code>, giá trị mặc định khác <code>NULL</code> vẫn phải khớp với khóa cha. PostgreSQL không tự tạo dòng cha mặc định.</p>
+<h3 id="hoan-kiem-tra-en-cuoi-transaction">Hoãn kiểm tra đến cuối transaction<a class="headerlink" href="#hoan-kiem-tra-en-cuoi-transaction" title="Permanent link">&para;</a></h3>
+<p>Khi nhập dữ liệu theo lô, bản ghi thanh toán có thể đến trước đơn. Với <code>DEFERRABLE INITIALLY DEFERRED</code>, PostgreSQL cho phép trạng thái tạm thời này trong transaction. Ràng buộc phải được thỏa mãn khi kiểm tra.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">payments</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">order_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">payments_order_fk</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">        </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">order_id</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">        </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">NO</span><span class="w"> </span><span class="n">ACTION</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">        </span><span class="k">DEFERRABLE</span><span class="w"> </span><span class="k">INITIALLY</span><span class="w"> </span><span class="k">DEFERRED</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">);</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">payments</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">order_id</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">501</span><span class="p">,</span><span class="w"> </span><span class="mi">104</span><span class="p">);</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">104</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">);</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="k">SET</span><span class="w"> </span><span class="k">CONSTRAINTS</span><span class="w"> </span><span class="n">payments_order_fk</span><span class="w"> </span><span class="k">IMMEDIATE</span><span class="p">;</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">payment_id</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">customer_id</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="k">FROM</span><span class="w"> </span><span class="n">payments</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">p</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">order_id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả là <code>501 | 104 | 2</code>. <code>SET CONSTRAINTS ... IMMEDIATE</code> kiểm tra ngay các thay đổi đang chờ và chuyển constraint sang kiểm tra tức thời cho phần còn lại của transaction, trừ khi đổi lại. Nếu thiếu đơn 104, lệnh này sẽ báo lỗi. Nếu bỏ lệnh này, PostgreSQL kiểm tra khi <code>COMMIT</code>.</p>
+<details class="question">
+<summary>NO ACTION có luôn chờ đến COMMIT không?</summary>
+<p>Không. Mặc định khóa ngoại là <code>NOT DEFERRABLE</code> và được kiểm tra ở cuối câu lệnh. Với <code>DEFERRABLE INITIALLY IMMEDIATE</code>, bạn có thể chủ động dùng <code>SET CONSTRAINTS ... DEFERRED</code> trong transaction. Đối với thao tác xóa cha, <code>RESTRICT</code> vẫn chặn ngay cả khi constraint được khai báo <code>DEFERRABLE</code>.</p>
+</details>
+<h2 id="khoa-ngoai-nhieu-cot-trong-he-thong-nhieu-cua-hang">Khóa ngoại nhiều cột trong hệ thống nhiều cửa hàng<a class="headerlink" href="#khoa-ngoai-nhieu-cot-trong-he-thong-nhieu-cua-hang" title="Permanent link">&para;</a></h2>
+<p>Giả sử mỗi cửa hàng cấp mã khách riêng. Khách số 7 của cửa hàng 1 và khách số 7 của cửa hàng 2 là hai người khác nhau. Để tránh gán đơn sang sai cửa hàng, phải kiểm tra <strong>cả cặp mã</strong>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">store_customers</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">store_id</span><span class="w"> </span><span class="nb">integer</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">customer_id</span><span class="w"> </span><span class="nb">integer</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">store_id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">)</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">);</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">store_orders</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="n">store_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="n">customer_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">store_id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">)</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">        </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">store_customers</span><span class="w"> </span><span class="p">(</span><span class="n">store_id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">)</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">);</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">store_customers</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="s1">'An'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="s1">'Bình'</span><span class="p">);</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">store_orders</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">201</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">);</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">name</span>
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="k">FROM</span><span class="w"> </span><span class="n">store_orders</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">o</span>
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">store_customers</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">store_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">store_id</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">customer_id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Đơn 201 thuộc về Bình. Nếu chỉ nối theo <code>customer_id</code>, cùng đơn sẽ khớp cả An và Bình dù dữ liệu đã thỏa khóa ngoại.</p>
+<ul>
+<li><code>MATCH SIMPLE</code> là mặc định. Nếu bất kỳ cột tham chiếu nào là <code>NULL</code>, PostgreSQL bỏ qua kiểm tra khớp cho dòng đó.</li>
+<li><code>MATCH FULL</code> chỉ cho phép bỏ qua khi <strong>tất cả</strong> cột tham chiếu đều là <code>NULL</code>. Cặp <code>(2, NULL)</code> sẽ bị từ chối.</li>
+<li>Trong ví dụ, cả hai cột đều <code>NOT NULL</code> vì đơn bắt buộc thuộc về một khách xác định.</li>
+</ul>
+<h2 id="luu-y-van-hanh">Lưu ý vận hành<a class="headerlink" href="#luu-y-van-hanh" title="Permanent link">&para;</a></h2>
+<h3 id="kiem-tra-index-o-phia-bang-con">Kiểm tra index ở phía bảng con<a class="headerlink" href="#kiem-tra-index-o-phia-bang-con" title="Permanent link">&para;</a></h3>
+<p>PostgreSQL không tự tạo index trên <code>orders.customer_id</code> khi khai báo khóa ngoại. Khi xóa khách hoặc đổi mã khách, PostgreSQL cần tìm các đơn đang tham chiếu mã cũ. Nếu bảng đơn hàng lớn và mỗi khách chỉ có một phần nhỏ tổng số đơn, hãy cân nhắc index sau.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">orders_customer_id_idx</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">customer_id</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Ở <code>order_items</code>, B-tree của khóa chính <code>(order_id, line_no)</code> đã có <code>order_id</code> ở vị trí đầu nên có thể phục vụ truy vấn theo mã đơn. Kiểm tra index sẵn có và kế hoạch thực thi trước khi tạo thêm index trùng chức năng.</p>
+<h3 id="them-khoa-ngoai-khi-bang-a-co-du-lieu">Thêm khóa ngoại khi bảng đã có dữ liệu<a class="headerlink" href="#them-khoa-ngoai-khi-bang-a-co-du-lieu" title="Permanent link">&para;</a></h3>
+<p>Bảng nhập khẩu có một đơn trỏ tới khách 99 không tồn tại. Tách việc áp dụng ràng buộc cho dữ liệu mới khỏi việc xác minh dữ liệu cũ bằng <code>NOT VALID</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">imported_orders</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="n">customer_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">);</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">imported_orders</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">301</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">302</span><span class="p">,</span><span class="w"> </span><span class="mi">99</span><span class="p">);</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">imported_orders</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">imported_customer_fk</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">    </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">customer_id</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="k">NOT</span><span class="w"> </span><span class="k">VALID</span><span class="p">;</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">customer_id</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="k">FROM</span><span class="w"> </span><span class="n">imported_orders</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">i</span>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">customer_id</span>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="p">);</span>
+</span></code></pre></div>
+<p>Truy vấn trả về <code>302 | 99</code>. <code>NOT VALID</code> bỏ qua bước quét dữ liệu cũ tại thời điểm thêm constraint. Đơn mới trỏ tới khách 99 hoặc thao tác đổi khóa ngoại sang mã không tồn tại vẫn bị từ chối.</p>
+<p>Giả sử đã đối chiếu nguồn nhập và xác nhận đơn 302 thuộc khách 2. Sửa đúng dòng đã kiểm tra, sau đó xác minh toàn bộ bảng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">imported_orders</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">302</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">99</span><span class="p">;</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">imported_orders</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="n">VALIDATE</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">imported_customer_fk</span><span class="p">;</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">conname</span><span class="p">,</span><span class="w"> </span><span class="n">convalidated</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_constraint</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">conrelid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'imported_orders'</span><span class="p">::</span><span class="n">regclass</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">conname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'imported_customer_fk'</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>convalidated = true</code> xác nhận PostgreSQL đã kiểm tra thành công dữ liệu hiện có. Nếu chưa xác định được khách đúng, hãy đối chiếu lại nguồn thay vì tự gán khách để vượt qua bước kiểm tra.</p>
+<div class="admonition warning">
+<p class="admonition-title">Tách transaction khi triển khai trên bảng đang phục vụ ứng dụng</p>
+<p>Bài tập dùng một transaction để dễ hoàn tác. Trên bảng thường, <code>ADD FOREIGN KEY</code> lấy khóa <code>SHARE ROW EXCLUSIVE</code> trên cả hai bảng, có thể chặn ghi ngay cả khi dùng <code>NOT VALID</code>. Hãy commit bước thêm constraint trước khi xử lý dữ liệu cũ, rồi chạy <code>VALIDATE CONSTRAINT</code> trong transaction riêng. Bước xác minh dùng khóa <code>SHARE UPDATE EXCLUSIVE</code> ở bảng con và <code>ROW SHARE</code> ở bảng cha, cho phép thao tác ghi thông thường tiếp tục nhưng vẫn cần đọc dữ liệu để kiểm tra.</p>
+</div>
+<p>Kết thúc bài thực hành và dọn các bảng tạm vừa tạo.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../queries/">CRUD và JOIN</a> · <a href="../views/">Views</a> · <a href="../../transactions/">Transactions</a></li>
+<li>PostgreSQL hướng dẫn <a href="https://www.postgresql.org/docs/current/tutorial-fk.html">Foreign Keys</a> và <a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK">các hành động tham chiếu</a>.</li>
+<li>Tra cứu <a href="https://www.postgresql.org/docs/current/sql-createtable.html">CREATE TABLE</a>, <a href="https://www.postgresql.org/docs/current/sql-set-constraints.html">SET CONSTRAINTS</a> và <a href="https://www.postgresql.org/docs/current/sql-altertable.html">ALTER TABLE</a>.</li>
+<li><a href="https://roadmap.sh/postgresql-dba">Lộ trình PostgreSQL DBA</a></li>
+</ul>
 
 
 
