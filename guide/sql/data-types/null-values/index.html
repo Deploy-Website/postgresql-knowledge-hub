@@ -1849,6 +1849,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NULL Values
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1865,6 +1883,80 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#logic-ba-gia-tri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic ba giá trị
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-phan-loai-phan-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ phân loại phản hồi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gia-tri-thieu-anh-huong-en-mau-so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Giá trị thiếu ảnh hưởng đến mẫu số
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-sanh-khi-ong-bo-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh khi đồng bộ dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8090,6 +8182,69 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#logic-ba-gia-tri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic ba giá trị
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-phan-loai-phan-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ phân loại phản hồi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gia-tri-thieu-anh-huong-en-mau-so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Giá trị thiếu ảnh hưởng đến mẫu số
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-sanh-khi-ong-bo-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh khi đồng bộ dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8106,6 +8261,95 @@
 
 
 <h1 id="null-values">NULL Values<a class="headerlink" href="#null-values" title="Permanent link">&para;</a></h1>
+<p>NULL biểu diễn giá trị thiếu hoặc chưa biết trong một cột có kiểu xác định. Khi khảo sát khách hàng, chưa trả lời khác với trả lời “không”. Nếu lưu cả hai thành <code>false</code>, báo cáo không còn phân biệt được hai nhóm.</p>
+<h2 id="logic-ba-gia-tri">Logic ba giá trị<a class="headerlink" href="#logic-ba-gia-tri" title="Permanent link">&para;</a></h2>
+<p>Biểu thức logic SQL có ba kết quả là true, false và unknown (NULL). <code>WHERE</code> chỉ giữ dòng có điều kiện là true. Ngược lại, <code>CHECK</code> chỉ từ chối khi kết quả là false.</p>
+<table>
+<thead>
+<tr>
+<th>Biểu thức</th>
+<th>Kết quả</th>
+<th>Giải thích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NULL = NULL</code></td>
+<td>NULL</td>
+<td>Không đủ thông tin để kết luận bằng nhau</td>
+</tr>
+<tr>
+<td><code>NULL IS NULL</code></td>
+<td>true</td>
+<td>Kiểm tra trực tiếp giá trị thiếu</td>
+</tr>
+<tr>
+<td><code>NOT NULL::boolean</code></td>
+<td>NULL</td>
+<td>Phủ định điều chưa biết vẫn chưa biết</td>
+</tr>
+<tr>
+<td><code>false AND NULL</code></td>
+<td>false</td>
+<td>Một vế sai đã quyết định kết quả</td>
+</tr>
+<tr>
+<td><code>true OR NULL</code></td>
+<td>true</td>
+<td>Một vế đúng đã quyết định kết quả</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vi-du-phan-loai-phan-hoi">Ví dụ phân loại phản hồi<a class="headerlink" href="#vi-du-phan-loai-phan-hoi" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">opted_in</span><span class="w"> </span><span class="nb">boolean</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">discount</span><span class="w"> </span><span class="nb">numeric</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">discount</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">VALUES</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="k">false</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w"> </span><span class="k">NULL</span><span class="p">);</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">opted_in</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">TRUE</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">agreed</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">       </span><span class="n">opted_in</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">FALSE</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">declined</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">       </span><span class="n">opted_in</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">unanswered</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">FROM</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">opted_in</span><span class="p">;</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">opted_in</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">TRUE</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Khách 1 đồng ý, khách 2 từ chối và khách 3 chưa trả lời. <code>NOT opted_in</code> chỉ chọn khách 2. <code>IS NOT TRUE</code> chọn cả khách 2 và 3. Để lấy danh sách đã đồng ý, dùng <code>IS TRUE</code>.</p>
+<p>Cột <code>discount</code> chấp nhận NULL vì điều kiện <code>BETWEEN</code> lúc đó là unknown. Nếu bắt buộc có mức giảm giá, cần bổ sung <code>NOT NULL</code>.</p>
+<h2 id="gia-tri-thieu-anh-huong-en-mau-so">Giá trị thiếu ảnh hưởng đến mẫu số<a class="headerlink" href="#gia-tri-thieu-anh-huong-en-mau-so" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">customers</span><span class="p">,</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">       </span><span class="k">count</span><span class="p">(</span><span class="n">discount</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">known</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="k">avg</span><span class="p">(</span><span class="n">discount</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">avg_known</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="k">avg</span><span class="p">(</span><span class="k">coalesce</span><span class="p">(</span><span class="n">discount</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">avg_assuming_zero</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">customers</span><span class="p">;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">FILTER</span><span class="w"> </span><span class="p">(</span><span class="k">WHERE</span><span class="w"> </span><span class="n">opted_in</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">TRUE</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">.</span><span class="mi">0</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">       </span><span class="o">/</span><span class="w"> </span><span class="k">NULLIF</span><span class="p">(</span><span class="k">count</span><span class="p">(</span><span class="n">opted_in</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">agreement_pct</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">FROM</span><span class="w"> </span><span class="n">customers</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Có 3 khách nhưng chỉ 2 mức giảm giá đã biết. <code>avg(discount)</code> bỏ qua NULL nên trung bình là 5,00. Thay NULL bằng 0 trước khi tính làm kết quả thành 3,33. Chỉ dùng cách sau nếu nghiệp vụ xác nhận thiếu dữ liệu đồng nghĩa với không giảm giá.</p>
+<p>Tỷ lệ đồng ý trên số người đã trả lời là 50%. <code>NULLIF</code> chuyển mẫu số 0 thành NULL nếu chưa ai trả lời, tránh lỗi chia cho 0. Khi đó tỷ lệ chưa xác định, khác với tỷ lệ 0% khi tất cả đều từ chối.</p>
+<h2 id="so-sanh-khi-ong-bo-du-lieu">So sánh khi đồng bộ dữ liệu<a class="headerlink" href="#so-sanh-khi-ong-bo-du-lieu" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">customers</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">discount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">discount</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="mi">0</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">discount</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Giả sử chính sách mới đặt mức giảm của mọi khách về 0. Câu lệnh sửa khách 1 và 3, bỏ qua khách 2 đã có giá trị 0. Dùng <code>discount &lt;&gt; 0</code> sẽ bỏ sót khách 3. Phép ngược lại là <code>IS NOT DISTINCT FROM</code>, coi hai giá trị NULL là khớp nhau.</p>
+<div class="admonition warning">
+<p class="admonition-title">NULL và tính duy nhất</p>
+<p><code>UNIQUE</code> mặc định chấp nhận nhiều NULL. Từ PostgreSQL 15, <code>UNIQUE NULLS NOT DISTINCT</code> coi các NULL là bằng nhau khi kiểm tra trùng. Với khóa một cột, điều đó cho phép tối đa một dòng có NULL. Nếu mọi dòng đều phải có mã, dùng thêm <code>NOT NULL</code>.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../data-manipulation-and-queries/subqueries/">Subqueries và bẫy NOT IN</a> · <a href="../json-jsonb/">JSON null và SQL NULL</a></li>
+<li><a href="https://www.postgresql.org/docs/current/functions-comparison.html">PostgreSQL – Comparison Functions</a> · <a href="https://www.postgresql.org/docs/current/functions-conditional.html">Conditional Expressions</a> · <a href="https://www.postgresql.org/docs/current/functions-aggregate.html">Aggregate Functions</a></li>
+</ul>
 
 
 

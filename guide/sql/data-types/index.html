@@ -8080,6 +8080,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-kieu-theo-cau-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn kiểu theo câu hỏi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-kiem-tra-kieu-truoc-khi-nhap-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ kiểm tra kiểu trước khi nhập dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kieu-du-lieu-va-quy-tac-nghiep-vu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểu dữ liệu và quy tắc nghiệp vụ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8096,6 +8148,77 @@
 
 
 <h1 id="data-types">Data Types<a class="headerlink" href="#data-types" title="Permanent link">&para;</a></h1>
+<p>Kiểu dữ liệu quyết định giá trị nào có thể lưu, cách PostgreSQL so sánh chúng và phép toán nào hợp lệ. Khi thiết kế cột, hãy bắt đầu từ ý nghĩa nghiệp vụ và các truy vấn cần chạy.</p>
+<h2 id="chon-kieu-theo-cau-hoi">Chọn kiểu theo câu hỏi<a class="headerlink" href="#chon-kieu-theo-cau-hoi" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th>Lựa chọn ban đầu</th>
+<th>Bài thực hành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Có cần tính chính xác đến đơn vị tiền nhỏ nhất?</td>
+<td><code>numeric(p,s)</code> hoặc số nguyên kèm quy ước đơn vị</td>
+<td><a href="numeric-types/">Numeric Types</a></td>
+</tr>
+<tr>
+<td>Mã khách có thể bắt đầu bằng số 0?</td>
+<td><code>text</code> và ràng buộc định dạng</td>
+<td><a href="character-types/">Character Types</a></td>
+</tr>
+<tr>
+<td>Cần lưu ngày giao hay thời điểm thanh toán?</td>
+<td><code>date</code> hoặc <code>timestamptz</code></td>
+<td><a href="datetime-types/">Date/Time Types</a></td>
+</tr>
+<tr>
+<td>Nhiều hệ thống phải tự cấp mã trước khi đồng bộ?</td>
+<td><code>uuid</code></td>
+<td><a href="uuid/">UUID</a></td>
+</tr>
+<tr>
+<td>Thuộc tính sản phẩm thay đổi theo ngành hàng?</td>
+<td><code>jsonb</code> kết hợp cột quan hệ</td>
+<td><a href="json-jsonb/">JSON và JSONB</a></td>
+</tr>
+<tr>
+<td>Một sản phẩm có danh sách nhãn cùng kiểu?</td>
+<td><code>text[]</code> hoặc bảng liên kết</td>
+<td><a href="arrays/">Arrays</a></td>
+</tr>
+<tr>
+<td>Chưa biết khách có đồng ý nhận tin hay không?</td>
+<td><code>boolean</code> cho phép NULL nếu cần ba trạng thái</td>
+<td><a href="null-values/">NULL Values</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="vi-du-kiem-tra-kieu-truoc-khi-nhap-du-lieu">Ví dụ kiểm tra kiểu trước khi nhập dữ liệu<a class="headerlink" href="#vi-du-kiem-tra-kieu-truoc-khi-nhap-du-lieu" title="Permanent link">&para;</a></h2>
+<p>Các bài dùng SQL cho PostgreSQL 15 trở lên. Chạy từng bài trong một phiên riêng trên database thử nghiệm dùng UTF-8, có quyền tạo bảng tạm. Các bài tạo bảng đều kết thúc bằng <code>ROLLBACK</code>. Nếu gặp lỗi trong transaction, chạy <code>ROLLBACK</code> trước khi thử lại.</p>
+<p>Một file CSV chứa mã hàng <code>0012</code>, số lượng <code>3</code> và đơn giá <code>19.90</code>. Cả ba trường đều đọc được như số, nhưng chỉ hai trường cuối dùng để tính toán.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">WITH</span><span class="w"> </span><span class="n">raw</span><span class="p">(</span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">qty</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'0012'</span><span class="p">,</span><span class="w"> </span><span class="s1">'3'</span><span class="p">,</span><span class="w"> </span><span class="s1">'19.90'</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">sku</span><span class="p">::</span><span class="nb">integer</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">converted_code</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">       </span><span class="n">qty</span><span class="p">::</span><span class="nb">integer</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">price</span><span class="p">::</span><span class="nb">numeric</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">       </span><span class="n">pg_typeof</span><span class="p">(</span><span class="n">qty</span><span class="p">::</span><span class="nb">integer</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">price</span><span class="p">::</span><span class="nb">numeric</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">result_type</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">FROM</span><span class="w"> </span><span class="n">raw</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả giữ <code>sku</code> là <code>0012</code>, còn <code>converted_code</code> thành <code>12</code>. Thành tiền là <code>59.70</code> với kiểu <code>numeric</code>. PostgreSQL hiểu <code>x::integer</code> tương đương <code>CAST(x AS integer)</code>. Ép kiểu trong truy vấn chỉ chuyển giá trị của biểu thức đó.</p>
+<h2 id="kieu-du-lieu-va-quy-tac-nghiep-vu">Kiểu dữ liệu và quy tắc nghiệp vụ<a class="headerlink" href="#kieu-du-lieu-va-quy-tac-nghiep-vu" title="Permanent link">&para;</a></h2>
+<p><code>integer</code> vẫn nhận số âm. <code>text</code> vẫn nhận chuỗi rỗng. Sau khi chọn kiểu, dùng <code>NOT NULL</code> cho trường bắt buộc, <code>CHECK</code> cho miền giá trị và <code>UNIQUE</code> cho mã cần duy nhất. Khi nhập file, giữ dữ liệu thô để truy lại các giá trị bị từ chối hoặc làm tròn.</p>
+<div class="admonition tip">
+<p class="admonition-title">Hợp đồng với ứng dụng</p>
+<p>Ghi rõ đơn vị tiền, múi giờ và ý nghĩa của NULL trong tài liệu API. Truyền tham số đúng kiểu, đặc biệt khi lọc theo cột có index. Nếu ép kiểu chính cột trong điều kiện, hãy kiểm tra bằng <code>EXPLAIN</code> xem PostgreSQL còn dùng được index hiện có hay không.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../data-definition/constraints/">Constraints</a> · <a href="../data-manipulation-and-queries/insert/">INSERT</a></li>
+<li><a href="https://www.postgresql.org/docs/current/datatype.html">PostgreSQL – Data Types</a> · <a href="https://roadmap.sh/postgresql-dba">PostgreSQL DBA Roadmap</a></li>
+</ul>
 
 
 

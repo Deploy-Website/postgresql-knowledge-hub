@@ -1793,6 +1793,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON & JSONB
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1809,6 +1827,86 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#so-sanh-cach-luu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh cách lưu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-loc-san-pham" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ lọc sản phẩm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ví dụ lọc sản phẩm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chon-index-theo-toan-tu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn index theo toán tử
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cap-nhat-mot-thuoc-tinh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cập nhật một thuộc tính
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8090,6 +8188,75 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#so-sanh-cach-luu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh cách lưu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-loc-san-pham" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ lọc sản phẩm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ví dụ lọc sản phẩm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chon-index-theo-toan-tu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn index theo toán tử
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cap-nhat-mot-thuoc-tinh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cập nhật một thuộc tính
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8106,6 +8273,119 @@
 
 
 <h1 id="json-jsonb">JSON &amp; JSONB<a class="headerlink" href="#json-jsonb" title="Permanent link">&para;</a></h1>
+<p>Với danh mục bán hàng, mã hàng và giá thường có cấu trúc ổn định. Thuộc tính như màu áo hoặc dung lượng ổ đĩa lại tùy ngành hàng. Có thể giữ các trường chung ở cột quan hệ và đặt thuộc tính riêng trong một cột JSONB.</p>
+<h2 id="so-sanh-cach-luu">So sánh cách lưu<a class="headerlink" href="#so-sanh-cach-luu" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Đặc điểm</th>
+<th><code>json</code></th>
+<th><code>jsonb</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biểu diễn</td>
+<td>Giữ văn bản JSON hợp lệ đã nhập</td>
+<td>Phân tích thành dạng nhị phân khi ghi</td>
+</tr>
+<tr>
+<td>Khoảng trắng và thứ tự khóa object</td>
+<td>Giữ nguyên</td>
+<td>Không giữ cách trình bày gốc</td>
+</tr>
+<tr>
+<td>Khóa lặp trong object</td>
+<td>Giữ các cặp, hàm xử lý thường dùng giá trị cuối</td>
+<td>Chỉ giữ giá trị cuối</td>
+</tr>
+<tr>
+<td>Truy vấn</td>
+<td>Phải phân tích lại văn bản khi xử lý</td>
+<td>Hỗ trợ containment và GIN index</td>
+</tr>
+</tbody>
+</table>
+<p>Cả hai đều kiểm tra cú pháp JSON. Nếu cần bảo toàn chính xác từng byte của thông điệp gốc, hãy lưu riêng dữ liệu thô. Việc chuyển encoding có thể làm biểu diễn văn bản khác chuỗi byte đã nhận.</p>
+<h2 id="vi-du-loc-san-pham">Ví dụ lọc sản phẩm<a class="headerlink" href="#vi-du-loc-san-pham" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">products</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">sku</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">attrs</span><span class="w"> </span><span class="n">jsonb</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">jsonb_typeof</span><span class="p">(</span><span class="n">attrs</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'object'</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">products</span><span class="w"> </span><span class="k">VALUES</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span><span class="w"> </span><span class="s1">'{"color":"blue","size":42,"tags":["sale","new"]}'</span><span class="p">),</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span><span class="w"> </span><span class="s1">'{"color":null,"size":"42"}'</span><span class="p">),</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="p">(</span><span class="s1">'C'</span><span class="p">,</span><span class="w"> </span><span class="s1">'{}'</span><span class="p">);</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">attrs</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s1">'color'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">json_value</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">       </span><span class="n">attrs</span><span class="w"> </span><span class="o">-&gt;&gt;</span><span class="w"> </span><span class="s1">'color'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">text_value</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">       </span><span class="n">attrs</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'color'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">has_key</span><span class="p">,</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">       </span><span class="n">jsonb_typeof</span><span class="p">(</span><span class="n">attrs</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s1">'color'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">kind</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">FROM</span><span class="w"> </span><span class="n">products</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">sku</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th><code>json_value</code></th>
+<th><code>text_value</code></th>
+<th><code>has_key</code></th>
+<th><code>kind</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><code>"blue"</code></td>
+<td>blue</td>
+<td>true</td>
+<td>string</td>
+</tr>
+<tr>
+<td>B</td>
+<td>JSON <code>null</code></td>
+<td>SQL NULL</td>
+<td>true</td>
+<td>chuỗi <code>null</code></td>
+</tr>
+<tr>
+<td>C</td>
+<td>SQL NULL</td>
+<td>SQL NULL</td>
+<td>false</td>
+<td>SQL NULL</td>
+</tr>
+</tbody>
+</table>
+<p><code>-&gt;</code> giữ kiểu JSONB. <code>-&gt;&gt;</code> trả văn bản và làm mất phân biệt giữa khóa vắng mặt với giá trị JSON null. Dùng <code>?</code> để kiểm tra khóa ở cấp ngoài cùng. Với đường dẫn lồng nhau, <code>attrs #&gt;&gt; '{tags,0}'</code> lấy nhãn đầu tiên dưới dạng text.</p>
+<h3 id="chon-index-theo-toan-tu">Chọn index theo toán tử<a class="headerlink" href="#chon-index-theo-toan-tu" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">products_attrs_gin</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">products</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">gin</span><span class="w"> </span><span class="p">(</span><span class="n">attrs</span><span class="p">);</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">products_color_idx</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">products</span><span class="w"> </span><span class="p">((</span><span class="n">attrs</span><span class="w"> </span><span class="o">-&gt;&gt;</span><span class="w"> </span><span class="s1">'color'</span><span class="p">));</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sku</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">products</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">attrs</span><span class="w"> </span><span class="o">@&gt;</span><span class="w"> </span><span class="s1">'{"size":42}'</span><span class="p">;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sku</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">products</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">attrs</span><span class="w"> </span><span class="o">-&gt;&gt;</span><span class="w"> </span><span class="s1">'size'</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'42'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">sku</span><span class="p">;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sku</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">products</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">attrs</span><span class="w"> </span><span class="o">-&gt;&gt;</span><span class="w"> </span><span class="s1">'color'</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'blue'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Truy vấn đầu chỉ trả A vì <code>@&gt;</code> phân biệt số 42 với chuỗi <code>"42"</code>. Truy vấn thứ hai trả A và B vì đã chuyển sang text. Truy vấn cuối trả A.</p>
+<p>GIN mặc định trên <code>attrs</code> hỗ trợ <code>@&gt;</code> và <code>?</code>. B-tree trên biểu thức màu phục vụ so sánh bằng của truy vấn cuối. GIN với <code>jsonb_path_ops</code> hỗ trợ <code>@&gt;</code>, <code>@?</code> và <code>@@</code> nhưng không hỗ trợ <code>?</code>. Chọn theo truy vấn thực tế và kiểm tra <code>EXPLAIN</code> trên dữ liệu đại diện.</p>
+<h3 id="cap-nhat-mot-thuoc-tinh">Cập nhật một thuộc tính<a class="headerlink" href="#cap-nhat-mot-thuoc-tinh" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">products</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">attrs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jsonb_set</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span><span class="w"> </span><span class="s1">'{size}'</span><span class="p">,</span><span class="w"> </span><span class="s1">'42'</span><span class="p">::</span><span class="n">jsonb</span><span class="p">)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">sku</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'B'</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">attrs</span><span class="p">,</span><span class="w"> </span><span class="n">jsonb_typeof</span><span class="p">(</span><span class="n">attrs</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s1">'size'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">size_type</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>B chuyển từ chuỗi sang số, <code>size_type</code> là <code>number</code>. <code>jsonb_set</code> có thể tạo khóa cuối bị thiếu theo mặc định nhưng các cấp cha của đường dẫn phải tồn tại.</p>
+<div class="admonition warning">
+<p class="admonition-title">Khi nào tách thành cột?</p>
+<p>Cập nhật một khóa vẫn khóa dòng chứa toàn bộ tài liệu. Nếu trường thường xuyên được cập nhật độc lập, cần khóa ngoại hoặc cần kiểm soát kiểu chặt chẽ, cân nhắc cột riêng hoặc bảng con.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../arrays/">Arrays</a> · <a href="../null-values/">NULL Values</a></li>
+<li><a href="https://www.postgresql.org/docs/current/datatype-json.html">PostgreSQL – JSON Types</a> · <a href="https://www.postgresql.org/docs/current/functions-json.html">JSON Functions</a></li>
+</ul>
 
 
 

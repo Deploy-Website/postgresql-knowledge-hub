@@ -1765,6 +1765,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UUID
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1781,6 +1799,69 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-cach-cap-ma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn cách cấp mã
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-ong-bo-on-tu-thiet-bi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ đồng bộ đơn từ thiết bị
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luu-y-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu ý vận hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8090,6 +8171,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-cach-cap-ma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn cách cấp mã
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-ong-bo-on-tu-thiet-bi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ đồng bộ đơn từ thiết bị
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luu-y-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu ý vận hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8106,6 +8239,69 @@
 
 
 <h1 id="uuid">UUID<a class="headerlink" href="#uuid" title="Permanent link">&para;</a></h1>
+<p>UUID là định danh 128 bit. Kiểu <code>uuid</code> lưu giá trị 16 byte và kiểm tra cú pháp khi nhập. PostgreSQL xuất dạng chuẩn gồm 32 chữ số hệ thập lục phân chia thành các nhóm 8–4–4–4–12.</p>
+<h2 id="chon-cach-cap-ma">Chọn cách cấp mã<a class="headerlink" href="#chon-cach-cap-ma" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Khi phù hợp</th>
+<th>Điểm cần cân nhắc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bigint GENERATED ALWAYS AS IDENTITY</code></td>
+<td>Database trung tâm cấp mã</td>
+<td>Giá trị 8 byte, cần phối hợp nếu gộp nhiều nguồn tự cấp số</td>
+</tr>
+<tr>
+<td>UUID v4</td>
+<td>Thiết bị hoặc dịch vụ có thể tạo mã độc lập</td>
+<td>Mã ngẫu nhiên, không thể suy ra thứ tự tạo</td>
+</tr>
+<tr>
+<td>UUID v7</td>
+<td>Muốn mã có thành phần thời gian để sắp xếp</td>
+<td>Có thể lộ thời gian tạo gần đúng, không bảo đảm thứ tự commit</td>
+</tr>
+</tbody>
+</table>
+<p><code>gen_random_uuid()</code> là hàm tích hợp tạo UUID v4 trên các phiên bản dùng trong bài. Từ PostgreSQL 18 có thêm <code>uuidv4()</code> và <code>uuidv7()</code>. Các phiên bản trước vẫn lưu được mã v7 hợp lệ do ứng dụng tạo vì kiểu <code>uuid</code> có thể chứa UUID thuộc các phiên bản khác nhau.</p>
+<h2 id="vi-du-ong-bo-on-tu-thiet-bi">Ví dụ đồng bộ đơn từ thiết bị<a class="headerlink" href="#vi-du-ong-bo-on-tu-thiet-bi" title="Permanent link">&para;</a></h2>
+<p>Một máy bán hàng có thể gửi lại cùng yêu cầu khi mất kết nối. Mã nội bộ do server sinh và mã yêu cầu do thiết bị gửi là hai giá trị có nhiệm vụ khác nhau.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="n">uuid</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">gen_random_uuid</span><span class="p">(),</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">request_id</span><span class="w"> </span><span class="n">uuid</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">UNIQUE</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">total</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">total</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">request_id</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'A0EEBC99-9C0B-4EF8-BB6D-6BB9BD380A11'</span><span class="p">,</span><span class="w"> </span><span class="mi">250</span><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">request_id</span><span class="p">,</span><span class="w"> </span><span class="n">pg_typeof</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">request_id</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'a0eebc999c0b4ef8bb6d6bb9bd380a11'</span><span class="p">,</span><span class="w"> </span><span class="mi">250</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">ON</span><span class="w"> </span><span class="n">CONFLICT</span><span class="w"> </span><span class="p">(</span><span class="n">request_id</span><span class="p">)</span><span class="w"> </span><span class="k">DO</span><span class="w"> </span><span class="k">NOTHING</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">saved</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="p">;</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Lệnh đầu trả mã <code>id</code> ngẫu nhiên và <code>request_id</code> chuẩn hóa thành <code>a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11</code>. Lệnh thứ hai viết cùng giá trị bằng chữ thường và bỏ dấu gạch ngang nên trùng khóa. Lệnh trả về 0 dòng và bảng chỉ có 1 đơn.</p>
+<h2 id="luu-y-van-hanh">Lưu ý vận hành<a class="headerlink" href="#luu-y-van-hanh" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Thiết bị phải dùng lại <code>request_id</code> khi thử lại. Nếu tạo UUID mới mỗi lần gửi, ràng buộc duy nhất không nhận ra cùng yêu cầu.</li>
+<li><code>DO NOTHING</code> không kiểm tra nội dung đơn cũ. Nếu cần trả kết quả cũ, tra lại theo <code>request_id</code> trong phạm vi khách hàng được phép truy cập và đối chiếu dữ liệu trước khi phản hồi.</li>
+<li>Khi chỉ cần một mã xuyên suốt, có thể dùng luôn UUID do ứng dụng cấp làm khóa chính. Với hai cột như ví dụ, PostgreSQL duy trì hai unique index.</li>
+<li>Dùng cột thời gian riêng cho nghiệp vụ như <code>paid_at</code>. Mã UUID không thay thế kiểm tra quyền đọc đơn.</li>
+</ul>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../data-definition/identity-columns/">Identity Columns</a> · <a href="../../data-manipulation-and-queries/insert/">INSERT và ON CONFLICT</a></li>
+<li><a href="https://www.postgresql.org/docs/current/datatype-uuid.html">PostgreSQL – UUID Type</a> · <a href="https://www.postgresql.org/docs/15/functions-uuid.html">Hàm UUID trên PostgreSQL 15</a> · <a href="https://www.postgresql.org/docs/18/functions-uuid.html">Hàm UUID trên PostgreSQL 18</a></li>
+</ul>
 
 
 

@@ -1681,6 +1681,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numeric Types
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1697,6 +1715,69 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#so-sanh-cac-kieu-so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh các kiểu số
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-lam-tron-hoa-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ làm tròn hóa đơn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chia-so-nguyen-va-so-sanh-so-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chia số nguyên và so sánh số thực
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8090,6 +8171,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#so-sanh-cac-kieu-so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh các kiểu số
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-lam-tron-hoa-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ làm tròn hóa đơn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chia-so-nguyen-va-so-sanh-so-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chia số nguyên và so sánh số thực
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8106,6 +8239,77 @@
 
 
 <h1 id="numeric-types">Numeric Types<a class="headerlink" href="#numeric-types" title="Permanent link">&para;</a></h1>
+<p>Chọn kiểu số theo miền giá trị, độ chính xác và quy tắc làm tròn. Số lượng tồn kho cần số nguyên, hóa đơn cần số thập phân chính xác, còn số đo cảm biến thường chấp nhận sai số.</p>
+<h2 id="so-sanh-cac-kieu-so">So sánh các kiểu số<a class="headerlink" href="#so-sanh-cac-kieu-so" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Kiểu</th>
+<th>Dung lượng</th>
+<th>Miền hoặc độ chính xác</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>smallint</code></td>
+<td>2 byte</td>
+<td>−32.768 đến 32.767</td>
+</tr>
+<tr>
+<td><code>integer</code></td>
+<td>4 byte</td>
+<td>−2.147.483.648 đến 2.147.483.647</td>
+</tr>
+<tr>
+<td><code>bigint</code></td>
+<td>8 byte</td>
+<td>−2⁶³ đến 2⁶³ − 1</td>
+</tr>
+<tr>
+<td><code>numeric</code>, <code>decimal</code></td>
+<td>Theo giá trị</td>
+<td>Số thập phân chính xác trong giới hạn kiểu</td>
+</tr>
+<tr>
+<td><code>real</code></td>
+<td>4 byte</td>
+<td>Xấp xỉ 6 chữ số có nghĩa</td>
+</tr>
+<tr>
+<td><code>double precision</code></td>
+<td>8 byte</td>
+<td>Xấp xỉ 15 chữ số có nghĩa</td>
+</tr>
+</tbody>
+</table>
+<p>Trong <code>numeric(p,s)</code>, precision <code>p</code> là tổng số chữ số có nghĩa cho phép và scale <code>s</code> quy định vị trí làm tròn. Với <code>numeric(6,2)</code>, tối đa 4 chữ số đứng trước dấu thập phân. PostgreSQL làm tròn trước khi kiểm tra giới hạn. Vì thế <code>9999.995</code> thành <code>10000.00</code> rồi vượt miền lưu trữ.</p>
+<h2 id="vi-du-lam-tron-hoa-on">Ví dụ làm tròn hóa đơn<a class="headerlink" href="#vi-du-lam-tron-hoa-on" title="Permanent link">&para;</a></h2>
+<p>Giả sử ba dòng hàng đều có phí tính được là 0,335 đơn vị tiền. Cần xác định làm tròn từng dòng hay chỉ làm tròn một lần khi xuất hóa đơn.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">WITH</span><span class="w"> </span><span class="n">fees</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">.</span><span class="mi">335</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">.</span><span class="mi">335</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">.</span><span class="mi">335</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">::</span><span class="nb">numeric</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">by_line</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">by_invoice</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">fees</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Từng dòng thành 0,34 nên tổng là <strong>1,02</strong>. Tổng gốc là 1,005 và làm tròn thành <strong>1,01</strong>. Nếu lưu từng khoản vào <code>numeric(6,2)</code> ngay khi nhập, không thể khôi phục phần lẻ ban đầu để tính theo cách thứ hai.</p>
+<h2 id="chia-so-nguyen-va-so-sanh-so-thuc">Chia số nguyên và so sánh số thực<a class="headerlink" href="#chia-so-nguyen-va-so-sanh-so-thuc" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">whole</span><span class="p">,</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">       </span><span class="mi">5</span><span class="p">::</span><span class="nb">numeric</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">fraction</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">       </span><span class="p">(</span><span class="mi">5</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)::</span><span class="nb">numeric</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cast_too_late</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">       </span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">::</span><span class="nb">numeric</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">2</span><span class="p">::</span><span class="nb">numeric</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">3</span><span class="p">::</span><span class="nb">numeric</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">exact</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">       </span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">::</span><span class="n">float8</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">2</span><span class="p">::</span><span class="n">float8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">3</span><span class="p">::</span><span class="n">float8</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">approximate</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Ba cột đầu lần lượt bằng 2, 2,5 và 2. Chia hai số nguyên bỏ phần lẻ về phía 0. Ép kiểu sau phép chia không lấy lại phần lẻ. Hai phép so sánh cuối trả về <code>true</code> và <code>false</code> do cách biểu diễn thập phân và dấu phẩy động nhị phân.</p>
+<div class="admonition warning">
+<p class="admonition-title">Kiểm tra dữ liệu đặc biệt</p>
+<p>PostgreSQL coi <code>NaN</code> lớn hơn các số hữu hạn khi so sánh. Nếu đầu vào cho phép chuỗi đặc biệt, riêng <code>CHECK (price &gt;= 0)</code> vẫn cho <code>NaN</code> đi qua. Với giá trong khoảng từ 0 đến 9999,99, có thể dùng <code>price numeric(6,2) NOT NULL CHECK (price BETWEEN 0 AND 9999.99)</code>.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../null-values/">NULLIF và phép chia</a> · <a href="../../data-definition/identity-columns/">Identity Columns</a></li>
+<li><a href="https://www.postgresql.org/docs/current/datatype-numeric.html">PostgreSQL – Numeric Types</a></li>
+</ul>
 
 
 

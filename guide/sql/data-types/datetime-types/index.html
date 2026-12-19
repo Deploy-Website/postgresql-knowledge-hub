@@ -1737,6 +1737,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Date/Time Types
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1753,6 +1771,80 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-kieu-thoi-gian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn kiểu thời gian
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-hai-chieu-cua-at-time-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ hai chiều của AT TIME ZONE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bao-cao-theo-ngay-tai-viet-nam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Báo cáo theo ngày tại Việt Nam
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mot-ngay-co-luon-bang-24-gio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Một ngày có luôn bằng 24 giờ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8090,6 +8182,69 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-kieu-thoi-gian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn kiểu thời gian
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-hai-chieu-cua-at-time-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ hai chiều của AT TIME ZONE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bao-cao-theo-ngay-tai-viet-nam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Báo cáo theo ngày tại Việt Nam
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mot-ngay-co-luon-bang-24-gio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Một ngày có luôn bằng 24 giờ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8106,6 +8261,93 @@
 
 
 <h1 id="datetime-types">Date/Time Types<a class="headerlink" href="#datetime-types" title="Permanent link">&para;</a></h1>
+<p>Ngày giao dự kiến, giờ mở cửa và thời điểm thanh toán có ý nghĩa khác nhau. Trước khi chọn kiểu, hãy xác định dữ liệu có cần chỉ đến cùng một thời điểm cho mọi người dùng hay không.</p>
+<h2 id="chon-kieu-thoi-gian">Chọn kiểu thời gian<a class="headerlink" href="#chon-kieu-thoi-gian" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Kiểu</th>
+<th>Ý nghĩa</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>date</code></td>
+<td>Ngày theo lịch</td>
+<td>Ngày giao dự kiến</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td>Giờ trong ngày, không kèm ngày hay múi giờ</td>
+<td>Giờ mở cửa tại địa phương</td>
+</tr>
+<tr>
+<td><code>timestamp</code></td>
+<td>Ngày giờ không kèm múi giờ</td>
+<td>Lịch hẹn theo giờ địa phương, lưu riêng vùng giờ</td>
+</tr>
+<tr>
+<td><code>timestamptz</code></td>
+<td>Thời điểm tuyệt đối, hiển thị theo <code>TimeZone</code> của phiên</td>
+<td>Lúc thanh toán thành công</td>
+</tr>
+<tr>
+<td><code>interval</code></td>
+<td>Khoảng thời gian gồm tháng, ngày và phần thời gian</td>
+<td>Thời hạn 30 phút</td>
+</tr>
+</tbody>
+</table>
+<p><code>timestamp</code> là cách viết ngắn của <code>timestamp without time zone</code>. <code>timestamptz</code> là <code>timestamp with time zone</code>. PostgreSQL quy đổi giá trị thứ hai về UTC và không giữ lại tên vùng hoặc độ lệch gốc. Nếu cần tái hiện múi giờ cửa hàng, lưu thêm tên như <code>Asia/Ho_Chi_Minh</code>.</p>
+<h2 id="vi-du-hai-chieu-cua-at-time-zone">Ví dụ hai chiều của AT TIME ZONE<a class="headerlink" href="#vi-du-hai-chieu-cua-at-time-zone" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="k">TIME</span><span class="w"> </span><span class="k">ZONE</span><span class="w"> </span><span class="s1">'UTC'</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">DateStyle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ISO, YMD'</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="w"> </span><span class="s1">'2026-04-01 00:30:00'</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">           </span><span class="k">AT</span><span class="w"> </span><span class="k">TIME</span><span class="w"> </span><span class="k">ZONE</span><span class="w"> </span><span class="s1">'Asia/Ho_Chi_Minh'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">instant</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">       </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-03-31 17:30:00+00'</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">           </span><span class="k">AT</span><span class="w"> </span><span class="k">TIME</span><span class="w"> </span><span class="k">ZONE</span><span class="w"> </span><span class="s1">'Asia/Ho_Chi_Minh'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">local_clock</span><span class="p">;</span>
+</span></code></pre></div>
+<ul>
+<li>Với đầu vào <code>timestamp</code>, PostgreSQL hiểu 00:30 theo giờ Việt Nam và trả thời điểm <code>2026-03-31 17:30:00+00</code> trong phiên UTC.</li>
+<li>Với đầu vào <code>timestamptz</code>, PostgreSQL hiển thị thời điểm đó theo giờ Việt Nam dưới dạng <code>timestamp</code> là <code>2026-04-01 00:30:00</code>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Khi nhận dữ liệu từ API</p>
+<p>Literal <code>TIMESTAMP '2026-04-01 00:30:00+07'</code> bỏ qua phần <code>+07</code>. Dùng <code>TIMESTAMPTZ</code> nếu cần đọc độ lệch. Khi chuỗi đầu vào không có múi giờ, chuyển sang <code>timestamptz</code> sẽ dựa vào <code>TimeZone</code> hiện hành của phiên.</p>
+</div>
+<h2 id="bao-cao-theo-ngay-tai-viet-nam">Báo cáo theo ngày tại Việt Nam<a class="headerlink" href="#bao-cao-theo-ngay-tai-viet-nam" title="Permanent link">&para;</a></h2>
+<p>Cửa hàng cần các giao dịch trong ngày 01/04 theo giờ Việt Nam. Chuyển hai mốc nửa đêm địa phương thành thời điểm rồi lọc theo khoảng đóng bên trái và mở bên phải.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">payments</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">paid_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">);</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">payments</span><span class="w"> </span><span class="k">VALUES</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-03-31 16:59:59+00'</span><span class="p">),</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-03-31 17:00:00+00'</span><span class="p">),</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-04-01 16:59:59.999999+00'</span><span class="p">),</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-04-01 17:00:00+00'</span><span class="p">);</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">paid_at</span><span class="w"> </span><span class="k">AT</span><span class="w"> </span><span class="k">TIME</span><span class="w"> </span><span class="k">ZONE</span><span class="w"> </span><span class="s1">'Asia/Ho_Chi_Minh'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">local_time</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">FROM</span><span class="w"> </span><span class="n">payments</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">paid_at</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="p">(</span><span class="k">TIMESTAMP</span><span class="w"> </span><span class="s1">'2026-04-01'</span><span class="w"> </span><span class="k">AT</span><span class="w"> </span><span class="k">TIME</span><span class="w"> </span><span class="k">ZONE</span><span class="w"> </span><span class="s1">'Asia/Ho_Chi_Minh'</span><span class="p">)</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">paid_at</span><span class="w"> </span><span class="o">&lt;</span><span class="w">  </span><span class="p">(</span><span class="k">TIMESTAMP</span><span class="w"> </span><span class="s1">'2026-04-02'</span><span class="w"> </span><span class="k">AT</span><span class="w"> </span><span class="k">TIME</span><span class="w"> </span><span class="k">ZONE</span><span class="w"> </span><span class="s1">'Asia/Ho_Chi_Minh'</span><span class="p">)</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Chỉ giao dịch 2 và 3 thuộc ngày báo cáo. Dùng <code>BETWEEN</code> với hai mốc nửa đêm sẽ lấy cả giao dịch 4. Ép <code>paid_at::date</code> trong phiên UTC lại phân ngày theo UTC. So sánh trực tiếp trên <code>paid_at</code> cũng cho phép planner cân nhắc B-tree index trên cột này.</p>
+<h2 id="mot-ngay-co-luon-bang-24-gio">Một ngày có luôn bằng 24 giờ?<a class="headerlink" href="#mot-ngay-co-luon-bang-24-gio" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="k">TIME</span><span class="w"> </span><span class="k">ZONE</span><span class="w"> </span><span class="s1">'America/New_York'</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">WITH</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-03-07 12:00:00-05'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">start_at</span><span class="p">)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">start_at</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">'1 day'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">next_local_day</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">       </span><span class="n">start_at</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">'24 hours'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">elapsed_24h</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Tại New York, ngày 08/03/2026 chuyển sang giờ mùa hè. Kết quả lần lượt là 12:00 và 13:00 ngày 08/03 với độ lệch −04. Dùng ngày lịch cho lịch hẹn cùng giờ địa phương, dùng số giờ cho thời lượng thực trôi qua.</p>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../data-definition/table-partitioning/">Table Partitioning</a></li>
+<li><a href="https://www.postgresql.org/docs/current/datatype-datetime.html">PostgreSQL – Date/Time Types</a> · <a href="https://www.postgresql.org/docs/current/functions-datetime.html">Date/Time Functions</a></li>
+</ul>
 
 
 
