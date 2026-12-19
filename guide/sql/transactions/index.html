@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#transaction-mvcc" class="md-skip">
+        <a href="#transactions-va-mvcc-trong-postgresql" class="md-skip">
           Bỏ qua
         </a>
       
@@ -947,6 +947,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#xac-inh-ranh-gioi-transaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xác định ranh giới transaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bon-thuoc-tinh-acid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bốn thuộc tính ACID
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#snapshot-mvcc-va-lock" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1014,6 +1036,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#tao-on-roi-huy-khi-khong-u-hang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tạo đơn rồi hủy khi không đủ hàng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#xac-nhan-thanh-toan-va-ghi-transactional-outbox" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1029,6 +1062,45 @@
     <span class="md-ellipsis">
       
         Quay lui một phần bằng savepoint
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-voi-hai-phien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành với hai phiên
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành với hai phiên">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hai-nguoi-cung-giu-san-pham-cuoi-cung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hai người cùng giữ sản phẩm cuối cùng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#so-sanh-snapshot-khi-oc-lai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh snapshot khi đọc lại
       
     </span>
   </a>
@@ -1059,6 +1131,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Lưu ý khi vận hành">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gioi-han-thoi-gian-cho-trong-mot-nghiep-vu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Giới hạn thời gian chờ trong một nghiệp vụ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xu-ly-theo-ket-qua-thuc-te" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xử lý theo kết quả thực tế
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -8296,6 +8396,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#xac-inh-ranh-gioi-transaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xác định ranh giới transaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bon-thuoc-tinh-acid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bốn thuộc tính ACID
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#snapshot-mvcc-va-lock" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8363,6 +8485,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#tao-on-roi-huy-khi-khong-u-hang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tạo đơn rồi hủy khi không đủ hàng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#xac-nhan-thanh-toan-va-ghi-transactional-outbox" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8378,6 +8511,45 @@
     <span class="md-ellipsis">
       
         Quay lui một phần bằng savepoint
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-voi-hai-phien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành với hai phiên
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành với hai phiên">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hai-nguoi-cung-giu-san-pham-cuoi-cung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hai người cùng giữ sản phẩm cuối cùng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#so-sanh-snapshot-khi-oc-lai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh snapshot khi đọc lại
       
     </span>
   </a>
@@ -8408,6 +8580,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Lưu ý khi vận hành">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gioi-han-thoi-gian-cho-trong-mot-nghiep-vu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Giới hạn thời gian chờ trong một nghiệp vụ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xu-ly-theo-ket-qua-thuc-te" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xử lý theo kết quả thực tế
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -8450,10 +8650,23 @@
 
 
 
-<h1 id="transaction-mvcc">Transaction &amp; MVCC<a class="headerlink" href="#transaction-mvcc" title="Permanent link">&para;</a></h1>
+<h1 id="transactions-va-mvcc-trong-postgresql">Transactions và MVCC trong PostgreSQL<a class="headerlink" href="#transactions-va-mvcc-trong-postgresql" title="Permanent link">&para;</a></h1>
 <p>Transaction là một đơn vị công việc gồm một hoặc nhiều câu lệnh SQL. Bài này giải thích PostgreSQL quyết định phiên bản dữ liệu nào mỗi truy vấn nhìn thấy, cách chọn isolation level và cách xử lý tranh chấp khi nhiều phiên cùng thao tác.</p>
 <h2 id="tong-quan">Tổng quan<a class="headerlink" href="#tong-quan" title="Permanent link">&para;</a></h2>
 <p>Khi xác nhận thanh toán, ứng dụng cần đổi trạng thái đơn hàng và ghi sự kiện cho hệ thống giao hàng. Nếu thao tác ghi sự kiện thất bại, trạng thái đơn hàng cần quay về giá trị cũ. Đặt hai thao tác trong cùng transaction giúp chúng có chung kết quả commit hoặc rollback.</p>
+<h3 id="xac-inh-ranh-gioi-transaction">Xác định ranh giới transaction<a class="headerlink" href="#xac-inh-ranh-gioi-transaction" title="Permanent link">&para;</a></h3>
+<p>Trước khi viết SQL, hãy trả lời câu hỏi <strong>những thay đổi nào phải cùng thành công để dữ liệu còn đúng?</strong> Với đơn hàng, đó có thể là tạo đơn và giữ đủ hàng. Việc chờ khách xác nhận trên điện thoại nên diễn ra bên ngoài transaction để tránh giữ khóa trong suốt thời gian chờ.</p>
+<ol>
+<li>Lấy một kết nối từ pool và mở transaction bằng <code>BEGIN</code>. Dùng chính kết nối đó cho mọi câu lệnh đến khi kết thúc transaction.</li>
+<li>Kiểm tra kết quả từng thao tác bắt buộc. Ví dụ, nếu cần giữ đúng một sản phẩm, <code>UPDATE ... RETURNING</code> phải trả về đúng một dòng.</li>
+<li>Nếu đủ điều kiện, gửi <code>COMMIT</code> và đợi xác nhận. Nếu thiếu hàng hoặc gặp lỗi không thể phục hồi tại chỗ, gửi <code>ROLLBACK</code> khi kết nối vẫn hoạt động.</li>
+<li>Chỉ trả kết nối còn sử dụng được về pool khi transaction đã kết thúc. Nếu mất kết nối trong lúc commit, đối chiếu kết quả theo mã yêu cầu trước khi quyết định gửi lại.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">UPDATE 0 vẫn là một câu lệnh SQL thành công</p>
+<p>PostgreSQL không biết ứng dụng yêu cầu giữ hàng cho mọi đơn vừa tạo. Nếu <code>INSERT</code> tạo đơn thành công, <code>UPDATE</code> tồn kho không khớp dòng nào và ứng dụng vẫn <code>COMMIT</code>, đơn đó vẫn được lưu. Ứng dụng phải xử lý kết quả 0 dòng hoặc thiết kế câu lệnh chỉ tạo đơn khi giữ hàng thành công.</p>
+</div>
+<h3 id="bon-thuoc-tinh-acid">Bốn thuộc tính ACID<a class="headerlink" href="#bon-thuoc-tinh-acid" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -8609,67 +8822,219 @@
 <p>Sau một lỗi trong transaction tường minh, các câu lệnh thông thường tiếp theo có thể gặp <code>25P02</code> (<code>in_failed_sql_transaction</code>). Dùng <code>ROLLBACK</code> để kết thúc hoặc <code>ROLLBACK TO SAVEPOINT</code> nếu đã đặt savepoint trước câu lệnh lỗi. Driver cần hoàn tất việc khôi phục trước khi trả kết nối về pool.</p>
 </div>
 <h2 id="vi-du">Ví dụ<a class="headerlink" href="#vi-du" title="Permanent link">&para;</a></h2>
-<h3 id="xac-nhan-thanh-toan-va-ghi-transactional-outbox">Xác nhận thanh toán và ghi transactional outbox<a class="headerlink" href="#xac-nhan-thanh-toan-va-ghi-transactional-outbox" title="Permanent link">&para;</a></h3>
-<p>Chạy phần thiết lập trong một phiên trên database thử nghiệm. Bảng tạm giữ dữ liệu mẫu trong phiên đó. Trong ứng dụng, dùng bảng thường để tiến trình phát sự kiện có thể đọc outbox sau commit.</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'PENDING'</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">))</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">);</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tx_outbox</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">order_id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">),</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">event_type</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">event_type</span><span class="p">)</span>
+<h3 id="tao-on-roi-huy-khi-khong-u-hang">Tạo đơn rồi hủy khi không đủ hàng<a class="headerlink" href="#tao-on-roi-huy-khi-khong-u-hang" title="Permanent link">&para;</a></h3>
+<p>Chạy các khối sau trong cùng một phiên mới trên database thử nghiệm. Hai bảng tạm tồn tại đến khi đóng phiên. Trước hết, tạo một sản phẩm chỉ còn một đơn vị và xác nhận dữ liệu ban đầu bằng một transaction riêng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tx_stock</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">sku</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">available</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">available</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tx_reservations</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">order_id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">sku</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">tx_stock</span><span class="w"> </span><span class="p">(</span><span class="n">sku</span><span class="p">),</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="n">qty</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">qty</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">);</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1001</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">);</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_stock</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'PEN'</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Đơn 201 yêu cầu hai chiếc bút. Dùng số lượng đã ghi trên đơn để trừ kho, tránh truyền hai giá trị số lượng khác nhau cho cùng một yêu cầu.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_reservations</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">201</span><span class="p">,</span><span class="w"> </span><span class="s1">'PEN'</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">tx_stock</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">SET</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">available</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">qty</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">tx_reservations</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">r</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">order_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">201</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">sku</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">sku</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">available</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">qty</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">available</span><span class="p">;</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">pending_rows</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">tx_reservations</span><span class="p">;</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">tx_stock</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">sku</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PEN'</span><span class="p">;</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">saved_rows</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">tx_reservations</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>UPDATE</code> trả về <strong>0 dòng</strong> vì kho chỉ còn một chiếc. Câu <code>SELECT</code> trước <code>ROLLBACK</code> vẫn trả về <code>1</code>, chứng tỏ transaction còn hợp lệ và thấy đơn vừa thêm. Sau <code>ROLLBACK</code>, tồn kho vẫn là <code>1</code> và số đơn đã lưu là <code>0</code>.</p>
+<p>Thử lại với đúng một chiếc. Lần này dùng kết quả <code>RETURNING</code> làm nguồn cho <code>INSERT</code>. Nếu không giữ được hàng, truy vấn con không trả về dòng nào để tạo đơn.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">WITH</span><span class="w"> </span><span class="n">reserved</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">tx_stock</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">sku</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PEN'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">sku</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">)</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_reservations</span><span class="w"> </span><span class="p">(</span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">qty</span><span class="p">)</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">SELECT</span><span class="w"> </span><span class="mi">202</span><span class="p">,</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">reserved</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">qty</span><span class="p">;</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">available</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">qty</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="k">FROM</span><span class="w"> </span><span class="n">tx_stock</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">tx_reservations</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">sku</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">sku</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả là <code>PEN | 0 | 202 | 1</code>. Nếu <code>INSERT</code> vi phạm khóa chính, cả phần trừ kho trong cùng câu lệnh cũng bị hủy. Nếu lệnh trả về 0 dòng, ứng dụng vẫn phải báo rằng yêu cầu giữ hàng chưa thành công.</p>
+<h3 id="xac-nhan-thanh-toan-va-ghi-transactional-outbox">Xác nhận thanh toán và ghi transactional outbox<a class="headerlink" href="#xac-nhan-thanh-toan-va-ghi-transactional-outbox" title="Permanent link">&para;</a></h3>
+<p>Chạy phần thiết lập với autocommit bật trong một phiên trên database thử nghiệm. Bảng tạm giữ dữ liệu mẫu trong phiên đó. Trong ứng dụng, dùng bảng thường để tiến trình phát sự kiện có thể đọc outbox sau commit.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'PENDING'</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">))</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">);</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tx_outbox</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="n">order_id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">),</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="n">event_type</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">event_type</span><span class="p">)</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="p">);</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1001</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">);</span>
 </span></code></pre></div>
 <p>Trong luồng mẫu, mỗi đơn hàng chỉ phát sinh một sự kiện <code>order.paid</code>. Dùng <code>UPDATE ... RETURNING</code> để chỉ ghi sự kiện khi đơn thực sự chuyển trạng thái.</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">COMMITTED</span><span class="p">;</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">WITH</span><span class="w"> </span><span class="n">paid_order</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">tx_orders</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1001</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PENDING'</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">)</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_outbox</span><span class="w"> </span><span class="p">(</span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">event_type</span><span class="p">)</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="s1">'order.paid'</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">FROM</span><span class="w"> </span><span class="n">paid_order</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">event_type</span><span class="p">;</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="k">COMMIT</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">COMMITTED</span><span class="p">;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">WITH</span><span class="w"> </span><span class="n">paid_order</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">tx_orders</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1001</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PENDING'</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">)</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_outbox</span><span class="w"> </span><span class="p">(</span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">event_type</span><span class="p">)</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="s1">'order.paid'</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">FROM</span><span class="w"> </span><span class="n">paid_order</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">event_type</span><span class="p">;</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="k">COMMIT</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Lần đầu trả về một dòng <code>(1001, order.paid)</code>. Chạy lại cả khối trả về 0 dòng vì đơn đã ở trạng thái <code>PAID</code>. Với API thực tế, kết quả 0 dòng có thể do đơn không tồn tại hoặc đã ở trạng thái khác. Ứng dụng cần phân loại theo quy tắc nghiệp vụ trước khi trả kết quả.</p>
 <p>Lệnh <code>WITH ... INSERT</code> là một câu lệnh, nên bản thân nó đã chạy nguyên tử khi bật autocommit. Khối <code>BEGIN</code> và <code>COMMIT</code> trong ví dụ thể hiện ranh giới để có thể thêm các câu lệnh khác thuộc cùng nghiệp vụ.</p>
 <p>Tiến trình phát sự kiện đọc bản ghi outbox đã commit rồi gửi đến message broker. Nếu tiến trình dừng sau khi gửi nhưng trước khi ghi nhận đã gửi, sự kiện có thể được phát lại. Consumer cần xử lý idempotent theo định danh sự kiện, ví dụ cặp <code>(order_id, event_type)</code> trong mô hình này. <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">Transactional outbox pattern</a></p>
 <h3 id="quay-lui-mot-phan-bang-savepoint">Quay lui một phần bằng savepoint<a class="headerlink" href="#quay-lui-mot-phan-bang-savepoint" title="Permanent link">&para;</a></h3>
-<p>Tiếp tục trên cùng phiên sau ví dụ thanh toán. Chạy lần lượt từng câu lệnh trong client cho phép tiếp tục sau lỗi. Ví dụ giữ đơn <code>1002</code> và bỏ qua dòng nhập trùng ID.</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">BEGIN</span><span class="p">;</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1002</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">);</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">before_optional_row</span><span class="p">;</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1001</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">);</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c1">-- Lỗi dự kiến 23505 do khóa chính 1001 đã tồn tại.</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">ROLLBACK</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">before_optional_row</span><span class="p">;</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">RELEASE</span><span class="w"> </span><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">before_optional_row</span><span class="p">;</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">COMMIT</span><span class="p">;</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1002</span><span class="p">;</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="c1">-- Kết quả: 1002 | PENDING</span>
+<p>Tiếp tục trên cùng phiên sau ví dụ thanh toán. Chạy riêng từng khối trong client cho phép tiếp tục sau lỗi, với chế độ tự rollback khi gặp lỗi đã tắt. Ví dụ giữ đơn <code>1002</code> và bỏ qua dòng nhập trùng ID.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1002</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">);</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">before_optional_row</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Gửi riêng câu lệnh sau. Dự kiến nhận <code>23505</code> (<code>unique_violation</code>) vì khóa chính 1001 đã tồn tại.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1001</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Nếu gửi <code>SELECT 1;</code> lúc này, bạn sẽ nhận <code>25P02</code>. Gửi khối khôi phục bên dưới trên chính kết nối vừa gặp lỗi. <code>ROLLBACK TO</code> giữ lại mốc và các thay đổi trước mốc. <code>RELEASE</code> bỏ mốc khi không cần quay lại nữa.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">ROLLBACK</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">before_optional_row</span><span class="p">;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">RELEASE</span><span class="w"> </span><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">before_optional_row</span><span class="p">;</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1002</span><span class="p">;</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="c1">-- Kết quả: 1002 | PENDING</span>
+</span></code></pre></div>
+<h2 id="thuc-hanh-voi-hai-phien">Thực hành với hai phiên<a class="headerlink" href="#thuc-hanh-voi-hai-phien" title="Permanent link">&para;</a></h2>
+<p>Mở hai kết nối độc lập A và B tới cùng database thử nghiệm, cùng schema, bật autocommit. Các bài sau dùng bảng thường vì bảng tạm của A không xuất hiện trong B. Chỉ chạy khi tên bảng mẫu chưa tồn tại. Nếu tạo bảng thất bại, dừng bài tập để tránh sửa dữ liệu có sẵn.</p>
+<h3 id="hai-nguoi-cung-giu-san-pham-cuoi-cung">Hai người cùng giữ sản phẩm cuối cùng<a class="headerlink" href="#hai-nguoi-cung-giu-san-pham-cuoi-cung" title="Permanent link">&para;</a></h3>
+<p>Ở phiên A, tạo bảng dùng chung và nạp đúng một sản phẩm.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tx_demo_stock</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">sku</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">available</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">available</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">);</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_demo_stock</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'PEN'</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Chạy theo từng bước. <strong>Ở bước 4, chuyển ngay sang A khi B đang chờ</strong> để giải phóng khóa ở bước 5.</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Phiên A</th>
+<th>Phiên B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>BEGIN ISOLATION LEVEL READ COMMITTED;</code></td>
+<td><code>BEGIN ISOLATION LEVEL READ COMMITTED;</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>UPDATE tx_demo_stock SET available = available - 1 WHERE sku = 'PEN' AND available &gt;= 1 RETURNING available;</code> → <code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td><code>SELECT available FROM tx_demo_stock WHERE sku = 'PEN';</code> → <code>1</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td><code>UPDATE tx_demo_stock SET available = available - 1 WHERE sku = 'PEN' AND available &gt;= 1 RETURNING available;</code> → chờ A</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>COMMIT;</code></td>
+<td>Lệnh ở bước 4 kết thúc, trả về <strong>0 dòng</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td></td>
+<td><code>ROLLBACK;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ở bước 2, A nhận <strong>một dòng có giá trị 0</strong>, nghĩa là đã giữ được chiếc cuối cùng. Ở bước 3, B đọc phiên bản đã commit nên vẫn thấy 1. Khi A commit, B kiểm tra lại <code>available &gt;= 1</code> trên phiên bản mới và không còn dòng phù hợp. Nếu ứng dụng chỉ dựa vào kết quả đọc ở bước 3 để thông báo thành công, cả hai người có thể cùng nhận xác nhận giữ hàng.</p>
+<details class="question">
+<summary>Nếu A hủy giao dịch thay vì commit thì sao?</summary>
+<p>Sau khi cả hai phiên đã kết thúc transaction, chạy <code>UPDATE tx_demo_stock SET available = 1 WHERE sku = 'PEN';</code> ở A. Lặp lại các bước 1–4, thay bước 5 bằng <code>ROLLBACK;</code> ở A. B sẽ nhận một dòng có giá trị <code>0</code>. Chạy <code>COMMIT;</code> ở B để giữ thay đổi này.</p>
+</details>
+<h3 id="so-sanh-snapshot-khi-oc-lai">So sánh snapshot khi đọc lại<a class="headerlink" href="#so-sanh-snapshot-khi-oc-lai" title="Permanent link">&para;</a></h3>
+<p>Dùng lại bảng trên. Trước <strong>mỗi lượt</strong>, chạy <code>UPDATE tx_demo_stock SET available = 1 WHERE sku = 'PEN';</code> ở A ngoài transaction tường minh. Thực hiện lần lượt từng bước và chỉ đổi isolation level ở bước 1.</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Phiên A</th>
+<th>Phiên B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>BEGIN ISOLATION LEVEL READ COMMITTED READ ONLY;</code></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>SELECT available FROM tx_demo_stock WHERE sku = 'PEN';</code> → <code>1</code></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td><code>UPDATE tx_demo_stock SET available = 0 WHERE sku = 'PEN';</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>SELECT available FROM tx_demo_stock WHERE sku = 'PEN';</code></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>COMMIT;</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Ở bước 4, <code>READ COMMITTED</code> trả về <code>0</code> vì B đã commit. Đổi bước 1 thành <code>BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;</code> thì bước 4 vẫn trả về <code>1</code>. Sau bước 5, truy vấn mới ở A thấy <code>0</code> trong cả hai lượt. Đây là lý do báo cáo gồm nhiều truy vấn có thể cần <code>REPEATABLE READ</code>.</p>
+<p>Dọn bảng sau khi cả hai phiên đã kết thúc transaction.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tx_demo_stock</span><span class="p">;</span>
 </span></code></pre></div>
 <h3 id="quan-sat-write-skew-voi-hai-phien">Quan sát write skew với hai phiên<a class="headerlink" href="#quan-sat-write-skew-voi-hai-phien" title="Permanent link">&para;</a></h3>
 <p>Quy tắc nghiệp vụ yêu cầu mỗi ca có ít nhất một bác sĩ trực. Hai bác sĩ có thể cùng đọc thấy hai người đang trực rồi lần lượt tự bỏ trực. Mỗi transaction sửa một dòng riêng, nên row lock của hai lệnh <code>UPDATE</code> không xung đột.</p>
 <p>Tạo bảng thường và commit dữ liệu mẫu trên database thử nghiệm để cả hai phiên cùng truy cập được.</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">BEGIN</span><span class="p">;</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tx_demo_on_call</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">doctor_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">on_call</span><span class="w"> </span><span class="nb">boolean</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">);</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_demo_on_call</span><span class="w"> </span><span class="p">(</span><span class="n">doctor_id</span><span class="p">,</span><span class="w"> </span><span class="n">on_call</span><span class="p">)</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">COMMIT</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tx_demo_on_call</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">doctor_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="n">on_call</span><span class="w"> </span><span class="nb">boolean</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="p">);</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">tx_demo_on_call</span><span class="w"> </span><span class="p">(</span><span class="n">doctor_id</span><span class="p">,</span><span class="w"> </span><span class="n">on_call</span><span class="p">)</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="k">COMMIT</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Mở hai phiên trên cùng database. Chạy từng dòng của bảng theo thứ tự từ trên xuống và chỉ chuyển bước sau khi cả hai phiên chạy xong bước hiện tại. Trong ví dụ, mỗi bác sĩ chỉ chạy <code>UPDATE</code> nếu kết quả đếm ở bước 2 lớn hơn 1.</p>
 <table>
@@ -8704,7 +9069,21 @@
 </tbody>
 </table>
 <p>Sau khi cả hai phiên commit, đếm lại trong transaction mới sẽ được <code>0</code>. Chạy <code>UPDATE tx_demo_on_call SET on_call = true;</code> và commit để đặt lại dữ liệu. Lặp lại với <code>SERIALIZABLE</code> ở cả hai phiên. Ít nhất một transaction nhận <code>40001</code> ở lúc ghi hoặc commit nếu cả hai đi theo lịch trên. Nếu lỗi xảy ra ở bước ghi, chạy <code>ROLLBACK</code> tại phiên gặp lỗi. Khi thử lại toàn bộ nghiệp vụ sau khi transaction kia commit, bước đếm trả về <code>1</code> và ứng dụng phải từ chối bỏ trực.</p>
+<p>Khi cả hai phiên đã kết thúc transaction, dọn bảng vừa tạo trên database thử nghiệm.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tx_demo_on_call</span><span class="p">;</span>
+</span></code></pre></div>
 <h2 id="luu-y-khi-van-hanh">Lưu ý khi vận hành<a class="headerlink" href="#luu-y-khi-van-hanh" title="Permanent link">&para;</a></h2>
+<h3 id="gioi-han-thoi-gian-cho-trong-mot-nghiep-vu">Giới hạn thời gian chờ trong một nghiệp vụ<a class="headerlink" href="#gioi-han-thoi-gian-cho-trong-mot-nghiep-vu" title="Permanent link">&para;</a></h3>
+<p>Ví dụ sau dành cho một yêu cầu đọc có khóa. Các mốc 500 ms và 3 giây chỉ minh họa cách đặt giới hạn theo ngân sách thời gian của ứng dụng. Chạy trong phiên còn giữ bảng tạm <code>tx_orders</code> của ví dụ thanh toán.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">lock_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'500ms'</span><span class="p">;</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">statement_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'3s'</span><span class="p">;</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">tx_orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1001</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>lock_timeout</code> giới hạn từng lần chờ lấy khóa. <code>statement_timeout</code> giới hạn thời gian của từng câu lệnh, tính cả thời gian chờ khóa. Cả hai không giới hạn tổng thời gian của chuỗi câu lệnh. <code>SET LOCAL</code> chỉ có hiệu lực trong transaction hiện tại nên không làm đổi cấu hình cho lượt mượn kết nối tiếp theo.</p>
+<h3 id="xu-ly-theo-ket-qua-thuc-te">Xử lý theo kết quả thực tế<a class="headerlink" href="#xu-ly-theo-ket-qua-thuc-te" title="Permanent link">&para;</a></h3>
+<p>Khi gặp <code>55P03</code> do hết thời gian chờ khóa hoặc <code>57014</code> do câu lệnh bị hủy, hãy kiểm tra nguyên nhân và thời gian còn lại của yêu cầu trước khi thử lại. <code>25P02</code> cho biết transaction đang ở trạng thái lỗi. Tìm lỗi đầu tiên trong log để xác định nguyên nhân.</p>
 <table>
 <thead>
 <tr>
@@ -8770,7 +9149,13 @@
 </details>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../../../operations/high-level-database-concepts/co-che-mvcc/">Cơ chế MVCC</a> và <a href="../../../operations/high-level-database-concepts/co-che-write-ahead-log-wal/">Write-Ahead Log</a></li>
+<li><a href="../../../operations/high-level-database-concepts/aicd-concepts/">ACID</a>, <a href="../language-and-advanced-features/foreign-keys/">Foreign Keys và kiểm tra trì hoãn</a> và <a href="../queries/">CRUD và JOIN</a></li>
+<li>
+<p>PostgreSQL giải thích <a href="https://www.postgresql.org/docs/current/sql-rollback-to.html">ROLLBACK TO SAVEPOINT</a>, <a href="https://www.postgresql.org/docs/current/runtime-config-client.html">giới hạn thời gian chờ</a> và <a href="https://www.postgresql.org/docs/current/errcodes-appendix.html">mã lỗi SQLSTATE</a>.</p>
+</li>
+<li>
+<p><a href="../../../operations/high-level-database-concepts/co-che-mvcc/">Cơ chế MVCC</a> và <a href="../../../operations/high-level-database-concepts/co-che-write-ahead-log-wal/">Write-Ahead Log</a></p>
+</li>
 <li><a href="../../../best-practices/issues/xu-ly-bay-idle-in-transaction/">Xử lý idle in transaction</a> và <a href="../../../troubleshooting/locking/">Chẩn đoán lock</a></li>
 <li>PostgreSQL Documentation — <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html">Transactions</a>, <a href="https://www.postgresql.org/docs/current/transaction-iso.html">Transaction Isolation</a> và <a href="https://www.postgresql.org/docs/current/sql-set-transaction.html">SET TRANSACTION</a></li>
 <li>PostgreSQL Documentation — <a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a>, <a href="https://www.postgresql.org/docs/current/mvcc-serialization-failure-handling.html">Serialization Failure Handling</a>, <a href="https://www.postgresql.org/docs/current/runtime-config-wal.html">WAL settings</a> và <a href="https://www.postgresql.org/docs/current/sql-prepare-transaction.html">PREPARE TRANSACTION</a></li>
