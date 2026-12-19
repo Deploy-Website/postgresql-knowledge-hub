@@ -126,7 +126,7 @@ nav:
           - Arrays: guide/sql/data-types/arrays.md
           - NULL Values: guide/sql/data-types/null-values.md
       - Indexes:
-          - Tổng quan: guide/performance/indexes/index.md
+          - Tổng quan: guide/performance/indexes/overview.md
           - Index Types: guide/performance/indexes.md
           - Multicolumn Indexes: guide/performance/indexes/multicolumn-indexes.md
           - Expression Indexes: guide/performance/indexes/expression-indexes.md
