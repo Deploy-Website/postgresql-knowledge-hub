@@ -1057,6 +1057,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tables
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1073,6 +1091,75 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-kieu-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn kiểu dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-them-trang-thai-on-hang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ thêm trạng thái đơn hàng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ví dụ thêm trạng thái đơn hàng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hoan-thien-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hoàn thiện migration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8090,6 +8177,64 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-kieu-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn kiểu dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-them-trang-thai-on-hang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ thêm trạng thái đơn hàng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ví dụ thêm trạng thái đơn hàng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hoan-thien-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hoàn thiện migration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8106,6 +8251,97 @@
 
 
 <h1 id="tables">Tables<a class="headerlink" href="#tables" title="Permanent link">&para;</a></h1>
+<p>Một bảng mô tả tập hợp các dòng có cùng cấu trúc. Với bảng đơn hàng, mỗi dòng đại diện cho một đơn, dù đơn đó có bao nhiêu sản phẩm.</p>
+<h2 id="chon-kieu-du-lieu">Chọn kiểu dữ liệu<a class="headerlink" href="#chon-kieu-du-lieu" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cột</th>
+<th>Kiểu</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mã đơn bên ngoài</td>
+<td><code>text</code></td>
+<td>Giữ số 0 đầu mã và tiền tố</td>
+</tr>
+<tr>
+<td>Tổng tiền</td>
+<td><code>numeric(12,2)</code></td>
+<td>Tối đa 10 chữ số phần nguyên và 2 chữ số thập phân sau khi làm tròn</td>
+</tr>
+<tr>
+<td>Thời điểm nhận đơn</td>
+<td><code>timestamptz</code></td>
+<td>Lưu một thời điểm, hiển thị theo <code>TimeZone</code> của phiên</td>
+</tr>
+<tr>
+<td>Ghi chú</td>
+<td><code>text</code> cho phép <code>NULL</code></td>
+<td>Phân biệt chưa cung cấp với chuỗi rỗng</td>
+</tr>
+</tbody>
+</table>
+<p><code>timestamptz</code> không lưu tên múi giờ gốc. Nếu cần biết cửa hàng đặt đơn theo múi giờ nào, hãy lưu thêm tên vùng như <code>Asia/Ho_Chi_Minh</code>.</p>
+<h2 id="vi-du-them-trang-thai-on-hang">Ví dụ thêm trạng thái đơn hàng<a class="headerlink" href="#vi-du-them-trang-thai-on-hang" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">lock_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2s'</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">code</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">total</span><span class="w"> </span><span class="nb">numeric</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">total</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">received_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">note</span><span class="w"> </span><span class="nb">text</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">);</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'001'</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">.</span><span class="mi">995</span><span class="p">);</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="nb">text</span><span class="p">;</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">ALTER</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">'pending'</span><span class="p">;</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'002'</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">);</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">code</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>code</th>
+<th style="text-align: right;">total</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>001</td>
+<td style="text-align: right;">20.00</td>
+<td><code>NULL</code></td>
+</tr>
+<tr>
+<td>002</td>
+<td style="text-align: right;">30.00</td>
+<td>pending</td>
+</tr>
+</tbody>
+</table>
+<p><code>SET DEFAULT</code> chỉ ảnh hưởng đến lần ghi tiếp theo khi bỏ qua cột hoặc dùng từ khóa <code>DEFAULT</code>. Truyền <code>NULL</code> tường minh vẫn ghi <code>NULL</code> nếu cột cho phép. Khác với thao tác trên, <code>ADD COLUMN status text DEFAULT 'pending'</code> cho cả dòng cũ giá trị mặc định ngay khi thêm cột.</p>
+<h3 id="hoan-thien-migration">Hoàn thiện migration<a class="headerlink" href="#hoan-thien-migration" title="Permanent link">&para;</a></h3>
+<p>Giả sử bộ phận vận hành đã xác nhận tất cả đơn cũ đều đang chờ xử lý. Cập nhật các dòng này trước khi bắt buộc có trạng thái.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pending'</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">ALTER</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả có một nhóm <code>pending</code> với 2 đơn.</p>
+<div class="admonition warning">
+<p class="admonition-title">Trên bảng đang phục vụ ứng dụng</p>
+<p>Ví dụ gộp các bước để dễ hoàn tác. Trên bảng lớn, hãy tách bước thay đổi cấu trúc, cập nhật dữ liệu theo lô và xác nhận ràng buộc. Kiểm tra mọi phiên bản ứng dụng đang ghi dữ liệu. <code>SET NOT NULL</code> có thể phải quét bảng. <code>lock_timeout</code> giới hạn thời gian chờ mỗi lần lấy khóa, không giới hạn thời gian quét.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../constraints/">Constraints</a> · <a href="../identity-columns/">Identity Columns</a></li>
+<li><a href="https://www.postgresql.org/docs/current/ddl-basics.html">PostgreSQL – Table Basics</a></li>
+<li><a href="https://www.postgresql.org/docs/current/sql-altertable.html">PostgreSQL – ALTER TABLE</a></li>
+</ul>
 
 
 

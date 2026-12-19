@@ -1169,6 +1169,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Row Security Policies
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1185,6 +1203,75 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#hai-buoc-kiem-tra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hai bước kiểm tra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-moi-cua-hang-dung-mot-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ mỗi cửa hàng dùng một role
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ví dụ mỗi cửa hàng dùng một role">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kiem-tra-bang-role-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra bằng role ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8090,6 +8177,64 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#hai-buoc-kiem-tra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hai bước kiểm tra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-moi-cua-hang-dung-mot-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ mỗi cửa hàng dùng một role
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ví dụ mỗi cửa hàng dùng một role">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kiem-tra-bang-role-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra bằng role ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8106,6 +8251,86 @@
 
 
 <h1 id="row-security-policies">Row Security Policies<a class="headerlink" href="#row-security-policies" title="Permanent link">&para;</a></h1>
+<p>Row-Level Security (RLS) giới hạn những dòng mà một role được đọc hoặc thay đổi. Ví dụ, hai cửa hàng dùng chung bảng đơn hàng nhưng mỗi cửa hàng chỉ được thao tác trên đơn của mình.</p>
+<h2 id="hai-buoc-kiem-tra">Hai bước kiểm tra<a class="headerlink" href="#hai-buoc-kiem-tra" title="Permanent link">&para;</a></h2>
+<p>Quyền trên bảng quyết định role có được thực hiện lệnh hay không. Khi bật RLS, PostgreSQL còn áp dụng các policy phù hợp với role và lệnh.</p>
+<table>
+<thead>
+<tr>
+<th>Lệnh</th>
+<th><code>USING</code> xét dòng hiện có</th>
+<th><code>WITH CHECK</code> xét dòng mới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT</code></td>
+<td>Lọc dòng trả về</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>INSERT</code></td>
+<td>—</td>
+<td>Từ chối dòng sai điều kiện</td>
+</tr>
+<tr>
+<td><code>UPDATE</code></td>
+<td>Lọc dòng có thể sửa</td>
+<td>Kiểm tra giá trị sau khi sửa</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td>Lọc dòng có thể xóa</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Nếu đã bật RLS mà không có policy phù hợp, PostgreSQL mặc định từ chối truy cập dòng đối với role chịu RLS. Các policy permissive kết hợp bằng <code>OR</code>. Policy restrictive bổ sung điều kiện bằng <code>AND</code> và cần ít nhất một policy permissive cho phép.</p>
+<h2 id="vi-du-moi-cua-hang-dung-mot-role">Ví dụ mỗi cửa hàng dùng một role<a class="headerlink" href="#vi-du-moi-cua-hang-dung-mot-role" title="Permanent link">&para;</a></h2>
+<p>Chạy bằng tài khoản quản trị trong môi trường thử nghiệm có thể tạo và chuyển sang hai role chưa tồn tại. Mô hình này giả định ứng dụng kiểm soát việc chọn role và mỗi cửa hàng không thể chuyển sang role của cửa hàng khác.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">shop_a</span><span class="w"> </span><span class="n">NOLOGIN</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">shop_b</span><span class="w"> </span><span class="n">NOLOGIN</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">sales</span><span class="p">;</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">sales</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">shop</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">current_user</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">total</span><span class="w"> </span><span class="nb">numeric</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">);</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">sales</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'shop_a'</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'shop_b'</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">);</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">USAGE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">sales</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">shop_a</span><span class="p">,</span><span class="w"> </span><span class="n">shop_b</span><span class="p">;</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="p">,</span><span class="w"> </span><span class="k">INSERT</span><span class="p">,</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">sales</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">shop_a</span><span class="p">,</span><span class="w"> </span><span class="n">shop_b</span><span class="p">;</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">sales</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="n">ENABLE</span><span class="w"> </span><span class="k">ROW</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">SECURITY</span><span class="p">;</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">POLICY</span><span class="w"> </span><span class="n">own_orders</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">sales</span><span class="p">.</span><span class="n">orders</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="k">FOR</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">shop_a</span><span class="p">,</span><span class="w"> </span><span class="n">shop_b</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="k">USING</span><span class="w"> </span><span class="p">(</span><span class="n">shop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">current_user</span><span class="p">)</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="k">WITH</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">shop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">current_user</span><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="kiem-tra-bang-role-ung-dung">Kiểm tra bằng role ứng dụng<a class="headerlink" href="#kiem-tra-bang-role-ung-dung" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">shop_a</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">sales</span><span class="p">.</span><span class="n">orders</span><span class="p">;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">sales</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">sales</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">150</span><span class="p">)</span><span class="w"> </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">shop</span><span class="p">;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">RESET</span><span class="w"> </span><span class="k">ROLE</span><span class="p">;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">shop_b</span><span class="p">;</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">sales</span><span class="p">.</span><span class="n">orders</span><span class="p">;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">RESET</span><span class="w"> </span><span class="k">ROLE</span><span class="p">;</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>shop_a</code> thấy đơn 1, cập nhật 0 dòng của đơn 2 và tạo đơn 3 mang tên <code>shop_a</code>. Khi chuyển sang <code>shop_b</code>, chỉ đơn 2 hiện ra với tổng tiền vẫn là 200.</p>
+<p>Nếu <code>shop_a</code> đổi <code>shop</code> của đơn 1 thành <code>shop_b</code>, dòng cũ thỏa <code>USING</code> nhưng dòng mới vi phạm <code>WITH CHECK</code>. Khi đó toàn bộ câu lệnh bị từ chối. Đây là điểm khác với cập nhật 0 dòng ở trên.</p>
+<div class="admonition warning">
+<p class="admonition-title">Tránh kiểm thử bằng chủ bảng</p>
+<p>Chủ bảng thường bỏ qua RLS trừ khi dùng <code>ALTER TABLE ... FORCE ROW LEVEL SECURITY</code>. Superuser và role có thuộc tính <code>BYPASSRLS</code> vẫn bỏ qua RLS. Các thao tác như <code>TRUNCATE</code> không chịu bộ lọc dòng. Nếu mọi cửa hàng cùng dùng một role, <code>current_user</code> không phân biệt được chúng.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../privileges/">Privileges</a></li>
+<li><a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html">PostgreSQL – Row Security Policies</a></li>
+<li><a href="https://www.postgresql.org/docs/current/sql-createpolicy.html">PostgreSQL – CREATE POLICY</a></li>
+</ul>
 
 
 

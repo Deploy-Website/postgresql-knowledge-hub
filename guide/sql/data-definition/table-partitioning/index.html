@@ -1225,6 +1225,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Table Partitioning
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1241,6 +1259,97 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-chien-luoc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn chiến lược
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-kiem-tra-ranh-gioi-thang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ kiểm tra ranh giới tháng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ví dụ kiểm tra ranh giới tháng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kiem-tra-ke-hoach-oc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra kế hoạch đọc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tach-du-lieu-thang-cu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tách dữ liệu tháng cũ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luu-y-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu ý vận hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8090,6 +8199,86 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-chien-luoc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn chiến lược
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-kiem-tra-ranh-gioi-thang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ kiểm tra ranh giới tháng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ví dụ kiểm tra ranh giới tháng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kiem-tra-ke-hoach-oc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra kế hoạch đọc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tach-du-lieu-thang-cu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tách dữ liệu tháng cũ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luu-y-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu ý vận hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8106,6 +8295,83 @@
 
 
 <h1 id="table-partitioning">Table Partitioning<a class="headerlink" href="#table-partitioning" title="Permanent link">&para;</a></h1>
+<p>Partitioning chia dữ liệu của một bảng logic thành các bảng con theo khóa phân vùng. Với lịch sử bán hàng, cách chia theo tháng phù hợp khi báo cáo thường giới hạn theo ngày và quy trình lưu trữ cũng xử lý từng tháng.</p>
+<h2 id="chon-chien-luoc">Chọn chiến lược<a class="headerlink" href="#chon-chien-luoc" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Kiểu</th>
+<th>Cách định tuyến</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RANGE</code></td>
+<td>Khoảng có cận dưới đóng, cận trên mở</td>
+<td>Ngày bán trong tháng</td>
+</tr>
+<tr>
+<td><code>LIST</code></td>
+<td>Danh sách giá trị cụ thể</td>
+<td>Nhóm thị trường theo mã quốc gia</td>
+</tr>
+<tr>
+<td><code>HASH</code></td>
+<td>Phần dư từ giá trị băm của khóa</td>
+<td>Phân bố theo mã khách hàng</td>
+</tr>
+</tbody>
+</table>
+<p>Bảng cha phân vùng không lưu trực tiếp các dòng. Khi ghi qua bảng cha, PostgreSQL chọn partition đích. Khi đọc, <strong>partition pruning</strong> loại các partition có biên không thể thỏa điều kiện truy vấn.</p>
+<h2 id="vi-du-kiem-tra-ranh-gioi-thang">Ví dụ kiểm tra ranh giới tháng<a class="headerlink" href="#vi-du-kiem-tra-ranh-gioi-thang" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">sales_log</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">sold_on</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">order_id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">amount</span><span class="w"> </span><span class="nb">numeric</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">sold_on</span><span class="p">,</span><span class="w"> </span><span class="n">order_id</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span><span class="w"> </span><span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">RANGE</span><span class="w"> </span><span class="p">(</span><span class="n">sold_on</span><span class="p">);</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">sales_jan</span><span class="w"> </span><span class="n">PARTITION</span><span class="w"> </span><span class="k">OF</span><span class="w"> </span><span class="n">sales_log</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="k">FOR</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="p">(</span><span class="s1">'2026-01-01'</span><span class="p">)</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="p">(</span><span class="s1">'2026-02-01'</span><span class="p">);</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">sales_feb</span><span class="w"> </span><span class="n">PARTITION</span><span class="w"> </span><span class="k">OF</span><span class="w"> </span><span class="n">sales_log</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="k">FOR</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="p">(</span><span class="s1">'2026-02-01'</span><span class="p">)</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="p">(</span><span class="s1">'2026-03-01'</span><span class="p">);</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">sales_log</span><span class="w"> </span><span class="k">VALUES</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="p">(</span><span class="s1">'2026-01-31'</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'2026-02-01'</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">);</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sold_on</span><span class="p">,</span><span class="w"> </span><span class="n">tableoid</span><span class="p">::</span><span class="n">regclass</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">stored_in</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">FROM</span><span class="w"> </span><span class="n">sales_log</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">sold_on</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Ngày 31/01 nằm trong <code>sales_jan</code>. Đúng ngày 01/02, dòng được lưu ở <code>sales_feb</code>. Ghi ngày 01/03 sẽ báo lỗi vì chưa có partition phù hợp hoặc partition <code>DEFAULT</code>.</p>
+<h3 id="kiem-tra-ke-hoach-oc">Kiểm tra kế hoạch đọc<a class="headerlink" href="#kiem-tra-ke-hoach-oc" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">enable_partition_pruning</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">on</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="n">COSTS</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">sales_log</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">sold_on</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2026-02-01'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">sold_on</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2026-03-01'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Tìm <code>sales_feb</code> trong kế hoạch. <code>sales_jan</code> đã bị loại. Kiểu scan có thể thay đổi theo thống kê và kích thước bảng. Pruning dựa trên biên phân vùng, còn index hỗ trợ tìm dòng bên trong partition được giữ lại.</p>
+<h3 id="tach-du-lieu-thang-cu">Tách dữ liệu tháng cũ<a class="headerlink" href="#tach-du-lieu-thang-cu" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">sales_log</span><span class="w"> </span><span class="n">DETACH</span><span class="w"> </span><span class="n">PARTITION</span><span class="w"> </span><span class="n">sales_jan</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">sales_log</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">sales_jan</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Mỗi truy vấn trả về 1. Sau <code>DETACH</code>, bảng tháng 1 vẫn tồn tại độc lập để đối soát hoặc sao lưu. Bảng cha không còn trả về dữ liệu tháng đó.</p>
+<h2 id="luu-y-van-hanh">Lưu ý vận hành<a class="headerlink" href="#luu-y-van-hanh" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Với khóa phân vùng là các cột thông thường, <code>PRIMARY KEY</code> hoặc <code>UNIQUE</code> trên bảng cha phải chứa tất cả các cột phân vùng. Khóa trong ví dụ cho phép cùng <code>order_id</code> xuất hiện ở hai ngày khác nhau. Nếu mã đơn phải duy nhất toàn hệ thống, có thể quản lý mã tại bảng đơn hàng riêng.</li>
+<li>Tạo trước partition cho kỳ kế tiếp và kiểm tra dữ liệu đến muộn sau khi tách kỳ cũ. Nếu có <code>DEFAULT</code>, cần xử lý các dòng khớp khoảng mới trước khi thêm partition.</li>
+<li><code>DETACH PARTITION</code> thông thường lấy khóa <code>ACCESS EXCLUSIVE</code> trên bảng cha. Đánh giá <code>DETACH PARTITION ... CONCURRENTLY</code> nếu cần giảm mức khóa. Biến thể này không chạy trong transaction block hoặc khi bảng cha có partition <code>DEFAULT</code>.</li>
+<li>Nếu truy vấn chủ yếu lọc theo <code>order_id</code> mà thiếu ngày, PostgreSQL có thể phải xét mọi tháng. Đo bằng <code>EXPLAIN (ANALYZE, BUFFERS)</code> trên dữ liệu đại diện trước khi quyết định chia bảng.</li>
+</ul>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../constraints/">Constraints</a></li>
+<li><a href="https://www.postgresql.org/docs/current/ddl-partitioning.html">PostgreSQL – Table Partitioning</a></li>
+<li><a href="https://www.postgresql.org/docs/current/sql-altertable.html">PostgreSQL – ALTER TABLE</a></li>
+</ul>
 
 
 

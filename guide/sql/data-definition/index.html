@@ -8080,6 +8080,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tu-yeu-cau-en-thiet-ke" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Từ yêu cầu đến thiết kế
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phan-biet-cac-thao-tac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân biệt các thao tác
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thu-mot-thay-oi-co-the-hoan-tac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thử một thay đổi có thể hoàn tác
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8096,6 +8148,87 @@
 
 
 <h1 id="data-definition-ddl">Data Definition (DDL)<a class="headerlink" href="#data-definition-ddl" title="Permanent link">&para;</a></h1>
+<p>Data Definition Language (DDL) là nhóm lệnh định nghĩa và thay đổi cấu trúc database. Khi thiết kế hệ thống bán hàng, hãy bắt đầu bằng câu hỏi <strong>mỗi dòng biểu diễn điều gì</strong>. Câu trả lời quyết định khóa, ràng buộc và cách phân quyền.</p>
+<h2 id="tu-yeu-cau-en-thiet-ke">Từ yêu cầu đến thiết kế<a class="headerlink" href="#tu-yeu-cau-en-thiet-ke" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Yêu cầu</th>
+<th>Quyết định cần đưa ra</th>
+<th>Bài thực hành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Một đơn có thể chứa các sản phẩm khác nhau</td>
+<td>Tách đơn hàng khỏi từng dòng hàng</td>
+<td><a href="normalization/">Normalization</a></td>
+</tr>
+<tr>
+<td>Lưu số lượng, giá và thời điểm đặt</td>
+<td>Chọn kiểu dữ liệu và giá trị mặc định</td>
+<td><a href="tables/">Tables</a></td>
+</tr>
+<tr>
+<td>Cấp mã nội bộ khi ghi đơn</td>
+<td>Chọn giữa <code>ALWAYS</code> và <code>BY DEFAULT</code></td>
+<td><a href="identity-columns/">Identity Columns</a></td>
+</tr>
+<tr>
+<td>Chặn đơn trùng và dòng hàng không có đơn</td>
+<td>Đặt khóa và quy tắc xóa</td>
+<td><a href="constraints/">Constraints</a></td>
+</tr>
+<tr>
+<td>Hai nhóm cùng dùng tên <code>orders</code></td>
+<td>Xác định schema và đường dẫn tra cứu</td>
+<td><a href="schemas/">Schemas</a></td>
+</tr>
+<tr>
+<td>Nhân viên chỉ được đọc một số cột</td>
+<td>Cấp quyền cho role theo nhiệm vụ</td>
+<td><a href="privileges/">Privileges</a></td>
+</tr>
+<tr>
+<td>Mỗi cửa hàng chỉ thấy đơn của mình</td>
+<td>Kiểm tra cả dòng cũ lẫn dòng mới</td>
+<td><a href="row-security-policies/">Row Security Policies</a></td>
+</tr>
+<tr>
+<td>Lưu trữ lịch sử theo tháng</td>
+<td>Chọn khóa phân vùng và kiểm tra pruning</td>
+<td><a href="table-partitioning/">Table Partitioning</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="phan-biet-cac-thao-tac">Phân biệt các thao tác<a class="headerlink" href="#phan-biet-cac-thao-tac" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>CREATE TABLE</code> tạo bảng. <code>ALTER TABLE</code> thay đổi định nghĩa của bảng hiện có.</li>
+<li><code>DELETE</code> xóa các dòng thỏa điều kiện. <code>TRUNCATE</code> làm rỗng toàn bảng và lấy khóa <code>ACCESS EXCLUSIVE</code>. Cả hai đều giữ định nghĩa bảng.</li>
+<li><code>DROP TABLE</code> xóa cả bảng. Mặc định <code>RESTRICT</code> từ chối nếu còn đối tượng phụ thuộc như view. <code>CASCADE</code> có thể xóa cả view đó.</li>
+<li><code>GRANT</code> và <code>REVOKE</code> quản lý quyền truy cập. Ràng buộc dữ liệu vẫn áp dụng khi người dùng có quyền ghi.</li>
+</ul>
+<h2 id="thu-mot-thay-oi-co-the-hoan-tac">Thử một thay đổi có thể hoàn tác<a class="headerlink" href="#thu-mot-thay-oi-co-the-hoan-tac" title="Permanent link">&para;</a></h2>
+<p>Các bài dùng SQL cho PostgreSQL 15 trở lên. Chạy từng bài độc lập trong database thử nghiệm trống, theo thứ tự các khối SQL trong cùng phiên. Dùng tài khoản có quyền tạo đối tượng. Hai bài về quyền và RLS cần thêm quyền quản lý role như ghi trong bài.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ddl_probe</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">);</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ddl_probe</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="nb">text</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">to_regclass</span><span class="p">(</span><span class="s1">'ddl_probe'</span><span class="p">)</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">exists_inside</span><span class="p">;</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">to_regclass</span><span class="p">(</span><span class="s1">'ddl_probe'</span><span class="p">)</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">gone_after</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Cả hai phép kiểm tra trả về <code>true</code>. Nếu một lệnh trong transaction gặp lỗi, chạy <code>ROLLBACK</code> trước khi thử lại.</p>
+<div class="admonition warning">
+<p class="admonition-title">Khi triển khai migration</p>
+<p>Xác định thời gian chờ khóa, dữ liệu cần chuyển đổi và các ứng dụng còn dùng cấu trúc cũ. Transaction có thể giữ khóa đến khi kết thúc. Một số lệnh như <code>CREATE INDEX CONCURRENTLY</code> phải chạy ngoài transaction block.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/ddl.html">PostgreSQL – Data Definition</a></li>
+<li><a href="https://www.postgresql.org/docs/current/ddl-depend.html">PostgreSQL – Dependency Tracking</a></li>
+<li><a href="https://roadmap.sh/postgresql-dba">PostgreSQL DBA Roadmap</a></li>
+</ul>
 
 
 
