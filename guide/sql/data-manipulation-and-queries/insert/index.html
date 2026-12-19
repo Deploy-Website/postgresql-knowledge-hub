@@ -1370,6 +1370,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    INSERT
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1386,6 +1404,75 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-nguon-va-cach-xu-ly-trung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn nguồn và cách xử lý trùng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-nhan-lai-su-kien-thanh-toan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ nhận lại sự kiện thanh toán
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ví dụ nhận lại sự kiện thanh toán">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phuong-an-ghi-nhan-so-lan-tiep-nhan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phương án ghi nhận số lần tiếp nhận
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8090,6 +8177,64 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-nguon-va-cach-xu-ly-trung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn nguồn và cách xử lý trùng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-nhan-lai-su-kien-thanh-toan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ nhận lại sự kiện thanh toán
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ví dụ nhận lại sự kiện thanh toán">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phuong-an-ghi-nhan-so-lan-tiep-nhan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phương án ghi nhận số lần tiếp nhận
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8106,6 +8251,56 @@
 
 
 <h1 id="insert">INSERT<a class="headerlink" href="#insert" title="Permanent link">&para;</a></h1>
+<p><code>INSERT</code> thêm một hoặc nhiều dòng vào bảng. Khi nhận sự kiện từ cổng thanh toán, hãy dùng định danh sự kiện do cổng gửi để nhận biết lần gửi lại.</p>
+<h2 id="chon-nguon-va-cach-xu-ly-trung">Chọn nguồn và cách xử lý trùng<a class="headerlink" href="#chon-nguon-va-cach-xu-ly-trung" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>INSERT INTO ... (các_cột) VALUES ...</code> phù hợp khi ứng dụng đã có giá trị. Liệt kê tên cột để tránh phụ thuộc thứ tự khai báo bảng.</li>
+<li><code>INSERT INTO ... SELECT ...</code> lấy các dòng từ truy vấn, chẳng hạn từ bảng trung gian đã kiểm tra.</li>
+<li>Cột bị bỏ qua nhận giá trị mặc định hoặc <code>NULL</code> nếu chưa có mặc định. Truyền <code>NULL</code> tường minh không kích hoạt giá trị mặc định.</li>
+</ul>
+<h2 id="vi-du-nhan-lai-su-kien-thanh-toan">Ví dụ nhận lại sự kiện thanh toán<a class="headerlink" href="#vi-du-nhan-lai-su-kien-thanh-toan" title="Permanent link">&para;</a></h2>
+<p>Mã sự kiện chỉ duy nhất trong phạm vi từng cổng. Dùng khóa ghép để PostgreSQL kiểm tra trùng ngay lúc ghi.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">payment_events</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">provider</span><span class="w"> </span><span class="nb">text</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">event_id</span><span class="w"> </span><span class="nb">text</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">amount</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">amount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">deliveries</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="n">event_id</span><span class="p">)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">);</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">payment_events</span><span class="w"> </span><span class="p">(</span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="n">event_id</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'bank'</span><span class="p">,</span><span class="w"> </span><span class="s1">'e1'</span><span class="p">,</span><span class="w"> </span><span class="mi">250</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'wallet'</span><span class="p">,</span><span class="w"> </span><span class="s1">'e1'</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="n">event_id</span><span class="p">,</span><span class="w"> </span><span class="n">deliveries</span><span class="p">;</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">payment_events</span><span class="w"> </span><span class="p">(</span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="n">event_id</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'bank'</span><span class="p">,</span><span class="w"> </span><span class="s1">'e1'</span><span class="p">,</span><span class="w"> </span><span class="mi">250</span><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">ON</span><span class="w"> </span><span class="n">CONFLICT</span><span class="w"> </span><span class="p">(</span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="n">event_id</span><span class="p">)</span><span class="w"> </span><span class="k">DO</span><span class="w"> </span><span class="k">NOTHING</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">event_id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Lệnh đầu thêm hai dòng vì hai cổng khác nhau. Lệnh sau trả về 0 dòng. <code>DO NOTHING</code> bỏ qua bản ghi xung đột, kể cả khi số tiền gửi lại khác bản gốc. Cách này phù hợp nếu chỉ quan tâm sự kiện đầu tiên.</p>
+<h3 id="phuong-an-ghi-nhan-so-lan-tiep-nhan">Phương án ghi nhận số lần tiếp nhận<a class="headerlink" href="#phuong-an-ghi-nhan-so-lan-tiep-nhan" title="Permanent link">&para;</a></h3>
+<p>Nếu cần đếm, dùng nhánh <code>DO UPDATE</code> thay cho <code>DO NOTHING</code>. Trong ví dụ tiếp theo, <code>p</code> là dòng hiện có và <code>EXCLUDED</code> là dòng đề xuất chèn.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">payment_events</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="p">(</span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="n">event_id</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'bank'</span><span class="p">,</span><span class="w"> </span><span class="s1">'e1'</span><span class="p">,</span><span class="w"> </span><span class="mi">250</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'wallet'</span><span class="p">,</span><span class="w"> </span><span class="s1">'e1'</span><span class="p">,</span><span class="w"> </span><span class="mi">999</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">ON</span><span class="w"> </span><span class="n">CONFLICT</span><span class="w"> </span><span class="p">(</span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="n">event_id</span><span class="p">)</span><span class="w"> </span><span class="k">DO</span><span class="w"> </span><span class="k">UPDATE</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">SET</span><span class="w"> </span><span class="n">deliveries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">deliveries</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">amount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EXCLUDED</span><span class="p">.</span><span class="n">amount</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="n">event_id</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">,</span><span class="w"> </span><span class="n">deliveries</span><span class="p">;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">payment_events</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">provider</span><span class="p">;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Chỉ <code>bank</code> được trả về với <code>deliveries = 2</code>. Lần gửi bị bỏ qua ở bước trước không tăng bộ đếm. Dòng <code>wallet</code> vẫn có số tiền 90 và bộ đếm 1 vì điều kiện cập nhật sai. Ứng dụng cần đối chiếu các khóa không được trả về để phát hiện dữ liệu mâu thuẫn.</p>
+<div class="admonition warning">
+<p class="admonition-title">Giới hạn của UPSERT</p>
+<p>Khóa xung đột phải khớp với một unique index phù hợp, chẳng hạn index của khóa chính ở trên. Một lệnh <code>ON CONFLICT DO UPDATE</code> không được sửa cùng dòng đích hai lần. Hãy gộp hoặc chọn bản ghi nguồn theo quy tắc nghiệp vụ trước khi nhập theo lô. Việc tăng bộ đếm mỗi lần nhận không đảm bảo tác vụ bên ngoài như trừ tiền chỉ chạy một lần.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../data-definition/identity-columns/">Identity Columns</a> · <a href="../returning/">RETURNING</a></li>
+<li><a href="https://www.postgresql.org/docs/current/sql-insert.html">PostgreSQL – INSERT</a></li>
+</ul>
 
 
 

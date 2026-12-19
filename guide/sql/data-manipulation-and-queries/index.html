@@ -8080,6 +8080,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-cong-cu-theo-bai-toan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn công cụ theo bài toán
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cach-thuc-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cách thực hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-du-ong-bo-danh-muc-bang-merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ đồng bộ danh mục bằng MERGE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8096,6 +8148,83 @@
 
 
 <h1 id="data-manipulation-queries">Data Manipulation &amp; Queries<a class="headerlink" href="#data-manipulation-queries" title="Permanent link">&para;</a></h1>
+<p>Data Manipulation Language (DML) gồm các lệnh thao tác dữ liệu trong bảng. Khi viết một giao dịch bán hàng, cần xác định dòng nào được phép thay đổi, điều kiện nào phải còn đúng lúc ghi và ứng dụng sẽ nhận kết quả gì.</p>
+<h2 id="chon-cong-cu-theo-bai-toan">Chọn công cụ theo bài toán<a class="headerlink" href="#chon-cong-cu-theo-bai-toan" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Nhu cầu</th>
+<th>Bài thực hành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nhận cùng một sự kiện thanh toán hai lần</td>
+<td><a href="insert/">INSERT và ON CONFLICT</a></td>
+</tr>
+<tr>
+<td>Chỉ trừ kho nếu còn đủ hàng</td>
+<td><a href="update/">UPDATE</a></td>
+</tr>
+<tr>
+<td>Dọn giỏ hàng hết hạn theo lô</td>
+<td><a href="delete/">DELETE</a></td>
+</tr>
+<tr>
+<td>Lấy mã đơn vừa tạo để ghi dòng hàng</td>
+<td><a href="returning/">RETURNING</a></td>
+</tr>
+<tr>
+<td>Tìm đơn chưa thanh toán khi dữ liệu có NULL</td>
+<td><a href="subqueries/">Subqueries</a></td>
+</tr>
+<tr>
+<td>Lấy đơn mới nhất của từng khách, kể cả khách chưa mua</td>
+<td><a href="table-expressions-lateral/">Table Expressions và LATERAL</a></td>
+</tr>
+<tr>
+<td>Duyệt cây danh mục và phát hiện vòng lặp</td>
+<td><a href="ctes-recursive-ctes/">CTEs và Recursive CTEs</a></td>
+</tr>
+<tr>
+<td>Đối soát hai danh sách mã đơn có bản ghi trùng</td>
+<td><a href="set-operations/">Set Operations</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="cach-thuc-hanh">Cách thực hành<a class="headerlink" href="#cach-thuc-hanh" title="Permanent link">&para;</a></h2>
+<p>Các ví dụ dùng PostgreSQL 15 trở lên và bảng tạm trong database thử nghiệm. Cần quyền <code>TEMPORARY</code> trên database. Chạy lần lượt các khối SQL của từng bài trong cùng một phiên. Mỗi bài tự tạo dữ liệu và kết thúc bằng <code>ROLLBACK</code>. Nếu gặp lỗi giữa chừng, chạy <code>ROLLBACK</code> trước khi thử lại.</p>
+<p><code>SELECT</code> đọc dữ liệu. <code>INSERT</code> thêm dòng, <code>UPDATE</code> sửa dòng và <code>DELETE</code> xóa dòng. Khi cần chọn hành động theo kết quả ghép nguồn với đích, dùng <code>MERGE</code> (từ PostgreSQL 15).</p>
+<h2 id="vi-du-ong-bo-danh-muc-bang-merge">Ví dụ đồng bộ danh mục bằng MERGE<a class="headerlink" href="#vi-du-ong-bo-danh-muc-bang-merge" title="Permanent link">&para;</a></h2>
+<p>Nhà cung cấp gửi bảng giá gồm sản phẩm đã đổi giá, sản phẩm ngừng bán và sản phẩm mới. Đây là danh mục tạm để đồng bộ, chưa liên kết với hóa đơn.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">catalog</span><span class="w"> </span><span class="p">(</span><span class="n">sku</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">);</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">feed</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">sku</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">active</span><span class="w"> </span><span class="nb">boolean</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">catalog</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'D'</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">feed</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span><span class="w"> </span><span class="mi">110</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span><span class="w"> </span><span class="k">false</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'C'</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">MERGE</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">catalog</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">USING</span><span class="w"> </span><span class="n">feed</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">sku</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">sku</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">WHEN</span><span class="w"> </span><span class="n">MATCHED</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">active</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="k">DELETE</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">WHEN</span><span class="w"> </span><span class="n">MATCHED</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">price</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">price</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">price</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">WHEN</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">MATCHED</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">active</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="k">INSERT</span><span class="w"> </span><span class="p">(</span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">price</span><span class="p">);</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">catalog</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">sku</span><span class="p">;</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả gồm <code>A = 110</code>, <code>C = 60</code> và <code>D = 50</code>. B bị xóa vì đã ngừng bán. D vắng mặt trong nguồn nên được giữ nguyên. Với mỗi dòng ứng viên, PostgreSQL thực hiện nhánh <code>WHEN</code> đầu tiên thỏa điều kiện. Khóa chính của <code>feed</code> ngăn hai dòng nguồn cùng sửa một sản phẩm.</p>
+<div class="admonition warning">
+<p class="admonition-title">Khi các phiên cùng ghi</p>
+<p><code>MERGE</code> có thể gặp lỗi duy nhất nếu phiên khác vừa thêm cùng khóa. Khi yêu cầu là thêm hoặc cập nhật theo một khóa duy nhất ngay cả khi ghi đồng thời, xem <a href="insert/">INSERT ... ON CONFLICT DO UPDATE</a>. Với giao dịch gồm nhiều lệnh, chỉ <code>COMMIT</code> khi đã kiểm tra kết quả của từng bước.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../data-definition/constraints/">Thiết kế ràng buộc</a></li>
+<li><a href="https://www.postgresql.org/docs/current/dml.html">PostgreSQL – Data Manipulation</a> · <a href="https://www.postgresql.org/docs/current/sql-merge.html">MERGE</a></li>
+<li><a href="https://roadmap.sh/postgresql-dba">PostgreSQL DBA Roadmap</a></li>
+</ul>
 
 
 
