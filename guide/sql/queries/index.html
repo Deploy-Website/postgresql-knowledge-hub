@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#sql-cho-ung-dung-thuc-te" class="md-skip">
+        <a href="#crud-va-join-trong-postgresql" class="md-skip">
           Bỏ qua
         </a>
       
@@ -851,10 +851,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#loc-va-sap-xep" class="md-nav__link">
+  <a href="#tong-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Lọc và sắp xếp
+        Tổng quan
       
     </span>
   </a>
@@ -862,10 +862,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#thong-ke-theo-khach-hang" class="md-nav__link">
+  <a href="#mo-hinh-du-lieu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Thống kê theo khách hàng
+        Mô hình dữ liệu
       
     </span>
   </a>
@@ -873,10 +873,132 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tranh-select-khi-khong-can-thiet" class="md-nav__link">
+  <a href="#crud-theo-vong-oi-on-hang" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tránh SELECT * khi không cần thiết
+        CRUD theo vòng đời đơn hàng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CRUD theo vòng đời đơn hàng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#insert-va-returning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INSERT và RETURNING
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#select-voi-thu-tu-xac-inh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SELECT với thứ tự xác định
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#update-co-ieu-kien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UPDATE có điều kiện
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delete-co-gioi-han" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DELETE có giới hạn
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#join-va-so-dong-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JOIN và số dòng kết quả
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="JOIN và số dòng kết quả">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inner-join-e-lay-tung-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INNER JOIN để lấy từng đơn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#left-join-e-giu-khach-co-doanh-thu-bang-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LEFT JOIN để giữ khách có doanh thu bằng 0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#not-exists-e-tim-khach-chua-tung-thanh-toan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NOT EXISTS để tìm khách chưa từng thanh toán
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luu-y-khi-noi-them-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu ý khi nối thêm bảng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
       
     </span>
   </a>
@@ -8167,10 +8289,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#loc-va-sap-xep" class="md-nav__link">
+  <a href="#tong-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Lọc và sắp xếp
+        Tổng quan
       
     </span>
   </a>
@@ -8178,10 +8300,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#thong-ke-theo-khach-hang" class="md-nav__link">
+  <a href="#mo-hinh-du-lieu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Thống kê theo khách hàng
+        Mô hình dữ liệu
       
     </span>
   </a>
@@ -8189,10 +8311,132 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tranh-select-khi-khong-can-thiet" class="md-nav__link">
+  <a href="#crud-theo-vong-oi-on-hang" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tránh SELECT * khi không cần thiết
+        CRUD theo vòng đời đơn hàng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CRUD theo vòng đời đơn hàng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#insert-va-returning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INSERT và RETURNING
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#select-voi-thu-tu-xac-inh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SELECT với thứ tự xác định
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#update-co-ieu-kien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UPDATE có điều kiện
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delete-co-gioi-han" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DELETE có giới hạn
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#join-va-so-dong-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JOIN và số dòng kết quả
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="JOIN và số dòng kết quả">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inner-join-e-lay-tung-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INNER JOIN để lấy từng đơn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#left-join-e-giu-khach-co-doanh-thu-bang-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LEFT JOIN để giữ khách có doanh thu bằng 0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#not-exists-e-tim-khach-chua-tung-thanh-toan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NOT EXISTS để tìm khách chưa từng thanh toán
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luu-y-khi-noi-them-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu ý khi nối thêm bảng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
       
     </span>
   </a>
@@ -8216,25 +8460,255 @@
 
 
 
-<h1 id="sql-cho-ung-dung-thuc-te">SQL cho ứng dụng thực tế<a class="headerlink" href="#sql-cho-ung-dung-thuc-te" title="Permanent link">&para;</a></h1>
-<p>Giả sử bảng <code>orders</code> có các cột <code>id</code>, <code>customer_id</code>, <code>status</code>, <code>created_at</code>.</p>
-<h2 id="loc-va-sap-xep">Lọc và sắp xếp<a class="headerlink" href="#loc-va-sap-xep" title="Permanent link">&para;</a></h2>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span>
+<h1 id="crud-va-join-trong-postgresql">CRUD và JOIN trong PostgreSQL<a class="headerlink" href="#crud-va-join-trong-postgresql" title="Permanent link">&para;</a></h1>
+<p>Một cửa hàng cần ghi nhận đơn hàng, xác nhận thanh toán và báo cáo doanh thu của <strong>từng khách hàng</strong>, kể cả khách chưa mua gì. Bài này dùng cùng một bộ dữ liệu để bạn kiểm tra từng thao tác và phát hiện khi phép nối làm sai số liệu.</p>
+<h2 id="tong-quan">Tổng quan<a class="headerlink" href="#tong-quan" title="Permanent link">&para;</a></h2>
+<p>CRUD mô tả bốn thao tác trên dữ liệu. Chữ C là tạo <strong>dòng dữ liệu</strong> bằng <code>INSERT</code>. Lệnh <code>CREATE TABLE</code> thuộc DDL, dùng để định nghĩa cấu trúc bảng.</p>
+<table>
+<thead>
+<tr>
+<th>Thao tác</th>
+<th>SQL</th>
+<th>Câu hỏi cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create</td>
+<td><code>INSERT</code></td>
+<td>Đã tạo đơn nào?</td>
+</tr>
+<tr>
+<td>Read</td>
+<td><code>SELECT</code></td>
+<td>Cần trả về một dòng cho mỗi đơn hay mỗi khách?</td>
+</tr>
+<tr>
+<td>Update</td>
+<td><code>UPDATE</code></td>
+<td>Đơn còn ở trạng thái cho phép thanh toán không?</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td><code>DELETE</code></td>
+<td>Có đúng là đơn nháp được phép xóa không?</td>
+</tr>
+</tbody>
+</table>
+<p><code>JOIN</code> ghép các dòng theo điều kiện. Trước khi viết truy vấn, hãy xác định <strong>mỗi dòng kết quả đại diện cho gì</strong>. Một khách có hai đơn sẽ xuất hiện hai lần nếu trả về từng cặp khách và đơn.</p>
+<h2 id="mo-hinh-du-lieu">Mô hình dữ liệu<a class="headerlink" href="#mo-hinh-du-lieu" title="Permanent link">&para;</a></h2>
+<p>Chạy lần lượt các khối SQL trong <strong>cùng một phiên mới</strong> trên database thử nghiệm có quyền tạo bảng tạm. Giữ transaction mở đến lệnh <code>ROLLBACK</code> cuối bài. Nếu gặp lỗi, chạy <code>ROLLBACK;</code> rồi bắt đầu lại.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="n">customer_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">customers</span><span class="p">(</span><span class="n">id</span><span class="p">),</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'DRAFT'</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">)),</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="n">amount_vnd</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">amount_vnd</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="n">created_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">);</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'An'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'Bình'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s1">'Chi'</span><span class="p">);</span>
 </span></code></pre></div>
-<h2 id="thong-ke-theo-khach-hang">Thống kê theo khách hàng<a class="headerlink" href="#thong-ke-theo-khach-hang" title="Permanent link">&para;</a></h2>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_orders</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">total_orders</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+<p>Quan hệ là <strong>một–nhiều</strong>. Mỗi đơn thuộc đúng một khách vì <code>customer_id</code> vừa là khóa ngoại vừa có <code>NOT NULL</code>. Một khách có thể chưa có đơn. Khóa ngoại kiểm tra tính hợp lệ khi ghi dữ liệu. Khi đọc, bạn vẫn cần chỉ rõ điều kiện nối.</p>
+<h2 id="crud-theo-vong-oi-on-hang">CRUD theo vòng đời đơn hàng<a class="headerlink" href="#crud-theo-vong-oi-on-hang" title="Permanent link">&para;</a></h2>
+<h3 id="insert-va-returning">INSERT và RETURNING<a class="headerlink" href="#insert-va-returning" title="Permanent link">&para;</a></h3>
+<p>Cửa hàng nhập năm đơn với mã cố định để tiện đối chiếu. <code>RETURNING</code> trả về dữ liệu của các dòng vừa ghi trong cùng câu lệnh. Với cột ID tự sinh, ứng dụng có thể lấy mã mới bằng cách này.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">amount_vnd</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">VALUES</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">,</span><span class="w">    </span><span class="mi">120000</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-05-01 09:00+07'</span><span class="p">),</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="p">(</span><span class="mi">102</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">,</span><span class="w">  </span><span class="mi">80000</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-05-02 10:00+07'</span><span class="p">),</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="p">(</span><span class="mi">103</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">,</span><span class="w"> </span><span class="mi">150000</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-05-02 10:00+07'</span><span class="p">),</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="p">(</span><span class="mi">104</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'DRAFT'</span><span class="p">,</span><span class="w">    </span><span class="mi">50000</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-05-03 08:00+07'</span><span class="p">),</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="p">(</span><span class="mi">105</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">,</span><span class="w">     </span><span class="mi">80000</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-05-02 10:00+07'</span><span class="p">)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
 </span></code></pre></div>
-<h2 id="tranh-select-khi-khong-can-thiet">Tránh SELECT * khi không cần thiết<a class="headerlink" href="#tranh-select-khi-khong-can-thiet" title="Permanent link">&para;</a></h2>
-<p>Trong API, chỉ lấy trường cần thiết để giảm dữ liệu truyền và rõ ràng contract trả về. Luôn sử dụng bind parameters ở tầng application thay vì nối chuỗi SQL từ input.</p>
-<p>Tham khảo: <a href="https://www.postgresql.org/docs/current/queries.html">Queries</a>.</p>
+<h3 id="select-voi-thu-tu-xac-inh">SELECT với thứ tự xác định<a class="headerlink" href="#select-voi-thu-tu-xac-inh" title="Permanent link">&para;</a></h3>
+<p>Màn hình xử lý thanh toán cần hai đơn đang chờ gần nhất. <code>WHERE</code> lọc dòng, <code>ORDER BY</code> xác định thứ tự và <code>LIMIT</code> giới hạn số dòng trả về.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">amount_vnd</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PENDING'</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Hai đơn trùng thời điểm nên <code>id DESC</code> quyết định thứ tự <strong>103, 102</strong>. Khi viết API, chọn rõ các cột cần trả về và truyền giá trị đầu vào qua tham số của driver.</p>
+<h3 id="update-co-ieu-kien">UPDATE có điều kiện<a class="headerlink" href="#update-co-ieu-kien" title="Permanent link">&para;</a></h3>
+<p>Khi nhận xác nhận thanh toán cho đơn 102, chỉ chuyển trạng thái nếu đơn vẫn đang chờ. Đặt cả mã đơn và trạng thái kỳ vọng trong chính câu lệnh ghi.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">orders</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">102</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PENDING'</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">amount_vnd</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Lần đầu trả về <code>102 | PAID | 80000</code>. Thử chạy lại ngay, bạn nhận <strong>0 dòng</strong> vì trạng thái đã đổi. Trong ứng dụng, 0 dòng cũng có thể do mã đơn không tồn tại. Nếu cần phân biệt, hãy đọc lại đơn theo ID trước khi phản hồi.</p>
+<h3 id="delete-co-gioi-han">DELETE có giới hạn<a class="headerlink" href="#delete-co-gioi-han" title="Permanent link">&para;</a></h3>
+<p>Đơn 104 là bản nháp nhập thử. Chỉ xóa nếu nó vẫn là bản nháp.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">104</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'DRAFT'</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả là <code>104 | 2</code>. Còn bốn đơn, trong đó An có ba đơn đã thanh toán, Bình có một đơn đang chờ và Chi chưa có đơn.</p>
+<div class="admonition warning">
+<p class="admonition-title">Kiểm tra trước khi ghi</p>
+<p>Bỏ <code>WHERE</code> trong <code>UPDATE</code> hoặc <code>DELETE</code> có thể tác động đến toàn bộ bảng. Với thao tác thủ công, xem trước bằng <code>SELECT</code> cùng điều kiện, kiểm tra số dòng thực sự thay đổi trong transaction rồi mới quyết định <code>COMMIT</code> hay <code>ROLLBACK</code>. Kết quả xem trước có thể thay đổi nếu phiên khác cùng ghi dữ liệu.</p>
+</div>
+<h2 id="join-va-so-dong-ket-qua">JOIN và số dòng kết quả<a class="headerlink" href="#join-va-so-dong-ket-qua" title="Permanent link">&para;</a></h2>
+<h3 id="inner-join-e-lay-tung-on">INNER JOIN để lấy từng đơn<a class="headerlink" href="#inner-join-e-lay-tung-on" title="Permanent link">&para;</a></h3>
+<p><code>JOIN</code> mặc định là <code>INNER JOIN</code>. Mỗi cặp thỏa mãn <code>ON</code> tạo ra một dòng. Bí danh <code>c</code> và <code>o</code> giúp phân biệt hai cột cùng tên <code>id</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả có bốn dòng. An xuất hiện ba lần với các đơn 101, 102, 105. Bình xuất hiện một lần với đơn 103. Chi không có dòng khớp.</p>
+<table>
+<thead>
+<tr>
+<th>Phép nối</th>
+<th>Dòng được giữ</th>
+<th style="text-align: right;">Số dòng với dữ liệu hiện tại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INNER JOIN</code></td>
+<td>Các cặp khớp</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>LEFT JOIN</code></td>
+<td>Các cặp khớp và khách chưa có đơn</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><code>RIGHT JOIN</code></td>
+<td>Các cặp khớp và đơn không có khách tương ứng</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>FULL JOIN</code></td>
+<td>Các cặp khớp và dòng không khớp ở cả hai phía</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><code>CROSS JOIN</code></td>
+<td>Mọi tổ hợp khách và đơn, không dùng <code>ON</code></td>
+<td style="text-align: right;">12</td>
+</tr>
+</tbody>
+</table>
+<p>Bảng trên đặt <code>customers</code> bên trái, <code>orders</code> bên phải và nối theo mã khách, trừ <code>CROSS JOIN</code>. Khóa ngoại và <code>NOT NULL</code> loại trừ đơn không có khách tương ứng. Với outer join, PostgreSQL điền <code>NULL</code> vào các cột của phía thiếu dòng khớp.</p>
+<h3 id="left-join-e-giu-khach-co-doanh-thu-bang-0">LEFT JOIN để giữ khách có doanh thu bằng 0<a class="headerlink" href="#left-join-e-giu-khach-co-doanh-thu-bang-0" title="Permanent link">&para;</a></h3>
+<p>Báo cáo cần một dòng cho mỗi khách. Chỉ ghép đơn đã thanh toán rồi dùng <code>GROUP BY</code> để gom các đơn của cùng khách. Nhóm theo cả mã và tên để hai người trùng tên vẫn có dòng riêng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">       </span><span class="k">count</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">paid_orders</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">       </span><span class="k">coalesce</span><span class="p">(</span><span class="k">sum</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">amount_vnd</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue_vnd</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">o</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">       </span><span class="k">ON</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">name</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">id</th>
+<th>name</th>
+<th style="text-align: right;">paid_orders</th>
+<th style="text-align: right;">revenue_vnd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>An</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">280000</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Bình</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Chi</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>ON</code> xác định đơn nào được ghép. Bình có đơn nhưng không có đơn đã thanh toán, nên vẫn được giữ giống Chi.</li>
+<li><code>count(o.id)</code> bỏ qua <code>NULL</code>. Nếu dùng <code>count(*)</code>, dòng giữ chỗ của Bình và Chi sẽ khiến mỗi người bị tính một đơn.</li>
+<li><code>sum</code> trả về <code>NULL</code> khi không có giá trị để cộng. <code>coalesce</code> chuyển kết quả đó thành 0 theo yêu cầu báo cáo.</li>
+</ul>
+<details class="question">
+<summary>Chuyển điều kiện trạng thái xuống WHERE thì sao?</summary>
+<p>Nếu chỉ giữ <code>ON o.customer_id = c.id</code> rồi thêm <code>WHERE o.status = 'PAID'</code> trước <code>GROUP BY</code>, kết quả chỉ còn An. Đơn của Bình có trạng thái <code>PENDING</code>. Với Chi, so sánh <code>NULL = 'PAID'</code> cho kết quả không xác định. <code>WHERE</code> chỉ giữ dòng có điều kiện đúng.</p>
+<p>Thêm <code>OR o.id IS NULL</code> vào <code>WHERE</code> sẽ lấy lại Chi nhưng vẫn mất Bình vì Bình đã khớp với đơn 103.</p>
+</details>
+<h3 id="not-exists-e-tim-khach-chua-tung-thanh-toan">NOT EXISTS để tìm khách chưa từng thanh toán<a class="headerlink" href="#not-exists-e-tim-khach-chua-tung-thanh-toan" title="Permanent link">&para;</a></h3>
+<p>Nếu chỉ cần biết có đơn phù hợp hay không, dùng <code>EXISTS</code>. Phủ định điều kiện này để lấy khách chưa có bất kỳ đơn <code>PAID</code> nào.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">name</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">o</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">)</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả gồm Bình và Chi. Bỏ điều kiện trạng thái bên trong truy vấn con sẽ đổi câu hỏi thành “Ai chưa từng đặt đơn?” và chỉ còn Chi.</p>
+<h2 id="luu-y-khi-noi-them-bang">Lưu ý khi nối thêm bảng<a class="headerlink" href="#luu-y-khi-noi-them-bang" title="Permanent link">&para;</a></h2>
+<p>Đơn 101 có hai kiện hàng. Nếu ghép trực tiếp từng kiện với đơn rồi cộng tiền đơn, giá trị 120000 sẽ được tính hai lần.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">parcels</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">order_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">orders</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">);</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">parcels</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">order_id</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">101</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">101</span><span class="p">);</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">amount_vnd</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">parcel_id</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">o</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">parcels</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">order_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Bốn dòng có số tiền lần lượt là <code>120000, 120000, 80000, 80000</code>. Cộng trực tiếp sẽ ra <strong>400000</strong>. Dùng <code>sum(DISTINCT o.amount_vnd)</code> lại chỉ ra <strong>200000</strong> vì hai đơn khác nhau cùng có giá 80000.</p>
+<p>Để báo cáo cả tiền và số kiện, hãy đếm kiện theo từng đơn <strong>trước khi nối</strong>. Khi đó mỗi đơn chỉ khớp tối đa một dòng tổng hợp.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">WITH</span><span class="w"> </span><span class="n">parcels_per_order</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">order_id</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">parcel_count</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">parcels</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_id</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">)</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">amount_vnd</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue_vnd</span><span class="p">,</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">       </span><span class="k">coalesce</span><span class="p">(</span><span class="k">sum</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">parcel_count</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">parcels</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">o</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">parcels_per_order</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">order_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PAID'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả đúng là <strong>280000 đồng và 2 kiện</strong>. Hai đơn chưa có kiện vẫn đóng góp vào doanh thu.</p>
+<div class="admonition tip">
+<p class="admonition-title">Áp dụng khi dùng UPDATE ... FROM</p>
+<p>Nếu một dòng đích khớp với hai dòng nguồn, PostgreSQL chỉ dùng một trong hai để cập nhật và bạn không thể dự đoán chắc dòng nào. Hãy kiểm tra tính duy nhất của khóa nối hoặc tổng hợp nguồn về một dòng cho mỗi khóa theo quy tắc nghiệp vụ.</p>
+</div>
+<p>Kết thúc bài thực hành bằng cách hoàn tác cả việc tạo bảng tạm và các thay đổi dữ liệu.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Đọc tiếp về <a href="../language-and-advanced-features/foreign-keys/">khóa ngoại</a> và <a href="../transactions/">transaction</a>.</li>
+<li>Tài liệu PostgreSQL về <a href="https://www.postgresql.org/docs/current/dml-returning.html">RETURNING</a>, <a href="https://www.postgresql.org/docs/current/sql-update.html#SQL-UPDATE-NOTES">UPDATE ... FROM</a> và <a href="https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN">điều kiện JOIN</a>.</li>
+<li>Tra cứu <a href="https://www.postgresql.org/docs/current/functions-aggregate.html">hàm tổng hợp</a> và <a href="https://www.postgresql.org/docs/current/functions-subquery.html#FUNCTIONS-SUBQUERY-EXISTS">EXISTS</a>.</li>
+<li>Theo dõi <a href="https://roadmap.sh/postgresql-dba">lộ trình PostgreSQL DBA</a>.</li>
+</ul>
 
 
 
