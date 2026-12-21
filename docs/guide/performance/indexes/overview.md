@@ -177,6 +177,19 @@ Lần chạy thử ghi nhận heap **4.328 kB** và index mới **848 kB**. `pg_
 
 **Vì sao thấy Index Only Scan mà vẫn có Heap Fetches?** Index cung cấp đủ giá trị cho truy vấn, nhưng PostgreSQL vẫn cần kiểm tra tính hiển thị của phiên bản dòng. Với trang chưa được đánh dấu all-visible trong visibility map, hệ thống phải kiểm tra heap.
 
+## Chọn bài thực hành tiếp theo
+
+Mỗi bài dùng dữ liệu riêng. Mở một phiên thử nghiệm mới cho từng bài và đọc hướng dẫn transaction trước khi chạy, đặc biệt với bài có `VACUUM`.
+
+| Vấn đề cần giải quyết | Bài thực hành |
+| --- | --- |
+| Chọn phương thức cho phép so sánh, khoảng giao nhau, mảng hay dữ liệu theo thời gian | [Index Types](../indexes.md) |
+| Đã có index nhưng phải lọc 245 đơn để lấy 5 đơn chờ | [Multicolumn Indexes](multicolumn-indexes.md) |
+| Tra tên đăng nhập không phân biệt hoa thường và ngăn tên trùng trong từng tổ chức | [Expression Indexes](expression-indexes.md) |
+| SQL chạy trực tiếp dùng index nhưng prepared statement của worker lại quét bảng | [Partial Indexes](partial-indexes.md) |
+| Vẫn thấy `Index Only Scan` nhưng số lần đến heap tăng sau khi sửa ghi chú | [Covering Indexes](covering-indexes.md) |
+| Ước lượng lệch 20 lần hoặc cần xác minh một index có thể gỡ hay không | [Examining Index Usage](examining-index-usage.md) |
+
 ## Liên quan
 
 - [Đọc EXPLAIN ANALYZE](../explain.md) · [Ràng buộc dữ liệu](../../sql/data-definition/constraints.md)
