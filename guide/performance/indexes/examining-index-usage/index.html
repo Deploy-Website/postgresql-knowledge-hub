@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#examining-index-usage" class="md-skip">
+        <a href="#examining-index-usage-kiem-tra-cach-postgresql-su-dung-index" class="md-skip">
           Bỏ qua
         </a>
       
@@ -2119,6 +2119,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examining Index Usage
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2135,6 +2153,180 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-ung-nguon-bang-chung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn đúng nguồn bằng chứng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thi-nghiem-1-cung-index-hai-cach-oc-hop-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thí nghiệm 1 — Cùng index, hai cách đọc hợp lý
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thí nghiệm 1 — Cùng index, hai cách đọc hợp lý">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chuan-bi-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuẩn bị dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oi-duy-nhat-gia-tri-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đổi duy nhất giá trị lọc
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thi-nghiem-2-co-index-ung-cot-nhung-uoc-luong-sai-20-lan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thí nghiệm 2 — Có index đúng cột nhưng ước lượng sai 20 lần
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-plan-khi-ket-qua-khac-du-oan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc plan khi kết quả khác dự đoán
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-ke-index-tren-mot-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm kê index trên một bảng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kiểm kê index trên một bảng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-chup-inh-nghia-va-bo-em" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Chụp định nghĩa và bộ đếm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-o-trong-hai-khoang-thoi-gian-co-the-so-sanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Đo trong hai khoảng thời gian có thể so sánh
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-phan-biet-index-ang-xay-voi-index-loi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Phân biệt index đang xây với index lỗi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quyet-inh-giu-thay-hay-go-tren-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quyết định giữ, thay hay gỡ trên production
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8299,169 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-ung-nguon-bang-chung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn đúng nguồn bằng chứng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thi-nghiem-1-cung-index-hai-cach-oc-hop-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thí nghiệm 1 — Cùng index, hai cách đọc hợp lý
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thí nghiệm 1 — Cùng index, hai cách đọc hợp lý">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chuan-bi-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuẩn bị dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oi-duy-nhat-gia-tri-loc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đổi duy nhất giá trị lọc
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thi-nghiem-2-co-index-ung-cot-nhung-uoc-luong-sai-20-lan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thí nghiệm 2 — Có index đúng cột nhưng ước lượng sai 20 lần
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-plan-khi-ket-qua-khac-du-oan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc plan khi kết quả khác dự đoán
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-ke-index-tren-mot-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm kê index trên một bảng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kiểm kê index trên một bảng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-chup-inh-nghia-va-bo-em" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Chụp định nghĩa và bộ đếm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-o-trong-hai-khoang-thoi-gian-co-the-so-sanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Đo trong hai khoảng thời gian có thể so sánh
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-phan-biet-index-ang-xay-voi-index-loi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Phân biệt index đang xây với index lỗi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quyet-inh-giu-thay-hay-go-tren-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quyết định giữ, thay hay gỡ trên production
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8122,7 +8477,293 @@
 
 
 
-<h1 id="examining-index-usage">Examining Index Usage<a class="headerlink" href="#examining-index-usage" title="Permanent link">&para;</a></h1>
+<h1 id="examining-index-usage-kiem-tra-cach-postgresql-su-dung-index">Examining Index Usage — Kiểm tra cách PostgreSQL sử dụng index<a class="headerlink" href="#examining-index-usage-kiem-tra-cach-postgresql-su-dung-index" title="Permanent link">&para;</a></h1>
+<p>Khi một báo cáo chậm, DBA thấy <code>Seq Scan</code> trong plan và <code>idx_scan = 0</code> trong bảng thống kê. Có nên tạo index mới, sửa truy vấn hay gỡ index đang có? Bài này dùng một bảng vận đơn để kiểm chứng từng giả thuyết và đưa ra quy trình đánh giá trên production.</p>
+<h2 id="chon-ung-nguon-bang-chung">Chọn đúng nguồn bằng chứng<a class="headerlink" href="#chon-ung-nguon-bang-chung" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th>Công cụ</th>
+<th>Điều cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Truy vấn nào đáng ưu tiên?</td>
+<td>Log ứng dụng, APM, <code>pg_stat_statements</code> nếu đã bật</td>
+<td>Tần suất, tổng thời gian, p95 từ các mẫu độ trễ, giờ cao điểm</td>
+</tr>
+<tr>
+<td>Lần chạy này đọc dữ liệu thế nào?</td>
+<td><code>EXPLAIN (ANALYZE, BUFFERS)</code></td>
+<td>Node scan, số dòng, bộ lọc, buffer, bước sắp xếp</td>
+</tr>
+<tr>
+<td>Vì sao planner chọn đường đọc đó?</td>
+<td><code>EXPLAIN</code>, <code>pg_stats</code> và thống kê mở rộng</td>
+<td>Chênh lệch giữa ước lượng và thực tế ở node đầu tiên bị sai</td>
+</tr>
+<tr>
+<td>Index có được dùng trong cả chu kỳ nghiệp vụ?</td>
+<td><code>pg_stat_user_indexes</code> trên từng máy phục vụ đọc</td>
+<td>Chênh lệch bộ đếm giữa hai mốc, lần reset và thay đổi DDL</td>
+</tr>
+<tr>
+<td>Index có thể gỡ an toàn không?</td>
+<td><code>pg_index</code>, <code>pg_constraint</code>, <code>pg_get_indexdef</code> và lịch tác vụ</td>
+<td>Ràng buộc, replica identity, truy vấn hiếm nhưng quan trọng</td>
+</tr>
+</tbody>
+</table>
+<p>Ghi lại SQL do ứng dụng gửi, kiểu và giá trị tham số đại diện, phiên bản server, database, role, máy đang đọc và cấu hình phiên có liên quan. Nếu dùng prepared statement, so cả <a href="../partial-indexes/">custom plan và generic plan</a>. Giá trị trung bình của <code>pg_stat_statements</code> không cho biết p95.</p>
+<div class="admonition warning">
+<p class="admonition-title">EXPLAIN ANALYZE thực sự chạy câu lệnh</p>
+<p>Bắt đầu bằng <code>EXPLAIN</code> nếu chưa biết chi phí. Với ghi dữ liệu, ưu tiên bản sao thử nghiệm. <code>ROLLBACK</code> không hoàn tác mọi tác dụng phụ như cấp số sequence hay gọi dịch vụ ngoài. Ngay cả một <code>SELECT</code> cũng có thể tiêu thụ I/O hoặc giữ khóa trong lúc đo.</p>
+</div>
+<h2 id="thi-nghiem-1-cung-index-hai-cach-oc-hop-ly">Thí nghiệm 1 — Cùng index, hai cách đọc hợp lý<a class="headerlink" href="#thi-nghiem-1-cung-index-hai-cach-oc-hop-ly" title="Permanent link">&para;</a></h2>
+<h3 id="chuan-bi-du-lieu">Chuẩn bị dữ liệu<a class="headerlink" href="#chuan-bi-du-lieu" title="Permanent link">&para;</a></h3>
+<p>Chạy các khối SQL theo thứ tự trong một phiên thử nghiệm PostgreSQL 15 trở lên. Số đo lấy từ PostgreSQL 16.15 với <code>track_counts</code> bật. Cuối bài có <code>ROLLBACK</code> để dọn bảng tạm và các đối tượng phụ thuộc.</p>
+<p>Có 100 vận đơn thất lạc và 99.900 vận đơn đã giao. Mỗi kho phục vụ đúng một vùng. Đặt statistics target của <code>state</code> ở mức 500 để tăng mẫu <code>ANALYZE</code> cho bảng thử và giúp tái lập phép đo. Không suy rộng giá trị này thành cấu hình mặc định cho hệ thống.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">iu_parcels</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">depot_id</span><span class="p">,</span><span class="w"> </span><span class="mi">101</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">zone_id</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">       </span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'lost'</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="s1">'delivered'</span><span class="w"> </span><span class="k">END</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">state</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">       </span><span class="mi">10000</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">8000</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">fee</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">100000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">g</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">iu_state</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">iu_parcels</span><span class="w"> </span><span class="p">(</span><span class="k">state</span><span class="p">);</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">iu_route</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">iu_parcels</span><span class="w"> </span><span class="p">(</span><span class="n">depot_id</span><span class="p">,</span><span class="w"> </span><span class="n">zone_id</span><span class="p">);</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">iu_parcels</span><span class="w"> </span><span class="k">ALTER</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="k">STATISTICS</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">iu_parcels</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="oi-duy-nhat-gia-tri-loc">Đổi duy nhất giá trị lọc<a class="headerlink" href="#oi-duy-nhat-gia-tri-loc" title="Permanent link">&para;</a></h3>
+<p>Báo cáo cần tổng phí nên phải lấy <code>fee</code> từ heap. Hãy đọc node ngay dưới <code>Aggregate</code>, vì cả hai báo cáo đều trả một dòng tổng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">fee</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">iu_parcels</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'lost'</span><span class="p">;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">fee</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">iu_parcels</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'delivered'</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Điều kiện</th>
+<th>Node đọc</th>
+<th style="text-align: right;">Dòng ước lượng</th>
+<th style="text-align: right;">Dòng thực</th>
+<th style="text-align: right;"><code>local hit + read</code> tại node gốc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lost</code></td>
+<td><code>Index Scan</code> trên <code>iu_state</code></td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">102</td>
+</tr>
+<tr>
+<td><code>delivered</code></td>
+<td><code>Seq Scan</code></td>
+<td style="text-align: right;">99.900</td>
+<td style="text-align: right;">99.900</td>
+<td style="text-align: right;">768</td>
+</tr>
+</tbody>
+</table>
+<p>Với <code>lost</code>, index xác định đúng 100 vị trí. Với <code>delivered</code>, gần như mọi dòng đều cần lấy <code>fee</code>. Quét bảng một lượt tránh duyệt thêm các mục index rồi quay về cùng các trang heap. Ước lượng sát thực tế ở cả hai lần. Chưa có bằng chứng cần sửa thống kê hay tắt <code>enable_seqscan</code>.</p>
+<p>Hai truy vấn phục vụ hai tập dữ liệu khác nhau. Muốn đo <strong>lợi ích của index</strong> cho <code>lost</code>, hãy so cùng truy vấn <code>lost</code> trước và sau khi thêm index trên bản sao dữ liệu. Không chia 768 cho 102 để kết luận mức tăng tốc.</p>
+<h2 id="thi-nghiem-2-co-index-ung-cot-nhung-uoc-luong-sai-20-lan">Thí nghiệm 2 — Có index đúng cột nhưng ước lượng sai 20 lần<a class="headerlink" href="#thi-nghiem-2-co-index-ung-cot-nhung-uoc-luong-sai-20-lan" title="Permanent link">&para;</a></h2>
+<p>Với dữ liệu thử, biết <code>depot_id = 7</code> là đã biết <code>zone_id = 107</code>. Mỗi điều kiện riêng khớp 1/20 bảng. Nếu coi chúng độc lập, planner dự đoán <code>100.000 × 1/20 × 1/20 = 250</code> dòng. Thực tế cả hai cùng khớp 5.000 dòng.</p>
+<p>Giữ nguyên index và chạy hai lần, ở giữa chỉ bổ sung thống kê <strong>functional dependencies</strong> rồi thu thập lại dữ liệu.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">fee</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">iu_parcels</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">depot_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">zone_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">107</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">STATISTICS</span><span class="w"> </span><span class="n">iu_dep</span><span class="w"> </span><span class="p">(</span><span class="n">dependencies</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">depot_id</span><span class="p">,</span><span class="w"> </span><span class="n">zone_id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">iu_parcels</span><span class="p">;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">iu_parcels</span><span class="p">;</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">fee</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">iu_parcels</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">depot_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">zone_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">107</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Quan sát ở <code>Bitmap Heap Scan</code></th>
+<th style="text-align: right;">Trước</th>
+<th style="text-align: right;">Sau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rows</code> ước lượng</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td><code>actual rows</code></td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td><code>Heap Blocks: exact</code></td>
+<td style="text-align: right;">736</td>
+<td style="text-align: right;">736</td>
+</tr>
+<tr>
+<td>Lượt truy cập buffer cục bộ ở node gốc</td>
+<td style="text-align: right;">742</td>
+<td style="text-align: right;">742</td>
+</tr>
+</tbody>
+</table>
+<p>Kế hoạch vẫn dùng <code>Bitmap Index Scan</code> trên <code>iu_route</code> rồi <code>Bitmap Heap Scan</code>. Thống kê sửa được ước lượng nhưng không giảm lượng dữ liệu cần đọc. Trong truy vấn có join, sai số đầu vào có thể ảnh hưởng thứ tự join, số lần lặp hoặc lựa chọn thuật toán. Hãy đo lại <strong>toàn bộ câu SQL</strong> trước khi tuyên bố đã cải thiện hiệu năng.</p>
+<div class="admonition note">
+<p class="admonition-title">Giới hạn của dependencies</p>
+<p>Dùng khi có quan hệ phụ thuộc giữa các cột của cùng bảng, đặc biệt với điều kiện bằng hằng số hoặc <code>IN</code> chứa hằng số. Thống kê này không bảo đảm phát hiện cặp vô lý như kho 7 và vùng 108, cũng không áp dụng chung cho điều kiện khoảng hay ước lượng join. Với các tổ hợp có tần suất đặc biệt cao, xem thêm thống kê <code>mcv</code>.</p>
+</div>
+<h2 id="oc-plan-khi-ket-qua-khac-du-oan">Đọc plan khi kết quả khác dự đoán<a class="headerlink" href="#oc-plan-khi-ket-qua-khac-du-oan" title="Permanent link">&para;</a></h2>
+<p>Đi từ node quét lên trên và tìm nơi phát sinh công việc dư đầu tiên.</p>
+<table>
+<thead>
+<tr>
+<th>Dấu hiệu</th>
+<th>Cách kiểm tra tiếp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Index Cond</code> chỉ có một phần điều kiện</td>
+<td>So kiểu tham số, toán tử, biểu thức và thứ tự khóa. Xem <a href="../expression-indexes/">Expression Indexes</a></td>
+</tr>
+<tr>
+<td><code>Rows Removed by Filter</code> cao ngay dưới <code>Limit</code></td>
+<td>Kiểm tra executor phải đi qua bao nhiêu ứng viên để gặp đủ kết quả. Thử <a href="../multicolumn-indexes/">đổi thứ tự khóa</a></td>
+</tr>
+<tr>
+<td><code>Recheck Cond</code> ở <code>Bitmap Heap Scan</code></td>
+<td>Xem <code>Heap Blocks: exact/lossy</code> và <code>Rows Removed by Index Recheck</code>. Riêng dòng <code>Recheck Cond</code> chưa chứng minh có ứng viên sai</td>
+</tr>
+<tr>
+<td><code>Index Only Scan</code> vẫn có <code>Heap Fetches</code></td>
+<td>Xem vùng dữ liệu vừa cập nhật và <a href="../covering-indexes/">visibility map</a></td>
+</tr>
+<tr>
+<td>Ước lượng lệch sau đợt nạp dữ liệu</td>
+<td>Kiểm tra <code>last_analyze</code>, <code>last_autoanalyze</code>, <code>n_mod_since_analyze</code> trong <code>pg_stat_user_tables</code>. Đánh giá lại sau <code>ANALYZE</code> trước khi thêm index</td>
+</tr>
+<tr>
+<td><code>Sort Method: external merge</code> kèm <code>Disk</code></td>
+<td>Kiểm tra tập đầu vào, thứ tự có sẵn và temp I/O. Cân nhắc bộ nhớ theo từng phép sort và số truy vấn đồng thời</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Đừng bỏ qua <code>loops</code>.</strong> Nếu node phía trong nested loop có <code>actual rows=3 loops=20000</code>, nó trả tổng cộng khoảng 60.000 dòng. <code>actual rows</code> và thời gian node là trung bình mỗi lần lặp. Số buffer đã tính cho các lần thực thi, không nhân tiếp với <code>loops</code>. Node cha bao gồm hoạt động của con, nên không cộng buffer dọc toàn cây. <code>TIMING OFF</code> ở bài này bỏ đo thời gian từng node nhưng vẫn có thời gian thực thi tổng.</p>
+<h2 id="kiem-ke-index-tren-mot-bang">Kiểm kê index trên một bảng<a class="headerlink" href="#kiem-ke-index-tren-mot-bang" title="Permanent link">&para;</a></h2>
+<h3 id="1-chup-inh-nghia-va-bo-em">1. Chụp định nghĩa và bộ đếm<a class="headerlink" href="#1-chup-inh-nghia-va-bo-em" title="Permanent link">&para;</a></h3>
+<p>Truy vấn sau chỉ đọc catalog và thống kê. Trong bài, giữ nguyên tên bảng tạm. Khi kiểm tra hệ thống thật, chạy riêng câu <code>SELECT</code> này và thay <code>'pg_temp.iu_parcels'</code> bằng tên đủ schema của bảng cần xem, ví dụ <code>'logistics.parcels'</code>. Với bảng partitioned, kiểm tra cả index vật lý của các partition phục vụ truy vấn.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">now</span><span class="p">()</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">sampled_at</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">stats_reset</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">schemaname</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">relname</span><span class="p">,</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">       </span><span class="n">s</span><span class="p">.</span><span class="n">indexrelid</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">indexrelname</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">idx_scan</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">idx_tup_read</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">idx_tup_fetch</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">       </span><span class="n">pg_relation_size</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">indexrelid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">bytes</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">       </span><span class="n">i</span><span class="p">.</span><span class="n">indisprimary</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">indisunique</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">indisexclusion</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">indisreplident</span><span class="p">,</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">       </span><span class="n">i</span><span class="p">.</span><span class="n">indisvalid</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">indisready</span><span class="p">,</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">       </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_constraint</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">               </span><span class="k">WHERE</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">conindid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">indexrelid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">has_constraint</span><span class="p">,</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">       </span><span class="n">pg_get_indexdef</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">indexrelid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ddl</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_user_indexes</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_index</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">indexrelid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">indexrelid</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_stat_database</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">relid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pg_temp.iu_parcels'</span><span class="p">::</span><span class="n">regclass</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trong lần thử, cả <code>iu_state</code> lẫn <code>iu_route</code> đều có <code>idx_scan = 0</code> dù các plan phía trên vừa dùng chúng. Thử xem thống kê của chính transaction ở cấp bảng khi chưa kết thúc phiên.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">relname</span><span class="p">,</span><span class="w"> </span><span class="n">seq_scan</span><span class="p">,</span><span class="w"> </span><span class="n">idx_scan</span><span class="p">,</span><span class="w"> </span><span class="n">idx_tup_fetch</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_xact_user_tables</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">relid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pg_temp.iu_parcels'</span><span class="p">::</span><span class="n">regclass</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Lần đo cho thấy <code>idx_scan = 3</code> và <code>idx_tup_fetch = 10100</code> ở cấp <strong>bảng</strong>. Một lượt tra cứu lấy 100 vận đơn thất lạc, hai lượt bitmap lấy mỗi lượt 5.000 vận đơn theo tuyến. Thống kê tích lũy có độ trễ khi backend chưa công bố số liệu và có thể được cache trong transaction đang đọc. Muốn xác định chính xác index nào phục vụ từng câu, quay lại plan. Bảng tạm sắp bị rollback chỉ dùng để học cách đọc các trường.</p>
+<table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Ý nghĩa khi đánh giá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>idx_scan</code></td>
+<td>Số lượt bắt đầu quét index. Một câu có thể dùng index nhiều lần, chẳng hạn phía trong nested loop</td>
+</tr>
+<tr>
+<td><code>idx_tup_read</code></td>
+<td>Số mục index trả về qua các lần quét, chưa phải số dòng ứng dụng nhận</td>
+</tr>
+<tr>
+<td><code>idx_tup_fetch</code> ở cấp index</td>
+<td>Số dòng sống được lấy từ heap qua các lần quét index đơn giản. Bitmap heap fetch được tính ở cấp bảng. Index-only scan có thể tránh heap</td>
+</tr>
+<tr>
+<td><code>indisvalid</code> và <code>indisready</code></td>
+<td>Index có hợp lệ để truy vấn và đã sẵn sàng nhận thay đổi từ ghi dữ liệu hay chưa</td>
+</tr>
+<tr>
+<td><code>indisunique</code>, <code>indisprimary</code>, <code>indisexclusion</code>, <code>has_constraint</code></td>
+<td>Kiểm tra chức năng bảo vệ dữ liệu. Một unique index độc lập vẫn có thể bảo đảm quy tắc nghiệp vụ dù <code>has_constraint</code> là false</td>
+</tr>
+<tr>
+<td><code>indisreplident</code></td>
+<td>Index được chỉ định làm replica identity bằng <code>USING INDEX</code>. Với replica identity mặc định, vẫn cần xét primary key</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-o-trong-hai-khoang-thoi-gian-co-the-so-sanh">2. Đo trong hai khoảng thời gian có thể so sánh<a class="headerlink" href="#2-o-trong-hai-khoang-thoi-gian-co-the-so-sanh" title="Permanent link">&para;</a></h3>
+<p>Chụp cùng truy vấn tại hai mốc bằng <strong>hai transaction riêng</strong> trên cùng instance và database. Nếu dùng PostgreSQL 16 trở lên, có thể thêm <code>s.last_idx_scan</code> để xem lần quét gần nhất. Kiểm tra <code>track_counts</code>, lịch reset riêng từng đối tượng, failover và thay đổi OID. <code>stats_reset</code> cấp database không phản ánh mọi lần reset đơn lẻ.</p>
+<p>Ví dụ giả định, index có <code>idx_scan</code> tăng từ 120 lên 123 trong một tuần. Ba lượt này có thể thuộc báo cáo quyết toán. Trước khi gỡ, kiểm tra log hoặc plan của báo cáo, cả máy standby phục vụ đọc và chu kỳ chốt tháng. Nếu bộ đếm giảm hoặc index được tạo lại, bắt đầu khoảng đo mới. Không reset bộ đếm dùng chung chỉ để phục vụ một lần điều tra.</p>
+<h3 id="3-phan-biet-index-ang-xay-voi-index-loi">3. Phân biệt index đang xây với index lỗi<a class="headerlink" href="#3-phan-biet-index-ang-xay-voi-index-loi" title="Permanent link">&para;</a></h3>
+<p>Nếu <code>indisvalid = false</code>, kiểm tra tiến độ trong đúng database trước khi can thiệp. Trên hệ thống thật, thay tên bảng như ở bước 1. Khối dưới kết thúc luôn transaction thử nghiệm.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">command</span><span class="p">,</span><span class="w"> </span><span class="n">phase</span><span class="p">,</span><span class="w"> </span><span class="n">blocks_done</span><span class="p">,</span><span class="w"> </span><span class="n">blocks_total</span><span class="p">,</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">       </span><span class="n">lockers_done</span><span class="p">,</span><span class="w"> </span><span class="n">lockers_total</span><span class="p">,</span><span class="w"> </span><span class="n">current_locker_pid</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_progress_create_index</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">relid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pg_temp.iu_parcels'</span><span class="p">::</span><span class="n">regclass</span><span class="p">;</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trong bài không có tiến trình tạo index đang chạy nên kết quả trống. Trên bảng thật, đọc <code>phase</code> và <code>current_locker_pid</code> khi có chờ khóa. <code>blocks_done / blocks_total</code> chỉ có ý nghĩa ở pha tương ứng và khi mẫu số khác 0. Nếu không thấy tiến trình, kiểm tra quyền xem thống kê, log DDL và trạng thái index cha/con trước khi kết luận.</p>
+<div class="admonition warning">
+<p class="admonition-title">Tạo đồng thời thất bại</p>
+<p><code>CREATE INDEX CONCURRENTLY</code> có thể để lại index không hợp lệ vẫn tốn chi phí ghi. Unique index lỗi ở giai đoạn sau còn có thể tiếp tục kiểm tra duy nhất. Tìm nguyên nhân, kiểm tra ràng buộc và dữ liệu trùng, rồi chọn cách xây lại phù hợp. Chạy lại với <code>IF NOT EXISTS</code> chỉ kiểm tra tên, không sửa index lỗi.</p>
+</div>
+<h2 id="quyet-inh-giu-thay-hay-go-tren-production">Quyết định giữ, thay hay gỡ trên production<a class="headerlink" href="#quyet-inh-giu-thay-hay-go-tren-production" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Xác nhận vai trò.</strong> Đối chiếu DDL gồm thứ tự, chiều sắp xếp, collation, operator class, biểu thức, predicate và <code>INCLUDE</code>. Hai index cùng bắt đầu bằng một cột có thể khác chức năng. Kiểm tra cả truy vấn kiểm tra khóa ngoại khi xóa hoặc cập nhật bảng cha.</li>
+<li><strong>Đo trên bản sao.</strong> Chạy cùng tập tham số và mức đồng thời có và không có ứng viên. Xác nhận kết quả, p95 đọc và ghi, thông lượng, buffer, dung lượng và WAL. Đánh giá cả các tác vụ theo lịch. Kết quả trên bảng tạm không đo được tải này.</li>
+<li><strong>Triển khai từng thay đổi.</strong> Nếu thay thế, tạo index mới trước, xác minh <code>indisvalid</code> và plan rồi mới xét gỡ bản cũ. Trên bảng thường cần tiếp tục nhận ghi, cân nhắc <code>CREATE INDEX CONCURRENTLY</code>, dự trù dung lượng cho cả hai index, theo dõi khóa và replication lag.</li>
+<li><strong>Chuẩn bị khôi phục.</strong> Lưu DDL cùng thông tin phụ thuộc, thời gian và dung lượng cần để tạo lại. <code>DROP INDEX CONCURRENTLY</code> chỉ nhận một index mỗi lần, không hỗ trợ <code>CASCADE</code> hay index trên bảng partitioned. Cả lệnh tạo và gỡ với <code>CONCURRENTLY</code> đều phải chạy ngoài transaction block. Việc tạo lại có thể kéo dài hơn mức gián đoạn cho phép.</li>
+<li><strong>Đối chiếu sau triển khai.</strong> So cùng khung giờ và cơ cấu truy vấn. Nếu vượt ngưỡng độ trễ đã thống nhất, kiểm tra plan bị ảnh hưởng và thực hiện phương án khôi phục đã thử. Chỉ đóng thay đổi sau khi các tác vụ định kỳ liên quan đã chạy.</li>
+</ol>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Một unique index không có lượt quét trong 90 ngày có thể gỡ không?</summary>
+<p>Chưa đủ bằng chứng. Kiểm tra quy tắc duy nhất kể cả partial unique index, ràng buộc phụ thuộc, replica identity và đích <code>ON CONFLICT</code>. Lượt đọc thấp không đo được giá trị của việc chặn dữ liệu trùng.</p>
+</details>
+<details class="question">
+<summary>idx_tup_read lớn hơn idx_tup_fetch có chứng minh index bị bloat?</summary>
+<p>Không. Bitmap scan, index-only scan hoặc dòng không hiển thị đều có thể tạo chênh lệch. Xem plan, lịch cập nhật và sự thay đổi dung lượng so với lượng dữ liệu trước khi điều tra bloat hoặc đề xuất <code>REINDEX</code>.</p>
+</details>
+<details class="question">
+<summary>Sau khi thêm thống kê, chi phí ước lượng tăng. Có phải truy vấn chậm hơn?</summary>
+<p>Trong thí nghiệm 2, planner đã tính đến 5.000 dòng thay vì 250. Cost là đơn vị tương đối của mô hình ước lượng. So thời gian thực, lượng công việc và độ trễ ứng dụng qua các lần chạy tương đương để kết luận.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../overview/">Tổng quan Indexes</a> · <a href="../../explain/">Đọc EXPLAIN ANALYZE</a> · <a href="https://use-the-index-luke.com/3-minute-quiz/postgresql">Bài tự kiểm tra về PostgreSQL Indexing của Markus Winand</a></li>
+<li><a href="https://www.postgresql.org/docs/current/indexes-examine.html">PostgreSQL – Examining Index Usage</a> · <a href="https://www.postgresql.org/docs/current/using-explain.html">Using EXPLAIN</a> · <a href="https://www.postgresql.org/docs/current/planner-stats.html">Planner Statistics</a></li>
+<li><a href="https://www.postgresql.org/docs/current/monitoring-stats.html">Cumulative Statistics</a> · <a href="https://www.postgresql.org/docs/current/catalog-pg-index.html">pg_index</a> · <a href="https://www.postgresql.org/docs/current/pgstatstatements.html">pg_stat_statements</a></li>
+<li><a href="https://www.postgresql.org/docs/current/sql-createindex.html">CREATE INDEX</a> · <a href="https://www.postgresql.org/docs/current/progress-reporting.html#CREATE-INDEX-PROGRESS-REPORTING">Progress Reporting</a> · <a href="https://www.postgresql.org/docs/current/sql-dropindex.html">DROP INDEX</a></li>
+</ul>
 
 
 

@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#partial-indexes" class="md-skip">
+        <a href="#partial-indexes-trong-postgresql" class="md-skip">
           Bỏ qua
         </a>
       
@@ -2063,6 +2063,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partial Indexes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2079,6 +2097,130 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tach-ieu-kien-chon-dong-khoi-khoa-tim-kiem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tách điều kiện chọn dòng khỏi khóa tìm kiếm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-voi-hang-oi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành với hàng đợi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành với hàng đợi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-o-index-ay-u" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Đo index đầy đủ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-giu-nguyen-khoa-thay-tap-dong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Giữ nguyên khóa, thay tập dòng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-vi-sao-worker-co-luc-quet-ca-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Vì sao worker có lúc quét cả bảng?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dung-unique-co-ieu-kien-e-bao-ve-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dùng UNIQUE có điều kiện để bảo vệ dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luu-y-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu ý vận hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8249,119 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tach-ieu-kien-chon-dong-khoi-khoa-tim-kiem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tách điều kiện chọn dòng khỏi khóa tìm kiếm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-voi-hang-oi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành với hàng đợi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành với hàng đợi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-o-index-ay-u" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Đo index đầy đủ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-giu-nguyen-khoa-thay-tap-dong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Giữ nguyên khóa, thay tập dòng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-vi-sao-worker-co-luc-quet-ca-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Vì sao worker có lúc quét cả bảng?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dung-unique-co-ieu-kien-e-bao-ve-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dùng UNIQUE có điều kiện để bảo vệ dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luu-y-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lưu ý vận hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8122,7 +8377,221 @@
 
 
 
-<h1 id="partial-indexes">Partial Indexes<a class="headerlink" href="#partial-indexes" title="Permanent link">&para;</a></h1>
+<h1 id="partial-indexes-trong-postgresql">Partial Indexes trong PostgreSQL<a class="headerlink" href="#partial-indexes-trong-postgresql" title="Permanent link">&para;</a></h1>
+<p>Bảng hàng đợi lưu 100.000 công việc để tra cứu lịch sử. Chỉ 1.000 việc ở trạng thái <code>ready</code>. Worker cần 10 việc đầu tiên của một hàng đợi theo giờ chạy. Bài này đo lợi ích của việc chỉ lập index cho nhóm đang chờ, kiểm tra hành vi của prepared statement và áp dụng cùng cơ chế để giới hạn số gói đăng ký đang hoạt động.</p>
+<h2 id="tach-ieu-kien-chon-dong-khoi-khoa-tim-kiem">Tách điều kiện chọn dòng khỏi khóa tìm kiếm<a class="headerlink" href="#tach-ieu-kien-chon-dong-khoi-khoa-tim-kiem" title="Permanent link">&para;</a></h2>
+<p>Trong <code>CREATE INDEX ... ON pi_jobs (queue_id, run_at, id) WHERE state = 'ready'</code> có hai quyết định độc lập.</p>
+<ul>
+<li><strong>Predicate</strong> là biểu thức sau <code>WHERE</code>. Chỉ phiên bản dòng thỏa điều kiện mới được thêm vào index. Giá trị <code>FALSE</code> hoặc <code>NULL</code> đều không đạt.</li>
+<li><strong>Key</strong> là các cột trong ngoặc. B-tree nhóm theo hàng đợi, rồi sắp theo giờ chạy và mã công việc. Mọi mục trong index này đều dành cho <code>ready</code>, nên không cần thêm <code>state</code> vào khóa chỉ để kiểm tra điều kiện đó.</li>
+</ul>
+<p>Planner phải chứng minh khi lập kế hoạch rằng mọi dòng cần cho phần truy vấn dùng index đều thỏa predicate. Sau đó planner mới so chi phí với các đường đọc khác.</p>
+<table>
+<thead>
+<tr>
+<th>Điều kiện truy vấn</th>
+<th>Có đủ cơ sở dùng <code>pi_ready</code> cho toàn bộ kết quả?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state = 'ready' AND queue_id = 3</code></td>
+<td>Có, thêm điều kiện hàng đợi chỉ thu hẹp tập kết quả</td>
+</tr>
+<tr>
+<td><code>state = 'ready' AND run_at &lt;= now()</code></td>
+<td>Có, mốc thời gian nằm trong truy vấn</td>
+</tr>
+<tr>
+<td><code>state IN ('ready', 'retry')</code></td>
+<td>Không, thiếu các việc đang chờ thử lại</td>
+</tr>
+<tr>
+<td><code>state &lt;&gt; 'done'</code></td>
+<td>Không, kể cả khi hôm nay dữ liệu chỉ có hai trạng thái</td>
+</tr>
+<tr>
+<td><code>state = $2</code> trong generic plan</td>
+<td>Không, tham số có thể mang giá trị khác</td>
+</tr>
+</tbody>
+</table>
+<p>PostgreSQL nhận ra một số quan hệ đơn giản như <code>x &lt; 2</code> suy ra <code>x &lt; 10</code>. Với điều kiện phức tạp, nên dùng cùng cách biểu diễn predicate trong DDL và truy vấn, rồi kiểm tra plan thực tế.</p>
+<h2 id="thuc-hanh-voi-hang-oi">Thực hành với hàng đợi<a class="headerlink" href="#thuc-hanh-voi-hang-oi" title="Permanent link">&para;</a></h2>
+<p>Chạy tuần tự trong một phiên thử nghiệm mới trên PostgreSQL 15 trở lên. Các số đo dưới đây lấy từ PostgreSQL 16.15. <code>ROLLBACK</code> cuối bài dọn dữ liệu. Nếu ngắt sau khi <code>PREPARE</code>, đóng phiên để dọn cả prepared statement.</p>
+<h3 id="1-o-index-ay-u">1. Đo index đầy đủ<a class="headerlink" href="#1-o-index-ay-u" title="Permanent link">&para;</a></h3>
+<p>Có 10 hàng đợi, mỗi hàng có 10.000 việc. Trong từng hàng, việc đầu tiên và cứ sau 100 việc lại có một việc <code>ready</code>. Đây là truy vấn <strong>xem</strong> lịch, chưa nhận việc hay khóa dòng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">pi_jobs</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">queue_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="k">state</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">run_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">);</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">pi_jobs</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">       </span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="p">((</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'ready'</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="s1">'done'</span><span class="w"> </span><span class="k">END</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">       </span><span class="n">timestamptz</span><span class="w"> </span><span class="s1">'2026-01-01 00:00+00'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">'1 minute'</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">100000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">g</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">pi_jobs</span><span class="p">;</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">pi_full</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">pi_jobs</span><span class="w"> </span><span class="p">(</span><span class="n">queue_id</span><span class="p">,</span><span class="w"> </span><span class="n">run_at</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">run_at</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pi_jobs</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">queue_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ready'</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">run_at</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_relation_size</span><span class="p">(</span><span class="s1">'pi_full'</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">full_size</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Plan dùng <code>Index Scan</code> với <code>Index Cond: (queue_id = 3)</code>. Để gặp việc thứ 10, executor xét đến vị trí <code>1 + 9 × 100 = 901</code> trong hàng. Có 891 dòng bị loại bởi <code>Filter</code>. Index đã giải quyết thứ tự, nhưng việc tìm đúng trạng thái vẫn phụ thuộc vào vị trí các việc đang chờ.</p>
+<h3 id="2-giu-nguyen-khoa-thay-tap-dong">2. Giữ nguyên khóa, thay tập dòng<a class="headerlink" href="#2-giu-nguyen-khoa-thay-tap-dong" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">pg_temp</span><span class="p">.</span><span class="n">pi_full</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">pi_ready</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">pi_jobs</span><span class="w"> </span><span class="p">(</span><span class="n">queue_id</span><span class="p">,</span><span class="w"> </span><span class="n">run_at</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ready'</span><span class="p">;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">run_at</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pi_jobs</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">queue_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ready'</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">run_at</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_relation_size</span><span class="p">(</span><span class="s1">'pi_ready'</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">partial_size</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Quan sát</th>
+<th style="text-align: right;"><code>pi_full</code></th>
+<th style="text-align: right;"><code>pi_ready</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Số dòng thuộc phạm vi index khi tạo</td>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td>Dung lượng đo bằng <code>pg_relation_size</code></td>
+<td style="text-align: right;">3.984 kB</td>
+<td style="text-align: right;">56 kB</td>
+</tr>
+<tr>
+<td>Dòng bị loại tại <code>Filter</code></td>
+<td style="text-align: right;">891</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Lượt truy cập buffer cục bộ tại <code>Limit</code></td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">13</td>
+</tr>
+</tbody>
+</table>
+<p>Plan mới là <code>Index Only Scan</code>, có <code>Index Cond: (queue_id = 3)</code> và <code>Heap Fetches: 10</code>. Predicate đã bảo đảm trạng thái nên executor không cần đọc <code>state</code> để lọc lại. Việc kiểm tra tính hiển thị của dòng vẫn có thể cần heap, như <a href="../covering-indexes/">thí nghiệm về covering index</a>.</p>
+<p>Nếu các màn hình khác cần mọi trạng thái, hãy so sánh thêm với B-tree đầy đủ trên <code>(queue_id, state, run_at, id)</code>. Đối chứng trên cố ý giữ nguyên khóa để đo tác động của predicate.</p>
+<h3 id="3-vi-sao-worker-co-luc-quet-ca-bang">3. Vì sao worker có lúc quét cả bảng?<a class="headerlink" href="#3-vi-sao-worker-co-luc-quet-ca-bang" title="Permanent link">&para;</a></h3>
+<p>Một <strong>custom plan</strong> được lập với giá trị của lần gọi hiện tại. Một <strong>generic plan</strong> phải đúng cho mọi bộ tham số. Dùng <code>SET LOCAL</code> trong transaction thử nghiệm để tách hai trường hợp, sau đó giữ generic plan nhưng cố định riêng điều kiện nghiệp vụ.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">PREPARE</span><span class="w"> </span><span class="n">job_list</span><span class="p">(</span><span class="nb">integer</span><span class="p">,</span><span class="w"> </span><span class="nb">text</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">run_at</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pi_jobs</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">queue_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">2</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">run_at</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">plan_cache_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">force_custom_plan</span><span class="p">;</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="n">job_list</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s1">'ready'</span><span class="p">);</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">plan_cache_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">force_generic_plan</span><span class="p">;</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="n">job_list</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s1">'ready'</span><span class="p">);</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">PREPARE</span><span class="w"> </span><span class="n">ready_list</span><span class="p">(</span><span class="nb">integer</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">run_at</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pi_jobs</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">queue_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ready'</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">run_at</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="n">ready_list</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">DEALLOCATE</span><span class="w"> </span><span class="n">job_list</span><span class="p">;</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="k">DEALLOCATE</span><span class="w"> </span><span class="n">ready_list</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Lần gọi</th>
+<th>Kế hoạch đã đo</th>
+<th>Cách giải thích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>job_list(3, 'ready')</code>, custom</td>
+<td><code>Index Only Scan</code> trên <code>pi_ready</code></td>
+<td>Planner biết giá trị <code>'ready'</code></td>
+</tr>
+<tr>
+<td>Cùng lời gọi, generic</td>
+<td><code>Seq Scan → Sort → Limit</code></td>
+<td>Phải xét cả trường hợp <code>$2 = 'done'</code>, lần đo loại 99.900 dòng</td>
+</tr>
+<tr>
+<td><code>ready_list(3)</code>, generic</td>
+<td><code>Index Only Scan</code> trên <code>pi_ready</code></td>
+<td><code>queue_id = $1</code> là điều kiện trên khóa, predicate đã cố định</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tái hiện đúng cách ứng dụng gửi SQL</p>
+<p>Khi <code>plan_cache_mode = auto</code>, PostgreSQL có thể tiếp tục dùng custom plan hoặc chuyển sang generic plan dựa trên chi phí ước lượng. Trong cùng kết nối, kiểm tra <code>generic_plans</code> và <code>custom_plans</code> của <code>pg_prepared_statements</code> trước khi <code>DEALLOCATE</code>. Dán SQL đã thay toàn bộ tham số bằng hằng vào psql có thể che mất vấn đề.</p>
+</div>
+<p>Nếu worker chỉ xử lý việc <code>ready</code>, dùng câu SQL chuyên cho tác vụ này và tiếp tục bind mã hàng đợi. Với API thật sự cho phép chọn trạng thái, giữ tham số và đo thêm index đầy đủ. Không nối chuỗi đầu vào của người dùng vào SQL hoặc ép custom plan cho toàn server chỉ vì một truy vấn.</p>
+<h2 id="dung-unique-co-ieu-kien-e-bao-ve-du-lieu">Dùng UNIQUE có điều kiện để bảo vệ dữ liệu<a class="headerlink" href="#dung-unique-co-ieu-kien-e-bao-ve-du-lieu" title="Permanent link">&para;</a></h2>
+<p>Mỗi khách hàng có thể có nhiều gói đã kết thúc nhưng <strong>tối đa một gói chưa kết thúc</strong>. Cột <code>ended_at IS NULL</code> biểu thị gói còn hiệu lực. Lệnh dưới đổi gói đang hoạt động sang <code>pro</code> và giữ nguyên lịch sử <code>trial</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">pi_subscriptions</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">customer_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">plan_code</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">ended_at</span><span class="w"> </span><span class="n">timestamptz</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">);</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">pi_one_active</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">pi_subscriptions</span><span class="w"> </span><span class="p">(</span><span class="n">customer_id</span><span class="p">)</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">ended_at</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">pi_subscriptions</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="s1">'trial'</span><span class="p">,</span><span class="w"> </span><span class="n">now</span><span class="p">()),</span><span class="w"> </span><span class="p">(</span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="s1">'basic'</span><span class="p">,</span><span class="w"> </span><span class="k">NULL</span><span class="p">);</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">pi_subscriptions</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="s1">'pro'</span><span class="p">,</span><span class="w"> </span><span class="k">NULL</span><span class="p">)</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="k">ON</span><span class="w"> </span><span class="n">CONFLICT</span><span class="w"> </span><span class="p">(</span><span class="n">customer_id</span><span class="p">)</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">ended_at</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="k">DO</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">plan_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EXCLUDED</span><span class="p">.</span><span class="n">plan_code</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="n">RETURNING</span><span class="w"> </span><span class="o">*</span><span class="p">;</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pi_subscriptions</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả cuối có hai dòng của khách 42. Gói <code>trial</code> đã kết thúc, gói <code>pro</code> có <code>ended_at</code> bằng <code>NULL</code>. Phần <code>WHERE</code> ngay sau <code>ON CONFLICT (customer_id)</code> giúp PostgreSQL suy ra unique index phù hợp. Nếu bỏ phần này, trong mô hình trên không còn unique index bao phủ mọi <code>customer_id</code> để làm căn cứ xử lý xung đột.</p>
+<p>Nếu nghiệp vụ cần giữ cả lịch sử <code>basic</code>, phải kết thúc gói đó và thêm gói mới trong một transaction. Upsert ở đây sửa tại chỗ. Trước khi tạo index trên dữ liệu cũ, nhóm các dòng <code>ended_at IS NULL</code> theo khách và xử lý nhóm có <code>count(*) &gt; 1</code>.</p>
+<h2 id="luu-y-van-hanh">Lưu ý vận hành<a class="headerlink" href="#luu-y-van-hanh" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Trạng thái thay đổi.</strong> Khi chuyển <code>ready</code> sang <code>done</code>, phiên bản mới nằm ngoài index. Mục cũ có thể còn tồn tại cho tới khi được dọn theo MVCC. Theo dõi tỷ lệ việc chờ, dung lượng, dead tuples và lịch autovacuum khi hàng đợi tồn đọng. Thay đổi cột predicate có thể cản trở HOT.</li>
+<li><strong>Cửa sổ thời gian trượt.</strong> Predicate <code>WHERE run_at &gt;= now() - interval '7 days'</code> không hợp lệ vì <code>now()</code> không immutable. Thời gian trôi không tự cập nhật mục index. Dùng mốc động trong truy vấn, kết hợp khóa thời gian hoặc cân nhắc partition theo thời gian nếu cần quản lý vòng đời dữ liệu.</li>
+<li><strong>Nhiều worker.</strong> Hai phiên cùng đọc danh sách có thể thấy cùng một việc. Nếu cần nhận việc độc quyền, thiết kế transaction chọn dòng với <code>FOR UPDATE SKIP LOCKED</code> rồi cập nhật trạng thái trước khi commit. Đo lại plan vì khóa dòng cần truy cập heap. Việc bỏ qua dòng đang khóa cũng làm thay đổi thứ tự nhận việc.</li>
+<li><strong>Triển khai.</strong> <code>DROP INDEX</code> trong bài chỉ áp dụng cho bảng tạm. Trên bảng thật, tạo và kiểm tra ứng viên mới trước khi quyết định bỏ index cũ. Đo p95 của cả thao tác tìm việc và chuyển trạng thái trong giờ cao điểm.</li>
+</ul>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Tập con chiếm dưới 5% thì nên tạo partial index?</summary>
+<p>Tỷ lệ này chưa cho biết tần suất đọc, vị trí các dòng khớp, chi phí chuyển trạng thái hoặc khả năng chứng minh predicate. Hãy đo lúc hàng đợi gần trống và lúc tồn đọng. Nếu truy vấn cần cả trạng thái khác, riêng index này không đáp ứng được.</p>
+</details>
+<details class="question">
+<summary>Có nên tạo một partial index cho mỗi tenant?</summary>
+<p>Nếu số tenant tăng liên tục, mỗi lần lập kế hoạch phải xem xét các ứng viên và hệ thống phải quản lý thêm DDL. Thử một index chung có <code>tenant_id</code> ở đầu. Xem xét partitioning riêng khi có nhu cầu tách dữ liệu và vận hành theo phân vùng.</p>
+</details>
+<details class="question">
+<summary>UNIQUE (customer_id, ended_at) mặc định có thay được pi_one_active không?</summary>
+<p>Không. Theo mặc định các giá trị <code>NULL</code> được coi là phân biệt khi kiểm tra duy nhất. Hai gói chưa kết thúc vẫn có thể cùng tồn tại. Ngoài ra khóa ghép còn áp đặt điều kiện lên lịch sử, trong khi partial unique index chỉ ràng buộc các dòng đang hoạt động.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../multicolumn-indexes/">Multicolumn Indexes</a> · <a href="../../../sql/data-manipulation-and-queries/insert/">INSERT và ON CONFLICT</a> · <a href="../examining-index-usage/">Kiểm tra cách sử dụng index</a></li>
+<li><a href="https://www.postgresql.org/docs/current/indexes-partial.html">PostgreSQL – Partial Indexes</a> · <a href="https://www.postgresql.org/docs/current/sql-prepare.html">PREPARE</a> · <a href="https://www.postgresql.org/docs/current/view-pg-prepared-statements.html">pg_prepared_statements</a></li>
+<li><a href="https://www.postgresql.org/docs/current/sql-insert.html">INSERT</a> · <a href="https://www.postgresql.org/docs/current/sql-createindex.html">CREATE INDEX</a> · <a href="https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE">SELECT và SKIP LOCKED</a></li>
+</ul>
 
 
 

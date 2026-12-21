@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#expression-indexes" class="md-skip">
+        <a href="#expression-indexes-trong-postgresql" class="md-skip">
           Bỏ qua
         </a>
       
@@ -2035,6 +2035,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expression Indexes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2051,6 +2069,158 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#khi-nao-can-luu-ket-qua-bieu-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào cần lưu kết quả biểu thức?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-ang-nhap-theo-to-chuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành đăng nhập theo tổ chức
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành đăng nhập theo tổ chức">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-a-co-index-tren-ten-goc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Đã có index trên tên gốc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-kiem-tra-xung-ot-truoc-khi-them-unique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Kiểm tra xung đột trước khi thêm UNIQUE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-kiem-thu-ghi-trung-va-thay-oi-nho-trong-orm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Kiểm thử ghi trùng và thay đổi nhỏ trong ORM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-bao-cao-theo-ngay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành báo cáo theo ngày
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành báo cáo theo ngày">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phuong-an-a-giu-cot-thoi-gian-nguyen-dang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phương án A — giữ cột thời gian nguyên dạng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phuong-an-b-co-inh-ngay-nghiep-vu-trong-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phương án B — cố định ngày nghiệp vụ trong index
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chi-phi-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chi phí vận hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8277,147 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#khi-nao-can-luu-ket-qua-bieu-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào cần lưu kết quả biểu thức?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-ang-nhap-theo-to-chuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành đăng nhập theo tổ chức
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành đăng nhập theo tổ chức">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-a-co-index-tren-ten-goc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Đã có index trên tên gốc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-kiem-tra-xung-ot-truoc-khi-them-unique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Kiểm tra xung đột trước khi thêm UNIQUE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-kiem-thu-ghi-trung-va-thay-oi-nho-trong-orm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Kiểm thử ghi trùng và thay đổi nhỏ trong ORM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-bao-cao-theo-ngay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành báo cáo theo ngày
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành báo cáo theo ngày">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phuong-an-a-giu-cot-thoi-gian-nguyen-dang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phương án A — giữ cột thời gian nguyên dạng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phuong-an-b-co-inh-ngay-nghiep-vu-trong-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phương án B — cố định ngày nghiệp vụ trong index
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chi-phi-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chi phí vận hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8122,7 +8433,160 @@
 
 
 
-<h1 id="expression-indexes">Expression Indexes<a class="headerlink" href="#expression-indexes" title="Permanent link">&para;</a></h1>
+<h1 id="expression-indexes-trong-postgresql">Expression Indexes trong PostgreSQL<a class="headerlink" href="#expression-indexes-trong-postgresql" title="Permanent link">&para;</a></h1>
+<p>Một hệ thống cho phép đăng nhập bằng <code>User321</code> hoặc <code>USER321</code>. Trong cùng một tổ chức, hai cách viết phải trỏ tới <strong>cùng một tài khoản</strong>. Hai tổ chức khác nhau vẫn được dùng tên đó. Bài này dùng một expression index để vừa tra cứu vừa bảo đảm quy tắc duy nhất, sau đó xét trường hợp nên viết lại điều kiện thời gian.</p>
+<h2 id="khi-nao-can-luu-ket-qua-bieu-thuc">Khi nào cần lưu kết quả biểu thức?<a class="headerlink" href="#khi-nao-can-luu-ket-qua-bieu-thuc" title="Permanent link">&para;</a></h2>
+<p>B-tree trên <code>login</code> sắp theo giá trị gốc. Khi truy vấn so sánh <code>lower(login)</code>, thứ tự đó không nhất thiết trùng với thứ tự sau khi chuyển chữ thường. <strong>Expression index</strong> lưu kết quả tính sẵn, chẳng hạn cặp <code>(tenant_id, lower(login))</code>. PostgreSQL có thể dùng kết quả làm khóa tìm kiếm và vẫn giữ cách viết ban đầu trong bảng.</p>
+<table>
+<thead>
+<tr>
+<th>Yêu cầu</th>
+<th>Khóa nên thử</th>
+<th>Điểm cần thống nhất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tên chính xác trong tổ chức</td>
+<td><code>(tenant_id, login)</code></td>
+<td>Quy tắc so sánh của kiểu và collation</td>
+</tr>
+<tr>
+<td>Bỏ qua hoa thường</td>
+<td><code>(tenant_id, lower(login))</code></td>
+<td>Cùng phép chuyển chữ ở hai vế</td>
+</tr>
+<tr>
+<td>Bỏ cả khoảng trắng ở hai đầu</td>
+<td><code>(tenant_id, lower(btrim(login)))</code></td>
+<td>Quy tắc xử lý khoảng trắng khi ghi và khi đọc</td>
+</tr>
+<tr>
+<td>Tìm theo một ngày địa phương</td>
+<td><code>(created_at)</code> với hai biên thời gian</td>
+<td>Múi giờ áp dụng cho ngày báo cáo</td>
+</tr>
+</tbody>
+</table>
+<p>Tên hàm gọi trực tiếp như <code>lower(login)</code> không cần cặp ngoặc riêng ngoài ngoặc danh sách khóa. Với biểu thức tổng quát, bọc cả biểu thức trong ngoặc, như phép ép kiểu ngày ở cuối bài.</p>
+<h2 id="thuc-hanh-ang-nhap-theo-to-chuc">Thực hành đăng nhập theo tổ chức<a class="headerlink" href="#thuc-hanh-ang-nhap-theo-to-chuc" title="Permanent link">&para;</a></h2>
+<p>Chạy tuần tự trong cùng phiên PostgreSQL 15 trở lên, trên database thử nghiệm. Kết quả minh họa lấy từ PostgreSQL 16.15 với locale <code>C</code> và tên ASCII. Dùng <code>ROLLBACK</code> nếu muốn dừng giữa chừng.</p>
+<h3 id="1-a-co-index-tren-ten-goc">1. Đã có index trên tên gốc<a class="headerlink" href="#1-a-co-index-tren-ten-goc" title="Permanent link">&para;</a></h3>
+<p>Mỗi tổ chức có 10.000 tài khoản, từ <code>User0</code> đến <code>User9999</code>. Hãy dự đoán phần nào của điều kiện xuất hiện trong <code>Index Cond</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">login_accounts</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">tenant_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">login</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">created_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">);</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">login_accounts</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="s1">'User'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">((</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10</span><span class="p">),</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">       </span><span class="n">timestamptz</span><span class="w"> </span><span class="s1">'2026-01-01 00:00+00'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">'1 minute'</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">100000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">g</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">login_raw</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">login_accounts</span><span class="w"> </span><span class="p">(</span><span class="n">tenant_id</span><span class="p">,</span><span class="w"> </span><span class="n">login</span><span class="p">);</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">login_accounts</span><span class="p">;</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">login_accounts</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">tenant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">lower</span><span class="p">(</span><span class="n">login</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">lower</span><span class="p">(</span><span class="s1">'USER321'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Ở lần đo, <code>Bitmap Index Scan</code> dùng được <code>tenant_id = 7</code>, trả 10.000 vị trí. <code>Bitmap Heap Scan</code> đến 726 trang heap và loại 9.999 dòng bằng <code>Filter</code>. Việc thấy tên <code>login_raw</code> trong plan mới xác nhận PostgreSQL tận dụng được một phần khóa.</p>
+<h3 id="2-kiem-tra-xung-ot-truoc-khi-them-unique">2. Kiểm tra xung đột trước khi thêm UNIQUE<a class="headerlink" href="#2-kiem-tra-xung-ot-truoc-khi-them-unique" title="Permanent link">&para;</a></h3>
+<p>Nếu đang có hai tài khoản khác nhau chỉ ở hoa thường, việc tạo unique index sẽ thất bại. Chạy truy vấn nhóm theo <strong>đúng khóa dự định dùng</strong>. Nếu có kết quả trên dữ liệu thật, xác minh chủ tài khoản và các bản ghi liên quan trước khi hợp nhất hoặc đổi tên.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">tenant_id</span><span class="p">,</span><span class="w"> </span><span class="k">lower</span><span class="p">(</span><span class="n">login</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">normalized</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">login_accounts</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">tenant_id</span><span class="p">,</span><span class="w"> </span><span class="k">lower</span><span class="p">(</span><span class="n">login</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">HAVING</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">login_ci</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">login_accounts</span><span class="w"> </span><span class="p">(</span><span class="n">tenant_id</span><span class="p">,</span><span class="w"> </span><span class="k">lower</span><span class="p">(</span><span class="n">login</span><span class="p">));</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">login_accounts</span><span class="p">;</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">login_accounts</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">tenant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">lower</span><span class="p">(</span><span class="n">login</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">lower</span><span class="p">(</span><span class="s1">'USER321'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Dữ liệu mẫu không có nhóm trùng. <code>ANALYZE</code> sau khi tạo index giúp planner có thống kê về biểu thức. Plan mới cho thấy cả hai vế đã tham gia tìm kiếm.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Index Scan using login_ci on login_accounts
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  Index Cond: ((tenant_id = 7) AND (lower(login) = 'user321'::text))
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  Buffers: local hit=1 read=3
+</span></code></pre></div>
+<p>Truy vấn trả một dòng, <code>id = 3217</code>. Tổng lượt truy cập buffer cục bộ tại node trên cùng giảm từ 768 xuống 4. Đối chiếu số dòng và điều kiện trước khi so thời gian chạy vì cache có thể khác giữa hai lần.</p>
+<div class="admonition warning">
+<p class="admonition-title">Kiểm tra trước vẫn có thể gặp ghi đồng thời</p>
+<p>Hai phiên có thể cùng thấy một tên còn trống. Dùng unique index để phân xử khi ghi và xử lý xung đột ở ứng dụng. Với bảng thường đang nhận ghi, lập kế hoạch cho <code>CREATE UNIQUE INDEX CONCURRENTLY</code> ngoài transaction block và kiểm tra trạng thái nếu lệnh thất bại.</p>
+</div>
+<h3 id="3-kiem-thu-ghi-trung-va-thay-oi-nho-trong-orm">3. Kiểm thử ghi trùng và thay đổi nhỏ trong ORM<a class="headerlink" href="#3-kiem-thu-ghi-trung-va-thay-oi-nho-trong-orm" title="Permanent link">&para;</a></h3>
+<p>Lệnh đầu mô phỏng đăng ký trùng. Lệnh sau mô phỏng phiên bản ứng dụng vừa thêm bước cắt khoảng trắng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">login_accounts</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">100001</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="s1">'uSeR321'</span><span class="p">,</span><span class="w"> </span><span class="n">now</span><span class="p">())</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">ON</span><span class="w"> </span><span class="n">CONFLICT</span><span class="w"> </span><span class="p">(</span><span class="n">tenant_id</span><span class="p">,</span><span class="w"> </span><span class="k">lower</span><span class="p">(</span><span class="n">login</span><span class="p">))</span><span class="w"> </span><span class="k">DO</span><span class="w"> </span><span class="k">NOTHING</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">login_accounts</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">tenant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">lower</span><span class="p">(</span><span class="n">btrim</span><span class="p">(</span><span class="n">login</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'user321'</span><span class="p">;</span>
+</span></code></pre></div>
+<ul>
+<li><code>RETURNING</code> trả 0 dòng. Tên <code>uSeR321</code> thuộc cùng tổ chức và có cùng khóa chuẩn hóa. <code>DO NOTHING</code> giữ nguyên tài khoản cũ.</li>
+<li>Với <code>lower(btrim(login))</code>, lần chạy vẫn dùng <code>login_ci</code> nhưng chỉ dùng phần <code>tenant_id</code> để tìm kiếm. <code>Rows Removed by Filter</code> trở lại 9.999. Dữ liệu mẫu tình cờ không có khoảng trắng, planner không thể giả định hai biểu thức luôn tương đương.</li>
+</ul>
+<p>Nếu chỉ cần bỏ khoảng trắng ở <strong>đầu vào</strong>, chuẩn hóa tham số và giữ <code>lower(login)</code> ở phía cột. Nếu quy tắc áp dụng cả cho dữ liệu đã lưu, kiểm tra lại trùng lặp theo quy tắc mới rồi đồng bộ truy vấn, index và đích <code>ON CONFLICT</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Xác định thế nào là hai tên giống nhau</p>
+<p><code>lower</code> phụ thuộc quy tắc chữ hoa thường theo locale. Nó không tự bỏ dấu, chuẩn hóa Unicode hay cắt khoảng trắng. Kiểm thử bộ tên thực và collation của database đích. Bài dùng <code>NOT NULL</code> vì unique index mặc định cho phép nhiều giá trị <code>NULL</code>.</p>
+</div>
+<h2 id="thuc-hanh-bao-cao-theo-ngay">Thực hành báo cáo theo ngày<a class="headerlink" href="#thuc-hanh-bao-cao-theo-ngay" title="Permanent link">&para;</a></h2>
+<h3 id="phuong-an-a-giu-cot-thoi-gian-nguyen-dang">Phương án A — giữ cột thời gian nguyên dạng<a class="headerlink" href="#phuong-an-a-giu-cot-thoi-gian-nguyen-dang" title="Permanent link">&para;</a></h3>
+<p>Cần đếm tài khoản tạo trong ngày 01/02/2026 theo giờ Việt Nam. Biểu diễn ngày bằng khoảng <strong>từ đầu ngày đến trước đầu ngày kế tiếp</strong>. Cách này dùng được cho báo cáo theo giờ và nhiều múi giờ chỉ bằng cách thay hai biên.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">login_created</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">login_accounts</span><span class="w"> </span><span class="p">(</span><span class="n">created_at</span><span class="p">);</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">login_accounts</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="s1">'2026-02-01 00:00 Asia/Ho_Chi_Minh'</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&lt;</span><span class="w">  </span><span class="n">timestamptz</span><span class="w"> </span><span class="s1">'2026-02-02 00:00 Asia/Ho_Chi_Minh'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Cả hai biên xuất hiện trong <code>Index Cond</code> của <code>login_created</code>. Tránh cận trên <code>23:59:59</code> vì còn phần lẻ giây. <code>BETWEEN</code> với đầu ngày tiếp theo lại nhận cả đúng thời điểm đó. Với vùng có đổi giờ mùa hè, tính từng mốc nửa đêm theo lịch địa phương, đừng mặc định mọi ngày dài 24 giờ.</p>
+<h3 id="phuong-an-b-co-inh-ngay-nghiep-vu-trong-index">Phương án B — cố định ngày nghiệp vụ trong index<a class="headerlink" href="#phuong-an-b-co-inh-ngay-nghiep-vu-trong-index" title="Permanent link">&para;</a></h3>
+<p>Với <code>timestamptz</code>, kết quả <code>created_at::date</code> phụ thuộc <code>TimeZone</code> của phiên. PostgreSQL yêu cầu hàm và toán tử trong định nghĩa index có tính <code>IMMUTABLE</code>. Chuyển sang giờ địa phương tại múi giờ cụ thể trước khi lấy ngày.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">login_day</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">login_accounts</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="p">(((</span><span class="n">created_at</span><span class="w"> </span><span class="k">AT</span><span class="w"> </span><span class="k">TIME</span><span class="w"> </span><span class="k">ZONE</span><span class="w"> </span><span class="s1">'Asia/Ho_Chi_Minh'</span><span class="p">)::</span><span class="nb">date</span><span class="p">));</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">login_accounts</span><span class="p">;</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">login_accounts</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="p">(</span><span class="n">created_at</span><span class="w"> </span><span class="k">AT</span><span class="w"> </span><span class="k">TIME</span><span class="w"> </span><span class="k">ZONE</span><span class="w"> </span><span class="s1">'Asia/Ho_Chi_Minh'</span><span class="p">)::</span><span class="nb">date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2026-02-01'</span><span class="p">;</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Lần đo dùng <code>Index Scan</code> trên <code>login_day</code>. Ở cả hai phương án, node quét trả 1.440 dòng cho <code>Aggregate</code>. Nếu chỉ nhìn <code>actual rows=1</code> ở node tổng hợp, bạn sẽ bỏ qua số dòng thật sự được đếm.</p>
+<p>Ưu tiên thử A khi đã có index thời gian dùng chung. Cân nhắc B khi truy vấn lặp lại đúng biểu thức theo một múi giờ cố định. Đổi sang ngày UTC làm thay đổi cả khóa cần tìm lẫn ý nghĩa báo cáo.</p>
+<h2 id="chi-phi-van-hanh">Chi phí vận hành<a class="headerlink" href="#chi-phi-van-hanh" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Mỗi lần chèn và mỗi cập nhật không dùng được HOT đều có chi phí tính biểu thức cho index. Thay đổi <code>login</code> có thể làm mất cơ hội HOT kể cả khi chỉ đổi chữ hoa. Kiểm tra thông lượng ghi và tỷ lệ <code>n_tup_hot_upd / n_tup_upd</code> theo cùng khoảng đo.</li>
+<li>Không gắn nhãn <code>IMMUTABLE</code> cho hàm đọc bảng cấu hình hoặc thời gian hiện tại để vượt qua kiểm tra DDL. Khi kết quả thay đổi mà dòng gốc không đổi, khóa đã lưu có thể sai. Nếu đổi logic hàm tự viết, rà các index phụ thuộc và lập kế hoạch xây lại.</li>
+<li>Trước khi bỏ <code>login_raw</code>, kiểm tra cả truy vấn phân biệt hoa thường và yêu cầu sắp xếp theo tên gốc. <code>login_ci</code> bảo đảm một quy tắc duy nhất khác.</li>
+</ul>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Tên hàm phải giống từng ký tự trong SQL mới dùng được index?</summary>
+<p>Planner so khớp biểu thức sau khi phân tích và biến đổi truy vấn. Khoảng trắng trong cú pháp hay bí danh bảng không phải vấn đề. Thêm hàm, đổi kiểu hoặc collation có thể làm thay đổi biểu thức hoặc toán tử so sánh. Xem <code>Index Cond</code> và <code>Filter</code> trong SQL thực do ORM sinh.</p>
+</details>
+<details class="question">
+<summary>Tạo UNIQUE (tenant_id, login) rồi chỉ dùng lower khi SELECT có đủ không?</summary>
+<p>Với <code>text</code> và collation phân biệt hoa thường trong bài, hai cách viết có thể cùng được ghi. Khi đó truy vấn đăng nhập có thể trả hai tài khoản. Cần thực thi tính duy nhất trên đúng giá trị đã chuẩn hóa.</p>
+</details>
+<details class="question">
+<summary>Nếu chỉ cần cải thiện ước lượng cho biểu thức thì có cần thêm index?</summary>
+<p>Có thể thử <code>CREATE STATISTICS</code> trên biểu thức rồi <code>ANALYZE</code>. Thống kê giúp planner ước lượng số dòng nhưng không cung cấp đường tìm kiếm hay bảo đảm duy nhất. So sánh ước lượng với số dòng thực trước khi quyết định.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../multicolumn-indexes/">Multicolumn Indexes</a> · <a href="../partial-indexes/">Partial Indexes</a> · <a href="../../../sql/data-types/datetime-types/">Ngày giờ trong PostgreSQL</a></li>
+<li><a href="https://www.postgresql.org/docs/current/indexes-expressional.html">PostgreSQL – Indexes on Expressions</a> · <a href="https://www.postgresql.org/docs/current/sql-createindex.html">CREATE INDEX</a> · <a href="https://www.postgresql.org/docs/current/sql-insert.html">INSERT và ON CONFLICT</a></li>
+<li><a href="https://www.postgresql.org/docs/current/functions-datetime.html#FUNCTIONS-DATETIME-ZONECONVERT">AT TIME ZONE</a> · <a href="https://www.postgresql.org/docs/current/sql-createstatistics.html">CREATE STATISTICS</a> · <a href="https://www.postgresql.org/docs/current/storage-hot.html">Heap-Only Tuples</a></li>
+</ul>
 
 
 

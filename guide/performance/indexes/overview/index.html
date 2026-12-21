@@ -2146,6 +2146,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chon-bai-thuc-hanh-tiep-theo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn bài thực hành tiếp theo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8450,6 +8461,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chon-bai-thuc-hanh-tiep-theo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn bài thực hành tiếp theo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8654,6 +8676,42 @@
 <h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
 <p><strong>Truy vấn trả một dòng có luôn cần index không?</strong> Hãy phân biệt số dòng trả về và số dòng phải đọc. <code>SELECT count(*) FROM demo_orders</code> trả một dòng tổng hợp nhưng vẫn phải xét các dòng hiển thị để đếm chính xác. Ngược lại, điều kiện <code>customer_id = 42</code> chỉ cần định vị một đơn trong bộ dữ liệu trên.</p>
 <p><strong>Vì sao thấy Index Only Scan mà vẫn có Heap Fetches?</strong> Index cung cấp đủ giá trị cho truy vấn, nhưng PostgreSQL vẫn cần kiểm tra tính hiển thị của phiên bản dòng. Với trang chưa được đánh dấu all-visible trong visibility map, hệ thống phải kiểm tra heap.</p>
+<h2 id="chon-bai-thuc-hanh-tiep-theo">Chọn bài thực hành tiếp theo<a class="headerlink" href="#chon-bai-thuc-hanh-tiep-theo" title="Permanent link">&para;</a></h2>
+<p>Mỗi bài dùng dữ liệu riêng. Mở một phiên thử nghiệm mới cho từng bài và đọc hướng dẫn transaction trước khi chạy, đặc biệt với bài có <code>VACUUM</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Vấn đề cần giải quyết</th>
+<th>Bài thực hành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chọn phương thức cho phép so sánh, khoảng giao nhau, mảng hay dữ liệu theo thời gian</td>
+<td><a href="../">Index Types</a></td>
+</tr>
+<tr>
+<td>Đã có index nhưng phải lọc 245 đơn để lấy 5 đơn chờ</td>
+<td><a href="../multicolumn-indexes/">Multicolumn Indexes</a></td>
+</tr>
+<tr>
+<td>Tra tên đăng nhập không phân biệt hoa thường và ngăn tên trùng trong từng tổ chức</td>
+<td><a href="../expression-indexes/">Expression Indexes</a></td>
+</tr>
+<tr>
+<td>SQL chạy trực tiếp dùng index nhưng prepared statement của worker lại quét bảng</td>
+<td><a href="../partial-indexes/">Partial Indexes</a></td>
+</tr>
+<tr>
+<td>Vẫn thấy <code>Index Only Scan</code> nhưng số lần đến heap tăng sau khi sửa ghi chú</td>
+<td><a href="../covering-indexes/">Covering Indexes</a></td>
+</tr>
+<tr>
+<td>Ước lượng lệch 20 lần hoặc cần xác minh một index có thể gỡ hay không</td>
+<td><a href="../examining-index-usage/">Examining Index Usage</a></td>
+</tr>
+</tbody>
+</table>
 <h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../explain/">Đọc EXPLAIN ANALYZE</a> · <a href="../../../sql/data-definition/constraints/">Ràng buộc dữ liệu</a></li>

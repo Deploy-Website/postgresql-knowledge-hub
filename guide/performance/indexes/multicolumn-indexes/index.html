@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#multicolumn-indexes" class="md-skip">
+        <a href="#multicolumn-indexes-va-thu-tu-cot-trong-b-tree" class="md-skip">
           Bỏ qua
         </a>
       
@@ -2007,6 +2007,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multicolumn Indexes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2023,6 +2041,141 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thu-tu-cot-quyet-inh-pham-vi-oc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thứ tự cột quyết định phạm vi đọc
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-voi-hai-man-hinh-ban-hang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành với hai màn hình bán hàng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành với hai màn hình bán hàng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-tao-cac-on-trung-thoi-iem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Tạo các đơn trùng thời điểm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-dung-index-cua-man-hinh-lich-su" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Dùng index của màn hình lịch sử
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-at-trang-thai-truoc-thoi-iem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Đặt trạng thái trước thời điểm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-sang-trang-tiep-theo-ma-khong-em-lai-tu-au" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sang trang tiếp theo mà không đếm lại từ đầu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-kiem-tra-lai-lich-su-moi-trang-thai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Kiểm tra lại lịch sử mọi trạng thái
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chon-bo-index-cho-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn bộ index cho ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8260,130 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thu-tu-cot-quyet-inh-pham-vi-oc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thứ tự cột quyết định phạm vi đọc
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-voi-hai-man-hinh-ban-hang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành với hai màn hình bán hàng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành với hai màn hình bán hàng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-tao-cac-on-trung-thoi-iem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Tạo các đơn trùng thời điểm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-dung-index-cua-man-hinh-lich-su" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Dùng index của màn hình lịch sử
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-at-trang-thai-truoc-thoi-iem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Đặt trạng thái trước thời điểm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-sang-trang-tiep-theo-ma-khong-em-lai-tu-au" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sang trang tiếp theo mà không đếm lại từ đầu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-kiem-tra-lai-lich-su-moi-trang-thai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Kiểm tra lại lịch sử mọi trạng thái
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chon-bo-index-cho-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn bộ index cho ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8122,7 +8399,176 @@
 
 
 
-<h1 id="multicolumn-indexes">Multicolumn Indexes<a class="headerlink" href="#multicolumn-indexes" title="Permanent link">&para;</a></h1>
+<h1 id="multicolumn-indexes-va-thu-tu-cot-trong-b-tree">Multicolumn Indexes và thứ tự cột trong B-tree<a class="headerlink" href="#multicolumn-indexes-va-thu-tu-cot-trong-b-tree" title="Permanent link">&para;</a></h1>
+<p>Màn hình xử lý đơn cần <strong>5 đơn chờ mới nhất của một cửa hàng</strong>. Truy vấn đã dùng index và không có bước <code>Sort</code>, nhưng vẫn phải kiểm tra 250 đơn để trả 5 dòng. Bài này chỉ ra vị trí đặt <code>status</code> để loại bỏ phần việc đó và kiểm tra xem index mới còn phục vụ được màn hình lịch sử hay không.</p>
+<h2 id="thu-tu-cot-quyet-inh-pham-vi-oc">Thứ tự cột quyết định phạm vi đọc<a class="headerlink" href="#thu-tu-cot-quyet-inh-pham-vi-oc" title="Permanent link">&para;</a></h2>
+<p>B-tree trên <code>(shop_id, status, placed_at, id)</code> sắp xếp theo từng khóa từ trái sang phải. Trong một cửa hàng, các đơn được gom theo trạng thái. Chỉ <strong>trong từng trạng thái</strong> chúng mới liên tiếp theo thời điểm và mã đơn.</p>
+<table>
+<thead>
+<tr>
+<th>Điều kiện</th>
+<th>Phần index có thể khoanh vùng</th>
+<th>Thứ tự có sẵn khi đọc xuôi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shop_id = 7</code></td>
+<td>Nhóm cửa hàng 7</td>
+<td><code>status, placed_at, id</code></td>
+</tr>
+<tr>
+<td>Thêm <code>status = 'pending'</code></td>
+<td>Nhóm chờ của cửa hàng 7</td>
+<td><code>placed_at, id</code></td>
+</tr>
+<tr>
+<td>Thêm <code>placed_at &gt;= …</code> vào hai điều kiện trên</td>
+<td>Từ mốc thời gian đến cuối nhóm chờ</td>
+<td><code>placed_at, id</code></td>
+</tr>
+<tr>
+<td>Chỉ có <code>status = 'pending'</code></td>
+<td>Các nhóm chờ nằm rải ở từng cửa hàng</td>
+<td>Không có thứ tự thời gian chung</td>
+</tr>
+</tbody>
+</table>
+<p>Với một lần quét B-tree liên tục, các điều kiện bằng trên dãy khóa đầu và điều kiện khoảng trên khóa tiếp theo xác định biên quét. Điều kiện trên khóa phía sau vẫn có thể được kiểm tra ngay trong index để tránh đến heap. Thấy tên cột trong <code>Index Cond</code> chưa đủ để kết luận nó thu hẹp được cả hai biên.</p>
+<div class="admonition note">
+<p class="admonition-title">Khi thiếu khóa đầu</p>
+<p>Từ PostgreSQL 18, planner có thể dùng <strong>skip scan</strong>. Chẳng hạn, khi có ít giá trị <code>shop_id</code> phân biệt và điều kiện phía sau chọn được rất ít dòng, hệ thống có thể tìm lại điểm bắt đầu cho từng cửa hàng. Đây là quyết định theo chi phí. PostgreSQL 16 trong bài vẫn có thể quét toàn index, nhưng chưa có tối ưu này. Quy tắc về khóa đầu của B-tree cũng không áp dụng nguyên xi cho GIN hay BRIN.</p>
+</div>
+<h2 id="thuc-hanh-voi-hai-man-hinh-ban-hang">Thực hành với hai màn hình bán hàng<a class="headerlink" href="#thuc-hanh-voi-hai-man-hinh-ban-hang" title="Permanent link">&para;</a></h2>
+<p>Chạy các khối SQL theo thứ tự trong cùng phiên thử nghiệm PostgreSQL 15 trở lên. Các số đo lấy từ PostgreSQL 16.15. Kết thúc bằng <code>ROLLBACK</code>, cũng dùng lệnh này nếu dừng giữa chừng.</p>
+<h3 id="1-tao-cac-on-trung-thoi-iem">1. Tạo các đơn trùng thời điểm<a class="headerlink" href="#1-tao-cac-on-trung-thoi-iem" title="Permanent link">&para;</a></h3>
+<p>Mỗi cửa hàng có 5.000 đơn, cứ 50 đơn có một đơn chờ. Dữ liệu được nhập theo lô 100 đơn mỗi giờ cho từng cửa hàng. Vì thế mỗi giờ có hai đơn chờ cùng <code>placed_at</code>. Mã <code>id</code> duy nhất giúp xác định chính xác đơn nào đứng trước.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">mc_orders</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">shop_id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">placed_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">total</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">);</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">mc_orders</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">       </span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'pending'</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="s1">'paid'</span><span class="w"> </span><span class="k">END</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">       </span><span class="n">timestamptz</span><span class="w"> </span><span class="s1">'2026-01-01 00:00+00'</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">           </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">'1 hour'</span><span class="p">,</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">       </span><span class="mi">10000</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">9000</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">200000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">g</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">CROSS</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="k">LATERAL</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">40</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">mc_orders</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="2-dung-index-cua-man-hinh-lich-su">2. Dùng index của màn hình lịch sử<a class="headerlink" href="#2-dung-index-cua-man-hinh-lich-su" title="Permanent link">&para;</a></h3>
+<p>Index hiện có phục vụ lịch sử theo cửa hàng. Thử dùng lại cho danh sách đơn chờ.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">mc_time</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">mc_orders</span><span class="w"> </span><span class="p">(</span><span class="n">shop_id</span><span class="p">,</span><span class="w"> </span><span class="n">placed_at</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">placed_at</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mc_orders</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">shop_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pending'</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">placed_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Đọc phần quan trọng của plan từ lần chạy thử.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Index Scan Backward using mc_time on mc_orders
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  Index Cond: (shop_id = 7)
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  Filter: (status = 'pending'::text)
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  Rows Removed by Filter: 245
+</span></code></pre></div>
+<p>PostgreSQL đến cuối nhóm cửa hàng 7 rồi đọc ngược. Mỗi lần lấy một đơn từ heap, executor mới biết đơn có đang chờ hay không. <code>LIMIT 5</code> dừng sau 5 lần khớp, tính cả 245 dòng bị loại là 250 dòng đã xét. Nếu không có đơn chờ, phép quét phải đi hết nhóm.</p>
+<h3 id="3-at-trang-thai-truoc-thoi-iem">3. Đặt trạng thái trước thời điểm<a class="headerlink" href="#3-at-trang-thai-truoc-thoi-iem" title="Permanent link">&para;</a></h3>
+<p>Thay index trong phòng thử nghiệm để cô lập tác động của thứ tự khóa. Giữ nguyên câu truy vấn.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">pg_temp</span><span class="p">.</span><span class="n">mc_time</span><span class="p">;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">mc_queue</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">mc_orders</span><span class="w"> </span><span class="p">(</span><span class="n">shop_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">placed_at</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">placed_at</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mc_orders</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">shop_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pending'</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">placed_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Quan sát tại lần đo</th>
+<th style="text-align: right;"><code>mc_time</code></th>
+<th style="text-align: right;"><code>mc_queue</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Điều kiện trong <code>Index Cond</code></td>
+<td style="text-align: right;"><code>shop_id</code></td>
+<td style="text-align: right;"><code>shop_id</code> và <code>status</code></td>
+</tr>
+<tr>
+<td>Số dòng bị loại bởi <code>Filter</code></td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Số dòng trả về</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Lượt truy cập buffer cục bộ tại <code>Limit</code></td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+<p>Cả hai plan đều là <code>Index Scan Backward</code>. Khác biệt nằm ở <strong>điểm bắt đầu</strong>. Với <code>mc_queue</code>, executor đi thẳng đến cuối nhóm <code>(7, 'pending')</code>. Số buffer là tổng <code>local hit</code> và <code>local read</code> tại node trên cùng, không phải số trang phân biệt hay số lần đọc đĩa.</p>
+<p>Nếu đặt <code>status</code> cuối <code>(shop_id, placed_at, id, status)</code>, PostgreSQL có thể kiểm tra trạng thái trong index nhưng các đơn chờ vẫn xen kẽ với đơn đã trả tiền. Đây là lý do cần đo cả buffer, kể cả khi <code>Filter</code> biến mất.</p>
+<h3 id="4-sang-trang-tiep-theo-ma-khong-em-lai-tu-au">4. Sang trang tiếp theo mà không đếm lại từ đầu<a class="headerlink" href="#4-sang-trang-tiep-theo-ma-khong-em-lai-tu-au" title="Permanent link">&para;</a></h3>
+<p>Chạy lại câu <code>SELECT</code> ở bước 3, bỏ dòng <code>EXPLAIN</code>. Năm mã đầu là <code>198007</code>, <code>196007</code>, <code>194007</code>, <code>192007</code> và <code>190007</code>. Ứng dụng gửi cặp giá trị của dòng cuối làm con trỏ cho trang sau. Trong dữ liệu thử, cặp này là <code>(2026-01-02 23:00 UTC, 190007)</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">placed_at</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mc_orders</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">shop_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pending'</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="p">(</span><span class="n">placed_at</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">timestamptz</span><span class="w"> </span><span class="s1">'2026-01-02 23:00+00'</span><span class="p">,</span><span class="w"> </span><span class="mi">190007</span><span class="p">)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">placed_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Dòng đầu trang sau là <code>188007</code>, <strong>cùng giờ</strong> với <code>190007</code>. Nếu chỉ dùng <code>placed_at &lt; mốc</code>, dòng này bị bỏ sót. So sánh cặp theo thứ tự từ trái sang phải phù hợp vì cả hai khóa đều <code>DESC</code> và <code>NOT NULL</code>. Cách phân trang này gọi là <em>keyset pagination</em>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Khi dữ liệu thay đổi giữa hai trang</p>
+<p>Con trỏ giải quyết việc trùng thời điểm. Nếu trạng thái hoặc khóa sắp xếp thay đổi giữa hai lần đọc, tập kết quả vẫn có thể thay đổi. Với báo cáo phải nhất quán theo một thời điểm, cần thiết kế snapshot phù hợp. Không giữ transaction mở suốt thời gian người dùng duyệt trang.</p>
+</div>
+<h3 id="5-kiem-tra-lai-lich-su-moi-trang-thai">5. Kiểm tra lại lịch sử mọi trạng thái<a class="headerlink" href="#5-kiem-tra-lai-lich-su-moi-trang-thai" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">placed_at</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mc_orders</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">shop_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">placed_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Lần đo dùng <code>Bitmap Index Scan</code> trên <code>mc_queue</code>, lấy 5.000 dòng qua <code>Bitmap Heap Scan</code> rồi <code>Sort</code> kiểu <code>top-N heapsort</code> để trả 5 dòng. Mỗi nhóm trạng thái có thứ tự riêng. Đọc ngược toàn bộ nhóm cửa hàng vẫn không trộn được chúng theo thời gian.</p>
+<h2 id="chon-bo-index-cho-ung-dung">Chọn bộ index cho ứng dụng<a class="headerlink" href="#chon-bo-index-cho-ung-dung" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Chỉ tra lịch sử</strong> theo cửa hàng hoặc theo khoảng thời gian trong cửa hàng, thử <code>mc_time</code> trước.</li>
+<li><strong>Lọc nhiều trạng thái khác nhau</strong>, mỗi lần một trạng thái, thử <code>mc_queue</code>. Nếu chỉ cần một trạng thái cố định, so sánh với <a href="../partial-indexes/">partial index</a> trên <code>(shop_id, placed_at, id) WHERE status = 'pending'</code>.</li>
+<li><strong>Cả hai màn hình có yêu cầu độ trễ riêng</strong>, đo p95 cho từng truy vấn, cả cửa hàng không có đơn chờ và cửa hàng tồn đọng. Trước khi giữ cả hai index, đo thêm dung lượng và chi phí chuyển trạng thái trên bảng thường.</li>
+<li><strong>Các bộ lọc thường được dùng độc lập</strong>, thử index đơn. Planner có thể kết hợp chúng bằng <code>BitmapAnd</code> hoặc <code>BitmapOr</code>. Bitmap dẫn đến đọc theo vị trí heap và mất thứ tự khóa. Kiểm tra lại <code>Sort</code> nếu có <code>ORDER BY</code>.</li>
+</ul>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Cột có nhiều giá trị phân biệt nhất có luôn phải đứng đầu?</summary>
+<p>Với <code>shop_id = 7 AND status = 'pending'</code>, cả hai thứ tự của cặp khóa đều xác định đúng nhóm. Xem truy vấn nào thường bỏ một điều kiện và cần thứ tự nào sau nhóm đó. Đặt <code>id</code> duy nhất lên đầu sẽ làm mất khả năng khoanh nhóm theo cửa hàng trong một lần quét liên tục.</p>
+</details>
+<details class="question">
+<summary>Đổi thứ tự hai điều kiện AND trong SQL có thay đổi thứ tự khóa cần tạo?</summary>
+<p>Không. Planner phân tích các điều kiện có thể dùng. Thứ tự cột trong định nghĩa B-tree quyết định cách các khóa được sắp xếp.</p>
+</details>
+<details class="question">
+<summary>Nếu yêu cầu đổi thành thời gian giảm dần và id tăng dần thì sao?</summary>
+<p>Quét ngược đảo chiều cả hai khóa. Khi hai khóa đầu đã cố định, thử <code>(shop_id, status, placed_at DESC, id ASC)</code>. Nếu phân trang, dùng thời điểm nhỏ hơn hoặc cùng thời điểm với <code>id</code> lớn hơn. Với cột cho phép <code>NULL</code>, xác định thêm vị trí <code>NULLS FIRST</code> hoặc <code>NULLS LAST</code> và cách xử lý con trỏ.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">Index Types</a> · <a href="../covering-indexes/">Covering Indexes</a> · <a href="../examining-index-usage/">Kiểm tra cách sử dụng index</a></li>
+<li><a href="https://www.postgresql.org/docs/current/indexes-multicolumn.html">PostgreSQL – Multicolumn Indexes</a> · <a href="https://www.postgresql.org/docs/18/release-18.html">Skip scan trong PostgreSQL 18</a></li>
+<li><a href="https://www.postgresql.org/docs/current/indexes-ordering.html">Indexes and ORDER BY</a> · <a href="https://www.postgresql.org/docs/current/indexes-bitmap-scans.html">Combining Multiple Indexes</a> · <a href="https://www.postgresql.org/docs/current/functions-comparisons.html#ROW-WISE-COMPARISON">Row Constructor Comparison</a></li>
+</ul>
 
 
 
