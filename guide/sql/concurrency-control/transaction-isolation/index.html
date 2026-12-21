@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#transaction-isolation" class="md-skip">
+        <a href="#transaction-isolation-trong-postgresql" class="md-skip">
           Bỏ qua
         </a>
       
@@ -2269,6 +2269,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transaction Isolation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2285,6 +2303,147 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#moi-muc-co-lap-bao-am-ieu-gi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mỗi mức cô lập bảo đảm điều gì?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-cung-sua-mot-dong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành — Cùng sửa một dòng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành — Cùng sửa một dòng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-read-committed-va-phep-ghi-e-tu-gia-tri-cu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. READ COMMITTED và phép ghi đè từ giá trị cũ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-repeatable-read-phat-hien-xung-ot-ghi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. REPEATABLE READ phát hiện xung đột ghi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-hai-dong-khac-nhau-mot-gioi-han-chung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành — Hai dòng khác nhau, một giới hạn chung
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành — Hai dòng khác nhau, một giới hạn chung">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3-tai-hien-write-skew" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Tái hiện write skew
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-lap-lai-voi-serializable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Lặp lại với SERIALIZABLE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chon-cach-bao-ve-ngan-sach-trong-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn cách bảo vệ ngân sách trong ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8266,136 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#moi-muc-co-lap-bao-am-ieu-gi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mỗi mức cô lập bảo đảm điều gì?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-cung-sua-mot-dong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành — Cùng sửa một dòng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành — Cùng sửa một dòng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-read-committed-va-phep-ghi-e-tu-gia-tri-cu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. READ COMMITTED và phép ghi đè từ giá trị cũ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-repeatable-read-phat-hien-xung-ot-ghi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. REPEATABLE READ phát hiện xung đột ghi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-hai-dong-khac-nhau-mot-gioi-han-chung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành — Hai dòng khác nhau, một giới hạn chung
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành — Hai dòng khác nhau, một giới hạn chung">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3-tai-hien-write-skew" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Tái hiện write skew
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-lap-lai-voi-serializable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Lặp lại với SERIALIZABLE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chon-cach-bao-ve-ngan-sach-trong-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn cách bảo vệ ngân sách trong ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8122,7 +8411,203 @@
 
 
 
-<h1 id="transaction-isolation">Transaction Isolation<a class="headerlink" href="#transaction-isolation" title="Permanent link">&para;</a></h1>
+<h1 id="transaction-isolation-trong-postgresql">Transaction Isolation trong PostgreSQL<a class="headerlink" href="#transaction-isolation-trong-postgresql" title="Permanent link">&para;</a></h1>
+<p>Hai nhóm quảng cáo và sự kiện dùng chung ngân sách 100 triệu đồng. Mỗi nhóm đề xuất chi 60 triệu. Cả hai đều thấy còn đủ ngân sách, mỗi nhóm cập nhật đúng dòng của mình. <strong>Vì sao tổng chi vẫn có thể thành 120 triệu dù cả hai dùng REPEATABLE READ?</strong></p>
+<p>Bài này tách hai lỗi cần cách xử lý khác nhau. <em>Lost update</em> xảy ra khi một lần ghi đè mất thay đổi trước trên cùng dòng. <em>Write skew</em> xảy ra khi các quyết định dựa trên cùng trạng thái cũ dẫn đến những thay đổi trên các dòng khác nhau, làm sai quy tắc chung.</p>
+<h2 id="moi-muc-co-lap-bao-am-ieu-gi">Mỗi mức cô lập bảo đảm điều gì?<a class="headerlink" href="#moi-muc-co-lap-bao-am-ieu-gi" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mức PostgreSQL</th>
+<th>Snapshot của SELECT thường</th>
+<th>Đọc lại dòng hoặc tập dòng đã lọc</th>
+<th>Rủi ro cần xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>READ UNCOMMITTED</code></td>
+<td>Như <code>READ COMMITTED</code></td>
+<td>Có thể thấy dữ liệu mới commit</td>
+<td>PostgreSQL không cho đọc dữ liệu chưa commit của phiên khác</td>
+</tr>
+<tr>
+<td><code>READ COMMITTED</code></td>
+<td>Mỗi câu lệnh lấy snapshot mới</td>
+<td>Có thể đổi giá trị hoặc xuất hiện thêm dòng</td>
+<td>Kết quả đọc trước có thể đã cũ khi ghi</td>
+</tr>
+<tr>
+<td><code>REPEATABLE READ</code></td>
+<td>Dùng chung snapshot từ câu đầu tiên cần snapshot</td>
+<td>Không thấy thay đổi của phiên khác sau mốc này, kể cả phantom</td>
+<td>Có thể gặp <code>40001</code> khi ghi cùng dòng, vẫn có thể write skew</td>
+</tr>
+<tr>
+<td><code>SERIALIZABLE</code></td>
+<td>Snapshot ổn định và theo dõi phụ thuộc đọc/ghi</td>
+<td>Các transaction serializable commit thành công có kết quả tương đương một thứ tự chạy tuần tự</td>
+<td>Có thể phải chạy lại cả transaction</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Non-repeatable read</strong> xảy ra khi đọc lại cùng một dòng và thấy giá trị đã đổi. <strong>Phantom read</strong> xảy ra khi chạy lại cùng điều kiện và tập dòng khớp thay đổi do transaction khác. PostgreSQL <code>REPEATABLE READ</code> ngăn cả hai. Ở mọi mức, phiên vẫn thấy các thay đổi trước đó của chính mình.</p>
+<div class="admonition note">
+<p class="admonition-title">Đừng lấy thời điểm BEGIN làm mốc duy nhất</p>
+<p>Trong <code>REPEATABLE READ</code>, nếu A chỉ mới <code>BEGIN</code> và B đã commit trước câu đọc dữ liệu đầu tiên của A, thay đổi của B có thể nằm trong snapshot của A. Các bước dưới luôn có câu đọc cụ thể để cố định thứ tự.</p>
+</div>
+<h2 id="thuc-hanh-cung-sua-mot-dong">Thực hành — Cùng sửa một dòng<a class="headerlink" href="#thuc-hanh-cung-sua-mot-dong" title="Permanent link">&para;</a></h2>
+<p>Mở hai kết nối A, B theo <a href="../">hướng dẫn chung</a> trên database thử nghiệm. Bật autocommit và gửi từng câu riêng. Mỗi đơn vị <code>spent</code> là một triệu đồng. Bài có hai lỗi <code>40001</code> chủ đích, đã kiểm tra trên PostgreSQL 16.15.</p>
+<p><strong>Bước 1 · Phiên A</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">team</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">spent</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">spent</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">);</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'ads'</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'events'</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="1-read-committed-va-phep-ghi-e-tu-gia-tri-cu">1. READ COMMITTED và phép ghi đè từ giá trị cũ<a class="headerlink" href="#1-read-committed-va-phep-ghi-e-tu-gia-tri-cu" title="Permanent link">&para;</a></h3>
+<p>A đọc được 0. Giả sử ứng dụng tính sẵn <code>0 + 20 = 20</code> và giữ con số này trong bộ nhớ.</p>
+<p><strong>Bước 2 · Phiên A</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">COMMITTED</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ads'</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 3 · Phiên B — chi thêm 30, autocommit</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ads'</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 4 · Phiên A — đọc để quan sát, rồi mô phỏng lưu số đã tính trước</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ads'</span><span class="p">;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ads'</span><span class="w"> </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">spent</span><span class="p">;</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Câu đọc thứ hai trả 30 nhưng lệnh cập nhật trả 20. Lần đọc này chỉ để quan sát. Trong lỗi thực tế, ứng dụng thường gửi thẳng giá trị 20 đã tính từ bước 2. PostgreSQL đã thực thi đúng yêu cầu gán số tuyệt đối và khoản 30 bị ghi đè.</p>
+<p>Với phép cộng độc lập, gửi <code>SET spent = spent + 20</code> để tính trên phiên bản dòng được cập nhật. Nếu yêu cầu là sửa một biểu mẫu dựa trên dữ liệu đã đọc, thêm điều kiện phiên bản như <code>WHERE team = 'ads' AND version = $1</code> và tăng <code>version</code> ngay trong cùng lệnh. Khi không có dòng trả về, kiểm tra bản ghi đã thay đổi hoặc không còn tồn tại.</p>
+<h3 id="2-repeatable-read-phat-hien-xung-ot-ghi">2. REPEATABLE READ phát hiện xung đột ghi<a class="headerlink" href="#2-repeatable-read-phat-hien-xung-ot-ghi" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 5 · Phiên A — đặt lại dữ liệu, đọc được 0</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">REPEATABLE</span><span class="w"> </span><span class="k">READ</span><span class="p">;</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ads'</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 6 · Phiên B — ghi 30 rồi commit tự động</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ads'</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 7 · Phiên A — đọc lại được 0, UPDATE gặp lỗi dự kiến</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ads'</span><span class="p">;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ads'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả lần đo là <code>40001 — could not serialize access due to concurrent update</code>. Dòng hiện tại đã được B thay đổi sau snapshot của A. A không thể dùng snapshot đó để cập nhật phiên bản mới.</p>
+<p><strong>Bước 8 · Phiên A — hủy transaction lỗi rồi thực hiện lại phép cộng</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">REPEATABLE</span><span class="w"> </span><span class="k">READ</span><span class="p">;</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ads'</span><span class="w"> </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">spent</span><span class="p">;</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả là <strong>50</strong>. Với nghiệp vụ có kiểm tra hạn mức, bước retry còn phải đọc và quyết định lại. Ví dụ vừa rồi chỉ có một phép cộng vô điều kiện.</p>
+<h2 id="thuc-hanh-hai-dong-khac-nhau-mot-gioi-han-chung">Thực hành — Hai dòng khác nhau, một giới hạn chung<a class="headerlink" href="#thuc-hanh-hai-dong-khac-nhau-mot-gioi-han-chung" title="Permanent link">&para;</a></h2>
+<h3 id="3-tai-hien-write-skew">3. Tái hiện write skew<a class="headerlink" href="#3-tai-hien-write-skew" title="Permanent link">&para;</a></h3>
+<p>Mỗi bên chỉ được ghi nếu <code>sum(spent) + 60 &lt;= 100</code>. Ở các bước dưới, chính người chạy bài đóng vai ứng dụng kiểm tra điều kiện này.</p>
+<p><strong>Bước 9 · Phiên A — đặt lại, tổng bằng 0</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">REPEATABLE</span><span class="w"> </span><span class="k">READ</span><span class="p">;</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">spent</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 10 · Phiên B — tổng cũng bằng 0</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">REPEATABLE</span><span class="w"> </span><span class="k">READ</span><span class="p">;</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">spent</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 11 · Phiên A — đã duyệt 60 cho quảng cáo</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">60</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ads'</span><span class="p">;</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 12 · Phiên B — dựa vào kết quả bước 10 để duyệt cho sự kiện</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">60</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'events'</span><span class="p">;</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">spent</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Tổng cuối là <strong>120</strong>. B đã đọc trước khi A commit và không sửa dòng <code>ads</code> nên không gặp xung đột ghi cùng dòng. Nếu chạy tuần tự, nhóm thứ hai phải thấy 60 và từ chối khoản chi tiếp theo. Hai kết quả commit này không thể cùng xuất hiện trong bất kỳ thứ tự tuần tự hợp lệ nào.</p>
+<h3 id="4-lap-lai-voi-serializable">4. Lặp lại với SERIALIZABLE<a class="headerlink" href="#4-lap-lai-voi-serializable" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 13 · Phiên A</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">SERIALIZABLE</span><span class="p">;</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">spent</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 14 · Phiên B</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">SERIALIZABLE</span><span class="p">;</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">spent</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 15 · Phiên A — xem dấu vết đọc rồi duyệt khoản thứ nhất</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">locktype</span><span class="p">,</span><span class="w"> </span><span class="k">mode</span><span class="p">,</span><span class="w"> </span><span class="k">granted</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_locks</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">()</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">relation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'public.cc_budget'</span><span class="p">::</span><span class="n">regclass</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="k">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'SIReadLock'</span><span class="p">;</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">60</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ads'</span><span class="p">;</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Lần chạy trên bảng hai dòng thấy <code>relation | SIReadLock | t</code>. PostgreSQL dùng Serializable Snapshot Isolation (SSI) để theo dõi phụ thuộc giữa phần đã đọc và dữ liệu phiên khác ghi. <code>SIReadLock</code> là dấu vết đọc phục vụ phát hiện xung đột. Nó không bắt B đứng chờ như <code>FOR UPDATE</code>. Phạm vi có thể là tuple, page hoặc relation tùy kế hoạch và cách gộp khóa.</p>
+<p><strong>Bước 16 · Phiên B — thử duyệt khoản thứ hai</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spent</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">60</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'events'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Lần đo trả <code>40001</code> ngay tại <code>UPDATE</code> với thông tin <code>read/write dependencies among transactions</code>. A đã đọc dòng mà B định ghi, B đã đọc dòng A vừa ghi. Sau khi A commit, B không thể hoàn tất cả hai quyết định theo lịch trên.</p>
+<div class="admonition warning">
+<p class="admonition-title">Ứng dụng phải kiểm tra cả COMMIT</p>
+<p>Với thứ tự khác, lỗi có thể xuất hiện ở lệnh ghi hoặc khi commit. Nếu bước 16 chưa báo lỗi, thử <code>COMMIT;</code> ở B và kiểm tra kết quả. Nếu transaction đã kết thúc do lỗi tại commit, bỏ qua dòng <code>ROLLBACK</code> đầu bước 17. Không phát hành xác nhận chi chỉ vì <code>UPDATE</code> trả thành công.</p>
+</div>
+<p><strong>Bước 17 · Phiên B — đánh giá lại từ đầu</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">SERIALIZABLE</span><span class="p">;</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">spent</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">used</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">spent</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">60</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">can_spend</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="p">;</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả <code>used = 60</code> và <code>can_spend = false</code>. Lần thử mới hoàn tất mà không ghi thêm khoản chi.</p>
+<p><strong>Bước 18 · Phiên A</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_budget</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="chon-cach-bao-ve-ngan-sach-trong-ung-dung">Chọn cách bảo vệ ngân sách trong ứng dụng<a class="headerlink" href="#chon-cach-bao-ve-ngan-sach-trong-ung-dung" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Thiết kế</th>
+<th>Khi phù hợp</th>
+<th>Đánh đổi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Một dòng ngân sách chung, trừ số dư bằng <code>UPDATE … WHERE remaining &gt;= … RETURNING</code></td>
+<td>Có thể tập trung hạn mức theo kỳ</td>
+<td>Mọi giao dịch cùng kỳ tranh chấp một dòng. Cần ghi sổ chi trong cùng transaction</td>
+</tr>
+<tr>
+<td>Khóa dòng đại diện kỳ ngân sách rồi tính tổng ở câu tiếp theo dưới <code>READ COMMITTED</code></td>
+<td>Cần kiểm tra nhiều bảng theo cùng một quy ước</td>
+<td>Mọi đường ghi phải khóa cùng dòng trước khi kiểm tra. Tránh lấy snapshot cũ rồi mới khóa</td>
+</tr>
+<tr>
+<td><code>SERIALIZABLE</code> cho các luồng tham gia quy tắc</td>
+<td>Điều kiện trải trên tập dòng thay đổi, khó định trước dòng cần khóa</td>
+<td>Theo dõi tỷ lệ <code>40001</code> và chi phí chạy lại. Không giả định một luồng serializable bảo vệ được mọi luồng ghi mức thấp hơn</td>
+</tr>
+</tbody>
+</table>
+<p>Báo cáo nhiều truy vấn cần một ảnh dữ liệu ổn định có thể dùng <code>REPEATABLE READ READ ONLY</code>. Khi cần một snapshot an toàn theo ngữ nghĩa serializable và có thể đợi ban đầu, cân nhắc <code>SERIALIZABLE READ ONLY DEFERRABLE</code>.</p>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Tại sao 40001 xuất hiện cả ở REPEATABLE READ?</summary>
+<p>Mức này có thể từ chối cập nhật dòng đã thay đổi kể từ snapshot. <code>SERIALIZABLE</code> còn kiểm tra những phụ thuộc nguy hiểm giữa đọc và ghi dù các phiên ghi trên dòng khác nhau. Dùng SQLSTATE để phân loại, giữ thêm chi tiết lỗi để chẩn đoán.</p>
+</details>
+<details class="question">
+<summary>Đọc lại tổng ở bước 12 ngay trước khi ghi có sửa được lỗi không?</summary>
+<p>Trong cùng transaction <code>REPEATABLE READ</code>, B vẫn thấy tổng 0. Ở <code>READ COMMITTED</code>, việc đọc lại có thể thấy thay đổi đã commit nhưng vẫn để hở khoảng thời gian trước khi ghi. Cần cơ chế bảo vệ chung cho kiểm tra và cập nhật.</p>
+</details>
+<details class="question">
+<summary>Nếu tăng isolation lên SERIALIZABLE thì có thể bỏ kiểm tra hạn mức?</summary>
+<p>Không. Chạy hai lệnh cộng 60 vô điều kiện theo đúng thứ tự tuần tự vẫn cho 120. Ứng dụng phải diễn đạt quy tắc, xử lý quyết định từ chối và thử lại khi PostgreSQL báo xung đột.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../../../operations/high-level-database-concepts/co-che-mvcc/">MVCC</a> · <a href="../data-consistency/">Ràng buộc và nhất quán dữ liệu</a> · <a href="../deadlocks/">Retry sau deadlock</a></li>
+<li><a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL – Transaction Isolation</a> · <a href="https://www.postgresql.org/docs/current/applevel-consistency.html">Data Consistency Checks</a></li>
+<li><a href="https://www.postgresql.org/docs/current/mvcc-serialization-failure-handling.html">Serialization Failure Handling</a> · <a href="https://www.postgresql.org/docs/current/sql-set-transaction.html">SET TRANSACTION</a></li>
+</ul>
 
 
 

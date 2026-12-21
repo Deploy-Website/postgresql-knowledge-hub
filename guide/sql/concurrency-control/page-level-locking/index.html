@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#page-level-locking" class="md-skip">
+        <a href="#page-level-locking-trong-postgresql" class="md-skip">
           Bỏ qua
         </a>
       
@@ -2381,6 +2381,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Page-Level Locking
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2397,6 +2415,158 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ba-co-che-thuong-bi-nham" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ba cơ chế thường bị nhầm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-1-giu-nguyen-trang-thay-dong-ich" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 1 — Giữ nguyên trang, thay dòng đích
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành 1 — Giữ nguyên trang, thay dòng đích">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-xac-nhan-vi-tri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Xác nhận vị trí
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-cap-nhat-hai-dong-khac-nhau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Cập nhật hai dòng khác nhau
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-chuyen-sang-cap-nhat-cung-dong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Chuyển sang cập nhật cùng dòng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-2-tao-tai-ngan-tren-mot-trang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 2 — Tạo tải ngắn trên một trang
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành 2 — Tạo tải ngắn trên một trang">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tep-tai-va-lenh-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tệp tải và lệnh shell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quan-sat-tu-mot-ket-noi-khac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quan sát từ một kết nối khác
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chan-oan-tren-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chẩn đoán trên production
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8277,147 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ba-co-che-thuong-bi-nham" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ba cơ chế thường bị nhầm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-1-giu-nguyen-trang-thay-dong-ich" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 1 — Giữ nguyên trang, thay dòng đích
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành 1 — Giữ nguyên trang, thay dòng đích">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-xac-nhan-vi-tri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Xác nhận vị trí
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-cap-nhat-hai-dong-khac-nhau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Cập nhật hai dòng khác nhau
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-chuyen-sang-cap-nhat-cung-dong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Chuyển sang cập nhật cùng dòng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-2-tao-tai-ngan-tren-mot-trang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 2 — Tạo tải ngắn trên một trang
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành 2 — Tạo tải ngắn trên một trang">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tep-tai-va-lenh-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tệp tải và lệnh shell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quan-sat-tu-mot-ket-noi-khac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quan sát từ một kết nối khác
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chan-oan-tren-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chẩn đoán trên production
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8122,7 +8433,229 @@
 
 
 
-<h1 id="page-level-locking">Page-Level Locking<a class="headerlink" href="#page-level-locking" title="Permanent link">&para;</a></h1>
+<h1 id="page-level-locking-trong-postgresql">Page-Level Locking trong PostgreSQL<a class="headerlink" href="#page-level-locking-trong-postgresql" title="Permanent link">&para;</a></h1>
+<p>Hai kết nối cập nhật hai dòng nằm trên cùng một heap page. Phiên đầu chưa commit. Phiên sau có phải đợi không? Bài này dùng <code>ctid</code> để xác nhận vị trí dòng, so sánh với trường hợp cùng sửa một dòng, rồi dùng tám kết nối <code>pgbench</code> để quan sát tranh chấp trong shared buffers.</p>
+<h2 id="ba-co-che-thuong-bi-nham">Ba cơ chế thường bị nhầm<a class="headerlink" href="#ba-co-che-thuong-bi-nham" title="Permanent link">&para;</a></h2>
+<p>PostgreSQL đọc và ghi theo các khối dữ liệu gọi là <strong>page</strong> hoặc <strong>block</strong>. Kích thước mặc định thường là 8 KiB, kiểm tra bằng <code>SHOW block_size;</code>. Một trang heap có thể chứa phiên bản của nhiều dòng. Index có các trang riêng.</p>
+<p>Khi một backend thay đổi cấu trúc trong trang đang nằm ở shared buffers, các backend khác cần phối hợp để không đọc trúng lúc nội dung đang thay đổi dở. PostgreSQL sử dụng khóa nội bộ chia sẻ hoặc độc quyền trong thời gian thao tác trên trang. Phần bảo vệ nội dung này có thể kết thúc từ lâu trước khi transaction commit.</p>
+<table>
+<thead>
+<tr>
+<th>Cơ chế</th>
+<th>Bảo vệ điều gì?</th>
+<th>Dấu hiệu có thể thấy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row lock và khóa transaction</td>
+<td>Quyền sửa hoặc khóa một dòng đang bị transaction khác giữ</td>
+<td><code>Lock / transactionid</code>, đôi khi <code>Lock / tuple</code></td>
+</tr>
+<tr>
+<td>Buffer content lock</td>
+<td>Nội dung một trang trong bộ nhớ khi backend đọc hoặc sửa</td>
+<td><code>LWLock / BufferContent</code></td>
+</tr>
+<tr>
+<td>Buffer pin</td>
+<td>Giữ buffer không bị tái sử dụng cho trang khác khi còn người dùng</td>
+<td><code>BufferPin / BufferPin</code> khi cần pin độc quyền và phải chờ</td>
+</tr>
+</tbody>
+</table>
+<p>Một backend có thể giữ pin trong khi không còn giữ content lock. Tương tự, một transaction có thể giữ row lock trong khi backend đã xử lý xong trang. Ứng dụng không có cú pháp <code>SELECT … FOR PAGE UPDATE</code> để giữ nội dung trang đến cuối transaction.</p>
+<div class="admonition note">
+<p class="admonition-title">Từ page còn xuất hiện trong pg_locks</p>
+<p><code>pg_locks.locktype = 'page'</code> mô tả một đối tượng khóa trong lock manager. Một <code>SIReadLock</code> cấp trang còn có thể là dấu vết đọc của <code>SERIALIZABLE</code>. Không dùng số dòng <code>locktype = 'page'</code> để đếm thời gian chờ <code>LWLock / BufferContent</code>.</p>
+</div>
+<h2 id="thuc-hanh-1-giu-nguyen-trang-thay-dong-ich">Thực hành 1 — Giữ nguyên trang, thay dòng đích<a class="headerlink" href="#thuc-hanh-1-giu-nguyen-trang-thay-dong-ich" title="Permanent link">&para;</a></h2>
+<p>Dùng ba phiên A, B và C như <a href="../">hướng dẫn chung</a>. Các bước chạy trên PostgreSQL 16.15, cùng database thử nghiệm và autocommit bật. Bảng mới có tám dòng ngắn, mô phỏng tám bộ đếm. Nếu chỉ học phần SQL, có thể bỏ qua bước 8–9 và dọn bảng ở bước 10.</p>
+<h3 id="1-xac-nhan-vi-tri">1. Xác nhận vị trí<a class="headerlink" href="#1-xac-nhan-vi-tri" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 1 · Phiên A</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_slots</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">hits</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">0</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">);</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_slots</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">ctid</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_slots</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trong lần chạy thử, <code>ctid</code> lần lượt là <code>(0,1)</code> đến <code>(0,8)</code>. Thành phần đầu là số block, bắt đầu từ 0. Thành phần sau là số thứ tự của con trỏ tới phiên bản trong trang. Chỉ tiếp tục kết luận về cùng trang nếu hai dòng 1 và 2 thật sự cùng block trên máy bạn.</p>
+<h3 id="2-cap-nhat-hai-dong-khac-nhau">2. Cập nhật hai dòng khác nhau<a class="headerlink" href="#2-cap-nhat-hai-dong-khac-nhau" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 2 · Phiên A — sửa dòng 1 và chưa commit</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_slots</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">hits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hits</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">ctid</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 3 · Phiên B — sửa dòng 2 khi A còn mở</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">COMMITTED</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_slots</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">hits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hits</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">ctid</span><span class="p">;</span>
+</span></code></pre></div>
+<p>A trả <code>1 | (0,9)</code> và B trả <code>2 | (0,10)</code>. B hoàn tất lệnh trước khi A commit. Hai phiên bản mới cùng ở block 0. Khóa bảo vệ nội dung trang khi thực hiện thay đổi của A đã được nhả, dù quyền sửa dòng 1 vẫn đang thuộc A.</p>
+<h3 id="3-chuyen-sang-cap-nhat-cung-dong">3. Chuyển sang cập nhật cùng dòng<a class="headerlink" href="#3-chuyen-sang-cap-nhat-cung-dong" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 4 · Phiên B — chờ A, chuyển ngay sang C</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_slots</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">hits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hits</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">hits</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 5 · Phiên C — xác định kiểu chờ</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">wait_event_type</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">wait_event</span><span class="p">,</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">       </span><span class="n">pg_blocking_pids</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">pid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blockers</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">locktype</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="k">mode</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">a</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_locks</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="k">granted</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_locks</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">                </span><span class="k">WHERE</span><span class="w"> </span><span class="n">relation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'public.cc_slots'</span><span class="p">::</span><span class="n">regclass</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Lần thử cho <code>Lock | transactionid</code>, <code>blockers</code> chứa PID của A và <code>mode = ShareLock</code> trên XID. B đang chờ kết quả transaction của A để tiếp tục sửa dòng 1. Cả hai dòng vẫn ở cùng block như bước trước.</p>
+<p><strong>Bước 6 · Phiên A — giải phóng B</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 7 · Phiên B — sau khi bước 4 trả về, commit rồi đối chiếu</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">hits</span><span class="p">,</span><span class="w"> </span><span class="n">ctid</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_slots</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Dòng</th>
+<th style="text-align: right;">Giá trị cuối</th>
+<th><code>ctid</code> lần đo</th>
+<th>Diễn giải</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">2</td>
+<td><code>(0,11)</code></td>
+<td>B chờ A, sau đó áp dụng <code>hits + 1</code> trên phiên bản mới ở <code>READ COMMITTED</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">1</td>
+<td><code>(0,10)</code></td>
+<td>B sửa được trước khi A commit</td>
+</tr>
+<tr>
+<td>3–8</td>
+<td style="text-align: right;">0</td>
+<td><code>(0,3)</code> đến <code>(0,8)</code></td>
+<td>Không tham gia cập nhật</td>
+</tr>
+</tbody>
+</table>
+<p>Thử nghiệm cho thấy <strong>cùng trang không đồng nghĩa phải chờ đến commit</strong>. Nó chưa đo được các lần chờ ngắn bên trong thao tác trên trang. Để quan sát loại chờ đó, cần các backend cùng chạy thay vì một phiên mở transaction rồi đứng yên.</p>
+<h2 id="thuc-hanh-2-tao-tai-ngan-tren-mot-trang">Thực hành 2 — Tạo tải ngắn trên một trang<a class="headerlink" href="#thuc-hanh-2-tao-tai-ngan-tren-mot-trang" title="Permanent link">&para;</a></h2>
+<p>Phần tùy chọn này dùng <code>pgbench</code> trên máy thử nghiệm riêng, cùng primary vừa tạo bảng. Chuẩn bị xác thực để các client kết nối được. Kiểm tra đúng host, port, role và database. Không dùng <code>pgbench -i</code> vì bài sử dụng bảng và kịch bản riêng.</p>
+<h3 id="tep-tai-va-lenh-shell">Tệp tải và lệnh shell<a class="headerlink" href="#tep-tai-va-lenh-shell" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 8 · Tệp <code>slots.sql</code> — lưu đúng một dòng sau vào tệp văn bản</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_slots</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">client_id</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="k">NO</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Đây là script của <strong>pgbench</strong>. Biến <code>:client_id</code> do pgbench cấp, từ 0 đến 7 khi có tám client. Mỗi client khóa một ID khác nhau. Lệnh khóa dòng có thể sửa thông tin khóa trong tuple và phát sinh WAL dù không đổi giá trị <code>hits</code>. Mỗi lượt chạy gồm một câu trong transaction tự động.</p>
+<p>Trong terminal riêng, thay các tham số kết nối mẫu bằng thông tin database thử nghiệm. Chuẩn bị trước câu quan sát ở bước 9 vì tải chỉ kéo dài 5 giây.</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>pgbench<span class="w"> </span>-h<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span><span class="w"> </span>-U<span class="w"> </span>lab_user<span class="w"> </span>-c<span class="w"> </span><span class="m">8</span><span class="w"> </span>-j<span class="w"> </span><span class="m">2</span><span class="w"> </span>-T<span class="w"> </span><span class="m">5</span><span class="w"> </span>-n<span class="w"> </span>-f<span class="w"> </span>slots.sql<span class="w"> </span>lab_db
+</span></code></pre></div>
+<p><code>-c 8</code> mở tám client, <code>-j 2</code> dùng hai luồng phía công cụ, <code>-T 5</code> chạy trong năm giây, <code>-n</code> bỏ bước vacuum mặc định của pgbench. Giữ đúng tám client vì tệp ánh xạ một client vào một dòng trong tám dòng đã tạo.</p>
+<h3 id="quan-sat-tu-mot-ket-noi-khac">Quan sát từ một kết nối khác<a class="headerlink" href="#quan-sat-tu-mot-ket-noi-khac" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 9 · Phiên C — lấy mẫu khi pgbench đang chạy</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">wait_event_type</span><span class="p">,</span><span class="w"> </span><span class="n">wait_event</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">sessions</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">application_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pgbench'</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'active'</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">wait_event_type</span><span class="p">,</span><span class="w"> </span><span class="n">wait_event</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">sessions</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trong psql, chạy <code>\watch 0.1</code> sau truy vấn để lặp lại khoảng mỗi 100 ms, dùng Ctrl+C để dừng lặp. Nếu đã đặt <code>PGAPPNAME</code>, kiểm tra tên ứng dụng thực tế và điều chỉnh bộ lọc. Chạy bên ngoài một transaction dài để tránh giữ ảnh thống kê cũ.</p>
+<table>
+<thead>
+<tr>
+<th>Kết quả quan sát</th>
+<th>Cách diễn giải</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LWLock / BufferContent</code></td>
+<td>Backend đang chờ truy cập nội dung một trang trong bộ nhớ</td>
+</tr>
+<tr>
+<td><code>LWLock / BufferMapping</code></td>
+<td>Đang chờ thao tác ánh xạ block vào buffer</td>
+</tr>
+<tr>
+<td><code>LWLock / WALWrite</code> hoặc <code>IO / WALWrite</code></td>
+<td>Cần phân tích thêm đường ghi WAL, không quy toàn bộ độ trễ cho trang heap</td>
+</tr>
+<tr>
+<td>Hai cột wait để trống</td>
+<td>Lúc lấy mẫu không có wait event được báo cáo cho các backend đó</td>
+</tr>
+<tr>
+<td>Không có dòng</td>
+<td>Kiểm tra cửa sổ thời gian, database, tên ứng dụng và điều kiện <code>state = 'active'</code></td>
+</tr>
+</tbody>
+</table>
+<p>Hai lần chạy trên PostgreSQL 16.15 đều dùng tám client trong 5 giây. Chương trình kiểm thử gửi lại câu quan sát sau mỗi lần nghỉ 25 ms, thường xuyên hơn ví dụ <code>\watch</code> ở trên. Mỗi lần lấy mẫu cộng số backend trong từng nhóm.</p>
+<table>
+<thead>
+<tr>
+<th>Lượt thử</th>
+<th style="text-align: right;">Transaction hoàn tất</th>
+<th style="text-align: right;">Transaction lỗi</th>
+<th style="text-align: right;">Lượt thấy <code>LWLock / BufferContent</code></th>
+<th style="text-align: right;">Lượt thấy <code>LWLock / WALWrite</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">90.096</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">601</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">100.398</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">620</td>
+</tr>
+</tbody>
+</table>
+<p>Dù dùng cùng kịch bản, số lượt thấy <code>BufferContent</code> thay đổi từ 17 xuống 6. Một lần chờ kéo dài có thể được đếm ở nhiều mẫu, một lần chờ ngắn có thể không lọt vào mẫu nào. Hai lượt đo này chưa đủ để kết luận nguyên nhân chênh lệch thông lượng.</p>
+<div class="admonition warning">
+<p class="admonition-title">Giới hạn của phép đo</p>
+<p>Số mẫu không phải số lần xin khóa, số transaction chậm hay thời gian chờ tính bằng ms. <code>pg_stat_activity</code> cũng không cho biết chính xác block hoặc relation nào gây <code>BufferContent</code>. Tải còn chạm index, thông tin transaction và WAL. Không kết luận heap block 0 là nút thắt duy nhất. Trên máy khác, có thể không bắt gặp mẫu <code>BufferContent</code> nào.</p>
+</div>
+<p><strong>Bước 10 · Phiên A — dọn bảng sau khi pgbench và vòng quan sát đã dừng</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_slots</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="chan-oan-tren-production">Chẩn đoán trên production<a class="headerlink" href="#chan-oan-tren-production" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Phân loại wait theo thời gian.</strong> Nếu là <code>Lock / transactionid</code>, kiểm tra PID chặn và transaction đang giữ dòng. Với <code>LWLock / BufferContent</code>, <code>pg_blocking_pids</code> có thể rỗng vì hàm này truy vấn lock manager. Không suy ra hệ thống hết tranh chấp chỉ vì mảng PID rỗng.</li>
+<li><strong>Thu hẹp truy vấn.</strong> Nhóm mẫu theo database, ứng dụng và <code>query_id</code> khi có. Đối chiếu khoảng tăng p95 với số client đang hoạt động, thông lượng ghi, WAL, I/O và các bảng có tần suất cập nhật cao. Truy vấn xuất hiện ở trạng thái chờ có thể là bên chịu ảnh hưởng.</li>
+<li><strong>Đặt giả thuyết kiểm chứng được.</strong> Ví dụ một bộ đếm tập trung gây tranh cùng dòng, nhiều bộ đếm liền kề gây cạnh tranh trên một trang, hoặc luồng insert theo khóa tăng dần dồn vào một vùng lá B-tree. Dùng cùng tải trên bản sao, chỉ đổi một yếu tố mỗi lượt.</li>
+<li><strong>Đo hiệu quả và chi phí.</strong> Thử giảm số writer đồng thời và so p95 với lượng việc hoàn thành mỗi giây. Nếu chia nhỏ bộ đếm, kiểm tra chi phí tổng hợp và yêu cầu chính xác tức thời. Nếu đổi <code>fillfactor</code>, đo lượng trang, tỷ lệ HOT và cache. Tham số này không tự sắp lại dữ liệu cũ.</li>
+</ol>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Có thể tái hiện BufferContent bằng cách giữ BEGIN rồi chờ vài phút không?</summary>
+<p>Chỉ giữ transaction mở sau khi sửa dòng không giữ liên tục khóa nội dung trang. Cần các thao tác trên buffer thực sự chồng nhau. Bước 2–5 cho thấy chờ dài do cùng sửa dòng có loại sự kiện khác.</p>
+</details>
+<details class="question">
+<summary>Tăng shared_buffers có giải quyết được BufferContent?</summary>
+<p>Nếu mọi writer đều cần sửa cùng một trang đã nằm trong bộ nhớ, cấp thêm bộ nhớ vẫn không cho phép hai bên cùng thay đổi nội dung trang đó tại một thời điểm. Phân biệt thiếu cache với tranh chấp truy cập trước khi đổi cấu hình.</p>
+</details>
+<details class="question">
+<summary>Chia bảng thành nhiều partition có hết tranh chấp trang không?</summary>
+<p>Chỉ có tác dụng phân tán nếu luồng ghi thật sự đi đến các trang khác nhau. Partition theo tháng vẫn dồn toàn bộ giao dịch hôm nay vào cùng partition. Kiểm tra thêm index của từng partition và tác động lên truy vấn đọc.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../../../operations/high-level-database-concepts/co-che-mvcc/">MVCC và ctid</a> · <a href="../explicit-locking/">Explicit Locking</a> · <a href="../../../performance/indexes/">Index Types</a></li>
+<li><a href="https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-PAGES">PostgreSQL – Page-Level Locks</a> · <a href="https://www.postgresql.org/docs/current/locking-indexes.html">Locking and Indexes</a> · <a href="https://www.postgresql.org/docs/current/storage-page-layout.html">Database Page Layout</a></li>
+<li><a href="https://www.postgresql.org/docs/16/monitoring-stats.html">Wait Events trên PostgreSQL 16</a> · <a href="https://www.postgresql.org/docs/current/pgbench.html">pgbench</a> · <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/wait-event.lwlockbuffercontent.html">AWS – Phân tích BufferContent trên RDS for PostgreSQL</a></li>
+</ul>
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Kiến trúc đa phiên bản, cột ẩn xmin/xmax, Snapshot, Bloat, HOT Update và XID Wraparound.">
+        <meta name="description" content="Đọc snapshot, xmin, xmax và ctid qua hai phiên PostgreSQL, nhận diện transaction giữ phiên bản cũ và tác động tới VACUUM.">
       
       
       
@@ -2301,10 +2301,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-kien-truc-tuple-quy-tac-hien-thi" class="md-nav__link">
+  <a href="#snapshot-va-phien-ban-dong" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Kiến trúc Tuple &amp; Quy tắc Hiển thị
+        Snapshot và phiên bản dòng
       
     </span>
   </a>
@@ -2312,10 +2312,93 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-van-hanh-thuc-chien-phong-van" class="md-nav__link">
+  <a href="#thuc-hanh-mot-ma-hang-hai-muc-gia" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Vận hành Thực chiến &amp; Phỏng vấn
+        Thực hành — Một mã hàng, hai mức giá
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành — Một mã hàng, hai mức giá">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-chup-bao-cao-truoc-khi-oi-gia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Chụp báo cáo trước khi đổi giá
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-commit-khong-thay-snapshot-ang-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Commit không thay snapshot đang dùng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-tim-phien-ang-giu-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Tìm phiên đang giữ snapshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-kiem-chung-bay-xmax-khac-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Kiểm chứng bẫy xmax khác 0
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tu-phien-ban-dong-en-van-hanh-vacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Từ phiên bản dòng đến vận hành VACUUM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
       
     </span>
   </a>
@@ -8182,10 +8265,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-kien-truc-tuple-quy-tac-hien-thi" class="md-nav__link">
+  <a href="#snapshot-va-phien-ban-dong" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Kiến trúc Tuple &amp; Quy tắc Hiển thị
+        Snapshot và phiên bản dòng
       
     </span>
   </a>
@@ -8193,10 +8276,93 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-van-hanh-thuc-chien-phong-van" class="md-nav__link">
+  <a href="#thuc-hanh-mot-ma-hang-hai-muc-gia" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Vận hành Thực chiến &amp; Phỏng vấn
+        Thực hành — Một mã hàng, hai mức giá
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành — Một mã hàng, hai mức giá">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-chup-bao-cao-truoc-khi-oi-gia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Chụp báo cáo trước khi đổi giá
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-commit-khong-thay-snapshot-ang-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Commit không thay snapshot đang dùng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-tim-phien-ang-giu-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Tìm phiên đang giữ snapshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-kiem-chung-bay-xmax-khac-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Kiểm chứng bẫy xmax khác 0
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tu-phien-ban-dong-en-van-hanh-vacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Từ phiên bản dòng đến vận hành VACUUM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
       
     </span>
   </a>
@@ -8221,73 +8387,181 @@
 
 
 <h1 id="mvcc-trong-postgresql">MVCC trong PostgreSQL<a class="headerlink" href="#mvcc-trong-postgresql" title="Permanent link">&para;</a></h1>
-<div class="admonition abstract">
-<p class="admonition-title">Nguyên lý cốt lõi</p>
-<p><strong>MVCC</strong> cho phép nhiều giao dịch đọc và ghi đồng thời mà không chặn lẫn nhau (<em>readers never block writers, and writers never block readers</em>) bằng cách duy trì nhiều phiên bản (tuples) của dữ liệu.</p>
-</div>
-<h2 id="1-kien-truc-tuple-quy-tac-hien-thi">1. Kiến trúc Tuple &amp; Quy tắc Hiển thị<a class="headerlink" href="#1-kien-truc-tuple-quy-tac-hien-thi" title="Permanent link">&para;</a></h2>
-<p>Mỗi dòng dữ liệu (tuple) lưu trữ các cột hệ thống ẩn để kiểm soát phiên bản:</p>
+<p>Quầy thu ngân đang chốt báo cáo với giá trà 30.000 đồng. Quản lý đổi giá thành 35.000 đồng và commit thành công. Vì sao báo cáo vẫn thấy 30.000 đồng trong khi đơn mới đã đọc được giá mới? Hãy theo dõi <strong>hai phiên bản của cùng một dòng</strong> qua hai kết nối.</p>
+<h2 id="snapshot-va-phien-ban-dong">Snapshot và phiên bản dòng<a class="headerlink" href="#snapshot-va-phien-ban-dong" title="Permanent link">&para;</a></h2>
+<p>PostgreSQL dùng <strong>Multi-Version Concurrency Control</strong> để xác định phiên bản nào hiển thị với từng câu lệnh. Một snapshot mang thông tin về phạm vi transaction và các transaction đang chạy khi lấy snapshot. PostgreSQL dùng thông tin đó cùng trạng thái commit, thông tin trong tuple và thay đổi của chính transaction đang đọc. Hệ thống không sao chép toàn bảng cho mỗi lần đọc.</p>
+<p>Trên bảng heap thông thường, <code>UPDATE</code> tạo phiên bản mới và đánh dấu phiên bản cũ đã được cập nhật. Một transaction đọc snapshot cũ vẫn có thể cần phiên bản trước. <code>SELECT</code> thường không phải đợi row lock của người sửa, nhưng hai thao tác ghi cùng dòng có thể phải chờ nhau. <a href="../../../guide/sql/concurrency-control/">Khóa bảng của DDL</a> cũng có thể chặn đọc.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Cột ẩn</th>
-<th style="text-align: left;">Vai trò Internals</th>
+<th>Cột hệ thống</th>
+<th>Cho biết gì?</th>
+<th>Giới hạn khi chẩn đoán</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong><code>xmin</code></strong></td>
-<td style="text-align: left;">XID của giao dịch đã <code>INSERT</code> tạo ra phiên bản bản ghi này.</td>
+<td><code>xmin</code></td>
+<td>XID của transaction tạo ra phiên bản này</td>
+<td>Không dùng làm thời điểm tạo hay mã phiên bản nghiệp vụ lâu dài</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>xmax</code></strong></td>
-<td style="text-align: left;">XID của giao dịch đã <code>DELETE</code> hoặc <code>UPDATE</code> bản ghi này (<code>0</code> nếu chưa bị xóa/sửa).</td>
+<td><code>xmax</code></td>
+<td>Có thể liên quan đến cập nhật, xóa hoặc khóa dòng, kể cả MultiXact</td>
+<td>Giá trị khác 0 chưa đủ để kết luận dòng đã bị xóa hay hiện còn khóa</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>ctid</code></strong></td>
-<td style="text-align: left;">Tọa độ vật lý <code>(page, offset)</code> của phiên bản bản ghi trên ổ đĩa.</td>
+<td><code>ctid</code></td>
+<td>Vị trí vật lý <code>(block, offset)</code> của phiên bản trong bảng</td>
+<td>Có thể thay đổi sau update hoặc ghi lại bảng. Dùng khóa chính để định danh món</td>
 </tr>
 </tbody>
 </table>
-<div class="admonition info">
-<p class="admonition-title">Bản chất thao tác ghi</p>
-<p>PostgreSQL <strong>không ghi đè tại chỗ (in-place)</strong>: <code>UPDATE</code> thực chất là <code>DELETE</code> (gán <code>xmax</code> cho bản ghi cũ) kết hợp <code>INSERT</code> (tạo bản ghi mới với <code>xmin</code> và <code>ctid</code> mới). Một giao dịch chỉ nhìn thấy bản ghi nếu <code>xmin</code> đã <code>COMMIT</code> trước thời điểm chụp <strong>Snapshot</strong> và <code>xmax</code> chưa <code>COMMIT</code>.</p>
-</div>
-<h2 id="2-van-hanh-thuc-chien-phong-van">2. Vận hành Thực chiến &amp; Phỏng vấn<a class="headerlink" href="#2-van-hanh-thuc-chien-phong-van" title="Permanent link">&para;</a></h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Table Bloat &amp; VACUUM</label><label for="__tabbed_1_2">Bẫy Idle Transaction</label><label for="__tabbed_1_3">HOT Update (Tối ưu Ghi)</label><label for="__tabbed_1_4">XID Wraparound</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<ul>
-<li><strong>Nguyên nhân:</strong> Các phiên bản cũ sau <code>UPDATE</code>/<code>DELETE</code> trở thành <strong>Dead Tuples</strong>, gây phình dung lượng bảng/index (Bloat) và làm chậm truy vấn.</li>
-<li><strong>Xử lý:</strong> <strong>Autovacuum</strong> dọn dẹp dead tuples và cập nhật <em>Free Space Map (FSM)</em> để tái sử dụng không gian trống (không trả dung lượng về OS trừ khi dùng <code>VACUUM FULL</code> hoặc <code>pg_repack</code>).</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<ul>
-<li>Giao dịch mở (<code>BEGIN</code>) nhưng treo ở trạng thái <code>idle in transaction</code> sẽ giữ nguyên Snapshot cũ, khiến <strong>Autovacuum không thể dọn dead tuples</strong> phát sinh sau đó.</li>
-<li><strong>Best Practice:</strong> Luôn thiết lập <code>idle_in_transaction_session_timeout</code> trên Production để tự động ngắt các phiên treo.</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<ul>
-<li>Nếu cột bị <code>UPDATE</code> <strong>không đánh Index</strong> và trang 8KB hiện tại <strong>còn đủ chỗ trống</strong>, PostgreSQL thực hiện <strong>Heap-Only Tuple (HOT) Update</strong> — cập nhật trực tiếp trong trang mà không cần ghi lại Index.</li>
-<li><strong>Tuning:</strong> Đặt <code>fillfactor = 70..80</code> cho các bảng hay bị <code>UPDATE</code> để chừa sẵn không gian trống trên trang 8KB.</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<ul>
-<li>XID là số nguyên 32-bit (~4.2 tỷ giao dịch). Nếu không được dọn dẹp, bộ đếm quay vòng sẽ làm sai lệch quy tắc hiển thị dữ liệu, buộc PostgreSQL khóa toàn bộ thao tác ghi để bảo vệ DB.</li>
-<li><strong>Cơ chế chống tràn:</strong> <code>VACUUM FREEZE</code> đánh dấu các bản ghi cũ thành <code>FrozenXID</code> để tái sử dụng vòng đời XID.</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="admonition tip">
-<p class="admonition-title">Lệnh kiểm tra thực tế trên SQL</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">-- Xem trực tiếp các cột ẩn MVCC của một bảng</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">xmin</span><span class="p">,</span><span class="w"> </span><span class="n">xmax</span><span class="p">,</span><span class="w"> </span><span class="n">ctid</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ten_bang</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<h2 id="thuc-hanh-mot-ma-hang-hai-muc-gia">Thực hành — Một mã hàng, hai mức giá<a class="headerlink" href="#thuc-hanh-mot-ma-hang-hai-muc-gia" title="Permanent link">&para;</a></h2>
+<p>Mở A và B theo <a href="../../../guide/sql/concurrency-control/">hướng dẫn chung</a>, cùng database thử nghiệm, bật autocommit, gửi từng câu riêng. Số XID, PID và vị trí bên dưới là của một lần đo trên PostgreSQL 16.15. Đối chiếu quan hệ giữa các giá trị trên máy bạn.</p>
+<h3 id="1-chup-bao-cao-truoc-khi-oi-gia">1. Chụp báo cáo trước khi đổi giá<a class="headerlink" href="#1-chup-bao-cao-truoc-khi-oi-gia" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 1 · Phiên A — không đóng transaction sau SELECT</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_menu</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">sku</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">price</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">price</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">);</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_menu</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'TEA'</span><span class="p">,</span><span class="w"> </span><span class="mi">30000</span><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">REPEATABLE</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">ONLY</span><span class="p">;</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">,</span><span class="w"> </span><span class="n">xmin</span><span class="p">,</span><span class="w"> </span><span class="n">xmax</span><span class="p">,</span><span class="w"> </span><span class="n">ctid</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_menu</span><span class="p">;</span>
 </span></code></pre></div>
+<p>Câu <code>SELECT</code> đầu tiên thiết lập snapshot của báo cáo <code>REPEATABLE READ</code>. Hai câu tạo và nạp dữ liệu trước <code>BEGIN</code> đã được commit riêng.</p>
+<p><strong>Bước 2 · Phiên B — sửa giá, giữ transaction mở</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_menu</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">35000</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">sku</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'TEA'</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">,</span><span class="w"> </span><span class="n">xmin</span><span class="p">,</span><span class="w"> </span><span class="n">xmax</span><span class="p">,</span><span class="w"> </span><span class="n">ctid</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>RETURNING</code> cho thấy B đã tạo phiên bản với giá 35.000. B thấy kết quả ghi của chính mình, dù phiên khác chưa được đọc giá mới.</p>
+<p><strong>Bước 3 · Phiên A — đọc trong khi B còn đang sửa</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">,</span><span class="w"> </span><span class="n">xmin</span><span class="p">,</span><span class="w"> </span><span class="n">xmax</span><span class="p">,</span><span class="w"> </span><span class="n">ctid</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_menu</span><span class="p">;</span>
+</span></code></pre></div>
+<p>A trả 30.000 mà không phải chờ B. Giá vẫn như cũ nhưng <code>xmax</code> của phiên bản đó đã thay đổi.</p>
+<h3 id="2-commit-khong-thay-snapshot-ang-dung">2. Commit không thay snapshot đang dùng<a class="headerlink" href="#2-commit-khong-thay-snapshot-ang-dung" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 4 · Phiên B — công bố giá mới rồi đọc lại</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">,</span><span class="w"> </span><span class="n">xmin</span><span class="p">,</span><span class="w"> </span><span class="n">xmax</span><span class="p">,</span><span class="w"> </span><span class="n">ctid</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_menu</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 5 · Phiên A — đọc lại trong transaction báo cáo</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">,</span><span class="w"> </span><span class="n">xmin</span><span class="p">,</span><span class="w"> </span><span class="n">xmax</span><span class="p">,</span><span class="w"> </span><span class="n">ctid</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_menu</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Mốc đo</th>
+<th style="text-align: right;">Giá</th>
+<th style="text-align: right;"><code>xmin</code></th>
+<th style="text-align: right;"><code>xmax</code></th>
+<th><code>ctid</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A trước cập nhật</td>
+<td style="text-align: right;">30.000</td>
+<td style="text-align: right;">736</td>
+<td style="text-align: right;">0</td>
+<td><code>(0,1)</code></td>
+</tr>
+<tr>
+<td>B qua <code>RETURNING</code></td>
+<td style="text-align: right;">35.000</td>
+<td style="text-align: right;">737</td>
+<td style="text-align: right;">0</td>
+<td><code>(0,2)</code></td>
+</tr>
+<tr>
+<td>A trước khi B commit</td>
+<td style="text-align: right;">30.000</td>
+<td style="text-align: right;">736</td>
+<td style="text-align: right;">737</td>
+<td><code>(0,1)</code></td>
+</tr>
+<tr>
+<td>B sau commit</td>
+<td style="text-align: right;">35.000</td>
+<td style="text-align: right;">737</td>
+<td style="text-align: right;">0</td>
+<td><code>(0,2)</code></td>
+</tr>
+<tr>
+<td>A sau khi B commit</td>
+<td style="text-align: right;">30.000</td>
+<td style="text-align: right;">736</td>
+<td style="text-align: right;">737</td>
+<td><code>(0,1)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Trong thí nghiệm này, XID 737 đánh dấu việc kết thúc phiên bản cũ và tạo phiên bản mới. B đã commit ở bước 4 nhưng thay đổi đó nằm ngoài snapshot của A. Chỉ kiểm tra tình trạng commit tại thời điểm hiện tại sẽ giải thích sai kết quả bước 5.</p>
+<h3 id="3-tim-phien-ang-giu-snapshot">3. Tìm phiên đang giữ snapshot<a class="headerlink" href="#3-tim-phien-ang-giu-snapshot" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 6 · Phiên B — quan sát khi A đứng yên</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="n">backend_xmin</span><span class="p">,</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">xact_start</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">age</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">()</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'idle in transaction'</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_locks</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">              </span><span class="k">WHERE</span><span class="w"> </span><span class="n">relation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'public.cc_menu'</span><span class="p">::</span><span class="n">regclass</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">granted</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Ở lần đo, B thấy PID của A, trạng thái <code>idle in transaction</code> và <code>backend_xmin = 737</code>. Giá trị này mô tả mốc XID mà backend còn cần bảo vệ. Nó không chỉ đến một dòng cụ thể. <code>age</code> trong truy vấn là thời gian từ lúc bắt đầu transaction, không nhất thiết bằng thời gian giữ snapshot.</p>
+<p><strong>Bước 7 · Phiên A — kết thúc báo cáo và đọc trong transaction mới</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">,</span><span class="w"> </span><span class="n">xmin</span><span class="p">,</span><span class="w"> </span><span class="n">xmax</span><span class="p">,</span><span class="w"> </span><span class="n">ctid</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_menu</span><span class="p">;</span>
+</span></code></pre></div>
+<p>A thấy 35.000 và <code>ctid = (0,2)</code>. Nếu thay <code>REPEATABLE READ</code> bằng <code>READ COMMITTED</code> ngay từ đầu, A đã thấy giá mới ở bước 5 vì mỗi câu đọc thường lấy snapshot mới.</p>
+<div class="admonition note">
+<p class="admonition-title">Dữ liệu lịch sử của hóa đơn</p>
+<p>Snapshot chỉ duy trì góc nhìn trong thời gian transaction. Để in lại hóa đơn tháng trước, lưu đơn giá đã chốt trên dòng hóa đơn hoặc dùng mô hình lịch sử giá có thời gian hiệu lực. Các phiên bản heap cũ có thể được dọn sau khi không còn cần thiết.</p>
 </div>
+<h3 id="4-kiem-chung-bay-xmax-khac-0">4. Kiểm chứng bẫy xmax khác 0<a class="headerlink" href="#4-kiem-chung-bay-xmax-khac-0" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 8 · Phiên B — chỉ khóa dòng, không sửa giá</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sku</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_menu</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">sku</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'TEA'</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 9 · Phiên A — dùng SELECT thường</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">,</span><span class="w"> </span><span class="n">xmin</span><span class="p">,</span><span class="w"> </span><span class="n">xmax</span><span class="p">,</span><span class="w"> </span><span class="n">ctid</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_menu</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 10 · Phiên B — nhả khóa</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 11 · Phiên A — đọc sau khi khóa đã nhả và dọn bảng</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">,</span><span class="w"> </span><span class="n">xmin</span><span class="p">,</span><span class="w"> </span><span class="n">xmax</span><span class="p">,</span><span class="w"> </span><span class="n">ctid</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_menu</span><span class="p">;</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_menu</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trong lần thử, cả bước 9 và 11 đều cho <code>price = 35000</code>, <code>xmin = 737</code>, <code>xmax = 738</code> và <code>ctid = (0,2)</code>. Thông tin khóa có thể còn trong tuple sau rollback. Muốn biết có phiên nào <strong>đang chờ</strong>, dùng <code>pg_stat_activity</code>, <code>pg_blocking_pids</code> và <code>pg_locks</code> như <a href="../../../guide/sql/concurrency-control/deadlocks/">bài Deadlocks</a>.</p>
+<h2 id="tu-phien-ban-dong-en-van-hanh-vacuum">Từ phiên bản dòng đến vận hành VACUUM<a class="headerlink" href="#tu-phien-ban-dong-en-van-hanh-vacuum" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Tuổi snapshot.</strong> Khi A còn cần giá cũ, <code>VACUUM</code> chưa thể loại bỏ phiên bản đó. <code>idle in transaction</code> là tín hiệu để điều tra. Một phiên <code>READ COMMITTED</code> đứng giữa hai câu lệnh có thể không giữ snapshot cũ, nhưng vẫn có thể giữ khóa hoặc XID. Kiểm tra thêm <code>backend_xmin</code>, <code>backend_xid</code> và <code>xact_start</code>.</li>
+<li><strong>Tái sử dụng không gian.</strong> Khi không còn cần phiên bản cũ, PostgreSQL có thể dọn nó qua pruning và vacuum. <code>VACUUM</code> thường dành lại chỗ cho bảng dùng tiếp, đôi khi cắt được trang trống ở cuối tệp. Theo dõi xu hướng <code>n_dead_tup</code>, <code>last_autovacuum</code> và kích thước bảng trước khi cân nhắc <code>VACUUM FULL</code> vì lệnh này ghi lại bảng và cần <code>ACCESS EXCLUSIVE</code>.</li>
+<li><strong>HOT update.</strong> Nếu trang còn chỗ và cập nhật không thay đổi cột được index cần duy trì, PostgreSQL có thể tạo phiên bản mới trên cùng trang mà không thêm mục B-tree. Từ PostgreSQL 16, index tổng hợp như BRIN được xử lý riêng trong điều kiện HOT. Đo <code>n_tup_hot_upd</code> so với <code>n_tup_upd</code> trước khi điều chỉnh <code>fillfactor</code>. <a href="../../../guide/performance/indexes/covering-indexes/">Thí nghiệm với INCLUDE</a> so sánh hai lần cập nhật trên cùng 100 dòng.</li>
+<li><strong>Chống XID wraparound.</strong> XID thông thường có 32 bit và được so sánh theo vòng. Vacuum đóng băng thông tin giao dịch đủ cũ để chúng tiếp tục được hiểu đúng khi XID quay vòng. Theo dõi <code>age(datfrozenxid)</code> và <code>age(relfrozenxid)</code> kể cả ở bảng ít thay đổi. Không tắt autovacuum để né một đợt I/O rồi bỏ qua lịch freeze.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Giảm thời gian giữ transaction</p>
+<p>Đọc đủ dữ liệu rồi kết thúc transaction trước khi xuất tệp hoặc chờ HTTP. Với báo cáo cần snapshot xuyên suốt, dự trù thời gian chạy và theo dõi phiên bản cũ. Chọn <code>idle_in_transaction_session_timeout</code> theo role và hành vi của pool, vì hết hạn sẽ ngắt kết nối và hủy phần việc chưa commit.</p>
+</div>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Nếu xmin nhỏ hơn XID của tôi thì chắc chắn thấy dòng?</summary>
+<p>Không. Transaction tạo dòng có thể chưa commit lúc lấy snapshot hoặc đã rollback. Còn phải xét phiên bản có bị cập nhật, xóa hay không và thay đổi do chính transaction hiện tại tạo ra.</p>
+</details>
+<details class="question">
+<summary>ctid vẫn ở block 0 sau UPDATE có chứng minh đó là HOT?</summary>
+<p>Chưa đủ. Cập nhật đã thay đổi cột B-tree cũng có thể đặt phiên bản mới trong cùng block. Kiểm tra thay đổi bộ đếm HOT với một tải đã cô lập.</p>
+</details>
+<details class="question">
+<summary>B đã commit nhưng A thấy giá cũ. Có phải replica lag?</summary>
+<p>Cả hai phiên của bài cùng kết nối đến primary. Kiểm tra isolation level, thời điểm lấy snapshot và kết quả trong transaction mới trước khi điều tra replication.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../../guide/sql/concurrency-control/transaction-isolation/">Transaction Isolation</a> · <a href="../../../guide/sql/concurrency-control/page-level-locking/">Page-Level Locking</a> · <a href="../../../guide/sql/transactions/">Transactions</a></li>
+<li><a href="https://www.postgresql.org/docs/current/mvcc-intro.html">PostgreSQL – Introduction to MVCC</a> · <a href="https://www.postgresql.org/docs/current/ddl-system-columns.html">System Columns</a> · <a href="https://www.postgresql.org/docs/current/storage-hot.html">Heap-Only Tuples</a></li>
+<li><a href="https://www.postgresql.org/docs/current/routine-vacuuming.html">Routine Vacuuming và MultiXact</a> · <a href="https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW">pg_stat_activity</a></li>
+</ul>
 
 
 

@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#explicit-locking" class="md-skip">
+        <a href="#explicit-locking-trong-postgresql" class="md-skip">
           Bỏ qua
         </a>
       
@@ -2297,6 +2297,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicit Locking
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2313,6 +2331,147 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-pham-vi-va-muc-khoa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn phạm vi và mức khóa
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chọn phạm vi và mức khóa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#khoa-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khóa bảng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khoa-dong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khóa dòng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-1-hai-worker-nhan-viec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 1 — Hai worker nhận việc
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành 1 — Hai worker nhận việc">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tu-choi-cho-bang-nowait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Từ chối chờ bằng NOWAIT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bo-qua-viec-ang-ban-bang-skip-locked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bỏ qua việc đang bận bằng SKIP LOCKED
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-2-giu-khoa-tham-chieu-nhung-cho-phep-oi-trang-thai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 2 — Giữ khóa tham chiếu nhưng cho phép đổi trạng thái
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-3-chi-mot-phien-chot-so-mot-ky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 3 — Chỉ một phiên chốt sổ một kỳ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8266,136 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-pham-vi-va-muc-khoa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn phạm vi và mức khóa
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chọn phạm vi và mức khóa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#khoa-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khóa bảng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khoa-dong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khóa dòng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-1-hai-worker-nhan-viec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 1 — Hai worker nhận việc
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành 1 — Hai worker nhận việc">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tu-choi-cho-bang-nowait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Từ chối chờ bằng NOWAIT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bo-qua-viec-ang-ban-bang-skip-locked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bỏ qua việc đang bận bằng SKIP LOCKED
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-2-giu-khoa-tham-chieu-nhung-cho-phep-oi-trang-thai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 2 — Giữ khóa tham chiếu nhưng cho phép đổi trạng thái
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-3-chi-mot-phien-chot-so-mot-ky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 3 — Chỉ một phiên chốt sổ một kỳ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8122,7 +8411,268 @@
 
 
 
-<h1 id="explicit-locking">Explicit Locking<a class="headerlink" href="#explicit-locking" title="Permanent link">&para;</a></h1>
+<h1 id="explicit-locking-trong-postgresql">Explicit Locking trong PostgreSQL<a class="headerlink" href="#explicit-locking-trong-postgresql" title="Permanent link">&para;</a></h1>
+<p>Hai worker cùng tìm công việc đầu tiên ở trạng thái <code>ready</code>. Nếu cả hai chỉ đọc mã rồi gửi yêu cầu xử lý, chúng có thể chọn trùng việc. Bài này thử ba chính sách khi gặp khóa, sau đó so sánh khóa dòng với advisory lock cho một tác vụ không có dòng đại diện.</p>
+<h2 id="chon-pham-vi-va-muc-khoa">Chọn phạm vi và mức khóa<a class="headerlink" href="#chon-pham-vi-va-muc-khoa" title="Permanent link">&para;</a></h2>
+<p>PostgreSQL tự lấy khóa khi đọc và ghi. Khóa tường minh hữu ích khi ứng dụng cần giữ quyền quyết định từ lúc đọc đến khi cập nhật. Nếu diễn đạt được toàn bộ điều kiện trong một <code>UPDATE … WHERE … RETURNING</code> thì có thể bỏ lượt đọc khóa riêng.</p>
+<h3 id="khoa-bang">Khóa bảng<a class="headerlink" href="#khoa-bang" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Thao tác thường gặp</th>
+<th>Khóa bảng</th>
+<th>Ảnh hưởng đáng chú ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT</code> thường</td>
+<td><code>ACCESS SHARE</code></td>
+<td>Chỉ xung đột trực tiếp với <code>ACCESS EXCLUSIVE</code></td>
+</tr>
+<tr>
+<td><code>SELECT … FOR UPDATE</code> và các biến thể khóa dòng</td>
+<td><code>ROW SHARE</code> trên bảng được khóa</td>
+<td>Xung đột với <code>EXCLUSIVE</code> và <code>ACCESS EXCLUSIVE</code></td>
+</tr>
+<tr>
+<td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td>
+<td><code>ROW EXCLUSIVE</code> trên bảng đích</td>
+<td>Hai writer vẫn có thể cùng giữ mức này, nhưng có thể tranh cùng dòng</td>
+</tr>
+<tr>
+<td><code>CREATE INDEX</code> thông thường</td>
+<td><code>SHARE</code></td>
+<td>Chặn <code>ROW EXCLUSIVE</code> của lệnh ghi</td>
+</tr>
+<tr>
+<td><code>TRUNCATE</code>, <code>DROP TABLE</code> và nhiều dạng <code>ALTER TABLE</code></td>
+<td><code>ACCESS EXCLUSIVE</code></td>
+<td>Chặn cả đọc thường</td>
+</tr>
+</tbody>
+</table>
+<p><code>ROW SHARE</code> và <code>ROW EXCLUSIVE</code> trong bảng trên là tên <strong>khóa cấp bảng</strong>. <code>LOCK TABLE</code> cho phép xin khóa bảng tường minh trong transaction. Nếu chỉ cần bảo vệ vài dòng hiện hữu, xem các chế độ sau trước khi chọn khóa cả bảng.</p>
+<h3 id="khoa-dong">Khóa dòng<a class="headerlink" href="#khoa-dong" title="Permanent link">&para;</a></h3>
+<p>Dấu <strong>×</strong> nghĩa là xung đột khi hai transaction khác nhau khóa <strong>cùng dòng</strong>. Ô trống nghĩa là hai mức có thể cùng tồn tại.</p>
+<table>
+<thead>
+<tr>
+<th>Đang giữ ↓ / Xin thêm →</th>
+<th style="text-align: center;"><code>KEY SHARE</code></th>
+<th style="text-align: center;"><code>SHARE</code></th>
+<th style="text-align: center;"><code>NO KEY UPDATE</code></th>
+<th style="text-align: center;"><code>UPDATE</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FOR KEY SHARE</code></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">×</td>
+</tr>
+<tr>
+<td><code>FOR SHARE</code></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;">×</td>
+</tr>
+<tr>
+<td><code>FOR NO KEY UPDATE</code></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;">×</td>
+</tr>
+<tr>
+<td><code>FOR UPDATE</code></td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;">×</td>
+</tr>
+</tbody>
+</table>
+<p><code>DELETE</code> và cập nhật khóa thuộc loại được PostgreSQL xét cho tham chiếu khóa ngoại lấy khóa dòng mạnh tương đương <code>FOR UPDATE</code>. Cập nhật thông thường như đổi trạng thái trong bài lấy <code>FOR NO KEY UPDATE</code>. Một <code>SELECT</code> thường vẫn có thể đọc phiên bản hiển thị qua MVCC.</p>
+<h2 id="thuc-hanh-1-hai-worker-nhan-viec">Thực hành 1 — Hai worker nhận việc<a class="headerlink" href="#thuc-hanh-1-hai-worker-nhan-viec" title="Permanent link">&para;</a></h2>
+<p>Dùng A và B theo <a href="../">hướng dẫn chung</a>, bật autocommit và giữ nguyên từng kết nối. Kết quả đo ở PostgreSQL 16.15. Bước 3 và 7 cố ý gây lỗi, gửi riêng câu phục hồi ở bước kế tiếp.</p>
+<p><strong>Bước 1 · Phiên A — tạo ba việc</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_tasks</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">state</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">worker</span><span class="w"> </span><span class="nb">text</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">attempt</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">0</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_tasks</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">state</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'ready'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'ready'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s1">'ready'</span><span class="p">);</span>
+</span></code></pre></div>
+<p><strong>Bước 2 · Phiên A — giữ khóa việc số 1</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_tasks</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="tu-choi-cho-bang-nowait">Từ chối chờ bằng NOWAIT<a class="headerlink" href="#tu-choi-cho-bang-nowait" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 3 · Phiên B — thử lấy đúng việc số 1</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_tasks</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">NOWAIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>B nhận <code>55P03 — could not obtain lock on row</code> ngay khi gặp khóa xung đột. B đang ở trong transaction đã lỗi. Ứng dụng có thể trả thông báo việc đang bận hoặc chọn công việc khác sau khi phục hồi transaction.</p>
+<h3 id="bo-qua-viec-ang-ban-bang-skip-locked">Bỏ qua việc đang bận bằng SKIP LOCKED<a class="headerlink" href="#bo-qua-viec-ang-ban-bang-skip-locked" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 4 · Phiên B — hủy transaction lỗi, lấy và đổi trạng thái trong một câu</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">COMMITTED</span><span class="p">;</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">WITH</span><span class="w"> </span><span class="n">picked</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_tasks</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ready'</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">SKIP</span><span class="w"> </span><span class="n">LOCKED</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">)</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_tasks</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">t</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="k">SET</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'running'</span><span class="p">,</span><span class="w"> </span><span class="n">worker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'B'</span><span class="p">,</span><span class="w"> </span><span class="n">attempt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">attempt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">FROM</span><span class="w"> </span><span class="n">picked</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">picked</span><span class="p">.</span><span class="n">id</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">worker</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">attempt</span><span class="p">;</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>B nhận <code>id = 2</code>, <code>worker = B</code>, <code>attempt = 1</code> và commit. Phần <code>picked</code> khóa một ứng viên trước khi <code>UPDATE</code> thay đổi trạng thái. Sau commit, worker khác lọc theo <code>ready</code> sẽ không chọn việc 2 nữa.</p>
+<p><strong>Bước 5 · Phiên A — bỏ giữ việc 1 và xem kết quả</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_tasks</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">id</th>
+<th>state</th>
+<th>worker</th>
+<th style="text-align: right;">attempt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>ready</td>
+<td><code>NULL</code></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>running</td>
+<td>B</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>ready</td>
+<td><code>NULL</code></td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Việc 2 được nhận trước việc 1. <code>SKIP LOCKED</code> phù hợp khi các việc độc lập và cho phép xử lý lệch thứ tự. Nếu kết quả rỗng, có thể mọi việc đủ điều kiện đều đang bị khóa. Cả <code>NOWAIT</code> lẫn <code>SKIP LOCKED</code> ở đây chỉ đổi cách lấy row lock, truy vấn vẫn có thể chờ khóa bảng.</p>
+<div class="admonition tip">
+<p class="admonition-title">Nếu worker chết sau khi nhận việc</p>
+<p>Commit bước nhận rồi mới gọi dịch vụ ngoài. Lưu thời điểm hết hạn, mã worker và số lần nhận việc. Khi thu hồi việc quá hạn, tăng <code>attempt</code>. Chỉ cho phép ghi hoàn tất nếu <code>id</code>, <code>worker</code>, <code>attempt</code> và trạng thái vẫn khớp. Dùng khóa idempotency ổn định cho tác dụng bên ngoài vì dịch vụ có thể đã xử lý trước khi worker chết.</p>
+</div>
+<p>Nếu bảng chủ yếu chứa việc đã xong, thử <a href="../../../performance/indexes/partial-indexes/">partial index</a> trên <code>(id) WHERE state = 'ready'</code>. Đo cả chi phí đổi trạng thái và số ứng viên phải bỏ qua lúc có cạnh tranh. Truy vấn khóa dòng phải truy cập heap.</p>
+<h2 id="thuc-hanh-2-giu-khoa-tham-chieu-nhung-cho-phep-oi-trang-thai">Thực hành 2 — Giữ khóa tham chiếu nhưng cho phép đổi trạng thái<a class="headerlink" href="#thuc-hanh-2-giu-khoa-tham-chieu-nhung-cho-phep-oi-trang-thai" title="Permanent link">&para;</a></h2>
+<p>Một giao dịch muốn bảo đảm việc 1 không bị xóa hoặc đổi khóa trong lúc kiểm tra. Nó vẫn cho phép giao dịch khác cập nhật cột <code>state</code>.</p>
+<p><strong>Bước 6 · Phiên A</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_tasks</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="k">SHARE</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 7 · Phiên B — cập nhật được, sau đó DELETE hết thời gian chờ</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">lock_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'500ms'</span><span class="p">;</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">statement_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'3s'</span><span class="p">;</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_tasks</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'paused'</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">RETURNING</span><span class="w"> </span><span class="k">state</span><span class="p">;</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">before_delete</span><span class="p">;</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_tasks</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Lệnh <code>UPDATE</code> trả <code>paused</code>. <code>FOR KEY SHARE</code> tương thích với khóa dòng của lần cập nhật này. Sau savepoint, <code>DELETE</code> cần mức mạnh hơn và nhận <code>55P03 — canceling statement due to lock timeout</code>. Giữ nguyên A cho đến khi B hoàn tất bước 8.</p>
+<p><strong>Bước 8 · Phiên B — phục hồi phần sau savepoint</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">ROLLBACK</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">before_delete</span><span class="p">;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_tasks</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>B đọc được <code>paused</code> và commit thay đổi đó. <code>ROLLBACK TO SAVEPOINT</code> hoàn tác phần sau mốc và giải phóng các khóa lấy sau mốc đó. Khóa và thay đổi trước savepoint vẫn thuộc transaction bên ngoài.</p>
+<table>
+<thead>
+<tr>
+<th>Cơ chế</th>
+<th>Phạm vi</th>
+<th>Cách nhận diện</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chờ mặc định</td>
+<td>Đợi khóa đến khi được cấp, bị hủy hoặc gặp giới hạn khác</td>
+<td>Xem <code>pg_blocking_pids</code></td>
+</tr>
+<tr>
+<td><code>NOWAIT</code></td>
+<td>Báo bận ngay nếu không lấy được khóa dòng yêu cầu</td>
+<td><code>55P03</code></td>
+</tr>
+<tr>
+<td><code>lock_timeout</code></td>
+<td>Giới hạn mỗi lần chờ lấy khóa</td>
+<td><code>55P03</code> kèm thông báo lock timeout</td>
+</tr>
+<tr>
+<td><code>statement_timeout</code></td>
+<td>Giới hạn thời gian câu lệnh, gồm cả chờ</td>
+<td>Hủy câu lệnh với <code>57014</code>, mã này cũng có thể do hủy thủ công</td>
+</tr>
+</tbody>
+</table>
+<p>Các mốc 500 ms và 3 giây chỉ để quan sát. Khi triển khai, phân bổ từ thời hạn request và để đủ thời gian rollback. <code>SET LOCAL</code> hết hiệu lực khi kết thúc transaction, phù hợp với kết nối mượn từ pool.</p>
+<h2 id="thuc-hanh-3-chi-mot-phien-chot-so-mot-ky">Thực hành 3 — Chỉ một phiên chốt sổ một kỳ<a class="headerlink" href="#thuc-hanh-3-chi-mot-phien-chot-so-mot-ky" title="Permanent link">&para;</a></h2>
+<p>Một job chốt sổ chưa có dòng để khóa. Hai bên quy ước cặp số <code>(8401, 202601)</code> đại diện cho loại tác vụ và kỳ tháng 01/2026. Dùng <code>pg_try_advisory_xact_lock</code> để thử chiếm quyền chạy mà không chờ.</p>
+<p><strong>Bước 9 · Phiên A — đóng phần trước rồi lấy khóa cho kỳ này</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_try_advisory_xact_lock</span><span class="p">(</span><span class="mi">8401</span><span class="p">,</span><span class="w"> </span><span class="mi">202601</span><span class="p">);</span>
+</span></code></pre></div>
+<p><strong>Bước 10 · Phiên B — thử cùng khóa khi A chưa kết thúc</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_try_advisory_xact_lock</span><span class="p">(</span><span class="mi">8401</span><span class="p">,</span><span class="w"> </span><span class="mi">202601</span><span class="p">);</span>
+</span></code></pre></div>
+<p><strong>Bước 11 · Phiên A — nhả khóa cùng transaction</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 12 · Phiên B — thử lại sau khi A xong</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_try_advisory_xact_lock</span><span class="p">(</span><span class="mi">8401</span><span class="p">,</span><span class="w"> </span><span class="mi">202601</span><span class="p">);</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả lần lượt là <code>true</code>, <code>false</code>, <code>true</code>. Khi lấy được khóa, thực hiện phần nghiệp vụ <strong>trong cùng transaction trước commit</strong>. Bước 10 chỉ thăm dò. Nếu một câu autocommit lấy được khóa cấp transaction thì khóa cũng hết hiệu lực khi câu đó kết thúc.</p>
+<p><strong>Bước 13 · Phiên A</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_tasks</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Giới hạn của quy ước ứng dụng</p>
+<p>SQL khác vẫn có thể sửa dữ liệu nếu bỏ qua advisory lock. Khóa chỉ ngăn chạy đồng thời, không ngăn job chạy lại sau commit. Để bảo đảm mỗi kỳ chỉ chốt thành công một lần, lưu kết quả dưới unique constraint theo kỳ. Khóa cấp session như <code>pg_advisory_lock</code> còn tồn tại sau rollback và có thể theo kết nối trở về pool.</p>
+</div>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>SELECT FOR UPDATE trong autocommit rồi UPDATE ở câu tiếp có bảo vệ quyết định không?</summary>
+<p>Không. Sau câu đọc, transaction tự kết thúc và khóa được nhả. Dùng transaction tường minh trên cùng kết nối hoặc gộp việc chọn và cập nhật như bước 4.</p>
+</details>
+<details class="question">
+<summary>Khi join bảng việc với bảng khách hàng, khóa thế nào để tránh giữ cả hai?</summary>
+<p>Nếu chỉ cần khóa bảng việc với bí danh <code>t</code>, dùng <code>FOR UPDATE OF t</code> trên truy vấn cho phép khóa dòng. Xác minh điều kiện phụ thuộc vào khách hàng có cần bảo vệ riêng không. Nếu không chỉ định <code>OF</code>, khóa có thể áp dụng cho cả các bảng khác tham gia kết quả.</p>
+</details>
+<details class="question">
+<summary>Có thể dùng SKIP LOCKED cho báo cáo tổng số việc còn lại không?</summary>
+<p>Việc bỏ qua dòng đang bị khóa cho góc nhìn không đầy đủ. Báo cáo cần thấy các phiên bản đã commit theo snapshot thì dùng truy vấn đọc thường. Chọn isolation level theo yêu cầu nhất quán giữa các câu báo cáo.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">Chuỗi chờ DDL</a> · <a href="../deadlocks/">Deadlocks</a> · <a href="../data-consistency/">Data Consistency</a></li>
+<li><a href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL – Explicit Locking</a> · <a href="https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE">SELECT và Locking Clause</a></li>
+<li><a href="https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADVISORY-LOCKS">Advisory Lock Functions</a> · <a href="https://www.postgresql.org/docs/current/runtime-config-client.html">Timeout trong phiên</a></li>
+</ul>
 
 
 

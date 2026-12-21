@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#concurrency-control" class="md-skip">
+        <a href="#concurrency-control-trong-postgresql" class="md-skip">
           Bỏ qua
         </a>
       
@@ -8097,6 +8097,141 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bat-au-tu-quy-tac-phai-giu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bắt đầu từ quy tắc phải giữ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chuan-bi-cho-ca-chuong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuẩn bị cho cả chương
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-vi-sao-mot-migration-chan-ca-truy-van-oc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành — Vì sao một migration chặn cả truy vấn đọc?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành — Vì sao một migration chặn cả truy vấn đọc?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-giu-transaction-oc-mo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Giữ transaction đọc mở
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-xep-hang-hai-yeu-cau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Xếp hàng hai yêu cầu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-xac-inh-phien-chan-truc-tiep-va-nguyen-nhan-ban-au" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Xác định phiên chặn trực tiếp và nguyên nhân ban đầu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-giai-phong-lan-luot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Giải phóng lần lượt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cach-xu-ly-khi-trien-khai-that" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cách xử lý khi triển khai thật
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tra-nhanh-khi-mot-buoc-bao-loi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tra nhanh khi một bước báo lỗi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8112,7 +8247,214 @@
 
 
 
-<h1 id="concurrency-control">Concurrency Control<a class="headerlink" href="#concurrency-control" title="Permanent link">&para;</a></h1>
+<h1 id="concurrency-control-trong-postgresql">Concurrency Control trong PostgreSQL<a class="headerlink" href="#concurrency-control-trong-postgresql" title="Permanent link">&para;</a></h1>
+<p>Một báo cáo đọc xong nhưng chưa đóng transaction. Đội vận hành triển khai thêm một cột. Vài giây sau, cả truy vấn tra cứu đơn hàng cũng phải chờ dù chưa ai sửa đơn đó. Bài này dùng <strong>ba phiên độc lập</strong> để tìm nguyên nhân và giới thiệu cách chọn cơ chế kiểm soát truy cập đồng thời.</p>
+<h2 id="bat-au-tu-quy-tac-phai-giu">Bắt đầu từ quy tắc phải giữ<a class="headerlink" href="#bat-au-tu-quy-tac-phai-giu" title="Permanent link">&para;</a></h2>
+<p>Transaction gom các thay đổi thành một đơn vị cùng thành công hoặc cùng thất bại. Khi hai transaction chạy xen kẽ, cần quyết định thêm <strong>mỗi phiên được nhìn thấy gì</strong> và <strong>thao tác nào được phép tiếp tục</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Câu hỏi khi thiết kế</th>
+<th>Bài thực hành</th>
+<th>Điều cần quan sát</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vì sao hai phiên thấy hai giá của cùng một món?</td>
+<td><a href="../../../operations/high-level-database-concepts/co-che-mvcc/">Introduction to MVCC</a></td>
+<td>Snapshot, <code>xmin</code>, <code>xmax</code> và phiên bản dòng</td>
+</tr>
+<tr>
+<td>Hai bộ phận cùng duyệt chi có thể vượt ngân sách không?</td>
+<td><a href="transaction-isolation/">Transaction Isolation</a></td>
+<td>Lost update, write skew và <code>40001</code></td>
+</tr>
+<tr>
+<td>Hai worker nhận việc mà không xử lý trùng bằng cách nào?</td>
+<td><a href="explicit-locking/">Explicit Locking</a></td>
+<td><code>NOWAIT</code>, <code>SKIP LOCKED</code>, savepoint và advisory lock</td>
+</tr>
+<tr>
+<td>Vì sao hai lệnh chuyển kho khóa lẫn nhau?</td>
+<td><a href="deadlocks/">Deadlocks</a></td>
+<td>Vòng chờ, <code>40P01</code> và thứ tự khóa</td>
+</tr>
+<tr>
+<td>Làm sao ngăn lịch trùng khi chưa có dòng để khóa?</td>
+<td><a href="data-consistency/">Data Consistency</a></td>
+<td>Exclusion constraint, idempotency và snapshot của một câu lệnh</td>
+</tr>
+<tr>
+<td>Hai dòng cùng trang có phải chờ nhau đến commit?</td>
+<td><a href="page-level-locking/">Page-Level Locking</a></td>
+<td><code>Lock</code>, <code>LWLock</code>, <code>BufferContent</code> và cách lấy mẫu</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chuan-bi-cho-ca-chuong">Chuẩn bị cho cả chương<a class="headerlink" href="#chuan-bi-cho-ca-chuong" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Dùng <strong>database thử nghiệm riêng</strong>, PostgreSQL 15 trở lên, cùng role có quyền tạo bảng trong schema <code>public</code>. Các kết quả trong chương được kiểm tra trên PostgreSQL 16.15 với cấu hình mặc định của cụm thử nghiệm. Mỗi bài tạo bảng thường tên <code>cc_…</code> riêng để các phiên nhìn thấy cùng dữ liệu.</li>
+<li>Mở các kết nối trực tiếp A, B và C vào <strong>cùng database trên cùng primary</strong>. Dùng ba cửa sổ psql hoặc ba kết nối riêng trong công cụ SQL. Tránh qua pool đổi backend giữa các lệnh. Kiểm tra mỗi cửa sổ bằng <code>SELECT current_database(), current_user, pg_backend_pid();</code>. Database và role phải giống nhau, PID phải khác nhau.</li>
+<li>Bật autocommit, gửi từng câu lệnh theo thứ tự đánh số, chỉ mở transaction ở nơi có <code>BEGIN</code>. Trong psql có thể dùng <code>\set VERBOSITY verbose</code> để thấy SQLSTATE. Khi một bước ghi <strong>chờ</strong>, gửi lệnh rồi chuyển ngay sang phiên chỉ định. Nếu công cụ tự rollback khi gặp lỗi, tắt hành vi đó trong phiên thử để quan sát đúng các bước phục hồi.</li>
+<li>Kiểm tra tên bảng trước khi chạy. Nếu <code>CREATE TABLE</code> báo đã tồn tại, dừng và dùng database thử nghiệm sạch. Khi dừng giữa chừng, giải phóng transaction giữ khóa trước, chạy <code>ROLLBACK</code> ở các phiên còn transaction rồi chỉ dọn bảng do bài vừa tạo. Đóng kết nối sau mỗi bài.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Giới hạn an toàn</p>
+<p>Các bài cố ý tạo tình huống chờ, deadlock, lỗi ràng buộc và có lệnh dọn dữ liệu. Không chạy trên hệ thống dùng chung cho nghiệp vụ. Nếu phiên chờ tự thoát trước bước kế tiếp, kiểm tra <code>SHOW lock_timeout;</code>, <code>SHOW statement_timeout;</code> và chính sách timeout của client.</p>
+</div>
+<h2 id="thuc-hanh-vi-sao-mot-migration-chan-ca-truy-van-oc">Thực hành — Vì sao một migration chặn cả truy vấn đọc?<a class="headerlink" href="#thuc-hanh-vi-sao-mot-migration-chan-ca-truy-van-oc" title="Permanent link">&para;</a></h2>
+<p><code>SELECT</code> thông thường lấy khóa bảng <code>ACCESS SHARE</code>. Các phiên đọc cùng tồn tại được. Lệnh <code>ALTER TABLE … ADD COLUMN</code> bên dưới cần <code>ACCESS EXCLUSIVE</code>, xung đột với mọi mức khóa bảng. Chỉ thêm cột nullable vẫn phải lấy khóa dù không cần viết lại toàn bộ dữ liệu.</p>
+<h3 id="1-giu-transaction-oc-mo">1. Giữ transaction đọc mở<a class="headerlink" href="#1-giu-transaction-oc-mo" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 1 · Phiên A — tạo dữ liệu và để autocommit hoàn tất</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_dispatch</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">state</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">);</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_dispatch</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="s1">'packed'</span><span class="p">);</span>
+</span></code></pre></div>
+<p><strong>Bước 2 · Phiên A — đọc được <code>packed</code>, chưa commit</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SET</span><span class="w"> </span><span class="n">application_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'cc_reader'</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_dispatch</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Lệnh đọc đã xong, nhưng transaction còn giữ <code>ACCESS SHARE</code>. Lúc đang đợi người dùng gõ lệnh tiếp theo, A ở trạng thái <code>idle in transaction</code>.</p>
+<h3 id="2-xep-hang-hai-yeu-cau">2. Xếp hàng hai yêu cầu<a class="headerlink" href="#2-xep-hang-hai-yeu-cau" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 3 · Phiên B — migration chờ A, chuyển sang C</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SET</span><span class="w"> </span><span class="n">application_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'cc_migration'</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_dispatch</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">shipped_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 4 · Phiên C — truy vấn API cũng chờ, chuyển sang A</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SET</span><span class="w"> </span><span class="n">application_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'cc_api'</span><span class="p">;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_dispatch</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</span></code></pre></div>
+<p>C chỉ cần <code>ACCESS SHARE</code>, tương thích với khóa A đang giữ. Tuy vậy, yêu cầu <code>ACCESS EXCLUSIVE</code> của B đã đứng trước C trong hàng đợi. C không thể vượt qua yêu cầu xung đột đó.</p>
+<h3 id="3-xac-inh-phien-chan-truc-tiep-va-nguyen-nhan-ban-au">3. Xác định phiên chặn trực tiếp và nguyên nhân ban đầu<a class="headerlink" href="#3-xac-inh-phien-chan-truc-tiep-va-nguyen-nhan-ban-au" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 5 · Phiên A — xem chuỗi chờ khi B và C còn đang chạy</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">application_name</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">waiting</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">wait_event_type</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">wait_event</span><span class="p">,</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">       </span><span class="n">b</span><span class="p">.</span><span class="n">application_name</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blocker</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="k">state</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blocker_state</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">w</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">CROSS</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="k">LATERAL</span><span class="w"> </span><span class="k">unnest</span><span class="p">(</span><span class="n">pg_blocking_pids</span><span class="p">(</span><span class="n">w</span><span class="p">.</span><span class="n">pid</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">p</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">pid</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">application_name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'cc_api'</span><span class="p">,</span><span class="w"> </span><span class="s1">'cc_migration'</span><span class="p">)</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">waiting</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Phiên đang chờ</th>
+<th>Loại chờ</th>
+<th>Phiên chặn trực tiếp</th>
+<th>Nguyên nhân</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cc_api</code></td>
+<td><code>Lock / relation</code></td>
+<td><code>cc_migration</code></td>
+<td>B đứng trước trong hàng đợi, còn gọi là <em>soft block</em></td>
+</tr>
+<tr>
+<td><code>cc_migration</code></td>
+<td><code>Lock / relation</code></td>
+<td><code>cc_reader</code></td>
+<td>A đã giữ khóa xung đột, còn gọi là <em>hard block</em></td>
+</tr>
+</tbody>
+</table>
+<p>Ở lần đo, <code>blocker_state</code> của A là <code>active</code> vì chính A đang chạy truy vấn quan sát. Nếu dùng một phiên thứ tư để kiểm tra khi A đứng yên, bạn có thể thấy <code>idle in transaction</code>. Tên ứng dụng ở đây giúp nhận diện vai trò, trên hệ thống thật cần đối chiếu thêm PID, database và thời điểm mở transaction.</p>
+<h3 id="4-giai-phong-lan-luot">4. Giải phóng lần lượt<a class="headerlink" href="#4-giai-phong-lan-luot" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 6 · Phiên A — cho phép B lấy khóa</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Đợi B nhận kết quả <code>ALTER TABLE</code>. <strong>C vẫn chờ</strong> vì B còn giữ <code>ACCESS EXCLUSIVE</code> trong transaction chưa kết thúc.</p>
+<p><strong>Bước 7 · Phiên B — hủy thay đổi cấu trúc</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>C nhận <code>packed</code>. Ba phiên tạo một chuỗi chờ <code>C → B → A</code>. Không có cạnh từ A quay lại, nên cơ chế phát hiện deadlock sẽ không tự giải phóng chuỗi này.</p>
+<p><strong>Bước 8 · Phiên A — dọn bảng sau khi C đọc xong</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_dispatch</span><span class="p">;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">RESET</span><span class="w"> </span><span class="n">application_name</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 9 · Phiên B</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">RESET</span><span class="w"> </span><span class="n">application_name</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 10 · Phiên C</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">RESET</span><span class="w"> </span><span class="n">application_name</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="cach-xu-ly-khi-trien-khai-that">Cách xử lý khi triển khai thật<a class="headerlink" href="#cach-xu-ly-khi-trien-khai-that" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Trước migration</strong>, kiểm tra transaction cũ trên bảng đích, chọn thời điểm và ngân sách chờ. Dùng <code>SET LOCAL lock_timeout</code> trong transaction migration phù hợp để giới hạn từng lần xin khóa. Kiểm tra framework có tự gói các bước DDL vào một transaction dài hay không.</li>
+<li><strong>Khi có hàng đợi</strong>, lần theo <code>pg_blocking_pids</code> đến đầu chuỗi. Nếu migration chưa lấy được khóa, phối hợp với người triển khai để hủy lần thử và rollback khi cần. Trong tình huống trên, loại yêu cầu đang đợi của B cho phép C đọc ngay cả khi A vẫn còn mở.</li>
+<li><strong>Sau khi lấy được khóa</strong>, kết thúc transaction ngay khi DDL cần thiết hoàn tất. Tách backfill theo lô nếu nghiệp vụ cho phép. Đừng để transaction giữ khóa trong lúc chờ phê duyệt, gọi HTTP hoặc xuất báo cáo.</li>
+<li><strong>Theo dõi kết quả</strong>, so độ trễ p95 của API, số phiên chờ <code>Lock</code> và tuổi transaction trước, trong và sau migration. Tránh truy vấn <code>pg_blocking_pids</code> liên tục cho mọi PID vì hàm cần truy cập trạng thái dùng chung của lock manager.</li>
+</ul>
+<h2 id="tra-nhanh-khi-mot-buoc-bao-loi">Tra nhanh khi một bước báo lỗi<a class="headerlink" href="#tra-nhanh-khi-mot-buoc-bao-loi" title="Permanent link">&para;</a></h2>
+<p>Ưu tiên lưu SQLSTATE của lỗi đầu tiên cùng mã request, PID và tên thao tác. Đừng chỉ lưu thông báo của câu tiếp theo khi transaction đã lỗi.</p>
+<table>
+<thead>
+<tr>
+<th>SQLSTATE</th>
+<th>Tình huống</th>
+<th>Cách xử lý đầu tiên</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>55P03</code></td>
+<td><code>NOWAIT</code> gặp dòng bận hoặc hết <code>lock_timeout</code></td>
+<td>Phục hồi transaction, kiểm tra chính sách chờ hoặc chọn việc khác</td>
+</tr>
+<tr>
+<td><code>57014</code></td>
+<td>Câu lệnh bị hủy, có thể do <code>statement_timeout</code></td>
+<td>Kiểm tra nguồn hủy, thời gian đã dùng và thời hạn còn lại</td>
+</tr>
+<tr>
+<td><code>40P01</code></td>
+<td>Phát hiện deadlock</td>
+<td>Dựng lại thứ tự khóa, thử lại cả transaction nếu còn phù hợp</td>
+</tr>
+<tr>
+<td><code>40001</code></td>
+<td>Không thể tiếp tục theo mức cô lập đã chọn</td>
+<td>Mở transaction mới, đọc và ra quyết định lại</td>
+</tr>
+<tr>
+<td><code>23P01</code> hoặc <code>23505</code></td>
+<td>Vi phạm exclusion constraint hoặc unique constraint</td>
+<td>Xác định ràng buộc bị vi phạm, kiểm tra lịch trùng hoặc mã yêu cầu lặp trước khi quyết định</td>
+</tr>
+<tr>
+<td><code>25P02</code></td>
+<td>Câu tiếp theo chạy trong transaction đã lỗi</td>
+<td>Tìm lỗi gốc, <code>ROLLBACK</code> hoặc quay về savepoint còn hợp lệ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>MVCC cho phép đọc khi đang ghi. Vì sao SELECT ở C vẫn chờ?</summary>
+<p>MVCC giải quyết việc chọn phiên bản dòng. Quyền truy cập cấu trúc bảng vẫn cần khóa. Ở đây yêu cầu độc quyền của DDL đang xếp hàng nên cả phép đọc đến sau cũng bị chặn.</p>
+</details>
+<details class="question">
+<summary>Một phiên không chạy SQL có thể là nguyên nhân sự cố không?</summary>
+<p>Có. Xem <code>state</code>, <code>xact_start</code> và khóa đang giữ. Lúc <code>idle in transaction</code>, cột <code>query</code> thường chứa câu vừa chạy. Hủy một câu lệnh đã kết thúc không đóng transaction còn mở.</p>
+</details>
+<details class="question">
+<summary>Nếu chỉ có 20 dòng dữ liệu, có thể bỏ qua bước kiểm tra khóa trước migration?</summary>
+<p>Thời gian xử lý sau khi có khóa và thời gian chờ để lấy khóa là hai đại lượng khác nhau. Một transaction chưa đóng vẫn có thể chặn DDL trên bảng chỉ có một dòng như bài thử.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../transactions/">Transactions và MVCC</a> · <a href="../../../troubleshooting/locking/">Truy vấn chờ lock</a></li>
+<li><a href="https://www.postgresql.org/docs/current/mvcc.html">PostgreSQL – Concurrency Control</a> · <a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a> · <a href="https://www.postgresql.org/docs/current/sql-altertable.html">ALTER TABLE</a></li>
+<li><a href="https://www.postgresql.org/docs/current/functions-info.html">pg_blocking_pids</a> · <a href="https://www.postgresql.org/docs/current/runtime-config-client.html">Client Connection Defaults</a> · <a href="https://roadmap.sh/postgresql-dba">PostgreSQL DBA Roadmap</a></li>
+<li><a href="https://www.postgresql.org/docs/current/errcodes-appendix.html">Mã lỗi PostgreSQL</a> · <a href="https://www.postgresql.org/docs/current/mvcc-serialization-failure-handling.html">Cách xử lý serialization failure</a></li>
+</ul>
 
 
 

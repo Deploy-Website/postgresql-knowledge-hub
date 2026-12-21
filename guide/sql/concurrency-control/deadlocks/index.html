@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#deadlocks" class="md-skip">
+        <a href="#deadlocks-trong-postgresql" class="md-skip">
           Bỏ qua
         </a>
       
@@ -2325,6 +2325,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deadlocks
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2341,6 +2359,141 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#nhan-dien-vong-cho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nhận diện vòng chờ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-1-tao-vong-cho-co-kiem-soat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 1 — Tạo vòng chờ có kiểm soát
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành 1 — Tạo vòng chờ có kiểm soát">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-moi-ben-giu-mot-dong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Mỗi bên giữ một dòng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-dung-lai-o-mot-canh-cho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Dừng lại ở một cạnh chờ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-khep-vong-va-quan-sat-loi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Khép vòng và quan sát lỗi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-2-khoa-theo-id-chuyen-theo-nghiep-vu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 2 — Khóa theo ID, chuyển theo nghiệp vụ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ieu-tra-khi-su-co-a-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Điều tra khi sự cố đã qua
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retry-o-tang-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retry ở tầng ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8260,130 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#nhan-dien-vong-cho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nhận diện vòng chờ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-1-tao-vong-cho-co-kiem-soat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 1 — Tạo vòng chờ có kiểm soát
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành 1 — Tạo vòng chờ có kiểm soát">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-moi-ben-giu-mot-dong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Mỗi bên giữ một dòng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-dung-lai-o-mot-canh-cho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Dừng lại ở một cạnh chờ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-khep-vong-va-quan-sat-loi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Khép vòng và quan sát lỗi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-2-khoa-theo-id-chuyen-theo-nghiep-vu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 2 — Khóa theo ID, chuyển theo nghiệp vụ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ieu-tra-khi-su-co-a-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Điều tra khi sự cố đã qua
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retry-o-tang-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retry ở tầng ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8122,7 +8399,247 @@
 
 
 
-<h1 id="deadlocks">Deadlocks<a class="headerlink" href="#deadlocks" title="Permanent link">&para;</a></h1>
+<h1 id="deadlocks-trong-postgresql">Deadlocks trong PostgreSQL<a class="headerlink" href="#deadlocks-trong-postgresql" title="Permanent link">&para;</a></h1>
+<p>Kho 10 và kho 20 đều có 100 sản phẩm. A muốn chuyển 10 sản phẩm từ kho 10 sang 20. B đồng thời chuyển 5 sản phẩm theo chiều ngược lại. Nếu mỗi bên trừ kho nguồn trước rồi mới cộng kho đích, chúng có thể chờ nhau vô hạn nếu không có cơ chế phá vòng.</p>
+<p>Bài này cho dừng kịch bản ở đúng lúc chỉ có <strong>một cạnh chờ</strong>, quan sát từ phiên C rồi chủ động tạo vòng. Sau đó chạy lại bằng chiến lược khóa theo cùng thứ tự và kiểm tra cả số lượng từng kho lẫn tổng tồn.</p>
+<h2 id="nhan-dien-vong-cho">Nhận diện vòng chờ<a class="headerlink" href="#nhan-dien-vong-cho" title="Permanent link">&para;</a></h2>
+<p>Quy ước <code>A → B</code> nghĩa là A cần một khóa mà B đang ngăn A lấy.</p>
+<table>
+<thead>
+<tr>
+<th>Trạng thái</th>
+<th>Đồ thị chờ</th>
+<th>Điều gì giúp tiếp tục?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chờ khóa thông thường</td>
+<td><code>A → B</code></td>
+<td>B kết thúc hoặc nhả khóa phù hợp</td>
+</tr>
+<tr>
+<td>Chuỗi chờ</td>
+<td><code>C → A → B</code></td>
+<td>Xử lý cạnh chặn ở đầu chuỗi</td>
+</tr>
+<tr>
+<td>Deadlock</td>
+<td><code>A → B → A</code></td>
+<td>Phải phá ít nhất một cạnh. PostgreSQL hủy một transaction khi phát hiện deadlock</td>
+</tr>
+</tbody>
+</table>
+<p><code>deadlock_timeout</code> là khoảng chờ trước khi PostgreSQL kiểm tra deadlock, mặc định 1 giây trên PostgreSQL 16. Đây không phải thời hạn tối đa của mọi lock wait. Sau lần kiểm tra không thấy vòng, phiên có thể tiếp tục đợi. Với <code>log_lock_waits</code> bật, mốc này cũng được dùng để ghi log chờ khóa.</p>
+<h2 id="thuc-hanh-1-tao-vong-cho-co-kiem-soat">Thực hành 1 — Tạo vòng chờ có kiểm soát<a class="headerlink" href="#thuc-hanh-1-tao-vong-cho-co-kiem-soat" title="Permanent link">&para;</a></h2>
+<p>Dùng ba kết nối A, B và C theo <a href="../">hướng dẫn chung</a>. Bật autocommit, dùng <code>READ COMMITTED</code> mặc định. Trên cụm thử PostgreSQL 16.15, <code>lock_timeout</code> và <code>statement_timeout</code> đều bằng 0. Nếu môi trường có giới hạn ngắn hơn thời gian chuyển cửa sổ, bài có thể dừng ở lỗi timeout trước khi hình thành vòng. Chỉ chạy trên database thử nghiệm.</p>
+<h3 id="1-moi-ben-giu-mot-dong">1. Mỗi bên giữ một dòng<a class="headerlink" href="#1-moi-ben-giu-mot-dong" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 1 · Phiên A — trừ 10 ở kho nguồn và giữ transaction mở</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_bins</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">units</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">units</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">);</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_bins</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_bins</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 2 · Phiên B — trừ 5 ở kho nguồn còn lại</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_bins</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>CHECK</code> bảo vệ số lượng không âm của từng kho. Việc trừ và cộng phải cùng transaction để không thể commit nửa giao dịch. Cả hai câu lệnh trên đều thành công vì chạm hai dòng khác nhau.</p>
+<h3 id="2-dung-lai-o-mot-canh-cho">2. Dừng lại ở một cạnh chờ<a class="headerlink" href="#2-dung-lai-o-mot-canh-cho" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 3 · Phiên A — chờ B, chuyển ngay sang C</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_bins</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 4 · Phiên C — kiểm tra khi B chưa xin khóa thứ hai</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">wait_event_type</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">wait_event</span><span class="p">,</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">       </span><span class="n">pg_blocking_pids</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">pid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blocked_by</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">       </span><span class="n">l</span><span class="p">.</span><span class="n">locktype</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="k">mode</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="k">granted</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">transactionid</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">a</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_locks</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">pid</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="k">granted</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_locks</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">                </span><span class="k">WHERE</span><span class="w"> </span><span class="n">relation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'public.cc_bins'</span><span class="p">::</span><span class="n">regclass</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Trong lần thử, C quan sát được các trường sau. PID và transaction ID sẽ thay đổi giữa các lần chạy.</p>
+<table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Giá trị đo</th>
+<th>Cách đọc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pid</code> và <code>blocked_by</code></td>
+<td><code>16340</code> và <code>{1636}</code></td>
+<td>A đang chờ B</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>active</code></td>
+<td>Câu lệnh đang thực thi, có thể đang đợi thay vì dùng CPU</td>
+</tr>
+<tr>
+<td><code>wait_event_type / wait_event</code></td>
+<td><code>Lock / transactionid</code></td>
+<td>A cần biết kết quả transaction của B</td>
+</tr>
+<tr>
+<td><code>mode / granted</code></td>
+<td><code>ShareLock / false</code></td>
+<td>Chưa được cấp khóa trên XID 766</td>
+</tr>
+</tbody>
+</table>
+<p>Khóa dòng thường được ghi trong tuple. <code>pg_locks</code> có thể cho thấy A đang chờ <strong>transaction ID</strong> của B thay vì liệt kê một khóa cho mỗi dòng B đã sửa. <code>ShareLock</code> trên XID ở đây không có nghĩa A đang xin <code>LOCK TABLE … IN SHARE MODE</code>.</p>
+<h3 id="3-khep-vong-va-quan-sat-loi">3. Khép vòng và quan sát lỗi<a class="headerlink" href="#3-khep-vong-va-quan-sat-loi" title="Permanent link">&para;</a></h3>
+<p><strong>Bước 5 · Phiên B — đòi dòng do A giữ, rồi xem kết quả ở cả hai cửa sổ</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_bins</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Lúc này A có khóa dòng 10 và muốn dòng 20. B có khóa dòng 20 và muốn dòng 10. Hai lần chạy trên PostgreSQL 16.15 với cùng thứ tự gửi lệnh cho kết quả khác nhau.</p>
+<table>
+<thead>
+<tr>
+<th>Lượt thử</th>
+<th>A ở bước 3</th>
+<th>B ở bước 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>40P01 — deadlock detected</code></td>
+<td>Cập nhật được 1 dòng</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cập nhật được 1 dòng</td>
+<td><code>40P01 — deadlock detected</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ứng dụng phải xử lý lỗi ở cả hai luồng. <strong>Lệnh của bên còn lại chạy xong chưa có nghĩa transaction đó đã commit.</strong></p>
+<div class="admonition warning">
+<p class="admonition-title">Đợi cả hai lệnh có kết quả trước khi tiếp tục</p>
+<p>Bước tiếp theo cố ý hủy cả giao dịch còn sống để đưa dữ liệu về cùng mốc ban đầu. Trong ứng dụng thật, chỉ transaction lỗi cần chạy lại nếu yêu cầu còn hiệu lực. Không giả định bên bắt đầu sau luôn bị hủy.</p>
+</div>
+<p><strong>Bước 6 · Phiên A</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 7 · Phiên B</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 8 · Phiên C — xác nhận hai kho đều còn 100</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_bins</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="thuc-hanh-2-khoa-theo-id-chuyen-theo-nghiep-vu">Thực hành 2 — Khóa theo ID, chuyển theo nghiệp vụ<a class="headerlink" href="#thuc-hanh-2-khoa-theo-id-chuyen-theo-nghiep-vu" title="Permanent link">&para;</a></h2>
+<p>Tách <strong>thứ tự lấy khóa</strong> khỏi <strong>chiều chuyển hàng</strong>. Cả hai bên khóa dòng có ID nhỏ trước, bất kể kho nào là nguồn. Dùng ID bất biến. Nếu tập kho cần cập nhật được xác định động, thu thập và sắp xếp toàn bộ tập khóa trước khi ghi.</p>
+<p><strong>Bước 9 · Phiên A — khóa kho 10 rồi 20</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_bins</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 10 · Phiên B — chờ ở kho 10, chuyển về A</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_bins</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>IN (20, 10)</code> chỉ diễn đạt tập ID. Chính <code>ORDER BY id</code> trên câu đọc khóa xác định thứ tự, không dựa vào thứ tự phần tử trong <code>IN</code> hoặc kế hoạch của <code>UPDATE</code>. B chưa giữ dòng 20 nên A có thể hoàn tất.</p>
+<p>Trước mỗi lệnh chuyển, kiểm tra câu khóa trả <strong>đúng hai dòng</strong>, nguồn khác đích, số chuyển dương và kho nguồn đủ hàng. Nếu thiếu điều kiện, rollback thay vì chạy bước ghi. Dữ liệu mẫu đã thỏa các điều kiện này.</p>
+<p><strong>Bước 11 · Phiên A — chuyển 10 sản phẩm và commit</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_bins</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">CASE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="o">-</span><span class="mi">10</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="k">END</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Bước 10 của B kết thúc, trả <code>(10, 90)</code> và <code>(20, 110)</code>. B dùng số tồn sau khi chờ để xác nhận kho 20 đủ 5 sản phẩm.</p>
+<p><strong>Bước 12 · Phiên B — chuyển 5 sản phẩm theo chiều ngược lại</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_bins</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">CASE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="o">-</span><span class="mi">5</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="k">END</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>Bước 13 · Phiên C — đối soát rồi dọn bảng</strong></p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">units</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">units</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_bins</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">cc_bins</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Kho</th>
+<th style="text-align: right;">Ban đầu</th>
+<th style="text-align: right;">Sau A</th>
+<th style="text-align: right;">Sau cả hai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">95</td>
+</tr>
+<tr>
+<td>20</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">105</td>
+</tr>
+<tr>
+<td>Tổng</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+</tr>
+</tbody>
+</table>
+<p>Kiểm tra riêng từng kho vì chỉ nhìn tổng 200 sẽ không phát hiện trường hợp cả hai giao dịch đều bị bỏ qua. Quy ước này loại vòng chờ do hai dòng trên gây ra. Trigger, khóa ngoại, advisory lock hoặc luồng ghi bảng khác vẫn có thể tạo vòng nếu thứ tự truy cập không thống nhất.</p>
+<h2 id="ieu-tra-khi-su-co-a-qua">Điều tra khi sự cố đã qua<a class="headerlink" href="#ieu-tra-khi-su-co-a-qua" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Tìm log ở thời điểm lỗi.</strong> Vòng thường đã biến mất khi mở <code>pg_locks</code>. Tìm <code>40P01</code>, phần <code>DETAIL</code> mô tả PID, tài nguyên và quan hệ chờ. Đối chiếu timestamp, tên ứng dụng, transaction và mã request. Bảo vệ giá trị tham số nhạy cảm khi thu thập log.</li>
+<li><strong>Dựng lại các câu trước đó.</strong> Câu bị chặn chỉ cho biết khóa đang xin. Trong bài, chính các lệnh trừ ở bước 1 và 2 tạo ra khóa mà bên kia cần. Kiểm tra thêm trigger, FK và thứ tự truy cập nhiều bảng.</li>
+<li><strong>Sửa thứ tự và giảm thời gian giữ khóa.</strong> Tất cả đường ghi cùng theo một quy ước. Nếu biết chắc cần cập nhật, tránh để cả hai phiên lấy <code>FOR SHARE</code> rồi cùng nâng lên <code>FOR UPDATE</code>. Chuyển I/O bên ngoài ra khỏi đoạn giữ khóa.</li>
+<li><strong>Đo lại.</strong> Lấy chênh lệch <code>deadlocks</code> của <code>pg_stat_database</code> theo database trong hai mốc không reset, kết hợp tỷ lệ retry, độ trễ p95 và số yêu cầu thất bại. Một bộ đếm toàn database không xác định được cặp câu lệnh gây lỗi.</li>
+</ol>
+<h2 id="retry-o-tang-ung-dung">Retry ở tầng ứng dụng<a class="headerlink" href="#retry-o-tang-ung-dung" title="Permanent link">&para;</a></h2>
+<p>Ví dụ giả mã dưới dùng tối đa ba lần thực hiện tính cả lần đầu. Chọn số lần và thời gian nghỉ theo ngân sách request. Bắt lỗi cả ở <code>COMMIT</code> và trả kết nối sạch cho pool trước khi nghỉ.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Lặp tối đa 3 lần
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    Mượn kết nối và bắt đầu transaction mới
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    Thử thực hiện
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>        Kiểm tra mã yêu cầu, khóa các kho theo id
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>        Đọc lại tồn kho, xác nhận điều kiện và ghi cả hai phía
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>        Ghi kết quả theo mã yêu cầu trong cùng transaction
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>        Commit, trả kết nối và trả kết quả
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>    Khi gặp lỗi
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>        Lưu lỗi gốc, rollback nếu transaction còn mở
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>        Trả kết nối sạch cho pool hoặc loại kết nối đã hỏng
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>        Nếu SQLSTATE không thuộc {40P01, 40001} thì chuyển lỗi cho tầng gọi
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>        Nếu hết số lần thử hoặc không đủ thời gian thì trả lỗi
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>        Nghỉ với backoff có jitter rồi thử lại
+</span></code></pre></div>
+<p>Khi mất kết nối trong lúc commit, kết quả có thể chưa xác định. Đối chiếu bằng mã yêu cầu duy nhất trước khi gửi lại. Với email, lệnh gửi hàng hoặc event, dùng outbox trong cùng transaction và xử lý trùng ở phía nhận.</p>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Vì sao đôi khi log chỉ có 55P03 dù code lấy khóa theo thứ tự ngược nhau?</summary>
+<p><code>lock_timeout</code> có thể hết trước khi vòng hình thành hoặc trước lần kiểm tra deadlock. <code>NOWAIT</code> cũng trả <code>55P03</code>. Kiểm tra thông báo gốc, cấu hình theo phiên và lịch chạy. Mã này không chứng minh đã có vòng.</p>
+</details>
+<details class="question">
+<summary>Có thể chỉ retry lệnh cộng kho đang bị lỗi 40P01?</summary>
+<p>Trong transaction của bài, lần trừ kho nguồn cũng đã bị hủy ở phía nạn nhân. Chỉ chạy lại lệnh cộng sẽ tạo thêm hàng. Cần transaction mới và quyết định lại từ đầu.</p>
+</details>
+<details class="question">
+<summary>Chuyển sang SERIALIZABLE có hết deadlock?</summary>
+<p>Không. Transaction serializable vẫn phải lấy khóa để ghi. Có thể gặp cả <code>40P01</code> do vòng chờ lẫn <code>40001</code> do xung đột tuần tự hóa. Sắp thứ tự khóa và thiết kế retry giải quyết hai phần khác nhau.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../explicit-locking/">Explicit Locking</a> · <a href="../data-consistency/">Data Consistency</a> · <a href="../../../../troubleshooting/locking/">Truy vấn chờ lock</a> · <a href="../../transactions/">Transactional outbox</a></li>
+<li><a href="https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS">PostgreSQL – Deadlocks</a> · <a href="https://www.postgresql.org/docs/current/view-pg-locks.html">pg_locks</a> · <a href="https://www.postgresql.org/docs/current/runtime-config-locks.html">Lock Management</a></li>
+<li><a href="https://www.postgresql.org/docs/current/mvcc-serialization-failure-handling.html">Serialization Failure Handling</a> · <a href="https://www.postgresql.org/docs/current/errcodes-appendix.html">SQLSTATE</a></li>
+</ul>
 
 
 
