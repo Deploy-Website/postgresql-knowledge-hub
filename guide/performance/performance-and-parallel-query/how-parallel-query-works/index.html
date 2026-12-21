@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#how-parallel-query-works" class="md-skip">
+        <a href="#how-parallel-query-works-postgresql-chia-viec-nhu-the-nao" class="md-skip">
           Bỏ qua
         </a>
       
@@ -2578,6 +2578,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How Parallel Query Works
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2594,6 +2612,180 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ranh-gioi-song-song-trong-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc ranh giới song song trong plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tren-12-trieu-ve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành trên 1,2 triệu vé
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành trên 1,2 triệu vé">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-tao-du-lieu-va-ghi-nhan-cau-hinh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Tạo dữ liệu và ghi nhận cấu hình
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-o-phuong-an-tuan-tu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Đo phương án tuần tự
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-cho-phep-toi-a-hai-worker-moi-gather" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cho phép tối đa hai worker mỗi Gather
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-so-sanh-cong-viec-va-thoi-gian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. So sánh công việc và thời gian
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-co-parallel-seq-scan-nhung-chi-leader-lam-viec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Có Parallel Seq Scan nhưng chỉ leader làm việc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-khi-nao-thay-gather-thay-vi-gather-merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Khi nào thấy Gather thay vì Gather Merge?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-kiem-tra-hai-bao-cao-tra-cung-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Kiểm tra hai báo cáo trả cùng dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-sao-truy-van-khong-chay-song-song" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tại sao truy vấn không chạy song song?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tại sao truy vấn không chạy song song?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parallel-safety-va-bo-nho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parallel safety và bộ nhớ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8299,169 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ranh-gioi-song-song-trong-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc ranh giới song song trong plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tren-12-trieu-ve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành trên 1,2 triệu vé
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành trên 1,2 triệu vé">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-tao-du-lieu-va-ghi-nhan-cau-hinh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Tạo dữ liệu và ghi nhận cấu hình
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-o-phuong-an-tuan-tu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Đo phương án tuần tự
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-cho-phep-toi-a-hai-worker-moi-gather" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cho phép tối đa hai worker mỗi Gather
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-so-sanh-cong-viec-va-thoi-gian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. So sánh công việc và thời gian
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-co-parallel-seq-scan-nhung-chi-leader-lam-viec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Có Parallel Seq Scan nhưng chỉ leader làm việc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-khi-nao-thay-gather-thay-vi-gather-merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Khi nào thấy Gather thay vì Gather Merge?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-kiem-tra-hai-bao-cao-tra-cung-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Kiểm tra hai báo cáo trả cùng dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tai-sao-truy-van-khong-chay-song-song" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tại sao truy vấn không chạy song song?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tại sao truy vấn không chạy song song?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parallel-safety-va-bo-nho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parallel safety và bộ nhớ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8122,7 +8477,278 @@
 
 
 
-<h1 id="how-parallel-query-works">How Parallel Query Works<a class="headerlink" href="#how-parallel-query-works" title="Permanent link">&para;</a></h1>
+<h1 id="how-parallel-query-works-postgresql-chia-viec-nhu-the-nao">How Parallel Query Works — PostgreSQL chia việc như thế nào?<a class="headerlink" href="#how-parallel-query-works-postgresql-chia-viec-nhu-the-nao" title="Permanent link">&para;</a></h1>
+<p>Báo cáo phòng vé tổng hợp 1,2 triệu vé theo 16 vùng. Gần như toàn bảng phải được đọc, nhưng ứng dụng chỉ nhận 16 dòng. Đây là tình huống phù hợp để thử <strong>chia việc quét và tổng hợp</strong>, rồi đo lượng dữ liệu mà tiến trình chính phải nhận lại.</p>
+<p>Bài này so sánh cùng một truy vấn khi tắt và cho phép hai parallel worker, đối chiếu <code>Gather</code> với <code>Gather Merge</code> và kiểm tra kết quả bằng <code>EXCEPT ALL</code>.</p>
+<h2 id="oc-ranh-gioi-song-song-trong-plan">Đọc ranh giới song song trong plan<a class="headerlink" href="#oc-ranh-gioi-song-song-trong-plan" title="Permanent link">&para;</a></h2>
+<p><strong>Leader</strong> là tiến trình phục vụ kết nối của bạn. Khi thực thi đến <code>Gather</code> hoặc <code>Gather Merge</code>, leader yêu cầu worker và nhận kết quả từ chúng. Leader cũng có thể tham gia xử lý nhánh dưới. Số worker không bao gồm leader.</p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Ai làm gì?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Parallel Seq Scan</code></td>
+<td>Các tiến trình phối hợp lấy từng phần của bảng. Mỗi tiến trình có thể xử lý số block khác nhau</td>
+</tr>
+<tr>
+<td><code>Partial HashAggregate</code></td>
+<td>Mỗi tiến trình tạo trạng thái tổng hợp cục bộ theo nhóm mình đã gặp</td>
+</tr>
+<tr>
+<td><code>Gather</code></td>
+<td>Leader nhận dòng từ các nguồn mà không bảo toàn thứ tự giữa chúng</td>
+</tr>
+<tr>
+<td><code>Gather Merge</code></td>
+<td>Leader trộn các luồng đã sắp cùng thứ tự khóa, giữ thứ tự chung</td>
+</tr>
+<tr>
+<td><code>Finalize GroupAggregate</code></td>
+<td>Leader kết hợp trạng thái của cùng nhóm thành kết quả cuối</td>
+</tr>
+</tbody>
+</table>
+<p>Nhánh con của <code>Gather</code> hoặc <code>Gather Merge</code> là phần được lập kế hoạch để chạy song song. Các node phía trên vẫn do leader thực hiện. Nếu worker gửi lên hàng trăm nghìn dòng rộng, leader có thể dành hầu hết thời gian nhận dữ liệu. Nếu mỗi worker chỉ gửi vài chục trạng thái tổng hợp, chi phí trao đổi có thể thấp hơn.</p>
+<h2 id="thuc-hanh-tren-12-trieu-ve">Thực hành trên 1,2 triệu vé<a class="headerlink" href="#thuc-hanh-tren-12-trieu-ve" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Dùng database thử nghiệm có quyền tạo bảng thường</p>
+<p>Chạy hết bài trong cùng kết nối PostgreSQL 15 trở lên. Bảng <code>public.pt_parallel_tickets</code> phải chưa tồn tại. Nếu lệnh tạo thất bại, chạy <code>ROLLBACK</code> và dừng. Bài cố ý dùng bảng thường vì quét bảng tạm của phiên là thao tác parallel restricted. Transaction cuối cùng được rollback nhưng trong lúc chạy vẫn tiêu thụ đĩa, CPU, bộ nhớ và có thể sinh WAL.</p>
+</div>
+<h3 id="1-tao-du-lieu-va-ghi-nhan-cau-hinh">1. Tạo dữ liệu và ghi nhận cấu hình<a class="headerlink" href="#1-tao-du-lieu-va-ghi-nhan-cau-hinh" title="Permanent link">&para;</a></h3>
+<p>Cứ 5 vé có 4 vé đã bán. Trong lần thử PostgreSQL 16.15, <code>max_worker_processes</code> và <code>max_parallel_workers</code> đều bằng 8, <code>parallel_leader_participation</code> bật và <code>work_mem</code> bằng 4 MB. Bước đầu đặt riêng <code>max_parallel_workers_per_gather</code> về 0 để lấy mốc tuần tự.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">jit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">off</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">max_parallel_workers_per_gather</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">pt_parallel_tickets</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">region_id</span><span class="p">,</span><span class="w"> </span><span class="mi">10000</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">7000</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">amount</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">       </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">sold</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1200000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">g</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">pt_parallel_tickets</span><span class="p">;</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_settings</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'max_worker_processes'</span><span class="p">,</span><span class="w"> </span><span class="s1">'max_parallel_workers'</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">               </span><span class="s1">'max_parallel_workers_per_gather'</span><span class="p">,</span><span class="w"> </span><span class="s1">'parallel_leader_participation'</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">               </span><span class="s1">'min_parallel_table_scan_size'</span><span class="p">,</span><span class="w"> </span><span class="s1">'parallel_setup_cost'</span><span class="p">,</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">               </span><span class="s1">'parallel_tuple_cost'</span><span class="p">,</span><span class="w"> </span><span class="s1">'work_mem'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Đọc cả cột <code>unit</code> trong <code>pg_settings</code>. Chẳng hạn <code>min_parallel_table_scan_size = 1024</code> với đơn vị <code>8kB</code> tương ứng 8 MiB. Đạt ngưỡng chỉ giúp một phương án được cân nhắc, chưa bảo đảm nó có chi phí thấp nhất.</p>
+<h3 id="2-o-phuong-an-tuan-tu">2. Đo phương án tuần tự<a class="headerlink" href="#2-o-phuong-an-tuan-tu" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="k">VERBOSE</span><span class="p">,</span><span class="w"> </span><span class="n">SETTINGS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">region_id</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">tickets</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">pt_parallel_tickets</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">sold</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">region_id</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">region_id</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Sort                  actual rows=16     loops=1
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  HashAggregate       actual rows=16     loops=1
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    Seq Scan          actual rows=960000 loops=1
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>      Rows Removed by Filter: 240000
+</span></code></pre></div>
+<p>Một tiến trình xét đủ 1.200.000 dòng, đưa 960.000 vé đã bán vào bảng hash và sắp xếp 16 nhóm. Bước sort cuối chỉ cần 25 kB ở lần đo. Thay đổi bộ nhớ sort chưa giải quyết phần việc quét và tính tổng.</p>
+<h3 id="3-cho-phep-toi-a-hai-worker-moi-gather">3. Cho phép tối đa hai worker mỗi Gather<a class="headerlink" href="#3-cho-phep-toi-a-hai-worker-moi-gather" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">max_parallel_workers_per_gather</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="k">VERBOSE</span><span class="p">,</span><span class="w"> </span><span class="n">SETTINGS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">region_id</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">tickets</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">pt_parallel_tickets</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">sold</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">region_id</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">region_id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Plan rút gọn từ lần chạy có đủ hai worker.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Finalize GroupAggregate         actual rows=16     loops=1
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  Gather Merge                  actual rows=48     loops=1
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    Workers Planned: 2
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    Workers Launched: 2
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    Sort                        actual rows=16     loops=3
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>      Partial HashAggregate     actual rows=16     loops=3
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        Parallel Seq Scan       actual rows=320000 loops=3
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>          Rows Removed by Filter: 80000
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>          Worker 0: actual rows=240944 loops=1
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>          Worker 1: actual rows=215932 loops=1
+</span></code></pre></div>
+<p>Cách đối soát plan này trên PostgreSQL 16.15.</p>
+<ol>
+<li><strong>Số dòng đã bán.</strong> <code>320.000 × 3 = 960.000</code>. Có 3 lượt thực thi nhánh quét do hai worker và leader cùng tham gia. Phần loại bỏ là <code>80.000 × 3 = 240.000</code>. Đây là số trung bình theo vòng, không có nghĩa mỗi worker thực sự đọc đúng 320.000 dòng.</li>
+<li><strong>Đóng góp của leader.</strong> Hai worker trả 240.944 và 215.932 dòng tại scan. Phần còn lại của leader là <code>960.000 − 240.944 − 215.932 = 503.124</code> dòng. Không cộng thêm số của worker vào dòng tổng hợp phía trên.</li>
+<li><strong>Số trạng thái trung gian.</strong> Cả ba tiến trình đều gặp đủ 16 vùng. Mỗi bên tạo 16 trạng thái và sắp chúng cục bộ. <code>Gather Merge</code> đưa 48 dòng tới <code>Finalize GroupAggregate</code>, sau đó còn 16 dòng. Kết quả này phụ thuộc vào phân bố nhóm giữa các tiến trình.</li>
+</ol>
+<h3 id="4-so-sanh-cong-viec-va-thoi-gian">4. So sánh công việc và thời gian<a class="headerlink" href="#4-so-sanh-cong-viec-va-thoi-gian" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th style="text-align: right;">Tuần tự</th>
+<th style="text-align: right;">Cho phép 2 worker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lượt truy cập shared buffer ở node quét trong plan minh họa</td>
+<td style="text-align: right;">6.528</td>
+<td style="text-align: right;">6.528</td>
+</tr>
+<tr>
+<td>Dòng vào phép tổng hợp đầu tiên trên toàn truy vấn</td>
+<td style="text-align: right;">960.000</td>
+<td style="text-align: right;">960.000</td>
+</tr>
+<tr>
+<td>Kết quả cuối</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>Trung vị <code>Execution Time</code> của 5 lượt</td>
+<td style="text-align: right;">193,613 ms</td>
+<td style="text-align: right;">115,158 ms</td>
+</tr>
+<tr>
+<td>Khoảng thấp nhất đến cao nhất</td>
+<td style="text-align: right;">192,384–197,552 ms</td>
+<td style="text-align: right;">107,204–117,940 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Để lặp lại cách đo, chạy một lượt làm nóng mỗi phương án rồi chạy lại câu <code>EXPLAIN</code> theo thứ tự giới hạn worker <strong>0, 2, 2, 0, 0, 2, 2, 0, 0, 2</strong>. Trước mỗi lần đặt <code>SET LOCAL max_parallel_workers_per_gather</code> theo giá trị tương ứng. Giữ cùng phiên, dữ liệu và tùy chọn. Ghi riêng <code>Workers Launched</code> để tránh gộp các lần có số worker khác nhau.</p>
+<p>Trung vị giảm khoảng 40,5% ở cụm thử nghiệm. Tổng số block truy cập tại scan giữ nguyên. Phép đo một báo cáo chưa cho biết server có phục vụ được nhiều báo cáo đồng thời hơn hay không. Kiểm tra CPU, băng thông bộ nhớ, I/O và p95 của tải giao dịch khi các báo cáo cùng chạy.</p>
+<h3 id="5-co-parallel-seq-scan-nhung-chi-leader-lam-viec">5. Có Parallel Seq Scan nhưng chỉ leader làm việc<a class="headerlink" href="#5-co-parallel-seq-scan-nhung-chi-leader-lam-viec" title="Permanent link">&para;</a></h3>
+<p>Giữ <code>max_parallel_workers_per_gather = 2</code> ở bước 3 để planner vẫn có thể chọn phương án song song. Trong một savepoint, đặt <code>max_parallel_workers</code> về 0 để mô phỏng phiên không lấy được worker. Lệnh <code>ROLLBACK TO</code> cuối khối phục hồi thiết lập trước phép thử.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">no_workers</span><span class="p">;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">max_parallel_workers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="k">VERBOSE</span><span class="p">,</span><span class="w"> </span><span class="n">SETTINGS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">region_id</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">tickets</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">pt_parallel_tickets</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">sold</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">region_id</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">region_id</span><span class="p">;</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="k">ROLLBACK</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">no_workers</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Cùng plan có <code>Gather Merge</code> trên PostgreSQL 16.15</th>
+<th style="text-align: right;">Đủ worker</th>
+<th style="text-align: right;">Không có worker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Workers Planned / Launched</code></td>
+<td style="text-align: right;">2 / 2</td>
+<td style="text-align: right;">2 / 0</td>
+</tr>
+<tr>
+<td><code>actual rows × loops</code> tại <code>Parallel Seq Scan</code></td>
+<td style="text-align: right;">320.000 × 3</td>
+<td style="text-align: right;">960.000 × 1</td>
+</tr>
+<tr>
+<td>Dòng đi qua <code>Gather Merge</code></td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td><code>Execution Time</code> trong một cặp đo riêng</td>
+<td style="text-align: right;">118,696 ms</td>
+<td style="text-align: right;">195,797 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Khi không có worker, leader vẫn thực thi cây đã lập với <code>Partial HashAggregate</code> và <code>Finalize GroupAggregate</code>. Trường hợp này khác bước 2, nơi planner đã chọn cây tuần tự ngay từ đầu. Trên hệ thống thật, số worker khả dụng có thể thay đổi khi các báo cáo khác khởi chạy. Nếu thấy thời gian dao động, đối chiếu <code>Workers Launched</code> giữa các lần trước khi kết luận plan đã đổi.</p>
+<h3 id="6-khi-nao-thay-gather-thay-vi-gather-merge">6. Khi nào thấy Gather thay vì Gather Merge?<a class="headerlink" href="#6-khi-nao-thay-gather-thay-vi-gather-merge" title="Permanent link">&para;</a></h3>
+<p>Giữ mức 2 worker. Bỏ yêu cầu phân vùng kết quả theo khu vực để tính một tổng chung. Đây là phép thử cơ chế, không dùng thời gian của nó để so với báo cáo 16 vùng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">pt_parallel_tickets</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">sold</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Plan ghi nhận <code>Parallel Seq Scan → Partial Aggregate → Gather → Finalize Aggregate</code>. Mỗi tiến trình gửi một trạng thái, <code>Gather</code> trả 3 dòng cho leader kết hợp thành 1 dòng. Không cần giữ thứ tự giữa các vùng. Ngược lại, có <code>ORDER BY</code> cũng chưa buộc planner chọn <code>Gather Merge</code> vì nó còn có thể gom trước rồi sort ở leader.</p>
+<h3 id="7-kiem-tra-hai-bao-cao-tra-cung-du-lieu">7. Kiểm tra hai báo cáo trả cùng dữ liệu<a class="headerlink" href="#7-kiem-tra-hai-bao-cao-tra-cung-du-lieu" title="Permanent link">&para;</a></h3>
+<p>Lưu riêng kết quả hai lượt vào bảng tạm để so sánh. <code>EXCEPT ALL</code> hai chiều giữ được khác biệt về số lần xuất hiện của dòng. Đây là bước kiểm tra giá trị, không đo thời gian của <code>CREATE TABLE AS</code> thay cho hai câu SELECT.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">max_parallel_workers_per_gather</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">pt_serial</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">region_id</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">tickets</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">pt_parallel_tickets</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">sold</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">region_id</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">region_id</span><span class="p">;</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">max_parallel_workers_per_gather</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">pt_candidate</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">region_id</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">tickets</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">pt_parallel_tickets</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">sold</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">region_id</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">region_id</span><span class="p">;</span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">    </span><span class="p">(</span><span class="k">TABLE</span><span class="w"> </span><span class="n">pt_serial</span><span class="w"> </span><span class="k">EXCEPT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">pt_candidate</span><span class="p">)</span>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="w">    </span><span class="k">UNION</span><span class="w"> </span><span class="k">ALL</span>
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="w">    </span><span class="p">(</span><span class="k">TABLE</span><span class="w"> </span><span class="n">pt_candidate</span><span class="w"> </span><span class="k">EXCEPT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">pt_serial</span><span class="p">)</span>
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">differences</span><span class="p">;</span>
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>
+</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">regions</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">tickets</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">sold_tickets</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">revenue</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue</span>
+</span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pt_serial</span><span class="p">;</span>
+</span><span id="__span-7-23"><a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Phần chênh lệch trả 0 dòng. Cả hai báo cáo có 16 vùng, 960.000 vé đã bán và tổng 12.955.200.000. Phép so sánh tập dòng chưa kiểm tra thứ tự hiển thị, vì vậy giữ <code>ORDER BY region_id</code> trong truy vấn gửi cho ứng dụng.</p>
+<h2 id="tai-sao-truy-van-khong-chay-song-song">Tại sao truy vấn không chạy song song?<a class="headerlink" href="#tai-sao-truy-van-khong-chay-song-song" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Quan sát</th>
+<th>Kiểm tra</th>
+<th>Quyết định</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không có <code>Gather</code></td>
+<td><code>max_parallel_workers_per_gather</code>, kích thước phần cần quét, chi phí khởi động và truyền dòng</td>
+<td>Truy vấn điểm hoặc <code>LIMIT</code> nhỏ có thể phù hợp hơn với index tuần tự</td>
+</tr>
+<tr>
+<td>Có <code>Gather</code> nhưng <code>Workers Launched &lt; Workers Planned</code></td>
+<td>Số worker còn khả dụng khi thực thi, giới hạn <code>max_parallel_workers</code> và <code>max_worker_processes</code></td>
+<td>Đo lúc tải đồng thời. Nếu thiếu toàn bộ worker, leader có thể phải chạy nhánh đó một mình</td>
+</tr>
+<tr>
+<td>Worker chạy nhưng thời gian không giảm</td>
+<td>Dòng và độ rộng qua <code>Gather</code>, skew giữa worker, thao tác trên leader và temp I/O</td>
+<td>Giảm dữ liệu truyền lên hoặc giảm số nhóm trước khi tăng số worker</td>
+</tr>
+<tr>
+<td>Cùng SQL nhưng chạy khác khi đi qua ứng dụng</td>
+<td>Kiểm tra cursor, prepared plan, kiểu tham số, cấu hình role và pool</td>
+<td>Tái hiện đúng cách client gửi và nhận kết quả</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parallel-safety-va-bo-nho">Parallel safety và bộ nhớ<a class="headerlink" href="#parallel-safety-va-bo-nho" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Parallel safe</strong> cho phép thực hiện trong worker. <strong>Parallel restricted</strong> chỉ được thực hiện bởi leader, ví dụ quét bảng tạm. <strong>Parallel unsafe</strong> loại phương án song song cho cả truy vấn. Hàm tự tạo mặc định là <code>PARALLEL UNSAFE</code>. Phải kiểm tra tác động và mọi hàm được gọi trước khi đổi nhãn.</li>
+<li>Trên PostgreSQL 16, câu ghi dữ liệu hoặc khóa dòng như <code>SELECT … FOR UPDATE</code> không dùng parallel plan thông thường. Một số lệnh tạo bảng như <code>CREATE TABLE AS</code> có thể song song hóa phần <code>SELECT</code>.</li>
+<li>Với <code>Hash Join</code> thông thường trong nhánh song song, mỗi tiến trình có thể xây một bản hash riêng. <code>Parallel Hash</code> cho phép chia việc xây cấu trúc dùng chung. Xem đúng tên node trước khi ước lượng bộ nhớ.</li>
+<li><code>work_mem</code> áp dụng theo thao tác. Nếu ba tiến trình mỗi bên chạy hai sort độc lập cùng lúc với mức 32 MB, riêng sáu sort có thể cần khoảng 192 MB. Đây là phép dự toán cho ví dụ, chưa tính hash, các truy vấn khác hoặc chi phí tiến trình.</li>
+</ul>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Workers Planned bằng 2 có nghĩa server đã dùng hai CPU riêng cho câu này?</summary>
+<p>Không. Kiểm tra số worker đã khởi động, chi tiết từng worker và phần leader tham gia. Số process cũng không bảo đảm hệ điều hành cấp riêng từng CPU hoặc tất cả cùng bận trong suốt truy vấn.</p>
+</details>
+<details class="question">
+<summary>Vì sao tăng từ 2 lên 4 worker có thể làm API khác chậm đi?</summary>
+<p>Một báo cáo có thể sử dụng thêm CPU, bộ nhớ, worker và băng thông I/O. Khi nhiều báo cáo chạy chung, phần tài nguyên còn lại cho API giảm. Đánh giá thông lượng hệ thống và độ trễ theo nhóm truy vấn cùng lúc.</p>
+</details>
+<details class="question">
+<summary>GROUP BY khóa gần như duy nhất có còn lợi từ partial aggregation?</summary>
+<p>Khi mỗi dòng tạo một nhóm, số trạng thái gửi cho leader gần bằng số dòng đầu vào. Leader vẫn phải hợp nhất chúng. Đo tỷ lệ dòng qua <code>Gather</code> so với dòng scan và số batch của hash thay vì suy luận từ kích thước bảng.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../explain/">Đọc EXPLAIN</a> · <a href="../visualizing-execution-plans/">Trực quan hóa execution plan</a> · <a href="../../query-tuning/">Quy trình tối ưu</a></li>
+<li><a href="https://www.postgresql.org/docs/current/how-parallel-query-works.html">PostgreSQL – How Parallel Query Works</a> · <a href="https://www.postgresql.org/docs/current/parallel-plans.html">Parallel Plans</a></li>
+<li><a href="https://www.postgresql.org/docs/16/when-can-parallel-query-be-used.html">Điều kiện chạy song song trên PostgreSQL 16</a> · <a href="https://www.postgresql.org/docs/16/parallel-safety.html">Parallel Safety</a> · <a href="https://www.postgresql.org/docs/current/runtime-config-resource.html">Resource Consumption</a></li>
+</ul>
 
 
 

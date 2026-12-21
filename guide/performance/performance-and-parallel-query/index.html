@@ -8097,6 +8097,130 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-bai-theo-dau-hieu-quan-sat-uoc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn bài theo dấu hiệu quan sát được
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quy-uoc-thuc-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quy ước thực hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-em-hay-chi-kiem-tra-ton-tai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành — Đếm hay chỉ kiểm tra tồn tại?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành — Đếm hay chỉ kiểm tra tồn tại?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-tao-100000-hoa-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Tạo 100.000 hóa đơn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-giu-nguyen-cau-hoi-nghiep-vu-oi-cach-tinh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Giữ nguyên câu hỏi nghiệp vụ, đổi cách tính
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-kiem-tra-truong-hop-khong-co-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Kiểm tra trường hợp không có kết quả
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-tao-uong-tim-kiem-cho-tap-hoa-on-can-quan-tam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tạo đường tìm kiếm cho tập hóa đơn cần quan tâm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cach-ra-quyet-inh-tren-he-thong-that" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cách ra quyết định trên hệ thống thật
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8113,6 +8237,178 @@
 
 
 <h1 id="performance-tips-parallel-query">Performance Tips &amp; Parallel Query<a class="headerlink" href="#performance-tips-parallel-query" title="Permanent link">&para;</a></h1>
+<p>Màn hình bán hàng chỉ cần biết cửa hàng <strong>có hóa đơn quá hạn hay không</strong>. API lại đếm toàn bộ hóa đơn quá hạn rồi so với 0. Chỉ đổi cách hỏi có thể giảm số dòng cần xét từ 100.000 xuống 7. Nhưng nếu cửa hàng không có nợ, truy vấn mới có thể vẫn phải đọc hết bảng.</p>
+<p>Bài này hướng dẫn đo hai trường hợp đó rồi chọn bước tối ưu tiếp theo dựa trên execution plan.</p>
+<h2 id="chon-bai-theo-dau-hieu-quan-sat-uoc">Chọn bài theo dấu hiệu quan sát được<a class="headerlink" href="#chon-bai-theo-dau-hieu-quan-sat-uoc" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Dấu hiệu</th>
+<th>Bài thực hành</th>
+<th>Câu hỏi cần trả lời</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Một nhánh chỉ trả một dòng nhưng chạy 100 lần</td>
+<td><a href="../explain/">Using EXPLAIN</a></td>
+<td>Mỗi lần phải đọc và sắp xếp bao nhiêu dòng?</td>
+</tr>
+<tr>
+<td>Planner ước lượng 25.000 dòng, thực tế có 100</td>
+<td><a href="statistics-used-by-the-planner/">Statistics Used by the Planner</a></td>
+<td>Hai điều kiện lọc có thực sự độc lập?</td>
+</tr>
+<tr>
+<td>Vừa nhập CSV, mỗi lần tra một điểm bán lại quét cả bảng</td>
+<td><a href="populating-a-database-with-copy/">Populating a Database with COPY</a></td>
+<td>Cần thống kê, index hay cả hai?</td>
+</tr>
+<tr>
+<td>Báo cáo quét 1,2 triệu vé chỉ trả 16 nhóm</td>
+<td><a href="how-parallel-query-works/">How Parallel Query Works</a></td>
+<td>Có thể tổng hợp trước khi trả dữ liệu cho leader không?</td>
+</tr>
+<tr>
+<td><code>Sort Method: external merge</code> và có temp I/O</td>
+<td><a href="visualizing-execution-plans/">Visualizing Execution Plans</a></td>
+<td>Tăng bộ nhớ cho một truy vấn hay dùng thứ tự của index?</td>
+</tr>
+<tr>
+<td>Danh sách 20 đơn nhưng phép join sinh 240.000 dòng</td>
+<td><a href="../query-tuning/">Quy trình tối ưu truy vấn</a></td>
+<td>Đưa <code>LIMIT</code> lên trước join có giữ nguyên kết quả không?</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quy-uoc-thuc-hanh">Quy ước thực hành<a class="headerlink" href="#quy-uoc-thuc-hanh" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Chạy từng bài trong <strong>một kết nối riêng</strong> tới database thử nghiệm, theo thứ tự từ trên xuống. Kết quả đo bằng PostgreSQL 16.15. Các bài dùng <code>BEGIN</code> và <code>ROLLBACK</code> để dọn đối tượng. Nếu dừng giữa chừng, rollback trước khi chạy lại.</li>
+<li>Phần lớn bài dùng bảng tạm. Bài parallel query cần bảng thường để worker có thể quét. Bài COPY dùng psql và tạo một tệp CSV ở máy client, tệp này tồn tại sau rollback.</li>
+<li><code>EXPLAIN</code> xem kế hoạch dự kiến. <code>EXPLAIN (ANALYZE, BUFFERS, TIMING OFF)</code> <strong>chạy câu lệnh</strong>, ghi nhận số dòng và buffer, bỏ đo thời gian từng node nhưng vẫn đo tổng thời gian thực thi. Xem <a href="../explain/">cách đọc plan</a> trước khi áp dụng lên dữ liệu thật.</li>
+<li>Các bảng so sánh dùng tổng <code>hit + read</code> ở node gốc của phần thực thi, tách khỏi <code>Planning</code>. <code>local</code> là buffer của bảng tạm, <code>shared</code> là buffer dùng chung. <code>temp read/written</code> là hoạt động với tệp tạm của toán tử như sort hoặc hash. Không cộng lại các node con.</li>
+</ul>
+<h2 id="thuc-hanh-em-hay-chi-kiem-tra-ton-tai">Thực hành — Đếm hay chỉ kiểm tra tồn tại?<a class="headerlink" href="#thuc-hanh-em-hay-chi-kiem-tra-ton-tai" title="Permanent link">&para;</a></h2>
+<h3 id="1-tao-100000-hoa-on">1. Tạo 100.000 hóa đơn<a class="headerlink" href="#1-tao-100000-hoa-on" title="Permanent link">&para;</a></h3>
+<p>Cửa hàng 1 đến 100 có 1.000 hóa đơn mỗi nơi. Cứ 7 hóa đơn có một hóa đơn quá hạn. Cửa hàng 101 mới mở, chưa có hóa đơn. Chưa tạo index để quan sát tác động riêng của câu SQL.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">pt_invoices</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">shop_id</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">       </span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'overdue'</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="s1">'paid'</span><span class="w"> </span><span class="k">END</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">state</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">100000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">g</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">pt_invoices</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="2-giu-nguyen-cau-hoi-nghiep-vu-oi-cach-tinh">2. Giữ nguyên câu hỏi nghiệp vụ, đổi cách tính<a class="headerlink" href="#2-giu-nguyen-cau-hoi-nghiep-vu-oi-cach-tinh" title="Permanent link">&para;</a></h3>
+<p>Câu ban đầu đếm số hóa đơn rồi chuyển thành boolean.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">has_debt</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pt_invoices</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">shop_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'overdue'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kế hoạch có dạng <code>Seq Scan → Aggregate</code>. Scan đưa lên 143 dòng, loại 99.857 dòng. <code>Aggregate</code> trả một giá trị <code>true</code>.</p>
+<p>Chuyển sang <code>EXISTS</code> để executor có thể dừng khi gặp bằng chứng đầu tiên.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pt_invoices</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">shop_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'overdue'</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">has_debt</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Plan vẫn ghi <code>Seq Scan</code>, lần này nằm trong <code>InitPlan</code> của <code>Result</code>. Với thứ tự nạp ở lần thử, sáu dòng đầu bị loại và dòng thứ bảy khớp. Tổng lượt truy cập buffer cục bộ giảm từ 576 xuống 1. Không có cam kết rằng một phép quét luôn gặp kết quả ở vị trí này.</p>
+<h3 id="3-kiem-tra-truong-hop-khong-co-ket-qua">3. Kiểm tra trường hợp không có kết quả<a class="headerlink" href="#3-kiem-tra-truong-hop-khong-co-ket-qua" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pt_invoices</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">shop_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'overdue'</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">has_debt</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Để kết luận <code>false</code>, executor loại đủ 100.000 dòng. Nếu API thường gặp cửa hàng không có nợ, chỉ đo trường hợp đầu sẽ bỏ sót nguyên nhân gây độ trễ.</p>
+<h3 id="4-tao-uong-tim-kiem-cho-tap-hoa-on-can-quan-tam">4. Tạo đường tìm kiếm cho tập hóa đơn cần quan tâm<a class="headerlink" href="#4-tao-uong-tim-kiem-cho-tap-hoa-on-can-quan-tam" title="Permanent link">&para;</a></h3>
+<p>Giữ nguyên câu hỏi cho cửa hàng 101. <a href="../indexes/partial-indexes/">Partial index</a> chỉ chứa hóa đơn quá hạn. Sau khi đọc plan, so kết quả của hai cách viết trên cả hai cửa hàng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">pt_overdue_shop</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">pt_invoices</span><span class="w"> </span><span class="p">(</span><span class="n">shop_id</span><span class="p">)</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'overdue'</span><span class="p">;</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pt_invoices</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">shop_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'overdue'</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">has_debt</span><span class="p">;</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">k</span><span class="p">.</span><span class="n">shop_id</span><span class="p">,</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">       </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pt_invoices</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">i</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">        </span><span class="k">WHERE</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">shop_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">k</span><span class="p">.</span><span class="n">shop_id</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'overdue'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">by_count</span><span class="p">,</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">       </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pt_invoices</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">i</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">               </span><span class="k">WHERE</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">shop_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">k</span><span class="p">.</span><span class="n">shop_id</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'overdue'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">by_exists</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="k">FROM</span><span class="w"> </span><span class="p">(</span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">7</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">101</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">k</span><span class="p">(</span><span class="n">shop_id</span><span class="p">);</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Cửa hàng</th>
+<th>Cách kiểm tra</th>
+<th>Node đọc</th>
+<th style="text-align: right;">Dòng scan trả / bị lọc</th>
+<th style="text-align: right;">Buffer cục bộ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td><code>count(*) &gt; 0</code></td>
+<td><code>Seq Scan</code></td>
+<td style="text-align: right;">143 / 99.857</td>
+<td style="text-align: right;">576</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>EXISTS</code></td>
+<td><code>Seq Scan</code></td>
+<td style="text-align: right;">1 / 6</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>101</td>
+<td><code>EXISTS</code></td>
+<td><code>Seq Scan</code></td>
+<td style="text-align: right;">0 / 100.000</td>
+<td style="text-align: right;">576</td>
+</tr>
+<tr>
+<td>101</td>
+<td><code>EXISTS</code> và partial index</td>
+<td><code>Index Only Scan</code></td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>Hai cột kết quả đều là <code>true</code> cho 7 và <code>false</code> cho 101. Ở lần cuối, <code>Index Cond: (shop_id = 101)</code> xác định phạm vi cần tìm. Không có mục khớp nên <code>Heap Fetches: 0</code>. Kết luận này không cho biết các trang chứa hóa đơn khác có all-visible hay không.</p>
+<h2 id="cach-ra-quyet-inh-tren-he-thong-that">Cách ra quyết định trên hệ thống thật<a class="headerlink" href="#cach-ra-quyet-inh-tren-he-thong-that" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Chọn mục tiêu.</strong> Với API, ghi p95, p99 và tần suất theo nhóm tham số. Với báo cáo, ghi thời gian hoàn thành, lượng dữ liệu đọc và mức ảnh hưởng lên truy vấn đồng thời.</li>
+<li><strong>Lưu mốc so sánh.</strong> Giữ SQL, kiểu tham số, role, phiên bản, cấu hình liên quan và phân bố dữ liệu. Thử cả trường hợp phổ biến, hiếm và rỗng. Phân biệt chờ khóa, chờ kết nối, thời gian server thực thi và thời gian truyền kết quả.</li>
+<li><strong>Mỗi lần đổi một yếu tố.</strong> Trong bài, đổi SQL ở cửa hàng 7 rồi đo ảnh hưởng của index ở cửa hàng 101. Không so hai dòng khác cửa hàng để quy kết tác dụng của index.</li>
+<li><strong>Xác minh trước khi triển khai.</strong> Kiểm tra kết quả, chạy lặp xen kẽ, đo tải đọc và ghi. Nếu hóa đơn đổi trạng thái liên tục, tính cả chi phí duy trì partial index. Đặt ngưỡng quay lui theo yêu cầu dịch vụ.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Nếu kế hoạch của bạn khác</p>
+<p>Kiểm tra thống kê, lượng dữ liệu, phiên bản, index sẵn có và cấu hình phiên. Đừng tắt <code>enable_seqscan</code> trên server chỉ để tái hiện hình dạng plan trong bài. Câu hỏi cần trả lời là phần việc nào được bỏ qua và kết quả còn đúng hay không.</p>
+</div>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Thấy Seq Scan sau tối ưu có phải thất bại?</summary>
+<p>Không. Trong truy vấn của cửa hàng 7, cùng một loại scan nhưng <code>EXISTS</code> cho phép dừng sau dòng khớp đầu tiên. Đọc số dòng, bộ lọc, buffer và node cha trước khi kết luận.</p>
+</details>
+<details class="question">
+<summary>Khi nào không thể thay COUNT bằng EXISTS?</summary>
+<p>Khi giao diện cần số lượng chính xác, ngưỡng lớn hơn một hoặc phân nhóm theo số hóa đơn. Cũng cần phân biệt <code>count(cột)</code> bỏ qua <code>NULL</code>, còn <code>EXISTS</code> kiểm tra sự tồn tại của dòng thỏa điều kiện.</p>
+</details>
+<details class="question">
+<summary>Có nên thử thêm worker trước khi sửa SQL?</summary>
+<p>Hãy xác định có cần xét toàn bộ dữ liệu hay không. Phép kiểm tra tồn tại có thể chỉ cần vài mục index. Báo cáo cộng doanh thu trên hầu hết bảng là ứng viên phù hợp hơn để đo lợi ích và chi phí parallel query.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../indexes/overview/">Tổng quan Indexes</a> · <a href="../../sql/concurrency-control/">Chẩn đoán chờ khóa</a></li>
+<li><a href="https://www.postgresql.org/docs/current/performance-tips.html">PostgreSQL – Performance Tips</a> · <a href="https://www.postgresql.org/docs/current/functions-subquery.html#FUNCTIONS-SUBQUERY-EXISTS">EXISTS</a> · <a href="https://www.postgresql.org/docs/current/parallel-query.html">Parallel Query</a></li>
+<li><a href="https://roadmap.sh/postgresql-dba">Lộ trình PostgreSQL DBA</a></li>
+</ul>
 
 
 
