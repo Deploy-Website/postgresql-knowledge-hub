@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#roles-security" class="md-skip">
+        <a href="#roles-attributes-membership" class="md-skip">
           Bỏ qua
         </a>
       
@@ -3456,10 +3456,82 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#vi-du-phan-quyen-cho-app" class="md-nav__link">
+  <a href="#thiet-ke-quyen-cho-dich-vu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Ví dụ phân quyền cho app
+        Thiết kế quyền cho dịch vụ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lab-kiem-tra-ca-quyen-co-va-quyen-khong-co" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab — Kiểm tra cả quyền có và quyền không có
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lab — Kiểm tra cả quyền có và quyền không có">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-khoi-tao-owner-nhom-quyen-va-tai-khoan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Khởi tạo owner, nhóm quyền và tài khoản
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-oi-chieu-quyen-hieu-luc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Đối chiếu quyền hiệu lực
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ieu-tra-mot-quyen-ngoai-du-kien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Điều tra một quyền ngoài dự kiến
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
       
     </span>
   </a>
@@ -8162,10 +8234,82 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#vi-du-phan-quyen-cho-app" class="md-nav__link">
+  <a href="#thiet-ke-quyen-cho-dich-vu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Ví dụ phân quyền cho app
+        Thiết kế quyền cho dịch vụ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lab-kiem-tra-ca-quyen-co-va-quyen-khong-co" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab — Kiểm tra cả quyền có và quyền không có
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lab — Kiểm tra cả quyền có và quyền không có">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-khoi-tao-owner-nhom-quyen-va-tai-khoan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Khởi tạo owner, nhóm quyền và tài khoản
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-oi-chieu-quyen-hieu-luc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Đối chiếu quyền hiệu lực
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ieu-tra-mot-quyen-ngoai-du-kien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Điều tra một quyền ngoài dự kiến
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
       
     </span>
   </a>
@@ -8189,17 +8333,142 @@
 
 
 
-<h1 id="roles-security">Roles &amp; Security<a class="headerlink" href="#roles-security" title="Permanent link">&para;</a></h1>
-<p>Nên tách vai trò quản trị và tài khoản ứng dụng, cấp quyền tối thiểu cần thiết.</p>
-<h2 id="vi-du-phan-quyen-cho-app">Ví dụ phân quyền cho app<a class="headerlink" href="#vi-du-phan-quyen-cho-app" title="Permanent link">&para;</a></h2>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">app_reader</span><span class="w"> </span><span class="n">LOGIN</span><span class="w"> </span><span class="n">PASSWORD</span><span class="w"> </span><span class="s1">'replace-with-secure-secret'</span><span class="p">;</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">CONNECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">appdb</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">app_reader</span><span class="p">;</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1">-- Thực thi trong database appdb:</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">USAGE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">app_reader</span><span class="p">;</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="n">TABLES</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">app_reader</span><span class="p">;</span>
+<h1 id="roles-attributes-membership">Roles, Attributes &amp; Membership<a class="headerlink" href="#roles-attributes-membership" title="Permanent link">&para;</a></h1>
+<p>Tách người sở hữu bảng, tài khoản triển khai và tài khoản đọc dữ liệu. Mục tiêu là để API đọc được đơn hàng nhưng không thể tự sửa bảng hoặc chuyển sang role sở hữu.</p>
+<h2 id="thiet-ke-quyen-cho-dich-vu">Thiết kế quyền cho dịch vụ<a class="headerlink" href="#thiet-ke-quyen-cho-dich-vu" title="Permanent link">&para;</a></h2>
+<p>Role tồn tại ở cấp cluster. Quyền schema và bảng nằm trong từng database. <code>LOGIN</code> cho phép dùng role làm danh tính kết nối, vẫn cần qua HBA, xác thực và <code>CONNECT</code>. Role <code>NOLOGIN</code> phù hợp để gom quyền hoặc sở hữu đối tượng.</p>
+<table>
+<thead>
+<tr>
+<th>Role lab</th>
+<th>Đăng nhập</th>
+<th>Nhiệm vụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ops_owner</code></td>
+<td>Không</td>
+<td>Sở hữu schema và bảng</td>
+</tr>
+<tr>
+<td><code>ops_deploy</code></td>
+<td>Có</td>
+<td>Phải <code>SET ROLE ops_owner</code> khi chạy DDL</td>
+</tr>
+<tr>
+<td><code>ops_reader</code></td>
+<td>Không</td>
+<td>Có <code>USAGE</code> schema và <code>SELECT</code> bảng đã chọn</td>
+</tr>
+<tr>
+<td><code>ops_api</code></td>
+<td>Có</td>
+<td>Kế thừa quyền đọc, không có đường chuyển sang owner</td>
+</tr>
+</tbody>
+</table>
+<p>Từ PostgreSQL 16, mỗi lần cấp membership có thể quy định <code>INHERIT</code> để tự dùng quyền thông thường của nhóm, <code>SET</code> để chuyển role và <code>ADMIN</code> để quản lý membership đó. Kiểm tra cả đường gián tiếp qua các nhóm khác. Quyền sở hữu cho phép sửa hoặc xóa đối tượng nên phải giới hạn người có thể nhận vai trò owner.</p>
+<h2 id="lab-kiem-tra-ca-quyen-co-va-quyen-khong-co">Lab — Kiểm tra cả quyền có và quyền không có<a class="headerlink" href="#lab-kiem-tra-ca-quyen-co-va-quyen-khong-co" title="Permanent link">&para;</a></h2>
+<p>Dùng superuser của <a href="../server-administration/installation-and-server-setup/">lab PostgreSQL 16</a> mới. Các role <code>LOGIN</code> chỉ tồn tại bên trong transaction, không đặt mật khẩu. Nếu tên đã tồn tại, dừng và dùng lab khác. Bài dùng <code>SET LOCAL ROLE</code> để kiểm tra quyền SQL, không kiểm tra bước xác thực mạng.</p>
+<h3 id="1-khoi-tao-owner-nhom-quyen-va-tai-khoan">1. Khởi tạo owner, nhóm quyền và tài khoản<a class="headerlink" href="#1-khoi-tao-owner-nhom-quyen-va-tai-khoan" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">ops_owner</span><span class="w"> </span><span class="n">NOLOGIN</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">ops_reader</span><span class="w"> </span><span class="n">NOLOGIN</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">ops_api</span><span class="w"> </span><span class="n">LOGIN</span><span class="p">;</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">ops_deploy</span><span class="w"> </span><span class="n">LOGIN</span><span class="p">;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">GRANT</span><span class="w"> </span><span class="n">ops_reader</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">ops_api</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="n">INHERIT</span><span class="w"> </span><span class="k">TRUE</span><span class="p">,</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="k">FALSE</span><span class="p">;</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">GRANT</span><span class="w"> </span><span class="n">ops_owner</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">ops_deploy</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="n">INHERIT</span><span class="w"> </span><span class="k">FALSE</span><span class="p">,</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="k">TRUE</span><span class="p">;</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">ops_sales</span><span class="w"> </span><span class="k">AUTHORIZATION</span><span class="w"> </span><span class="n">ops_owner</span><span class="p">;</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">ops_owner</span><span class="p">;</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ops_sales</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">int</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="nb">int</span><span class="p">);</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">ops_sales</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">150</span><span class="p">);</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">USAGE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">ops_sales</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">ops_reader</span><span class="p">;</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ops_sales</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">ops_reader</span><span class="p">;</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">RESET</span><span class="w"> </span><span class="k">ROLE</span><span class="p">;</span>
 </span></code></pre></div>
-<p>Cấp quyền cho bảng tạo mới cần <code>ALTER DEFAULT PRIVILEGES</code> đúng role tạo bảng. Tránh lưu secrets trong source code, shell history hoặc trong tài liệu nội bộ công khai.</p>
-<p>Tham khảo: <a href="https://www.postgresql.org/docs/current/user-manag.html">Database Roles</a>, <a href="https://www.postgresql.org/docs/current/ddl-priv.html">Privileges</a>.</p>
+<p>Lệnh tạo bảng chạy sau khi chuyển sang <code>ops_owner</code>, nhờ vậy owner sẽ ổn định khi thay tài khoản CI. Tên bảng có schema tường minh để tránh phụ thuộc <code>search_path</code>.</p>
+<h3 id="2-oi-chieu-quyen-hieu-luc">2. Đối chiếu quyền hiệu lực<a class="headerlink" href="#2-oi-chieu-quyen-hieu-luc" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_has_role</span><span class="p">(</span><span class="s1">'ops_deploy'</span><span class="p">,</span><span class="w"> </span><span class="s1">'ops_owner'</span><span class="p">,</span><span class="w"> </span><span class="s1">'USAGE'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">inherited</span><span class="p">,</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">       </span><span class="n">pg_has_role</span><span class="p">(</span><span class="s1">'ops_deploy'</span><span class="p">,</span><span class="w"> </span><span class="s1">'ops_owner'</span><span class="p">,</span><span class="w"> </span><span class="s1">'SET'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">can_switch</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">       </span><span class="n">pg_has_role</span><span class="p">(</span><span class="s1">'ops_api'</span><span class="p">,</span><span class="w"> </span><span class="s1">'ops_owner'</span><span class="p">,</span><span class="w"> </span><span class="s1">'SET'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">api_can_switch</span><span class="p">;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">ops_api</span><span class="p">;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">session_user</span><span class="p">,</span><span class="w"> </span><span class="k">current_user</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ops_sales</span><span class="p">.</span><span class="n">orders</span><span class="p">;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">has_schema_privilege</span><span class="p">(</span><span class="s1">'ops_sales'</span><span class="p">,</span><span class="w"> </span><span class="s1">'CREATE'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">can_create</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">       </span><span class="n">has_table_privilege</span><span class="p">(</span><span class="s1">'ops_sales.orders'</span><span class="p">,</span><span class="w"> </span><span class="s1">'SELECT'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">can_read</span><span class="p">,</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">       </span><span class="n">has_table_privilege</span><span class="p">(</span><span class="s1">'ops_sales.orders'</span><span class="p">,</span><span class="w"> </span><span class="s1">'UPDATE'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">can_update</span><span class="p">;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">RESET</span><span class="w"> </span><span class="k">ROLE</span><span class="p">;</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả đo trên 16.15 với cấu hình ban đầu của lab.</p>
+<table>
+<thead>
+<tr>
+<th>Kiểm tra</th>
+<th>Kết quả</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inherited / can_switch</code> của deploy</td>
+<td><code>false / true</code></td>
+<td>Phải chuyển vai trò để dùng quyền owner</td>
+</tr>
+<tr>
+<td><code>api_can_switch</code></td>
+<td><code>false</code></td>
+<td>API không có đường <code>SET ROLE</code> sang owner</td>
+</tr>
+<tr>
+<td><code>session_user / current_user / sum</code></td>
+<td><code>ops_admin / ops_api / 150</code></td>
+<td>Login quản trị đang thực thi với quyền API</td>
+</tr>
+<tr>
+<td><code>can_create / can_read / can_update</code></td>
+<td><code>false / true / false</code></td>
+<td>Đọc được, không tạo đối tượng trong schema và không có UPDATE mức bảng</td>
+</tr>
+</tbody>
+</table>
+<p><code>SET ROLE</code> từ superuser không chứng minh login ứng dụng có quyền chuyển sang mọi role. Vì vậy truy vấn <code>pg_has_role</code> chỉ rõ tên role cần kiểm tra. Quyền mức cột, RLS và function <code>SECURITY DEFINER</code> có thể ảnh hưởng khả năng thao tác thực tế. Kiểm tra các đường đó nếu hệ thống có sử dụng.</p>
+<h2 id="ieu-tra-mot-quyen-ngoai-du-kien">Điều tra một quyền ngoài dự kiến<a class="headerlink" href="#ieu-tra-mot-quyen-ngoai-du-kien" title="Permanent link">&para;</a></h2>
+<p>Chạy bằng tài khoản kiểm toán được phép, thay tên role theo hệ thống. Sau rollback lab, không còn dòng nào mang tên role vừa tạo.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">member_role</span><span class="p">.</span><span class="n">rolname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">member_name</span><span class="p">,</span><span class="w"> </span><span class="k">granted</span><span class="p">.</span><span class="n">rolname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">granted_role</span><span class="p">,</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">       </span><span class="n">m</span><span class="p">.</span><span class="n">inherit_option</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">set_option</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">admin_option</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_auth_members</span><span class="w"> </span><span class="n">m</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_roles</span><span class="w"> </span><span class="n">member_role</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">member_role</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">member</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_roles</span><span class="w"> </span><span class="k">granted</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">granted</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">roleid</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">member_role</span><span class="p">.</span><span class="n">rolname</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'ops_api'</span><span class="p">,</span><span class="w"> </span><span class="s1">'ops_deploy'</span><span class="p">,</span><span class="w"> </span><span class="s1">'ops_reader'</span><span class="p">);</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">rolname</span><span class="p">,</span><span class="w"> </span><span class="n">rolcanlogin</span><span class="p">,</span><span class="w"> </span><span class="n">rolsuper</span><span class="p">,</span><span class="w"> </span><span class="n">rolcreatedb</span><span class="p">,</span><span class="w"> </span><span class="n">rolcreaterole</span><span class="p">,</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">       </span><span class="n">rolreplication</span><span class="p">,</span><span class="w"> </span><span class="n">rolbypassrls</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_roles</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">rolname</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'ops_api'</span><span class="p">,</span><span class="w"> </span><span class="s1">'ops_deploy'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Đây là các cạnh trực tiếp. Nếu thu hồi từ một nhóm mà quyền còn, lần theo nhóm lồng nhau, <code>PUBLIC</code>, grant trực tiếp và ownership. <code>REVOKE</code> bỏ nguồn cấp được nêu, không phủ quyết các nguồn còn lại. <code>CONNECT</code> và <code>TEMPORARY</code> trên database thường được cấp cho <code>PUBLIC</code> ban đầu. Kiểm kê đối tượng phụ thuộc trước khi thay đổi mặc định này.</p>
+<div class="admonition warning">
+<p class="admonition-title">Tách login khi bàn giao hoặc thu hồi truy cập</p>
+<p>Chuyển ứng dụng sang login mới cùng nhóm quyền, kiểm tra một kết nối mới và quan sát lỗi. <code>ALTER ROLE ... NOLOGIN</code> chặn đăng nhập mới nhưng không cắt session hiện có. Kiểm tra cả pool và job nền. Kiểm kê ownership ở từng database trước khi xóa role cũ.</p>
+</div>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>GRANT ALL ON DATABASE có cấp SELECT trên các bảng của database?</summary>
+<p>Không. Quyền database như <code>CONNECT</code>, <code>CREATE</code>, <code>TEMPORARY</code> khác quyền schema, table và sequence. Cấp đúng <code>USAGE</code> schema và <code>SELECT</code> trên bảng hoặc view cần đọc.</p>
+</details>
+<details class="question">
+<summary>Vì sao không để login của API sở hữu bảng rồi REVOKE quyền DDL?</summary>
+<p>Quyền thay đổi định nghĩa và xóa đối tượng gắn với ownership. Tách owner riêng, giới hạn quyền chuyển role và chỉ cấp các thao tác nghiệp vụ cho API.</p>
+</details>
+<details class="question">
+<summary>Đặt SET FALSE nhưng INHERIT TRUE cho nhóm owner có tạo ranh giới an toàn?</summary>
+<p>Không nên trao quyền owner qua kế thừa cho tài khoản không tin cậy. Thành viên có thể tác động đối tượng do nhóm sở hữu. Lab chỉ dùng cách kế thừa này với nhóm đọc không sở hữu đối tượng.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/16/role-membership.html">PostgreSQL – Role membership</a> · <a href="https://www.postgresql.org/docs/16/sql-grant.html">GRANT</a> · <a href="https://www.postgresql.org/docs/current/ddl-priv.html">Privileges</a></li>
+<li><a href="../server-administration/client-authentication-and-database-roles/default-privileges/">Default Privileges</a> · <a href="../server-administration/client-authentication-and-database-roles/authentication-methods/">Kiểm tra login SCRAM</a></li>
+</ul>
 
 
 

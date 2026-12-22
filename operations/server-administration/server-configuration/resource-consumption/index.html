@@ -3154,6 +3154,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource Consumption
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3170,6 +3188,97 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#xac-inh-vung-bo-nho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xác định vùng bộ nhớ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-giu-nguyen-sql-oi-ngan-sach-sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành — Giữ nguyên SQL, đổi ngân sách sort
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tu-mot-job-toi-tai-ong-thoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Từ một job tới tải đồng thời
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Từ một job tới tải đồng thời">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quyet-inh-trien-khai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quyết định triển khai
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8216,86 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#xac-inh-vung-bo-nho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xác định vùng bộ nhớ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-giu-nguyen-sql-oi-ngan-sach-sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành — Giữ nguyên SQL, đổi ngân sách sort
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tu-mot-job-toi-tai-ong-thoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Từ một job tới tải đồng thời
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Từ một job tới tải đồng thời">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quyet-inh-trien-khai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quyết định triển khai
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8312,112 @@
 
 
 <h1 id="resource-consumption">Resource Consumption<a class="headerlink" href="#resource-consumption" title="Permanent link">&para;</a></h1>
+<p>Báo cáo sắp xếp 100.000 dòng ghi file tạm. Bạn muốn biết tăng <code>work_mem</code> có loại bỏ spill không và bao nhiêu job có thể chạy cùng lúc trước khi đụng giới hạn bộ nhớ.</p>
+<h2 id="xac-inh-vung-bo-nho">Xác định vùng bộ nhớ<a class="headerlink" href="#xac-inh-vung-bo-nho" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Tham số</th>
+<th>Phạm vi cần tính</th>
+<th>Dấu hiệu liên quan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shared_buffers</code></td>
+<td>Dùng chung toàn instance, thay đổi cần restart</td>
+<td>Phân bổ RAM giữa PostgreSQL, OS cache và tiến trình khác</td>
+</tr>
+<tr>
+<td><code>work_mem</code></td>
+<td>Ngân sách cơ sở cho từng phép toán như sort</td>
+<td><code>external merge</code>, temp blocks</td>
+</tr>
+<tr>
+<td><code>hash_mem_multiplier</code></td>
+<td>Nhân với <code>work_mem</code> cho phép toán hash</td>
+<td><code>Batches</code> lớn hơn 1 trong Hash Join</td>
+</tr>
+<tr>
+<td><code>maintenance_work_mem</code></td>
+<td>Tác vụ như tạo index, VACUUM</td>
+<td>Nhiều lệnh bảo trì đồng thời</td>
+</tr>
+<tr>
+<td><code>autovacuum_work_mem</code></td>
+<td>Mỗi autovacuum worker, <code>-1</code> dùng <code>maintenance_work_mem</code></td>
+<td>Đỉnh bộ nhớ trùng đợt bảo trì</td>
+</tr>
+</tbody>
+</table>
+<p><code>work_mem</code> không được cấp phát toàn bộ ngay khi kết nối. Một statement có thể có nhiều phép toán cùng tồn tại. Với parallel query, cần xem những phần nào chạy riêng ở mỗi worker, phần nào chia sẻ và leader có tham gia hay không.</p>
+<h2 id="thuc-hanh-giu-nguyen-sql-oi-ngan-sach-sort">Thực hành — Giữ nguyên SQL, đổi ngân sách sort<a class="headerlink" href="#thuc-hanh-giu-nguyen-sql-oi-ngan-sach-sort" title="Permanent link">&para;</a></h2>
+<p>Chạy trong một phiên lab mới. Bảng tạm giúp tách buffer chứa dữ liệu bảng khỏi temp I/O của sort. <code>EXPLAIN ANALYZE</code> thực thi truy vấn mà không truyền 100.000 dòng về giao diện.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ops_sort</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">md5</span><span class="p">(</span><span class="n">i</span><span class="p">::</span><span class="nb">text</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">100000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">g</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">ops_sort</span><span class="p">;</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">work_mem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'1MB'</span><span class="p">;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ops_sort</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">code</span><span class="p">;</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">work_mem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'32MB'</span><span class="p">;</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ops_sort</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">code</span><span class="p">;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả một lần chạy PostgreSQL 16.15 trên Windows, block 8 KiB.</p>
+<table>
+<thead>
+<tr>
+<th><code>work_mem</code></th>
+<th>Sort Method</th>
+<th style="text-align: right;">Dung lượng node báo</th>
+<th style="text-align: right;">Temp read / written (block)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 MB</td>
+<td>external merge</td>
+<td style="text-align: right;">Disk 4.632 kB</td>
+<td style="text-align: right;">1.154 / 1.162</td>
+</tr>
+<tr>
+<td>32 MB</td>
+<td>quicksort</td>
+<td style="text-align: right;">Memory 9.323 kB</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+</tbody>
+</table>
+<p>Hai kế hoạch đều quét 100.000 dòng, <code>local hit=896</code>. Ở lần đầu, <code>1.162 × 8 = 9.296 KiB</code> là lượng ghi tính theo block, khác kích thước vùng đĩa của sort vì có thể ghi qua nhiều lượt. Khi nằm trong RAM, biểu diễn tuple và cấu trúc sort cũng tốn chỗ. Đừng lấy <code>Disk</code> làm giá trị <code>work_mem</code> cần đặt.</p>
+<h2 id="tu-mot-job-toi-tai-ong-thoi">Từ một job tới tải đồng thời<a class="headerlink" href="#tu-mot-job-toi-tai-ong-thoi" title="Permanent link">&para;</a></h2>
+<p>Giả định 8 job, mỗi job có 2 sort và 1 hash cùng hoạt động, không có parallel worker. Với <code>work_mem = 32MB</code>, <code>hash_mem_multiplier = 2</code>, ngân sách mô hình là <code>8 × (2 × 32 + 1 × 64) = 1.024 MiB</code>. Đây là ước tính cho các toán tử giả định, chưa kể bộ nhớ backend, cache, bảo trì và phần cấp phát khác.</p>
+<p>Xem số liệu database ở hai thời điểm bằng hai transaction riêng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">(),</span><span class="w"> </span><span class="n">datname</span><span class="p">,</span><span class="w"> </span><span class="n">temp_files</span><span class="p">,</span><span class="w"> </span><span class="n">temp_bytes</span><span class="p">,</span><span class="w"> </span><span class="n">stats_reset</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_database</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">();</span>
+</span></code></pre></div>
+<p>Nếu <code>stats_reset</code> không đổi, tính chênh lệch <code>temp_bytes</code> theo khoảng thời gian. Counter cộng các phiên trong database và cập nhật có độ trễ. Dùng plan hoặc log file tạm theo PID để quy về một job.</p>
+<h3 id="quyet-inh-trien-khai">Quyết định triển khai<a class="headerlink" href="#quyet-inh-trien-khai" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Nếu chỉ cần 20 dòng đầu, thử index hỗ trợ <code>ORDER BY ... LIMIT</code> và so chi phí ghi duy trì index.</li>
+<li>Nếu phải xuất toàn bộ, thử <code>SET LOCAL</code> cho job và giới hạn số job đồng thời. Tăng dần concurrency, theo dõi RAM của cgroup, temp I/O, p95 API. Nếu vi phạm ngưỡng dịch vụ, giảm concurrency hoặc trở về mức cũ.</li>
+<li><code>temp_file_limit</code> có thể chặn một process ghi file tạm vượt mức và làm truy vấn lỗi. Giới hạn áp dụng theo process, không bao gồm bảng tạm tạo tường minh. Kiểm tra cách job xử lý lỗi trước.</li>
+</ul>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Có thể nhân max_connections với work_mem để ra RAM tối đa không?</summary>
+<p>Không. Kết nối idle có thể chưa dùng sort. Một query có thể dùng nhiều sort, hash và worker. Lập ngân sách theo tải đồng thời và xác minh bằng đỉnh bộ nhớ đo được.</p>
+</details>
+<details class="question">
+<summary>Không còn spill thì có nên nâng work_mem toàn cluster?</summary>
+<p>Kết quả chỉ chứng minh sort cụ thể đã nằm trong RAM. Thử tải hỗn hợp và giới hạn thay đổi ở job có lợi ích. Một sort vừa RAM vẫn có thể tiêu tốn CPU hoặc đọc quá nhiều dòng.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/16/runtime-config-resource.html">Resource Consumption</a> · <a href="https://www.postgresql.org/docs/current/using-explain.html">EXPLAIN</a></li>
+<li><a href="../../installation-and-server-setup/managing-kernel-resources/">Giới hạn cgroup</a> · <a href="../../../../guide/performance/performance-and-parallel-query/visualizing-execution-plans/">Visualizing Execution Plans</a></li>
+</ul>
 
 
 

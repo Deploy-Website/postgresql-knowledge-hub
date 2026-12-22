@@ -2929,6 +2929,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Starting the Server
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2945,6 +2963,91 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-ung-cong-cu-quan-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn đúng công cụ quản lý
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-tu-ngoai-vao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra từ ngoài vào
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#khi-startup-that-bai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi startup thất bại
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dung-sau-khi-lam-xong-cac-bai-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dừng sau khi làm xong các bài lab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8210,80 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-ung-cong-cu-quan-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn đúng công cụ quản lý
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-tu-ngoai-vao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra từ ngoài vào
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#khi-startup-that-bai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi startup thất bại
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dung-sau-khi-lam-xong-cac-bai-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dừng sau khi làm xong các bài lab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8300,89 @@
 
 
 <h1 id="starting-the-server">Starting the Server<a class="headerlink" href="#starting-the-server" title="Permanent link">&para;</a></h1>
+<p>Sau khi deploy, health check chuyển xanh nhưng API ghi đơn hàng vẫn lỗi. Tách ba câu hỏi khi kiểm tra startup. Có đúng tiến trình đang chạy? PostgreSQL có nhận kết nối? Role ứng dụng có làm được việc cần làm?</p>
+<h2 id="chon-ung-cong-cu-quan-ly">Chọn đúng công cụ quản lý<a class="headerlink" href="#chon-ung-cong-cu-quan-ly" title="Permanent link">&para;</a></h2>
+<p>Cluster tự tạo trong <a href="../creating-a-cluster-with-initdb/">bài initdb</a> dùng <code>pg_ctl</code>. Nếu cluster thuộc systemd, Windows Service hoặc operator, dùng chính công cụ đang quản lý nó. Hai bộ điều khiển có thể cùng cố khởi động khi một bên thấy tiến trình dừng.</p>
+<p>Trong terminal của bài trước, chạy <code>pg_ctl status</code> và <code>pg_isready -h 127.0.0.1 -p 56439</code>. Với lab chưa chạy, mong đợi không có server. Nếu thấy phản hồi, xác định chủ cổng trước. <code>no response</code> cũng có thể do tiến trình khác chiếm cổng mà không nói giao thức PostgreSQL.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Bash</label><label for="__tabbed_1_2">PowerShell</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pg_ctl<span class="w"> </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$PGDATA</span><span class="s2">"</span><span class="w"> </span>-l<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB</span><span class="s2">/server.log"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>-o<span class="w"> </span><span class="s2">"-c listen_addresses=127.0.0.1 -p 56439"</span><span class="w"> </span>-w<span class="w"> </span>-t<span class="w"> </span><span class="m">60</span><span class="w"> </span>start
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="s2">"</span><span class="nv">$LAB</span><span class="s2">/server.log"</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">pg_ctl</span> <span class="n">-D</span> <span class="nv">$env:PGDATA</span> <span class="n">-l</span> <span class="s2">"$LAB\server.log"</span> <span class="n">-o</span> <span class="s2">"-c listen_addresses=127.0.0.1 -p 56439"</span> <span class="n">-w</span> <span class="n">-t</span> <span class="n">60</span> <span class="nb">start</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">Get-Content</span> <span class="s2">"$LAB\server.log"</span> <span class="n">-Tail</span> <span class="n">20</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><code>listen_addresses</code> giới hạn TCP ở loopback. Linux còn có Unix socket. Nếu thư mục socket mặc định của gói không cho user lab ghi, thêm <code>-k $LAB</code> vào chuỗi <code>-o</code> trong Bash, giữ nguyên hai tùy chọn TCP. <code>-t 60</code> chỉ giới hạn thời gian client chờ. Server vẫn có thể đang recovery sau timeout.</p>
+<h2 id="kiem-tra-tu-ngoai-vao">Kiểm tra từ ngoài vào<a class="headerlink" href="#kiem-tra-tu-ngoai-vao" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pg_ctl<span class="w"> </span>status
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>pg_isready<span class="w"> </span>-h<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>-p<span class="w"> </span><span class="m">56439</span><span class="w"> </span>-t<span class="w"> </span><span class="m">3</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>psql<span class="w"> </span>-X<span class="w"> </span>-h<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>-p<span class="w"> </span><span class="m">56439</span><span class="w"> </span>-U<span class="w"> </span>ops_admin<span class="w"> </span>-d<span class="w"> </span>postgres
+</span></code></pre></div>
+<p><code>pg_isready</code> trả mã 0 khi nhận kết nối, 1 khi server từ chối tạm thời, 2 khi không phản hồi và 3 khi không thực hiện được phép thử vì tham số không hợp lệ. Probe có thể trả 0 dù mật khẩu sai.</p>
+<p>Chạy trong psql. Câu ghi dưới đây chỉ xác minh khả năng tạo bảng thường của <strong>role lab</strong> trên node ghi. Dùng tên không trùng với đối tượng có sẵn.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_postmaster_start_time</span><span class="p">(),</span><span class="w"> </span><span class="n">pg_is_in_recovery</span><span class="p">(),</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">       </span><span class="n">inet_server_port</span><span class="p">(),</span><span class="w"> </span><span class="k">current_user</span><span class="p">;</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">ops_write_probe</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">);</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">ops_write_probe</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kỳ vọng cổng <code>56439</code>, recovery <code>false</code>, trả <code>1</code>, sau rollback không còn bảng lab. Ứng dụng thường không cần quyền tạo bảng. Khi nghiệm thu ứng dụng, dùng nghiệp vụ thử đã kiểm soát, tránh trigger gọi dịch vụ ngoài và sequence có tác dụng tồn tại sau rollback.</p>
+<h2 id="khi-startup-that-bai">Khi startup thất bại<a class="headerlink" href="#khi-startup-that-bai" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Dòng log hoặc triệu chứng</th>
+<th>Việc cần làm trước khi thử lại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Address already in use</code></td>
+<td>Đối chiếu PID lắng nghe và cấu hình port. Không dừng tiến trình lạ</td>
+</tr>
+<tr>
+<td><code>database files are incompatible with server</code></td>
+<td>So <code>PG_VERSION</code> với major của binary do service gọi</td>
+</tr>
+<tr>
+<td><code>lock file "postmaster.pid" already exists</code></td>
+<td>Đối chiếu PID, command line, volume và node khác có thể đang giữ storage. Không xóa file khi chưa loại trừ server còn sống</td>
+</tr>
+<tr>
+<td><code>database system is starting up</code></td>
+<td>Đọc các dòng redo, lỗi đọc WAL và I/O. Restart liên tục có thể làm chậm recovery</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dung-sau-khi-lam-xong-cac-bai-lab">Dừng sau khi làm xong các bài lab<a class="headerlink" href="#dung-sau-khi-lam-xong-cac-bai-lab" title="Permanent link">&para;</a></h2>
+<p>Thoát psql bằng <code>\q</code>. Chỉ dừng khi đã đối chiếu đúng <code>PGDATA</code>. Để tiếp tục bài TLS hoặc cấu hình, giữ server chạy.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pg_ctl<span class="w"> </span>status
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>pg_ctl<span class="w"> </span>-m<span class="w"> </span>fast<span class="w"> </span>-w<span class="w"> </span>-t<span class="w"> </span><span class="m">60</span><span class="w"> </span>stop
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>pg_ctl<span class="w"> </span>status
+</span></code></pre></div>
+<p><code>smart</code> chờ client tự rời, có thể bị pool giữ vô hạn. <code>fast</code> cắt session, hủy transaction đang chạy và shutdown có kiểm soát. <code>immediate</code> bỏ qua shutdown bình thường và lần sau cần crash recovery. Trước bảo trì hãy ngừng nhận request và cho pool trả kết nối.</p>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Tại sao probe xanh nhưng INSERT lỗi read-only?</summary>
+<p>Standby có thể nhận truy vấn đọc. Kiểm tra <code>pg_is_in_recovery()</code>, <code>SHOW transaction_read_only</code> và đường định tuyến của writer. Primary cũng có thể mở transaction chỉ đọc.</p>
+</details>
+<details class="question">
+<summary>Client mất kết nối lúc COMMIT vì restart. Retry ngay được không?</summary>
+<p>Có thể server đã commit trước khi client nhận phản hồi. Tra cứu theo mã yêu cầu duy nhất và áp dụng cơ chế idempotency trước khi gửi lại.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/app-pg-ctl.html">pg_ctl</a> · <a href="https://www.postgresql.org/docs/current/app-pg-isready.html">pg_isready</a> · <a href="https://www.postgresql.org/docs/current/server-shutdown.html">Shutdown</a></li>
+<li><a href="../../server-configuration/connections/">Ngân sách kết nối</a> · <a href="../ssl/">TLS</a></li>
+</ul>
 
 
 

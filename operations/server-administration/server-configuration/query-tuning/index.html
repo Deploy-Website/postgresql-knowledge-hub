@@ -3210,6 +3210,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query Tuning
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3226,6 +3244,97 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#generic-plan-va-custom-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generic plan và custom plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lab-so-cung-tham-so-o-hai-che-o" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab — So cùng tham số ở hai chế độ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lab — So cùng tham số ở hai chế độ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-node-scan-bo-qua-mot-dong-cua-aggregate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc node scan, bỏ qua một dòng của Aggregate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chan-oan-trong-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chẩn đoán trong ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8216,86 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#generic-plan-va-custom-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generic plan và custom plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lab-so-cung-tham-so-o-hai-che-o" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab — So cùng tham số ở hai chế độ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lab — So cùng tham số ở hai chế độ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-node-scan-bo-qua-mot-dong-cua-aggregate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc node scan, bỏ qua một dòng của Aggregate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chan-oan-trong-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chẩn đoán trong ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8312,107 @@
 
 
 <h1 id="query-tuning">Query Tuning<a class="headerlink" href="#query-tuning" title="Permanent link">&para;</a></h1>
+<p>Một API dùng prepared statement để tính số liệu theo tenant. Tenant lớn chiếm 99% bảng, phần còn lại mỗi tenant một dòng. Cùng SQL, cùng index, tại sao đổi tham số lại làm thay đổi kế hoạch phù hợp?</p>
+<h2 id="generic-plan-va-custom-plan">Generic plan và custom plan<a class="headerlink" href="#generic-plan-va-custom-plan" title="Permanent link">&para;</a></h2>
+<p>Custom plan dùng giá trị tham số ở lần thực thi để lập kế hoạch. Generic plan tiết kiệm công lập lại kế hoạch nhưng không biết giá trị cụ thể. Với <code>plan_cache_mode = auto</code> trên PostgreSQL 16, prepared statement có tham số thường dùng custom plan trong 5 lượt đầu rồi so chi phí ước tính trung bình với generic plan. Không có quy tắc bắt buộc lượt thứ 6 phải dùng generic.</p>
+<h2 id="lab-so-cung-tham-so-o-hai-che-o">Lab — So cùng tham số ở hai chế độ<a class="headerlink" href="#lab-so-cung-tham-so-o-hai-che-o" title="Permanent link">&para;</a></h2>
+<p>Chạy một lần trong psql mới. Bảng tạm loại bỏ ảnh hưởng của parallel scan. Cột <code>payload</code> buộc phép tổng hợp cần dữ liệu ngoài index. Chế độ ép plan chỉ phục vụ đối chứng trong transaction.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ops_orders</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">99000</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">END</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">tenant</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">       </span><span class="n">repeat</span><span class="p">(</span><span class="s1">'x'</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">payload</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">100000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">g</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ops_orders</span><span class="w"> </span><span class="p">(</span><span class="n">tenant</span><span class="p">);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">ops_orders</span><span class="p">;</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">PREPARE</span><span class="w"> </span><span class="n">ops_lookup</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="k">length</span><span class="p">(</span><span class="n">payload</span><span class="p">))</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ops_orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">tenant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">plan_cache_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">force_generic_plan</span><span class="p">;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="n">ops_lookup</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="n">ops_lookup</span><span class="p">(</span><span class="mi">99999</span><span class="p">);</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">plan_cache_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">force_custom_plan</span><span class="p">;</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="n">ops_lookup</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">TIMING</span><span class="w"> </span><span class="k">OFF</span><span class="p">)</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="n">ops_lookup</span><span class="p">(</span><span class="mi">99999</span><span class="p">);</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">DEALLOCATE</span><span class="w"> </span><span class="n">ops_lookup</span><span class="p">;</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="oc-node-scan-bo-qua-mot-dong-cua-aggregate">Đọc node scan, bỏ qua một dòng của Aggregate<a class="headerlink" href="#oc-node-scan-bo-qua-mot-dong-cua-aggregate" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Chế độ</th>
+<th style="text-align: right;">Tenant</th>
+<th>Scan</th>
+<th style="text-align: right;">Ước lượng</th>
+<th style="text-align: right;">Thực tế</th>
+<th style="text-align: right;">Local hit + read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generic</td>
+<td style="text-align: right;">1</td>
+<td>Index Scan</td>
+<td style="text-align: right;">333</td>
+<td style="text-align: right;">99.000</td>
+<td style="text-align: right;">1.609</td>
+</tr>
+<tr>
+<td>Generic</td>
+<td style="text-align: right;">99999</td>
+<td>Index Scan</td>
+<td style="text-align: right;">333</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Custom</td>
+<td style="text-align: right;">1</td>
+<td>Seq Scan</td>
+<td style="text-align: right;">99.010</td>
+<td style="text-align: right;">99.000</td>
+<td style="text-align: right;">1.600</td>
+</tr>
+<tr>
+<td>Custom</td>
+<td style="text-align: right;">99999</td>
+<td>Index Scan</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>Trong lần đo 16.15, điều kiện generic hiện <code>tenant = $1</code>. Với tenant 1, scan thực tế trả số dòng gấp khoảng 297 lần ước lượng. Custom plan thấy giá trị phổ biến và quét bảng, loại 1.000 dòng. <code>ANALYZE</code> lấy mẫu nên con số và loại scan có thể đổi.</p>
+<p>Chênh lệch 9 buffer ở tenant 1 chưa chứng minh lợi ích độ trễ đủ bù chi phí lập plan. Với truy vấn join, sai lệch từ scan có thể làm tăng số vòng lặp ở node cha. Đo trên SQL đầy đủ trước khi thay đổi ứng dụng.</p>
+<h2 id="chan-oan-trong-ung-dung">Chẩn đoán trong ứng dụng<a class="headerlink" href="#chan-oan-trong-ung-dung" title="Permanent link">&para;</a></h2>
+<p>Trong <strong>chính backend</strong> đang giữ prepared statement, trước khi <code>DEALLOCATE</code>, có thể xem bộ đếm sau. Ở một kết nối quản trị độc lập bạn sẽ không thấy statement của ứng dụng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">parameter_types</span><span class="p">,</span><span class="w"> </span><span class="n">generic_plans</span><span class="p">,</span><span class="w"> </span><span class="n">custom_plans</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_prepared_statements</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">prepare_time</span><span class="p">;</span>
+</span></code></pre></div>
+<ol>
+<li>Kiểm tra driver có dùng server-side prepare, ngưỡng prepare, kiểu tham số và pool mode. Ngưỡng của driver và quyết định của server là hai bước khác nhau.</li>
+<li>Thu thập dải tham số phổ biến, hiếm và rỗng đã ẩn dữ liệu nhạy cảm. Kiểm tra <code>pg_stats</code>, độ mới thống kê và kiểu dữ liệu trước khi thử ép plan.</li>
+<li>Lặp xen kẽ hai chế độ với cùng tham số, so tổng planning và execution, số buffer, kết quả và p95 theo tenant. Chạy thêm chuỗi truy vấn đại diện với <code>auto</code> để xác minh lỗi thực sự xảy ra.</li>
+<li>Nếu custom có lợi rõ ràng, thử trong transaction của riêng tác vụ, kiểm tra CPU planning khi tăng concurrency. Bỏ <code>SET LOCAL</code> để quay lại chính sách mặc định.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Tham số planner có phạm vi rộng</p>
+<p><code>effective_cache_size</code> là ước lượng cache khả dụng cho planner, không cấp phát RAM. <code>random_page_cost</code> thay đổi so sánh chi phí của nhiều truy vấn. Không sửa toàn instance hoặc tắt <code>enable_seqscan</code> chỉ vì một tenant.</p>
+</div>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Copy SQL và thay $1 bằng literal trong psql có tái hiện được lỗi không?</summary>
+<p>Có thể bỏ mất generic plan, kiểu bind và trạng thái session. Dùng <code>PREPARE</code> với kiểu tương ứng, <code>EXPLAIN EXECUTE</code> rồi kiểm tra điều kiện hiển thị ở node scan.</p>
+</details>
+<details class="question">
+<summary>Có index mà planner chọn Seq Scan cho tenant 1 là sai?</summary>
+<p>Truy vấn cần payload của 99% dòng. Quét bảng có thể tránh đọc thêm index. Đo lượng dữ liệu cần truy cập và chi phí toàn kế hoạch cho từng nhóm tham số.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/16/sql-prepare.html">PREPARE</a> · <a href="https://www.postgresql.org/docs/current/runtime-config-query.html">Query Planning</a> · <a href="https://www.postgresql.org/docs/current/view-pg-prepared-statements.html">pg_prepared_statements</a></li>
+<li><a href="../../../../guide/performance/performance-and-parallel-query/statistics-used-by-the-planner/">Statistics Used by the Planner</a> · <a href="../../../../guide/performance/explain/">Using EXPLAIN</a></li>
+</ul>
 
 
 

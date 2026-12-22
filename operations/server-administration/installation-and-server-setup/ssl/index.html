@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ssl" class="md-skip">
+        <a href="#ssl-va-xac-minh-danh-tinh-server" class="md-skip">
           Bỏ qua
         </a>
       
@@ -2985,6 +2985,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSL
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3001,6 +3019,80 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-chung-chi-dung-mot-ngay-trong-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Chứng chỉ dùng một ngày trong lab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-thu-danh-tinh-ung-va-sai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Thử danh tính đúng và sai
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-thay-chung-chi-ma-khong-lam-gian-oan-lan-reconnect-sau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Thay chứng chỉ mà không làm gián đoạn lần reconnect sau
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8199,69 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-chung-chi-dung-mot-ngay-trong-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Chứng chỉ dùng một ngày trong lab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-thu-danh-tinh-ung-va-sai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Thử danh tính đúng và sai
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-thay-chung-chi-ma-khong-lam-gian-oan-lan-reconnect-sau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Thay chứng chỉ mà không làm gián đoạn lần reconnect sau
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8122,7 +8277,98 @@
 
 
 
-<h1 id="ssl">SSL<a class="headerlink" href="#ssl" title="Permanent link">&para;</a></h1>
+<h1 id="ssl-va-xac-minh-danh-tinh-server">SSL và xác minh danh tính server<a class="headerlink" href="#ssl-va-xac-minh-danh-tinh-server" title="Permanent link">&para;</a></h1>
+<p>Hãy thử kết nối đúng và sai hostname tới cùng một IP. Qua đó bạn có thể kiểm tra riêng ba điều kiện khi mở dịch vụ TCP cho ứng dụng.</p>
+<table>
+<thead>
+<tr>
+<th>Điều kiện</th>
+<th>Nơi cấu hình</th>
+<th>Cách kiểm chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server hỗ trợ TLS</td>
+<td><code>ssl</code>, chứng chỉ và private key</td>
+<td><code>pg_stat_ssl</code> của chính phiên</td>
+</tr>
+<tr>
+<td>Server yêu cầu TLS trên tuyến này</td>
+<td>Thứ tự rule <code>hostssl</code> và <code>hostnossl</code></td>
+<td>Thử <code>sslmode=disable</code> phải thất bại</td>
+</tr>
+<tr>
+<td>Client tin đúng server</td>
+<td>CA tin cậy và <code>sslmode=verify-full</code></td>
+<td>Tên hợp lệ thành công, sai tên thất bại</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-chung-chi-dung-mot-ngay-trong-lab">1. Chứng chỉ dùng một ngày trong lab<a class="headerlink" href="#1-chung-chi-dung-mot-ngay-trong-lab" title="Permanent link">&para;</a></h2>
+<p>Dùng cluster <a href="../starting-the-server/">đã khởi động</a> và OpenSSL 3. Chỉ thực hiện trong <code>PGDATA</code> mới của lab, <strong>dừng nếu đã có server.key hoặc server.crt</strong>. Ví dụ tự ký cho <code>localhost</code>. Production dùng chứng chỉ có SAN khớp DNS thật, chuỗi CA theo tổ chức và quy trình luân chuyển khóa.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Bash</label><label for="__tabbed_1_2">PowerShell</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PGDATA</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>openssl<span class="w"> </span>req<span class="w"> </span>-x509<span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span>-noenc<span class="w"> </span>-days<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>-keyout<span class="w"> </span>server.key<span class="w"> </span>-out<span class="w"> </span>server.crt<span class="w"> </span>-subj<span class="w"> </span><span class="s2">"/CN=localhost"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span>-addext<span class="w"> </span><span class="s2">"subjectAltName=DNS:localhost"</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>server.key
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Chạy bằng tài khoản sở hữu thư mục lab có ACL riêng. Đảm bảo <code>openssl.exe</code> có trong PATH.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">Set-Location</span> <span class="nv">$env:PGDATA</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">openssl</span> <span class="n">req</span> <span class="n">-x509</span> <span class="n">-newkey</span> <span class="n">rsa</span><span class="p">:</span><span class="n">2048</span> <span class="n">-noenc</span> <span class="n">-days</span> <span class="n">1</span> <span class="n">-keyout</span> <span class="n">server</span><span class="p">.</span><span class="n">key</span> <span class="n">-out</span> <span class="n">server</span><span class="p">.</span><span class="n">crt</span> <span class="n">-subj</span> <span class="s2">"/CN=localhost"</span> <span class="n">-addext</span> <span class="s2">"subjectAltName=DNS:localhost"</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Đặt trong <code>postgresql.conf</code> của <strong>lab</strong>. Đường dẫn tương đối tính từ data directory. Không chép private key sang máy client.</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">ssl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">on</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">ssl_cert_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'server.crt'</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="na">ssl_key_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'server.key'</span>
+</span></code></pre></div>
+<p>Trong shell chạy <code>pg_ctl reload</code>, đọc log và mở phiên mới. Nếu reload gặp lỗi chứng chỉ, server có thể tiếp tục dùng cấu hình SSL cũ.</p>
+<h2 id="2-thu-danh-tinh-ung-va-sai">2. Thử danh tính đúng và sai<a class="headerlink" href="#2-thu-danh-tinh-ung-va-sai" title="Permanent link">&para;</a></h2>
+<p>Đứng trong thư mục vừa tạo file. Client lab dùng bản công khai <code>server.crt</code> làm điểm tin cậy. Trong thực tế phân phối CA qua kênh độc lập. <code>hostaddr</code> cố định IP kết nối, <code>host</code> là tên cần đối chiếu. Tắt GSS encryption riêng cho phép thử để đo đúng TLS.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>psql<span class="w"> </span>-X<span class="w"> </span>-d<span class="w"> </span><span class="s2">"host=localhost hostaddr=127.0.0.1 port=56439 dbname=postgres user=ops_admin gssencmode=disable sslmode=verify-full sslrootcert=server.crt"</span>
+</span></code></pre></div>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">ssl</span><span class="p">;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">ssl</span><span class="p">,</span><span class="w"> </span><span class="k">version</span><span class="p">,</span><span class="w"> </span><span class="n">cipher</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_ssl</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">();</span>
+</span></code></pre></div>
+<p>Trên lab 16.15, phiên trả <code>t</code>, <code>TLSv1.3</code>, <code>TLS_AES_256_GCM_SHA384</code>. Bộ mã tùy bản build và thỏa thuận hai đầu. Thoát bằng <code>\q</code> rồi thử đổi duy nhất tên.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>psql<span class="w"> </span>-X<span class="w"> </span>-d<span class="w"> </span><span class="s2">"host=wrong.test hostaddr=127.0.0.1 port=56439 dbname=postgres user=ops_admin gssencmode=disable sslmode=verify-full sslrootcert=server.crt"</span><span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT 1"</span>
+</span></code></pre></div>
+<p>Lab báo <code>server certificate for "localhost" does not match host name "wrong.test"</code>. Nếu nhận lỗi DNS, timeout hoặc CA, phép thử chưa chứng minh bước kiểm tra hostname. Tiếp tục với <a href="../../client-authentication-and-database-roles/the-pg_hbaconf-file/">bài HBA</a> để chặn kết nối rõ.</p>
+<h2 id="3-thay-chung-chi-ma-khong-lam-gian-oan-lan-reconnect-sau">3. Thay chứng chỉ mà không làm gián đoạn lần reconnect sau<a class="headerlink" href="#3-thay-chung-chi-ma-khong-lam-gian-oan-lan-reconnect-sau" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Kiểm kê cả hai chặng khi có pooler. PostgreSQL chỉ quan sát được chặng tới nó. Ghi ngày hết hạn, SAN, issuer và fingerprint của từng endpoint.</li>
+<li>Nếu đổi CA, triển khai trust bundle chứa CA cũ và mới tới client trước. Xác minh client thực sự đã đọc bundle.</li>
+<li>Thay cặp chứng chỉ và khóa khớp nhau, giữ quyền file, reload và đọc log. Tạo kết nối <strong>mới</strong> bằng driver ứng dụng qua từng DNS. Giữ bản cũ còn hiệu lực để quay lui nếu cần.</li>
+<li>Chỉ loại CA cũ sau khi mọi endpoint và client đã chuyển. Lập lịch reconnect có kiểm soát để kiểm tra đường đi qua pool.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Kết nối mã hóa vẫn có thể sai đích</p>
+<p><code>sslmode=require</code> yêu cầu mã hóa. Với libpq có root CA sẵn, nó có thể kiểm tra như <code>verify-ca</code> vì tương thích ngược. Chọn rõ <code>verify-full</code> khi cần kiểm tra cả hostname. <code>ssl=on</code> ở server vẫn cho phép TCP rõ nếu HBA chấp nhận.</p>
+</div>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Có thể nhìn pg_stat_ssl để biết client đã bật verify-full không?</summary>
+<p>Không. View cho biết TLS trên kết nối hiện tại. Cần xem cấu hình driver và thử sai tên hoặc CA để kiểm tra chính sách tin cậy phía client.</p>
+</details>
+<details class="question">
+<summary>Vì sao kết nối theo IP bị lỗi dù DNS cùng trỏ về IP đó?</summary>
+<p>Client kiểm tra danh tính được yêu cầu. Chứng chỉ lab chỉ có tên localhost. Dùng đúng DNS hoặc cấp SAN phù hợp nếu bắt buộc dùng IP.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/ssl-tcp.html">PostgreSQL – SSL phía server</a> · <a href="https://www.postgresql.org/docs/current/libpq-ssl.html">libpq SSL</a> · <a href="https://www.postgresql.org/docs/current/libpq-connect.html">Tham số kết nối</a></li>
+<li><a href="../../client-authentication-and-database-roles/authentication-methods/">Phương thức xác thực</a></li>
+</ul>
 
 
 

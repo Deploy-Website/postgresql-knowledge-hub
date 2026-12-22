@@ -8095,6 +8095,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-bai-theo-su-co" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn bài theo sự cố
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lo-trinh-thuc-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lộ trình thực hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bai-tap-ban-giao-ca-truc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bài tập bàn giao ca trực
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8111,17 +8163,98 @@
 
 
 <h1 id="operations">Operations<a class="headerlink" href="#operations" title="Permanent link">&para;</a></h1>
-<p>Tổng hợp các thao tác vận hành PostgreSQL thường gặp: quan sát tải, bảo trì thống kê, xử lý backup và phân quyền.</p>
-<ul>
-<li><a href="monitoring/">Monitoring</a></li>
-<li><a href="vacuum/">VACUUM &amp; ANALYZE</a></li>
-<li><a href="backup-restore/">Backup &amp; Restore</a></li>
-<li><a href="security/">Roles &amp; Security</a></li>
-</ul>
-<div class="admonition warning">
-<p class="admonition-title">Production</p>
-<p>Trước khi chạy trên production: xác định phạm vi thao tác, quyền hiện tại, khả năng rollback, backup và lịch bảo trì.</p>
+<p>Ca trực bắt đầu bằng một cảnh báo. Hãy xác định đúng instance, thu bằng chứng trước khi can thiệp và kiểm tra lại bằng đường kết nối của người gặp lỗi. Ba nhóm đầu dưới đây dùng chung một cluster lab để bạn thực hành từ lúc tạo server đến khi bàn giao cho ứng dụng.</p>
+<h2 id="chon-bai-theo-su-co">Chọn bài theo sự cố<a class="headerlink" href="#chon-bai-theo-su-co" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Bắt đầu từ đâu</th>
+<th>Bằng chứng cần có trước khi xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sau reboot, database có vẻ trống</td>
+<td><a href="server-administration/installation-and-server-setup/">Installation &amp; Server Setup</a></td>
+<td>System identifier, volume, cổng và trạng thái recovery</td>
+</tr>
+<tr>
+<td>PostgreSQL không lên sau khi đổi ổ dữ liệu</td>
+<td><a href="server-administration/installation-and-server-setup/starting-the-server/">Startup</a> · <a href="server-administration/client-authentication-and-database-roles/selinux/">SELinux</a></td>
+<td>Dòng lỗi đầu tiên, owner, mount và audit</td>
+</tr>
+<tr>
+<td>Đã reload nhưng cấu hình chưa đổi</td>
+<td><a href="server-administration/server-configuration/setting-parameters/">Setting Parameters</a></td>
+<td>Giá trị hiệu lực, nguồn, context và log</td>
+</tr>
+<tr>
+<td>API timeout sau rolling deploy</td>
+<td><a href="server-administration/server-configuration/connections/">Connections</a> · <a href="server-administration/server-configuration/logging/">Logging</a></td>
+<td>Thời gian đợi pool, PID, blocker, thời lượng SQL</td>
+</tr>
+<tr>
+<td>Báo cáo tràn file tạm hoặc chỉ một tenant chậm</td>
+<td><a href="server-administration/server-configuration/resource-consumption/">Bộ nhớ</a> · <a href="server-administration/server-configuration/query-tuning/">Prepared statement</a></td>
+<td>Plan với cùng tham số, temp I/O, số job đồng thời</td>
+</tr>
+<tr>
+<td>Dung lượng pg_wal tăng</td>
+<td><a href="server-administration/server-configuration/write-ahead-log-configuration/">Đo WAL sinh ra và WAL bị giữ</a></td>
+<td>Tốc độ tăng thực của filesystem, archive, slot</td>
+</tr>
+<tr>
+<td>Đổi chứng chỉ hoặc mật khẩu làm client mất kết nối</td>
+<td><a href="server-administration/installation-and-server-setup/ssl/">TLS</a> · <a href="server-administration/client-authentication-and-database-roles/the-pg_hbaconf-file/">HBA</a> · <a href="server-administration/client-authentication-and-database-roles/authentication-methods/">SCRAM</a></td>
+<td>Kết quả của một kết nối vật lý mới qua đúng endpoint</td>
+</tr>
+<tr>
+<td>Báo cáo chỉ lỗi ở bảng tạo sau deploy</td>
+<td><a href="security/">Roles</a> · <a href="server-administration/client-authentication-and-database-roles/default-privileges/">Default Privileges</a></td>
+<td>Role tạo bảng, ACL và quyền hiệu lực của login</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lo-trinh-thuc-hanh">Lộ trình thực hành<a class="headerlink" href="#lo-trinh-thuc-hanh" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="server-administration/installation-and-server-setup/creating-a-cluster-with-initdb/">Dựng cluster</a> và <a href="server-administration/installation-and-server-setup/starting-the-server/">khởi động</a> ở <code>127.0.0.1:56439</code>. Giữ terminal gốc để dùng lại các biến môi trường. Thử TLS trước HBA và SCRAM nếu làm bài kết nối.</li>
+<li><a href="server-administration/server-configuration/">Điều chỉnh cấu hình</a>. Dùng phiên psql mới cho mỗi bài. So sánh kết quả trước và sau khi chỉ đổi một yếu tố. Bài chờ khóa cần ba phiên cùng database.</li>
+<li><a href="server-administration/client-authentication-and-database-roles/">Xác thực và phân quyền</a>. Tách lỗi không vào được server khỏi lỗi sau khi đăng nhập. Dùng role thử để kiểm tra quyền đọc và quyền phải bị từ chối.</li>
+<li>Sau khi hoàn tất, rollback các phiên còn mở, dọn login thử, phục hồi HBA và cấu hình đã sửa, thoát psql rồi dừng cluster lab bằng <code>pg_ctl</code>. Thư mục lab và file khóa TLS còn trên đĩa sau khi dừng. Xác nhận đúng đường dẫn lab trước khi xóa.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Môi trường và cách đọc kết quả</p>
+<p>Các số đo trong ba nhóm bài dùng PostgreSQL 16.15 trên Windows với cluster riêng. Plan, thời gian, PID và bộ đếm có thể khác trên máy bạn. Phần Ubuntu, cgroup v2 và SELinux là hướng dẫn theo nền tảng, cần kiểm tra trên máy Linux tương ứng. Mục tiêu số học và ngưỡng giả định được ghi rõ trong từng tình huống.</p>
 </div>
+<h2 id="bai-tap-ban-giao-ca-truc">Bài tập bàn giao ca trực<a class="headerlink" href="#bai-tap-ban-giao-ca-truc" title="Permanent link">&para;</a></h2>
+<p>Kịch bản giả định lúc 09h05, ngay sau khi tăng từ 6 lên 8 pod, p95 API vượt 2 giây. Lúc 09h07 có 20 backend <code>active</code> nhưng CPU chỉ 30%. Lấy ảnh chụp sau bằng tài khoản được phép xem thống kê. Truy vấn không lấy nội dung SQL của khách hàng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">()</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">sampled_at</span><span class="p">,</span><span class="w"> </span><span class="n">datname</span><span class="p">,</span><span class="w"> </span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="n">wait_event_type</span><span class="p">,</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">       </span><span class="n">wait_event</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">sessions</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">       </span><span class="k">max</span><span class="p">(</span><span class="n">clock_timestamp</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">xact_start</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">oldest_xact</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">backend_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'client backend'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">()</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">datname</span><span class="p">,</span><span class="w"> </span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="n">wait_event_type</span><span class="p">,</span><span class="w"> </span><span class="n">wait_event</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">sessions</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trên lab chỉ có một kết nối, kết quả trống là hợp lệ. Thử lại khi A và B đang mở trong bài Connections. <code>oldest_xact</code> là tuổi transaction lớn nhất của nhóm, có thể <code>NULL</code> khi không có transaction. Nó không đo thời gian chờ khóa.</p>
+<details class="question">
+<summary>Nếu 18 trong 20 backend active đang chờ Lock, bạn bàn giao gì?</summary>
+<p>Ghi giờ, node, database, số request bị ảnh hưởng và danh sách PID chặn từ <code>pg_blocking_pids</code>. Xác minh role, tuổi và trạng thái của blocker, liên hệ bên giữ transaction. Kiểm tra lại số waiter và p95 sau khi giải phóng khóa. Chưa đủ dữ liệu để kết luận cần thêm CPU.</p>
+</details>
+<details class="question">
+<summary>Nếu PostgreSQL chỉ có 10 client backend nhưng pool báo hết kết nối?</summary>
+<p>Xác định số pool, giới hạn từng process, thời gian chờ mượn, thời gian giữ và kết nối bị rò. Kiểm tra cả proxy hoặc node khác. Request chờ trong ứng dụng chưa xuất hiện trong <code>pg_stat_activity</code>.</p>
+</details>
+<details class="question">
+<summary>Khi nào có thể đóng sự cố?</summary>
+<p>Khi nghiệp vụ qua đúng endpoint thành công, hàng chờ và tỷ lệ lỗi trở về mức mục tiêu trong cửa sổ đã thống nhất, không còn tác động phụ và mọi thay đổi tạm có người chịu trách nhiệm hoàn nguyên. Lưu mốc trước và sau để lần trực tiếp theo đối chiếu.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="monitoring/">Monitoring</a> · <a href="vacuum/">VACUUM &amp; ANALYZE</a> · <a href="backup-restore/">Backup &amp; Restore</a> · <a href="../guide/sql/concurrency-control/">Kiểm soát đồng thời</a></li>
+<li><a href="https://www.postgresql.org/docs/current/admin.html">PostgreSQL – Server Administration</a> · <a href="https://roadmap.sh/postgresql-dba">Lộ trình PostgreSQL DBA</a></li>
+</ul>
 
 
 

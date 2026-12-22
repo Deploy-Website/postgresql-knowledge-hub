@@ -3098,6 +3098,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting Parameters
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3114,6 +3132,97 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tim-nguon-ang-co-hieu-luc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tìm nguồn đang có hiệu lực
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-1-ba-gia-tri-trong-mot-phien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 1 — Ba giá trị trong một phiên
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành 1 — Ba giá trị trong một phiên">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neu-chi-mot-tai-khoan-bi-khac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nếu chỉ một tài khoản bị khác
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-2-reload-chua-u" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 2 — Reload chưa đủ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8216,86 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tim-nguon-ang-co-hieu-luc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tìm nguồn đang có hiệu lực
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-1-ba-gia-tri-trong-mot-phien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 1 — Ba giá trị trong một phiên
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành 1 — Ba giá trị trong một phiên">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neu-chi-mot-tai-khoan-bi-khac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nếu chỉ một tài khoản bị khác
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-2-reload-chua-u" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành 2 — Reload chưa đủ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8312,136 @@
 
 
 <h1 id="setting-parameters">Setting Parameters<a class="headerlink" href="#setting-parameters" title="Permanent link">&para;</a></h1>
+<p>Bạn sửa <code>postgresql.conf</code>, reload thành công nhưng <code>SHOW</code> vẫn trả giá trị cũ. Bài này giúp tách giá trị trên đĩa, giá trị server có thể áp dụng và giá trị phiên đang dùng.</p>
+<h2 id="tim-nguon-ang-co-hieu-luc">Tìm nguồn đang có hiệu lực<a class="headerlink" href="#tim-nguon-ang-co-hieu-luc" title="Permanent link">&para;</a></h2>
+<p>Chạy bằng quản trị lab. <code>pg_file_settings</code> mặc định chỉ dành cho superuser. <code>sourcefile</code> có thể bị ẩn do thiếu quyền hoặc tham số đến từ nguồn khác.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">config_file</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="k">source</span><span class="p">,</span><span class="w"> </span><span class="n">sourcefile</span><span class="p">,</span><span class="w"> </span><span class="n">sourceline</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">       </span><span class="n">boot_val</span><span class="p">,</span><span class="w"> </span><span class="n">reset_val</span><span class="p">,</span><span class="w"> </span><span class="n">pending_restart</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_settings</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'work_mem'</span><span class="p">,</span><span class="w"> </span><span class="s1">'max_connections'</span><span class="p">,</span><span class="w"> </span><span class="s1">'port'</span><span class="p">,</span><span class="w"> </span><span class="s1">'log_min_duration_statement'</span><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">seqno</span><span class="p">,</span><span class="w"> </span><span class="n">sourcefile</span><span class="p">,</span><span class="w"> </span><span class="n">sourceline</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="n">applied</span><span class="p">,</span><span class="w"> </span><span class="n">error</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_file_settings</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'work_mem'</span><span class="p">,</span><span class="w"> </span><span class="s1">'max_connections'</span><span class="p">,</span><span class="w"> </span><span class="s1">'port'</span><span class="p">)</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">seqno</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Đọc file theo <code>seqno</code> kể cả các file include. Khi một dòng bị dòng sau ghi đè, <code>applied = false</code> có thể đi cùng <code>error IS NULL</code>. View đọc <strong>nội dung file hiện tại</strong>. Nếu chưa reload, nó có thể khác cấu hình đang chạy.</p>
+<table>
+<thead>
+<tr>
+<th><code>context</code></th>
+<th>Cách thay đổi</th>
+<th>Cần xác minh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>postmaster</code></td>
+<td>Restart có kế hoạch</td>
+<td>Thời điểm khởi động và giá trị mới</td>
+</tr>
+<tr>
+<td><code>sighup</code></td>
+<td>Reload</td>
+<td>Log server và giá trị sau khi xử lý tín hiệu</td>
+</tr>
+<tr>
+<td><code>backend</code>, <code>superuser-backend</code></td>
+<td>Giá trị file sau reload cho kết nối mới</td>
+<td>Kết nối vật lý mới, chú ý quyền</td>
+</tr>
+<tr>
+<td><code>user</code>, <code>superuser</code></td>
+<td>Có thể <code>SET</code> trong phiên nếu đủ quyền</td>
+<td>Phạm vi transaction, phiên và nguồn đặt mặc định</td>
+</tr>
+<tr>
+<td><code>internal</code></td>
+<td>Server xác định</td>
+<td>Không thể đổi bằng <code>SET</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="thuc-hanh-1-ba-gia-tri-trong-mot-phien">Thực hành 1 — Ba giá trị trong một phiên<a class="headerlink" href="#thuc-hanh-1-ba-gia-tri-trong-mot-phien" title="Permanent link">&para;</a></h2>
+<p>Mở psql mới. Giả sử ban đầu <code>work_mem</code> là <code>4MB</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">work_mem</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">work_mem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'8MB'</span><span class="p">;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">work_mem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'32MB'</span><span class="p">;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'work_mem'</span><span class="p">),</span><span class="w"> </span><span class="k">source</span><span class="p">,</span><span class="w"> </span><span class="n">reset_val</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_settings</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'work_mem'</span><span class="p">;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">work_mem</span><span class="p">;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">RESET</span><span class="w"> </span><span class="n">work_mem</span><span class="p">;</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">work_mem</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Giữa transaction, giá trị là <code>32MB</code>. Sau commit còn <code>8MB</code>. Sau <code>RESET</code> trở về mặc định của phiên, có thể đã bao gồm cấu hình role. <code>boot_val</code> là giá trị khởi đầu khi không có nguồn ghi đè. Với pool, dùng <code>SET LOCAL</code> trong transaction bao quanh truy vấn để giới hạn ảnh hưởng lên người mượn sau.</p>
+<h3 id="neu-chi-mot-tai-khoan-bi-khac">Nếu chỉ một tài khoản bị khác<a class="headerlink" href="#neu-chi-mot-tai-khoan-bi-khac" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">coalesce</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="n">datname</span><span class="p">,</span><span class="w"> </span><span class="s1">'*'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">db</span><span class="p">,</span><span class="w"> </span><span class="k">coalesce</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="n">rolname</span><span class="p">,</span><span class="w"> </span><span class="s1">'*'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">role_name</span><span class="p">,</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">       </span><span class="n">cfg</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_db_role_setting</span><span class="w"> </span><span class="n">s</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_database</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">setdatabase</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_roles</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">setrole</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">CROSS</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="k">LATERAL</span><span class="w"> </span><span class="k">unnest</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">setconfig</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">cfg</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'work_mem=%'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trong các mặc định đăng nhập, thiết lập cho cặp role/database cụ thể ưu tiên hơn role riêng, rồi đến database riêng. <code>SET ROLE</code> không chạy lại các mặc định đăng nhập. Kiểm tra thêm client startup options và lệnh khởi tạo pool.</p>
+<h2 id="thuc-hanh-2-reload-chua-u">Thực hành 2 — Reload chưa đủ<a class="headerlink" href="#thuc-hanh-2-reload-chua-u" title="Permanent link">&para;</a></h2>
+<p>Chỉ làm trên lab có <code>max_connections = 100</code> và không có nguồn ghi đè. Giữ phiên quản trị mở. Sao lưu file rồi thêm dòng sau vào cuối <code>postgresql.conf</code>.</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">max_connections</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">110</span>
+</span></code></pre></div>
+<p>Chạy <code>SELECT pg_reload_conf()</code> ở chế độ autocommit. Đợi log báo nhận SIGHUP rồi chạy lại hai truy vấn đầu trong <strong>cùng phiên</strong>. Sau khi quan sát, bỏ đúng dòng vừa thêm và reload lần nữa. Không cần restart cho bài này.</p>
+<table>
+<thead>
+<tr>
+<th>Mốc đo trên PostgreSQL 16.15 Windows</th>
+<th style="text-align: right;"><code>setting</code></th>
+<th><code>pending_restart</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trước sửa</td>
+<td style="text-align: right;">100</td>
+<td>false</td>
+</tr>
+<tr>
+<td>Sau reload, phiên đang mở</td>
+<td style="text-align: right;">100</td>
+<td>true</td>
+</tr>
+<tr>
+<td>Sau reload, phiên mở mới trong lần thử</td>
+<td style="text-align: right;">100</td>
+<td>false</td>
+</tr>
+<tr>
+<td>Phục hồi file và reload, phiên ban đầu</td>
+<td style="text-align: right;">100</td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<p>Log ghi <code>parameter "max_connections" cannot be changed without restarting the server</code>. Dòng <code>110</code> trong <code>pg_file_settings</code> có <code>applied = false</code>. Kết quả phiên mới là quan sát trên môi trường lab, không nên dùng làm quy tắc cho mọi hệ điều hành. Đối chiếu <code>context</code>, giá trị đang chạy và log trước khi quyết định.</p>
+<div class="admonition warning">
+<p class="admonition-title">Thận trọng với ALTER SYSTEM</p>
+<p><code>ALTER SYSTEM</code> ghi vào <code>postgresql.auto.conf</code>, được đọc sau <code>postgresql.conf</code>. Tham số truyền khi chạy <code>postgres -c</code> còn có thể ghi đè cả hai. Không chạy <code>ALTER SYSTEM</code> trong transaction. Nếu trước đó có giá trị riêng ở auto.conf, khôi phục giá trị đó. Chỉ dùng <code>ALTER SYSTEM RESET tên_tham_số</code> khi muốn bỏ hẳn lớp ghi đè đó. Sau đó reload hoặc restart theo context.</p>
+</div>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>pg_reload_conf() trả true có đảm bảo mọi dòng hợp lệ?</summary>
+<p>Hàm xác nhận gửi tín hiệu. Kiểm tra log, <code>pg_file_settings.error</code> và giá trị hiệu lực. Một số thay đổi cần restart dù cú pháp đúng.</p>
+</details>
+<details class="question">
+<summary>Đổi ALTER ROLE rồi mở tab mới trên ứng dụng có đủ không?</summary>
+<p>Tab mới có thể mượn lại backend cũ. Tạo kết nối vật lý mới bằng đúng role và database, so PID, <code>source</code> và <code>SHOW</code> rồi mới lập kế hoạch thay dần các kết nối pool.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/config-setting.html">Setting Parameters</a> · <a href="https://www.postgresql.org/docs/current/view-pg-file-settings.html">pg_file_settings</a> · <a href="https://www.postgresql.org/docs/current/sql-altersystem.html">ALTER SYSTEM</a></li>
+<li><a href="../">Server Configuration</a> · <a href="../connections/">Connections</a></li>
+</ul>
 
 
 

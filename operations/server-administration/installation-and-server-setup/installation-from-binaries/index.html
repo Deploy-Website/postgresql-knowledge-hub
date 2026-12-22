@@ -2845,6 +2845,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation from Binaries
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2861,6 +2879,97 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#phan-biet-ba-phien-ban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân biệt ba phiên bản
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phân biệt ba phiên bản">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kiem-ke-truoc-khi-cai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm kê trước khi cài
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cai-mot-major-xac-inh-tren-ubuntu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cài một major xác định trên Ubuntu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runbook-va-minor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runbook vá minor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8216,86 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#phan-biet-ba-phien-ban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân biệt ba phiên bản
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phân biệt ba phiên bản">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kiem-ke-truoc-khi-cai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm kê trước khi cài
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cai-mot-major-xac-inh-tren-ubuntu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cài một major xác định trên Ubuntu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runbook-va-minor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runbook vá minor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8312,102 @@
 
 
 <h1 id="installation-from-binaries">Installation from Binaries<a class="headerlink" href="#installation-from-binaries" title="Permanent link">&para;</a></h1>
+<p>Một máy có <code>psql</code> 16 và service PostgreSQL 15. Khi vá lỗi, bạn cần xác định gói nào cung cấp tiến trình đang chạy và cách kiểm tra sau khi thay binary.</p>
+<h2 id="phan-biet-ba-phien-ban">Phân biệt ba phiên bản<a class="headerlink" href="#phan-biet-ba-phien-ban" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Kiểm tra</th>
+<th>Trả lời được</th>
+<th>Điểm dễ nhầm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>psql --version</code></td>
+<td>Client đang đứng đầu PATH</td>
+<td>Có thể đang kết nối máy khác</td>
+</tr>
+<tr>
+<td><code>postgres --version</code></td>
+<td>Server binary được gọi từ shell</td>
+<td>Service có thể dùng đường dẫn khác</td>
+</tr>
+<tr>
+<td><code>SHOW server_version</code></td>
+<td>Server phục vụ kết nối hiện tại</td>
+<td>Proxy có thể định tuyến tới replica</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kiem-ke-truoc-khi-cai">Kiểm kê trước khi cài<a class="headerlink" href="#kiem-ke-truoc-khi-cai" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Ubuntu / Debian</label><label for="__tabbed_1_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Chạy trong Bash. <code>pg_lsclusters</code> thuộc gói <code>postgresql-common</code>. Các lệnh của gói Debian chỉ thấy cluster do công cụ đó quản lý.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>psql
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>apt-cache<span class="w"> </span>policy<span class="w"> </span>postgresql-16<span class="w"> </span>postgresql-client-16
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>pg_lsclusters
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>systemctl<span class="w"> </span>list-units<span class="w"> </span><span class="s1">'postgresql*'</span><span class="w"> </span>--all
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Chạy trong PowerShell. Đọc <code>PathName</code> để xác định binary và tham số <code>-D</code> mà service dùng.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">Get-Command</span> <span class="n">psql</span><span class="p">,</span> <span class="n">postgres</span><span class="p">,</span> <span class="n">initdb</span><span class="p">,</span> <span class="n">pg_ctl</span> <span class="n">-All</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Source</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">Get-CimInstance</span> <span class="n">Win32_Service</span> <span class="n">-Filter</span> <span class="s2">"Name LIKE 'postgresql%'"</span> <span class="p">|</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">State</span><span class="p">,</span> <span class="n">StartName</span><span class="p">,</span> <span class="n">PathName</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Nếu chưa cài, lệnh tìm binary có thể báo không tìm thấy. Nếu chỉ cần một máy chạy job dump, cài client phù hợp và kiểm tra thêm <code>pg_dump --version</code>. <code>pg_dump</code> cũ hơn major của server sẽ từ chối dump.</p>
+<h2 id="cai-mot-major-xac-inh-tren-ubuntu">Cài một major xác định trên Ubuntu<a class="headerlink" href="#cai-mot-major-xac-inh-tren-ubuntu" title="Permanent link">&para;</a></h2>
+<p>Ví dụ dành cho VM Ubuntu 24.04 mới có candidate PostgreSQL 16. Kiểm tra kho của bản phân phối hoặc làm theo <a href="https://www.postgresql.org/download/linux/ubuntu/">hướng dẫn PGDG</a> nếu cần major khác. Không thêm kho mới giữa đợt vá khi chưa đánh giá thay đổi dependency.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>apt-cache<span class="w"> </span>policy<span class="w"> </span>postgresql-16<span class="w"> </span>postgresql-client-16
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>sudo<span class="w"> </span>apt-get<span class="w"> </span>--simulate<span class="w"> </span>install<span class="w"> </span>postgresql-16<span class="w"> </span>postgresql-client-16
+</span></code></pre></div>
+<p>Đọc phiên bản candidate, origin và danh sách gói bị thay thế. Nếu đúng kế hoạch, cài và kiểm tra cluster mà package có thể tự tạo.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>postgresql-16<span class="w"> </span>postgresql-client-16
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>pg_lsclusters
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>/usr/lib/postgresql/16/bin/postgres<span class="w"> </span>--version
+</span></code></pre></div>
+<p>Giả sử kết quả là <code>16 main 5432 online postgres</code>. Chỉ khi đúng hàng này mới dùng các giá trị dưới đây.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>systemctl<span class="w"> </span>status<span class="w"> </span>postgresql@16-main<span class="w"> </span>--no-pager
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>/usr/lib/postgresql/16/bin/psql<span class="w"> </span>-X<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span><span class="w"> </span>-d<span class="w"> </span>postgres
+</span></code></pre></div>
+<p>Trong psql, ghi nhận bằng chứng để so sánh sau lần bảo trì.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">server_version</span><span class="p">;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">data_directory</span><span class="p">;</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">config_file</span><span class="p">;</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_postmaster_start_time</span><span class="p">(),</span><span class="w"> </span><span class="n">pg_is_in_recovery</span><span class="p">();</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">extname</span><span class="p">,</span><span class="w"> </span><span class="n">extversion</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_extension</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">extname</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Danh sách extension thuộc database hiện tại. Kiểm kê từng database và cả thư viện trong <code>shared_preload_libraries</code> trước khi nâng cấp. Nếu package đã tạo <code>main</code>, giữ nguyên cluster đó. Bài tiếp theo tạo một lab độc lập ở cổng khác.</p>
+<h2 id="runbook-va-minor">Runbook vá minor<a class="headerlink" href="#runbook-va-minor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Đọc release notes từ bản đang chạy tới bản đích. Kiểm tra yêu cầu riêng như reindex và gói extension tương thích. Xác nhận backup có thể khôi phục, lịch gián đoạn và phương án chuyển traffic.</li>
+<li>Xác định package manager có tự restart service hay không. Tạm ngừng nhận việc mới trên node, chờ giao dịch kết thúc, cập nhật theo cơ chế quản lý của hệ thống.</li>
+<li>Kiểm tra lại phiên bản qua SQL, thời điểm postmaster khởi động, log nạp thư viện, truy vấn ứng dụng và trạng thái replica. Nếu thất bại, giữ node ngoài luồng phục vụ và dùng phương án khôi phục đã thử.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Đổi major</p>
+<p>Từ 16.x sang 17.x cần quy trình nâng cấp dữ liệu như <code>pg_upgrade</code>, dump/restore hoặc chuyển đổi qua replication phù hợp. Không khởi động binary mới trỏ trực tiếp vào data directory của major cũ.</p>
+</div>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Đã nâng package nhưng SQL vẫn trả phiên bản cũ. Kiểm tra gì trước?</summary>
+<p>Đối chiếu endpoint với service, PID, đường dẫn thực thi và thời điểm khởi động. Tiến trình cũ có thể vẫn chạy, hoặc bạn đang kết nối sang node khác.</p>
+</details>
+<details class="question">
+<summary>Có thể lấy thư mục extension của major cũ chép sang major mới?</summary>
+<p>Extension có mã C phụ thuộc ABI. Cài build tương thích, đọc hướng dẫn upgrade của extension và thử nâng cấp trên bản sao trước.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/support/versioning/">PostgreSQL – Versioning</a> · <a href="https://www.postgresql.org/docs/current/upgrading.html">Upgrading a cluster</a> · <a href="https://www.postgresql.org/docs/current/app-pgdump.html">pg_dump</a></li>
+<li><a href="../creating-a-cluster-with-initdb/">Khởi tạo cluster riêng</a></li>
+</ul>
 
 
 

@@ -8097,6 +8097,69 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ban-o-chan-oan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bản đồ chẩn đoán
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chup-danh-tinh-cua-ket-noi-thanh-cong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chụp danh tính của kết nối thành công
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tinh-huong-ban-giao-sau-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tình huống bàn giao sau deploy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8113,6 +8176,103 @@
 
 
 <h1 id="client-authentication-database-roles">Client Authentication &amp; Database Roles<a class="headerlink" href="#client-authentication-database-roles" title="Permanent link">&para;</a></h1>
+<p>Một tài khoản đăng nhập được bằng psql trên máy chủ nhưng API lại báo lỗi. Hãy lần theo đúng đường kết nối và dừng ở lớp đầu tiên có bằng chứng thất bại.</p>
+<h2 id="ban-o-chan-oan">Bản đồ chẩn đoán<a class="headerlink" href="#ban-o-chan-oan" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Dấu hiệu quan sát</th>
+<th>Lớp cần kiểm tra</th>
+<th>Phép thử kế tiếp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Timeout hoặc <code>connection refused</code></td>
+<td>DNS, TCP, listener, firewall</td>
+<td><a href="../installation-and-server-setup/starting-the-server/">Kiểm tra cổng và endpoint</a></td>
+</tr>
+<tr>
+<td><code>certificate verify failed</code></td>
+<td>CA, thời hạn, SAN, TLS ở proxy</td>
+<td><a href="../installation-and-server-setup/ssl/">Thử đúng và sai hostname</a></td>
+</tr>
+<tr>
+<td><code>no pg_hba.conf entry</code></td>
+<td>Loại kết nối, IP nguồn, database, role</td>
+<td><a href="the-pg_hbaconf-file/">Tìm rule đầu tiên khớp</a></td>
+</tr>
+<tr>
+<td><code>password authentication failed</code></td>
+<td>Secret, role, phương thức, driver</td>
+<td><a href="authentication-methods/">Thử SCRAM bằng login riêng</a></td>
+</tr>
+<tr>
+<td><code>permission denied for database</code></td>
+<td>Quyền <code>CONNECT</code></td>
+<td><a href="../../security/">Kiểm tra quyền hiệu lực</a></td>
+</tr>
+<tr>
+<td><code>permission denied for schema</code> hoặc <code>table</code></td>
+<td><code>USAGE</code>, quyền đối tượng, role hiện tại</td>
+<td><a href="../../security/">Roles và membership</a></td>
+</tr>
+<tr>
+<td>Chỉ bảng tạo sau deploy bị lỗi</td>
+<td>Role thực thi DDL và default ACL</td>
+<td><a href="default-privileges/">Default Privileges</a></td>
+</tr>
+<tr>
+<td>Service không đọc được file sau khi đổi volume trên RHEL</td>
+<td>Quyền OS, mount, SELinux</td>
+<td><a href="selinux/">Đối chiếu AVC và nhãn</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="chup-danh-tinh-cua-ket-noi-thanh-cong">Chụp danh tính của kết nối thành công<a class="headerlink" href="#chup-danh-tinh-cua-ket-noi-thanh-cong" title="Permanent link">&para;</a></h2>
+<p>Chạy câu này bằng ứng dụng hoặc psql đi qua đúng host, port, database và TLS của ứng dụng. Không đính kèm DSN chứa mật khẩu vào ticket.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">current_database</span><span class="p">(),</span><span class="w"> </span><span class="k">session_user</span><span class="p">,</span><span class="w"> </span><span class="k">current_user</span><span class="p">,</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">       </span><span class="n">inet_client_addr</span><span class="p">(),</span><span class="w"> </span><span class="n">inet_server_addr</span><span class="p">(),</span><span class="w"> </span><span class="n">inet_server_port</span><span class="p">(),</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">       </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'application_name'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">app</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">       </span><span class="n">pg_backend_pid</span><span class="p">(),</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">ssl</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="k">version</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_ssl</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">();</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">has_database_privilege</span><span class="p">(</span><span class="n">current_database</span><span class="p">(),</span><span class="w"> </span><span class="s1">'CONNECT'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">can_connect</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">       </span><span class="n">current_schemas</span><span class="p">(</span><span class="k">true</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">effective_search_path</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>session_user</code> thường là login ban đầu, <code>current_user</code> quyết định quyền khi thực thi. <code>inet_client_addr()</code> có thể là IP pooler hoặc <code>NULL</code> với socket. <code>current_schemas(true)</code> liệt kê schema hiện hữu có thể tìm kiếm, gồm cả schema ngầm định. Nếu lỗi xảy ra trước khi đăng nhập, dùng log phía server và dữ liệu phía client vì chưa có phiên để chạy SQL.</p>
+<h2 id="tinh-huong-ban-giao-sau-deploy">Tình huống bàn giao sau deploy<a class="headerlink" href="#tinh-huong-ban-giao-sau-deploy" title="Permanent link">&para;</a></h2>
+<p>Giả sử <code>orders_api</code> đọc được <code>sales.orders</code> nhưng không đọc được <code>sales.order_items</code>. Chạy bằng tài khoản được phép kiểm tra, thay đúng tên có thật. Truy vấn dưới đây dùng <code>to_regclass</code> để tránh báo lỗi khi bảng không tồn tại, với điều kiện phiên kiểm tra truy cập được schema.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">WITH</span><span class="w"> </span><span class="n">objects</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'sales.orders'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'sales.order_items'</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">to_regclass</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">found</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">       </span><span class="n">has_table_privilege</span><span class="p">(</span><span class="k">current_user</span><span class="p">,</span><span class="w"> </span><span class="n">to_regclass</span><span class="p">(</span><span class="n">name</span><span class="p">),</span><span class="w"> </span><span class="s1">'SELECT'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">readable</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">objects</span><span class="p">;</span>
+</span></code></pre></div>
+<ul>
+<li><code>found</code> trống ở cả hai bảng trên database lab mới là kết quả bình thường. Trên hệ thống thật, đối chiếu database, schema, chữ hoa thường và trạng thái migration.</li>
+<li>Bảng tồn tại nhưng <code>readable = false</code> dẫn tới kiểm tra owner, ACL và membership. Nếu chỉ bảng mới bị lỗi, thử tạo bảng kế tiếp bằng đúng role migration trong staging.</li>
+<li><code>readable = true</code> nhưng không thấy dòng mong đợi thì kiểm tra điều kiện truy vấn, snapshot, tenant và Row-Level Security. Quyền mức bảng không đảm bảo nhìn thấy mọi dòng. Cũng có thể chỉ được cấp quyền ở một số cột.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Đóng sự cố bằng kiểm thử hai chiều</p>
+<p>Xác nhận thao tác được phép thành công và thao tác ngoài phạm vi vẫn bị từ chối. Ví dụ role báo cáo đọc được bảng mới nhưng không có <code>UPDATE</code> hay <code>CREATE</code>. Lặp lại sau reconnect để loại trừ việc chỉ sửa trong một session.</p>
+</div>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Đã cấp SELECT nhưng ứng dụng vẫn báo permission denied for schema. Thiếu gì?</summary>
+<p>Role cần <code>USAGE</code> để tra đối tượng trong schema. Kiểm tra cả role thực thi lẫn schema trong câu SQL. <code>CREATE</code> trên schema cho phép tạo đối tượng và không cần cho tác vụ chỉ đọc.</p>
+</details>
+<details class="question">
+<summary>Tại sao localhost chạy được mà cùng mật khẩu qua TCP lại lỗi?</summary>
+<p>Trên Unix, psql không chỉ định host có thể dùng socket và peer. TCP có thể đi qua rule khác, địa chỉ IPv6 hoặc proxy. So sánh đường thực tế bằng <code>\conninfo</code> và log trước khi đổi secret.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/client-authentication.html">PostgreSQL – Client authentication</a> · <a href="https://www.postgresql.org/docs/current/functions-info.html#FUNCTIONS-INFO-ACCESS-TABLE">Access privilege inquiry functions</a> · <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html">Row security</a></li>
+<li><a href="../installation-and-server-setup/ssl/">Quy trình kiểm tra TLS</a></li>
+</ul>
 
 
 

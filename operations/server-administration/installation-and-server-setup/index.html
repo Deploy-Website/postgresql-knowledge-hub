@@ -8097,6 +8097,75 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tu-bo-cai-en-mot-ket-noi-a-xac-minh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Từ bộ cài đến một kết nối đã xác minh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-ban-giao-mot-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành bàn giao một instance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thực hành bàn giao một instance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#truoc-khi-giao-cho-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trước khi giao cho ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8113,6 +8182,85 @@
 
 
 <h1 id="installation-server-setup">Installation &amp; Server Setup<a class="headerlink" href="#installation-server-setup" title="Permanent link">&para;</a></h1>
+<p>Bạn vừa nhận một VM có sẵn <code>psql</code>. Dịch vụ báo đang chạy nhưng ứng dụng nhìn thấy database trống. Trước khi chạy migration, hãy chứng minh ứng dụng kết nối đúng <strong>cluster</strong>, đúng database và đúng vai trò của node.</p>
+<h2 id="tu-bo-cai-en-mot-ket-noi-a-xac-minh">Từ bộ cài đến một kết nối đã xác minh<a class="headerlink" href="#tu-bo-cai-en-mot-ket-noi-a-xac-minh" title="Permanent link">&para;</a></h2>
+<p>Một cluster PostgreSQL là tập các database dùng chung một data directory, hệ thống role và tiến trình server quản lý chúng. Một máy có thể chạy hai cluster cùng phiên bản. Một cụm HA có thể có hai máy mang cùng <code>system_identifier</code> do sao chép vật lý.</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Bằng chứng cần thu thập</th>
+<th>Khi nào dừng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="installation-from-binaries/">Kiểm kê binary</a></td>
+<td>Phiên bản client, server, đường dẫn gói, service</td>
+<td>Binary sắp chạy khác major của dữ liệu</td>
+</tr>
+<tr>
+<td><a href="creating-a-cluster-with-initdb/">Tạo cluster</a> hoặc <a href="../../../guide/getting-started/docker/">dùng Docker</a></td>
+<td>Volume, owner, locale, checksum</td>
+<td>Chưa xác định volume đã mount hay chưa</td>
+</tr>
+<tr>
+<td><a href="starting-the-server/">Khởi động</a></td>
+<td>Log, cổng, truy vấn qua đường kết nối thật</td>
+<td>Probe thành công nhưng ứng dụng vào sai node</td>
+</tr>
+<tr>
+<td><a href="managing-kernel-resources/">Đối chiếu tài nguyên</a></td>
+<td>Giới hạn tiến trình, bộ nhớ cgroup, dung lượng</td>
+<td>Có OOM hoặc filesystem hết chỗ</td>
+</tr>
+<tr>
+<td><a href="ssl/">Xác minh TLS</a></td>
+<td>Tên DNS, chuỗi tin cậy, thử sai tên</td>
+<td>Client vẫn chấp nhận danh tính sai</td>
+</tr>
+</tbody>
+</table>
+<h2 id="thuc-hanh-ban-giao-mot-instance">Thực hành bàn giao một instance<a class="headerlink" href="#thuc-hanh-ban-giao-mot-instance" title="Permanent link">&para;</a></h2>
+<p>Các bài dùng cluster tự quản PostgreSQL 16 riêng, tài khoản quản trị lab <code>ops_admin</code>, database <code>postgres</code>, TCP <code>127.0.0.1:56439</code>. Bài <code>initdb</code> và <code>Starting the Server</code> nối tiếp nhau trong cùng terminal. Docker là nhánh độc lập với tên và cổng riêng.</p>
+<p>Sau khi khởi động, chạy SQL sau từ client quản trị. Ghi lại cùng với tên môi trường, endpoint và giờ UTC.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">()</span><span class="w"> </span><span class="k">AT</span><span class="w"> </span><span class="k">TIME</span><span class="w"> </span><span class="k">ZONE</span><span class="w"> </span><span class="s1">'UTC'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">checked_utc</span><span class="p">,</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">       </span><span class="n">current_database</span><span class="p">(),</span><span class="w"> </span><span class="k">session_user</span><span class="p">,</span><span class="w"> </span><span class="k">current_user</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">       </span><span class="n">inet_server_addr</span><span class="p">(),</span><span class="w"> </span><span class="n">inet_server_port</span><span class="p">(),</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">       </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'server_version'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">version</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">       </span><span class="n">pg_is_in_recovery</span><span class="p">()</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">in_recovery</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">       </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'transaction_read_only'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">read_only</span><span class="p">;</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">system_identifier</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_control_system</span><span class="p">();</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">data_directory</span><span class="p">;</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">config_file</span><span class="p">;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">hba_file</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trong lab mới, mong đợi <code>postgres</code>, <code>ops_admin</code>, cổng <code>56439</code>, <code>in_recovery = false</code>, <code>read_only = off</code>. Khi kết nối qua Unix socket, địa chỉ và cổng IP có thể là <code>NULL</code>. Quyền xem đường dẫn và control data có thể bị giới hạn. Với dịch vụ managed, đối chiếu thêm instance ID trong control plane.</p>
+<h3 id="truoc-khi-giao-cho-ung-dung">Trước khi giao cho ứng dụng<a class="headerlink" href="#truoc-khi-giao-cho-ung-dung" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Chạy lại truy vấn đầu bằng role ứng dụng từ chính mạng của ứng dụng. Nếu có proxy, ghi cả endpoint client gọi và backend PostgreSQL quan sát được.</li>
+<li>Kiểm tra một mốc dữ liệu đã biết như phiên bản migration và một truy vấn đọc bằng role thật. Với writer, thử ghi vào bảng kiểm thử được phép và kiểm tra từ kết nối khác sau commit.</li>
+<li>Xác nhận ai quản lý restart, nơi nhận log, đường dẫn tới bản backup và lần restore thử gần nhất. Chỉ mở traffic sau khi các mốc khớp hồ sơ triển khai.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Dấu hiệu vừa tạo nhầm cluster</p>
+<p>Nếu mất toàn bộ database sau reboot và system identifier thay đổi, dừng luồng ghi. Giữ nguyên cả hai nơi lưu trữ, kiểm tra mount, service và log lúc khởi động. Chụp lại bằng chứng trước khi gắn lại volume. Ghi vào cả hai nơi sẽ làm việc đối soát phức tạp hơn.</p>
+</div>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Hai endpoint có cùng system identifier. Có chắc đang nói chuyện với cùng máy?</summary>
+<p>Primary và physical standby cùng nguồn có thể có cùng identifier. Đối chiếu địa chỉ backend, trạng thái recovery và danh tính node từ hệ thống điều phối. Identifier hữu ích để phát hiện nhầm nguồn dữ liệu.</p>
+</details>
+<details class="question">
+<summary>Vì sao kiểm tra bằng superuser thành công mà API vẫn lỗi?</summary>
+<p>Superuser có thể đi qua socket, dùng HBA riêng và bỏ qua kiểm tra quyền đối tượng. Cần thử đúng driver, DNS, TLS, database và role của API.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/runtime.html">PostgreSQL – Server setup</a> · <a href="https://www.postgresql.org/docs/current/functions-info.html">System information</a></li>
+<li><a href="../server-configuration/">Server Configuration</a> · <a href="https://roadmap.sh/postgresql-dba">Lộ trình DBA</a></li>
+</ul>
 
 
 

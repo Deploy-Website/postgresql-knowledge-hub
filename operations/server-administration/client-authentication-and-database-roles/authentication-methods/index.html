@@ -3377,6 +3377,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication Methods
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3393,6 +3411,80 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-theo-uong-ket-noi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn theo đường kết nối
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lab-tao-login-thu-khong-ghi-mat-khau-vao-bai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab — Tạo login thử không ghi mật khẩu vào bài
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chuyen-he-thong-cu-sang-scram-theo-tung-nhom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuyển hệ thống cũ sang SCRAM theo từng nhóm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8199,69 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chon-theo-uong-ket-noi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn theo đường kết nối
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lab-tao-login-thu-khong-ghi-mat-khau-vao-bai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab — Tạo login thử không ghi mật khẩu vào bài
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chuyen-he-thong-cu-sang-scram-theo-tung-nhom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuyển hệ thống cũ sang SCRAM theo từng nhóm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8278,94 @@
 
 
 <h1 id="authentication-methods">Authentication Methods<a class="headerlink" href="#authentication-methods" title="Permanent link">&para;</a></h1>
+<p>Khi chuyển sang SCRAM, một ứng dụng vẫn chạy nhưng job đêm mất kết nối sau lần xoay mật khẩu đầu tiên. Tìm nguyên nhân bằng cách tách phương thức HBA, loại thông tin xác thực đã lưu và khả năng của từng client.</p>
+<h2 id="chon-theo-uong-ket-noi">Chọn theo đường kết nối<a class="headerlink" href="#chon-theo-uong-ket-noi" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Phương thức</th>
+<th>Server kiểm tra</th>
+<th>Điều kiện cần xem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>peer</code></td>
+<td>Tên tài khoản OS do kernel cung cấp</td>
+<td>Unix socket, ánh xạ qua <code>pg_ident.conf</code> nếu cần</td>
+</tr>
+<tr>
+<td><code>scram-sha-256</code></td>
+<td>Bằng chứng client biết mật khẩu</td>
+<td>Driver hỗ trợ SCRAM, verifier phù hợp, dùng thêm TLS để bảo vệ lưu lượng</td>
+</tr>
+<tr>
+<td><code>cert</code></td>
+<td>Chứng chỉ client được CA tin cậy và danh tính phù hợp</td>
+<td><code>hostssl</code>, ánh xạ tên, cấp mới và thu hồi chứng chỉ</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>Client gửi mật khẩu dạng rõ ở lớp giao thức PostgreSQL</td>
+<td>Nếu dùng phải bảo vệ đường truyền. Tránh khi có thể chọn SCRAM</td>
+</tr>
+<tr>
+<td><code>trust</code></td>
+<td>Không yêu cầu bằng chứng danh tính</td>
+<td>Bất kỳ ai lọt qua rule đều có thể khai tên role mà rule cho phép. Không dùng cho tuyến ứng dụng</td>
+</tr>
+</tbody>
+</table>
+<p>Chứng chỉ <strong>server</strong> giúp client kiểm tra đích. Chứng chỉ <strong>client</strong> giúp server kiểm tra người gọi. SCRAM xác thực mật khẩu nhưng không tự mã hóa toàn bộ SQL và kết quả.</p>
+<h2 id="lab-tao-login-thu-khong-ghi-mat-khau-vao-bai">Lab — Tạo login thử không ghi mật khẩu vào bài<a class="headerlink" href="#lab-tao-login-thu-khong-ghi-mat-khau-vao-bai" title="Permanent link">&para;</a></h2>
+<p>Dùng psql mới với quản trị <a href="../../installation-and-server-setup/ssl/">lab TLS</a>. Kiểm tra tên chưa tồn tại. Các lệnh chạy autocommit để phiên thứ hai đăng nhập được. <code>\password</code> là meta-command của psql, nhập secret riêng khi được hỏi.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">password_encryption</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">rolname</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_roles</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">rolname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ops_scram_probe'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Chỉ tiếp tục nếu truy vấn không trả dòng. Trong <strong>psql</strong> chạy từng dòng sau.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>SET password_encryption = 'scram-sha-256';
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>CREATE ROLE ops_scram_probe LOGIN CONNECTION LIMIT 1;
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>\password ops_scram_probe
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>RESET password_encryption;
+</span></code></pre></div>
+<p>Lab mặc định cho <code>PUBLIC</code> kết nối <code>postgres</code>. Trên môi trường giới hạn chặt hơn, kiểm tra <code>CONNECT</code> trước. Dùng truy vấn sau bằng superuser lab để xác định định dạng, tránh in nội dung verifier.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">rolname</span><span class="p">,</span><span class="w"> </span><span class="n">rolcanlogin</span><span class="p">,</span><span class="w"> </span><span class="n">rolvaliduntil</span><span class="p">,</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">       </span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">rolpassword</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'unset'</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">            </span><span class="k">WHEN</span><span class="w"> </span><span class="n">rolpassword</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'SCRAM-SHA-256$%'</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'scram'</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">            </span><span class="k">ELSE</span><span class="w"> </span><span class="s1">'other'</span><span class="w"> </span><span class="k">END</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">format</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_authid</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">rolname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ops_scram_probe'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Từ terminal thứ hai, đứng tại nơi chứa bản công khai của chứng chỉ lab. Tùy chọn <code>-W</code> yêu cầu nhập mật khẩu. Thử một lần bằng mật khẩu đúng rồi một lần bằng giá trị sai <strong>chỉ trên lab</strong>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>psql<span class="w"> </span>-X<span class="w"> </span>-W<span class="w"> </span>-d<span class="w"> </span><span class="s2">"host=localhost hostaddr=127.0.0.1 port=56439 dbname=postgres user=ops_scram_probe sslmode=verify-full sslrootcert=server.crt gssencmode=disable"</span><span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT session_user, current_user"</span>
+</span></code></pre></div>
+<p>Ca đúng trả hai cột đều là <code>ops_scram_probe</code>. Ca sai phải bị từ chối ở lớp xác thực mật khẩu. Nếu báo lỗi certificate hay HBA, giải quyết lớp đó trước. Khi client đã thoát, quay lại phiên quản trị để dọn role vừa tạo.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">ops_scram_probe</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="chuyen-he-thong-cu-sang-scram-theo-tung-nhom">Chuyển hệ thống cũ sang SCRAM theo từng nhóm<a class="headerlink" href="#chuyen-he-thong-cu-sang-scram-theo-tung-nhom" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Kiểm kê phiên bản driver, công cụ backup, exporter, BI, pooler và các job ít chạy. Kiểm tra riêng cả hai chặng nếu pooler xác thực lại với PostgreSQL.</li>
+<li>Tạo login thử có quyền tối thiểu và verifier SCRAM. Thử kết nối mới từ từng loại client trong staging. Kiểm tra đăng nhập lẫn truy vấn nghiệp vụ được phép.</li>
+<li>Đặt <code>password_encryption</code> cho những lần đặt mật khẩu tiếp theo, xoay secret từng nhóm và thay dần kết nối. Theo dõi lỗi xác thực, hàng chờ pool và tỷ lệ reconnect. Giữ phương án quay lại bản client tương thích hoặc login dự phòng đã kiểm thử.</li>
+<li>Khi tất cả role trong phạm vi có verifier phù hợp và client đã được xác minh, đổi rule HBA sang <code>scram-sha-256</code>. Kiểm tra rule thực tế, reload theo nền tảng và thử lại job theo lịch.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Đổi HBA về md5 chưa chắc khôi phục được client cũ</p>
+<p>PostgreSQL 16 có thể tự chọn SCRAM khi rule ghi <code>md5</code> nhưng mật khẩu role đã lưu dạng SCRAM. Vì vậy client cũ có thể lỗi ngay khi xoay secret. Đổi <code>password_encryption</code> cũng không chuyển đổi verifier hiện hữu. Không sao chép verifier vào ticket hay log.</p>
+</div>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Đổi mật khẩu xong, vì sao API còn hoạt động suốt 30 phút rồi mới lỗi?</summary>
+<p>Kết nối pool đã được xác thực trước khi đổi. Đến lúc thay kết nối, client mới dùng secret hoặc driver không tương thích. Buộc kiểm tra một kết nối vật lý mới trong từng bước rollout.</p>
+</details>
+<details class="question">
+<summary>Có nên dùng cùng mật khẩu OS postgres cho role database postgres?</summary>
+<p>Hai danh tính có vòng đời độc lập. Dùng cơ chế phù hợp từng đường truy cập, kiểm soát tài khoản OS và tách secret database. Peer có thể xác thực quản trị cục bộ mà không cần mật khẩu database.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/16/auth-password.html">Password authentication trên PostgreSQL 16</a> · <a href="https://www.postgresql.org/docs/current/auth-peer.html">Peer</a> · <a href="https://www.postgresql.org/docs/current/auth-cert.html">Certificate</a> · <a href="https://www.postgresql.org/docs/current/app-psql.html">psql</a></li>
+<li><a href="../the-pg_hbaconf-file/">Kiểm tra HBA</a> · <a href="../../../security/">Roles và quyền hiệu lực</a></li>
+</ul>
 
 
 

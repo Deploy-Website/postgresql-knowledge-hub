@@ -2957,6 +2957,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managing Kernel Resources
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2973,6 +2991,97 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#khoanh-vung-bang-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khoanh vùng bằng SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-linux-voi-cgroup-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra Linux với cgroup v2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kiểm tra Linux với cgroup v2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-hai-mau-thay-vi-mot-anh-chup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc hai mẫu thay vì một ảnh chụp
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#xu-ly-theo-chu-ky-loi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xử lý theo chữ ký lỗi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8216,86 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#khoanh-vung-bang-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khoanh vùng bằng SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-linux-voi-cgroup-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra Linux với cgroup v2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kiểm tra Linux với cgroup v2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-hai-mau-thay-vi-mot-anh-chup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc hai mẫu thay vì một ảnh chụp
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#xu-ly-theo-chu-ky-loi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xử lý theo chữ ký lỗi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hoi-phong-van" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Câu hỏi phỏng vấn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8312,119 @@
 
 
 <h1 id="managing-kernel-resources">Managing Kernel Resources<a class="headerlink" href="#managing-kernel-resources" title="Permanent link">&para;</a></h1>
+<p>Một container chạy báo cáo bị restart dù dashboard host còn 12 GiB RAM. Hãy kiểm tra giới hạn áp lên <strong>tiến trình PostgreSQL</strong>, tìm bằng chứng OOM và phân biệt lỗi cấp phát bộ nhớ với lỗi filesystem.</p>
+<h2 id="khoanh-vung-bang-sql">Khoanh vùng bằng SQL<a class="headerlink" href="#khoanh-vung-bang-sql" title="Permanent link">&para;</a></h2>
+<p>Lấy PID qua kết nối trực tiếp và giữ phiên mở. Nếu qua pool ở chế độ transaction, phiên sau có thể được gán backend khác.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">(),</span><span class="w"> </span><span class="n">pg_postmaster_start_time</span><span class="p">();</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">context</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_settings</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'shared_buffers'</span><span class="p">,</span><span class="w"> </span><span class="s1">'work_mem'</span><span class="p">,</span><span class="w"> </span><span class="s1">'max_connections'</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">               </span><span class="s1">'max_files_per_process'</span><span class="p">,</span><span class="w"> </span><span class="s1">'huge_pages'</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">               </span><span class="s1">'shared_memory_type'</span><span class="p">,</span><span class="w"> </span><span class="s1">'dynamic_shared_memory_type'</span><span class="p">);</span>
+</span></code></pre></div>
+<p><code>shared_buffers</code> là vùng dùng chung. Sort và hash có thể cấp phát riêng theo toán tử và worker. Cộng RSS của toàn bộ backend có thể đếm lặp trang dùng chung.</p>
+<h2 id="kiem-tra-linux-voi-cgroup-v2">Kiểm tra Linux với cgroup v2<a class="headerlink" href="#kiem-tra-linux-voi-cgroup-v2" title="Permanent link">&para;</a></h2>
+<p>Chạy Bash trong cùng PID namespace với PostgreSQL. Thay <code>12345</code> bằng PID vừa lấy. Ví dụ giả định cgroup v2 mount tại <code>/sys/fs/cgroup</code> và đường dẫn trong <code>/proc</code> tương ứng với mount đó.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">pid</span><span class="o">=</span><span class="m">12345</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ps<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$pid</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>pid,ppid,user,comm
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>cat<span class="w"> </span><span class="s2">"/proc/</span><span class="nv">$pid</span><span class="s2">/limits"</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>cat<span class="w"> </span><span class="s2">"/proc/</span><span class="nv">$pid</span><span class="s2">/cgroup"</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nv">cg</span><span class="o">=</span><span class="k">$(</span>awk<span class="w"> </span>-F:<span class="w"> </span><span class="s1">'$1=="0" {print $3}'</span><span class="w"> </span><span class="s2">"/proc/</span><span class="nv">$pid</span><span class="s2">/cgroup"</span><span class="k">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$cg</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>memory.current<span class="w"> </span>memory.max<span class="w"> </span>memory.events<span class="w"> </span>pids.current<span class="w"> </span>pids.max<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span>cat<span class="w"> </span><span class="s2">"/sys/fs/cgroup</span><span class="nv">$cg</span><span class="s2">/</span><span class="nv">$f</span><span class="s2">"</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">  </span><span class="k">done</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">fi</span>
+</span></code></pre></div>
+<p>Xác minh <code>comm</code> là tiến trình mong đợi. Nếu không thấy file, kiểm tra mount namespace, controller được bật và quyền đọc. <code>max</code> ở cgroup con vẫn có thể chịu trần từ cgroup cha. Phép đo <code>memory.current</code> tính cho toàn cgroup và có thể gồm page cache.</p>
+<h3 id="oc-hai-mau-thay-vi-mot-anh-chup">Đọc hai mẫu thay vì một ảnh chụp<a class="headerlink" href="#oc-hai-mau-thay-vi-mot-anh-chup" title="Permanent link">&para;</a></h3>
+<p>Ví dụ giả định cùng một cgroup, không bị tạo lại giữa hai lần lấy mẫu.</p>
+<table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th style="text-align: right;">14h00</th>
+<th style="text-align: right;">14h05</th>
+<th>Diễn giải</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>memory.max</code></td>
+<td style="text-align: right;">4 GiB</td>
+<td style="text-align: right;">4 GiB</td>
+<td>Host còn RAM vẫn có thể đụng trần nhóm</td>
+</tr>
+<tr>
+<td><code>memory.current</code></td>
+<td style="text-align: right;">3,8 GiB</td>
+<td style="text-align: right;">1,1 GiB</td>
+<td>Giá trị sau sự cố không cho biết đỉnh</td>
+</tr>
+<tr>
+<td><code>oom_kill</code> trong <code>memory.events</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td>Một tiến trình thuộc phạm vi thống kê đã bị OOM killer giết</td>
+</tr>
+</tbody>
+</table>
+<p>Đối chiếu log kernel theo giờ và PID để xác định nạn nhân và nguyên nhân. Kiểm tra cùng lúc số job báo cáo và mức song song. Giảm concurrency của nhóm job, chạy lại cùng dữ liệu và so sánh đỉnh RAM, thời gian hoàn thành, temp I/O và phần tăng <code>oom_kill</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>journalctl<span class="w"> </span>-k<span class="w"> </span>--since<span class="w"> </span><span class="s1">'30 minutes ago'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-Ei<span class="w"> </span><span class="s1">'oom|out of memory|killed process'</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>df<span class="w"> </span>-h<span class="w"> </span>/dev/shm
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>df<span class="w"> </span>-i<span class="w"> </span>/dev/shm
+</span></code></pre></div>
+<h2 id="xu-ly-theo-chu-ky-loi">Xử lý theo chữ ký lỗi<a class="headerlink" href="#xu-ly-theo-chu-ky-loi" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Dấu hiệu</th>
+<th>Kiểm tra</th>
+<th>Hành động có phạm vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>could not resize shared memory segment</code> và <code>No space left on device</code></td>
+<td>Khi dùng POSIX dynamic shared memory, xem <code>/dev/shm</code> trong đúng container</td>
+<td>Thử giảm worker trong phiên, đo lại rồi mới điều chỉnh mount</td>
+</tr>
+<tr>
+<td><code>Too many open files</code></td>
+<td><code>Max open files</code> của backend, số mục trong <code>/proc/PID/fd</code>, giới hạn service</td>
+<td>Xác định tiến trình giữ descriptor. Thay đổi <code>ulimit</code> của shell không sửa service đã chạy</td>
+</tr>
+<tr>
+<td><code>could not fork</code></td>
+<td><code>pids.current</code>, <code>pids.max</code>, giới hạn user, RAM</td>
+<td>Hạn chế reconnect và kiểm tra pool trước khi tăng trần</td>
+</tr>
+<tr>
+<td>Hết chỗ khi ghi file trong <code>base/pgsql_tmp</code></td>
+<td>Filesystem chứa temp tablespace, inode, quota</td>
+<td>Xác định truy vấn spill, dừng job theo quy trình, tránh xóa file server đang dùng</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Tránh chỉnh sysctl theo mẫu cũ</p>
+<p>Kiểm tra <code>shared_memory_type</code> trước khi suy luận từ <code>SHMMAX</code>. PostgreSQL dùng <code>mmap</code> cho vùng chính trên phần lớn hệ Unix hiện đại. Huge pages cấu hình tường minh và Transparent Huge Pages là hai cơ chế khác nhau. Với <code>huge_pages=on</code>, thiếu huge page có thể làm server không khởi động.</p>
+</div>
+<h2 id="cau-hoi-phong-van">Câu hỏi phỏng vấn<a class="headerlink" href="#cau-hoi-phong-van" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Vì sao pod vừa restart nhưng oom_kill hiện bằng 0?</summary>
+<p>Pod hoặc cgroup có thể đã được tạo lại. Tra sự kiện, termination reason và số liệu của instance trước, kiểm tra cả cgroup cha và log node.</p>
+</details>
+<details class="question">
+<summary>Giảm work_mem có luôn giải quyết được áp lực bộ nhớ?</summary>
+<p>Chỉ giúp phần cấp phát phụ thuộc tham số này. Kiểm tra bộ nhớ dùng chung, số backend, worker, job bảo trì và tiến trình khác trong cgroup. Giảm quá mức có thể chuyển tải sang đĩa tạm.</p>
+</details>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/kernel-resources.html">PostgreSQL – Kernel resources</a> · <a href="https://docs.kernel.org/admin-guide/cgroup-v2.html">Linux – cgroup v2</a></li>
+<li><a href="../../server-configuration/resource-consumption/">Thực hành đo sort tràn đĩa</a></li>
+</ul>
 
 
 
