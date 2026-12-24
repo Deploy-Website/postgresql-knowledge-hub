@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hệ thống tài liệu PostgreSQL dành cho phát triển, vận hành và tối ưu hiệu năng">
+        <meta name="description" content="Thực hành PostgreSQL concurrency, blocking, deadlock và xử lý sự cố production.">
       
       
       
@@ -7442,6 +7442,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quan sát lock và deadlock qua hai phiên
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -7458,6 +7476,296 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-ban-chat-van-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Bản chất vấn đề
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-co-che-hoat-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-chuan-bi-moi-truong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Chuẩn bị môi trường
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-lab-1-quan-sat-blocking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Lab 1 — Quan sát blocking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Lab 1 — Quan sát blocking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#buoc-1-a-giu-lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bước 1: A giữ lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buoc-2-b-oc-va-thu-cap-nhat-cung-dong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bước 2: B đọc và thử cập nhật cùng dòng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buoc-3-quan-sat-tu-a-khi-b-ang-cho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bước 3: Quan sát từ A khi B đang chờ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buoc-4-giai-phong-lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bước 4: Giải phóng lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-lab-2-quan-sat-deadlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Lab 2 — Quan sát deadlock
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-lab-3-nowait-va-lock_timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Lab 3 — NOWAIT và lock_timeout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-runbook-xu-ly-blocking-tren-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Runbook xử lý blocking trên production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Runbook xử lý blocking trên production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-xac-inh-blocker-truc-tiep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Xác định blocker trực tiếp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-tim-root-blocker-va-so-phien-bi-anh-huong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Tìm root blocker và số phiên bị ảnh hưởng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-xu-ly-theo-muc-o" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Xử lý theo mức độ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-best-practices-cho-ung-dung-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Best practices cho ứng dụng production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Best practices cho ứng dụng production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-khoa-theo-thu-tu-nhat-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Khóa theo thứ tự nhất quán
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-cap-nhat-nguyen-tu-thay-cho-read-modify-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Cập nhật nguyên tử thay cho read-modify-write
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-job-queue-voi-skip-locked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Job queue với SKIP LOCKED
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-retry-transaction-trong-spring-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. Retry transaction trong Spring Boot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-timeout-logging-va-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5. Timeout, logging và monitoring
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-don-dep-va-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Dọn dẹp và checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-cau-hinh-material-for-mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Cấu hình Material for MkDocs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Tài liệu tham khảo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8415,285 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-ban-chat-van-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Bản chất vấn đề
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-co-che-hoat-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-chuan-bi-moi-truong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Chuẩn bị môi trường
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-lab-1-quan-sat-blocking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Lab 1 — Quan sát blocking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Lab 1 — Quan sát blocking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#buoc-1-a-giu-lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bước 1: A giữ lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buoc-2-b-oc-va-thu-cap-nhat-cung-dong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bước 2: B đọc và thử cập nhật cùng dòng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buoc-3-quan-sat-tu-a-khi-b-ang-cho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bước 3: Quan sát từ A khi B đang chờ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buoc-4-giai-phong-lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bước 4: Giải phóng lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-lab-2-quan-sat-deadlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Lab 2 — Quan sát deadlock
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-lab-3-nowait-va-lock_timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Lab 3 — NOWAIT và lock_timeout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-runbook-xu-ly-blocking-tren-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Runbook xử lý blocking trên production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Runbook xử lý blocking trên production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-xac-inh-blocker-truc-tiep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Xác định blocker trực tiếp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-tim-root-blocker-va-so-phien-bi-anh-huong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Tìm root blocker và số phiên bị ảnh hưởng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-xu-ly-theo-muc-o" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Xử lý theo mức độ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-best-practices-cho-ung-dung-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Best practices cho ứng dụng production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Best practices cho ứng dụng production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-khoa-theo-thu-tu-nhat-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Khóa theo thứ tự nhất quán
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-cap-nhat-nguyen-tu-thay-cho-read-modify-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Cập nhật nguyên tử thay cho read-modify-write
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-job-queue-voi-skip-locked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Job queue với SKIP LOCKED
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-retry-transaction-trong-spring-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. Retry transaction trong Spring Boot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-timeout-logging-va-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5. Timeout, logging và monitoring
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-don-dep-va-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Dọn dẹp và checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-cau-hinh-material-for-mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Cấu hình Material for MkDocs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Tài liệu tham khảo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,12 +8710,635 @@
 
 
 <h1 id="quan-sat-lock-va-deadlock-qua-hai-phien">Quan sát lock và deadlock qua hai phiên<a class="headerlink" href="#quan-sat-lock-va-deadlock-qua-hai-phien" title="Permanent link">&para;</a></h1>
+<h2 id="1-ban-chat-van-e">1. Bản chất vấn đề<a class="headerlink" href="#1-ban-chat-van-e" title="Permanent link">&para;</a></h2>
+<p><strong>Lock</strong> bảo vệ tính nhất quán của dữ liệu khi nhiều transaction truy cập đồng thời. <strong>Blocking</strong> xảy ra khi một transaction phải chờ lock không tương thích. <strong>Deadlock</strong> xảy ra khi các transaction tạo thành vòng chờ lẫn nhau, không thể tự tiếp tục.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Mục tiêu thực hành</p>
+<ul>
+<li>Tạo hai phiên <code>psql</code> độc lập và tái hiện row-level blocking.</li>
+<li>Xác định waiting PID, blocking PID và thời gian chờ.</li>
+<li>Tái hiện deadlock và nhận diện SQLSTATE <code>40P01</code>.</li>
+<li>Áp dụng thứ tự khóa nhất quán, timeout và retry transaction.</li>
+</ul>
+</div>
+<p>Ví dụ thực tế: hệ thống Hotel Channel Manager có nhiều job đồng bộ tồn phòng. Hai job cùng cập nhật tồn kho của một khách sạn có thể phải chờ nhau; nếu cập nhật nhiều dòng theo thứ tự ngược nhau, chúng có thể deadlock.</p>
+<table>
+<thead>
+<tr>
+<th>Khái niệm</th>
+<th>Đặc điểm</th>
+<th>PostgreSQL xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lock</td>
+<td>Cơ chế bảo vệ tài nguyên</td>
+<td>Cấp hoặc chờ tùy tính tương thích</td>
+</tr>
+<tr>
+<td>Blocking</td>
+<td>Một hoặc nhiều phiên chờ phiên khác</td>
+<td>Chờ release lock hoặc timeout</td>
+</tr>
+<tr>
+<td>Deadlock</td>
+<td>Vòng phụ thuộc giữa các transaction</td>
+<td>Hủy một transaction để phá vòng chờ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-co-che-hoat-ong">2. Cơ chế hoạt động<a class="headerlink" href="#2-co-che-hoat-ong" title="Permanent link">&para;</a></h2>
+<p>PostgreSQL sử dụng MVCC để truy vấn đọc thông thường có thể đọc phiên bản dữ liệu phù hợp với snapshot mà không phải chờ một row lock do UPDATE giữ. Tuy nhiên, các thao tác ghi lên cùng dòng hoặc locking read không tương thích vẫn phải chờ.</p>
+<pre class="mermaid"><code>flowchart LR
+    A[Transaction A] --&gt;|Giữ| R1[Dòng tồn kho 101]
+    B[Transaction B] --&gt;|Chờ| R1</code></pre>
+<table>
+<thead>
+<tr>
+<th>Thao tác</th>
+<th>Lock cấp bảng điển hình</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SELECT thông thường</td>
+<td>ACCESS SHARE</td>
+<td>Tương thích với ghi DML thông thường</td>
+</tr>
+<tr>
+<td>SELECT FOR UPDATE</td>
+<td>ROW SHARE</td>
+<td>Đồng thời khóa các dòng được chọn</td>
+</tr>
+<tr>
+<td>INSERT / UPDATE / DELETE</td>
+<td>ROW EXCLUSIVE</td>
+<td>Có thể phát sinh xung đột cấp dòng</td>
+</tr>
+<tr>
+<td>TRUNCATE / DROP TABLE</td>
+<td>ACCESS EXCLUSIVE</td>
+<td>Xung đột với cả SELECT thông thường</td>
+</tr>
+</tbody>
+</table>
+<p>Tên lock cấp bảng có chữ ROW không có nghĩa đó là row-level lock. UPDATE thường lấy FOR NO KEY UPDATE ở cấp dòng, hoặc FOR UPDATE khi thay đổi các cột khóa thuộc trường hợp PostgreSQL quy định.</p>
+<div class="admonition note">
+<p class="admonition-title">Thời gian giữ lock</p>
+<p>Lock giao dịch thông thường được giữ đến COMMIT hoặc ROLLBACK. Lock lấy sau savepoint có thể được giải phóng khi rollback về savepoint đó. Không nên giữ transaction mở trong lúc gọi API hoặc chờ người dùng.</p>
+</div>
+<h2 id="3-chuan-bi-moi-truong">3. Chuẩn bị môi trường<a class="headerlink" href="#3-chuan-bi-moi-truong" title="Permanent link">&para;</a></h2>
+<p>Sử dụng PostgreSQL 16–18 hoặc Aurora PostgreSQL tương thích; hai kết nối độc lập đến cùng database và cùng writer. Dùng database thử nghiệm, tài khoản có quyền tạo schema.</p>
+<div class="admonition danger">
+<p class="admonition-title">Không chạy bài lab trên production</p>
+<p>Bài lab cố ý tạo transaction giữ lock, blocking và deadlock. Chỉ chạy trong database thử nghiệm. Không dùng bảng nghiệp vụ thật.</p>
+</div>
+<p>Mở hai terminal và kết nối:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Session A</label><label for="__tabbed_1_2">Session B</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>psql<span class="w"> </span>-h<span class="w"> </span>localhost<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-d<span class="w"> </span>postgres
+</span></code></pre></div>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SET</span><span class="w"> </span><span class="n">application_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'lock-lab-A'</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">();</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>psql<span class="w"> </span>-h<span class="w"> </span>localhost<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-d<span class="w"> </span>postgres
+</span></code></pre></div>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SET</span><span class="w"> </span><span class="n">application_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'lock-lab-B'</span><span class="p">;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">();</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Trong mỗi phiên, bật thông báo lỗi chi tiết và đo thời gian:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>\set VERBOSITY verbose
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>\timing on
+</span></code></pre></div>
+<p>Trong A, tạo dữ liệu. Dùng tên schema mới nếu tên dưới đây đã tồn tại; không xóa schema có sẵn để chạy lại.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">property_id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="n">room_type_id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="n">stay_date</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="n">available_rooms</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">available_rooms</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">property_id</span><span class="p">,</span><span class="w"> </span><span class="n">room_type_id</span><span class="p">,</span><span class="w"> </span><span class="n">stay_date</span><span class="p">)</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">);</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span><span class="w"> </span><span class="k">VALUES</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">),</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">102</span><span class="p">,</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">);</span>
+</span></code></pre></div>
+<h2 id="4-lab-1-quan-sat-blocking">4. Lab 1 — Quan sát blocking<a class="headerlink" href="#4-lab-1-quan-sat-blocking" title="Permanent link">&para;</a></h2>
+<p>Thực hiện theo đúng thứ tự A → B → A. Giữ nguyên phiên A sau bước đầu tiên.</p>
+<h3 id="buoc-1-a-giu-lock">Bước 1: A giữ lock<a class="headerlink" href="#buoc-1-a-giu-lock" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><span class="filename">Session A</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">COMMITTED</span><span class="p">;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">SET</span><span class="w"> </span><span class="n">available_rooms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">available_rooms</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">stay_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span><span class="p">;</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1">-- Chưa COMMIT hoặc ROLLBACK.</span>
+</span></code></pre></div>
+<h3 id="buoc-2-b-oc-va-thu-cap-nhat-cung-dong">Bước 2: B đọc và thử cập nhật cùng dòng<a class="headerlink" href="#buoc-2-b-oc-va-thu-cap-nhat-cung-dong" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><span class="filename">Session B</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span><span class="p">;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1">-- Dự kiến thấy 20 do thay đổi của A chưa commit.</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">READ</span><span class="w"> </span><span class="k">COMMITTED</span><span class="p">;</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">lock_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'0'</span><span class="p">;</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">statement_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'0'</span><span class="p">;</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="k">SET</span><span class="w"> </span><span class="n">available_rooms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">available_rooms</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">stay_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span><span class="p">;</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="c1">-- Câu UPDATE chờ A; terminal B chưa trả prompt.</span>
+</span></code></pre></div>
+<h3 id="buoc-3-quan-sat-tu-a-khi-b-ang-cho">Bước 3: Quan sát từ A khi B đang chờ<a class="headerlink" href="#buoc-3-quan-sat-tu-a-khi-b-ang-cho" title="Permanent link">&para;</a></h3>
+<p>A vẫn có thể thực thi SQL vì A không bị block. Không cần phiên thứ ba cho bài này.</p>
+<div class="language-sql highlight"><span class="filename">Session A</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_stat_clear_snapshot</span><span class="p">();</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">application_name</span><span class="p">,</span><span class="w"> </span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="n">wait_event_type</span><span class="p">,</span><span class="w"> </span><span class="n">wait_event</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">       </span><span class="n">pg_blocking_pids</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blocked_by</span><span class="p">,</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">       </span><span class="n">clock_timestamp</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">xact_start</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">transaction_age</span><span class="p">,</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">       </span><span class="n">query</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">application_name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'lock-lab-A'</span><span class="p">,</span><span class="w"> </span><span class="s1">'lock-lab-B'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Kết quả minh họa (PID chỉ là ví dụ):</p>
+<table>
+<thead>
+<tr>
+<th>PID</th>
+<th>Application</th>
+<th>State</th>
+<th>Wait type</th>
+<th>Wait event</th>
+<th>Blocked by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12001</td>
+<td>lock-lab-A</td>
+<td>active</td>
+<td>NULL</td>
+<td>NULL</td>
+<td>{}</td>
+</tr>
+<tr>
+<td>12002</td>
+<td>lock-lab-B</td>
+<td>active</td>
+<td>Lock</td>
+<td>transactionid</td>
+<td>{12001}</td>
+</tr>
+</tbody>
+</table>
+<p>A có trạng thái active trong lúc chạy chính truy vấn giám sát. Nếu quan sát từ kết nối khác khi A đang ở prompt, A thường là <code>idle in transaction</code>.</p>
+<div class="language-sql highlight"><span class="filename">Session A — kiểm tra lock</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">locktype</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="k">mode</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="k">granted</span><span class="p">,</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">       </span><span class="n">l</span><span class="p">.</span><span class="n">relation</span><span class="p">::</span><span class="n">regclass</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">relation</span><span class="p">,</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">       </span><span class="n">l</span><span class="p">.</span><span class="n">transactionid</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">waitstart</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_locks</span><span class="w"> </span><span class="n">l</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">pid</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">application_name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'lock-lab-A'</span><span class="p">,</span><span class="w"> </span><span class="s1">'lock-lab-B'</span><span class="p">)</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="k">granted</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">locktype</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Đọc kết quả</p>
+<p><code>granted = false</code> là yêu cầu lock đang chờ. Row lock thường được lưu trên chính tuple, không xuất hiện đầy đủ trong pg_locks; phiên chờ thường biểu hiện bằng lock <code>transactionid</code>. Không kết luận rằng không có row lock chỉ vì thiếu dòng <code>tuple</code>.</p>
+</div>
+<h3 id="buoc-4-giai-phong-lock">Bước 4: Giải phóng lock<a class="headerlink" href="#buoc-4-giai-phong-lock" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><span class="filename">Session A</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>B hoàn thành UPDATE. Sau khi B trả prompt:</p>
+<div class="language-sql highlight"><span class="filename">Session B</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">available_rooms</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">stay_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span><span class="p">;</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1">-- Dự kiến: 17</span>
+</span></code></pre></div>
+<p>Ở READ COMMITTED, B cập nhật phiên bản dòng mới sau khi A commit; phép trừ trực tiếp trong UPDATE tránh kiểu ghi đè giá trị cũ do đọc rồi tính bên ngoài database.</p>
+<h2 id="5-lab-2-quan-sat-deadlock">5. Lab 2 — Quan sát deadlock<a class="headerlink" href="#5-lab-2-quan-sat-deadlock" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    A[Transaction A] --&gt;|Chờ dòng 102| B[Transaction B]
+    B --&gt;|Chờ dòng 101| A</code></pre>
+<p>Thực hiện từng bước xen kẽ, không chạy toàn bộ một tab cùng lúc.</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Session A</th>
+<th>Session B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>BEGIN; khóa dòng 101</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td>BEGIN; khóa dòng 102</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Yêu cầu dòng 102, bị block</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td>Yêu cầu dòng 101, tạo vòng chờ</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Một bên được chọn làm nạn nhân</td>
+<td>Bên còn lại có thể tiếp tục</td>
+</tr>
+</tbody>
+</table>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:4"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Bước 1 — A</label><label for="__tabbed_2_2">Bước 2 — B</label><label for="__tabbed_2_3">Bước 3 — A</label><label for="__tabbed_2_4">Bước 4 — B</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">lock_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'0'</span><span class="p">;</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">statement_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'0'</span><span class="p">;</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">stay_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">lock_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'0'</span><span class="p">;</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">statement_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'0'</span><span class="p">;</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">102</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">stay_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">102</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">stay_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1">-- A bị block. Chuyển sang B ngay.</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">stay_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Sau khi PostgreSQL phát hiện vòng chờ, một phiên nhận lỗi tương tự:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>ERROR:  40P01: deadlock detected
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>DETAIL: Process ... waits for ...; blocked by process ...
+</span></code></pre></div>
+<p>PostgreSQL không đảm bảo phiên nào sẽ bị chọn làm nạn nhân. Khi cả hai terminal đã trả prompt, chạy <code>ROLLBACK;</code> ở cả hai phiên để kết thúc bài lab. Phiên bị lỗi cần rollback trước khi thực hiện câu lệnh nghiệp vụ mới.</p>
+<details class="info">
+<summary>Tại sao không nhìn thấy vòng deadlock trong pg_stat_activity?</summary>
+<p>Khi cả hai phiên đang bị block, không thể gửi truy vấn giám sát trên chính hai phiên đó. PostgreSQL phá deadlock nhanh nên snapshot sau sự cố thường không còn vòng chờ. Dùng log database hoặc tùy chọn mở một phiên quan sát thứ ba nếu muốn lấy snapshot trong thời gian ngắn trước khi deadlock được xử lý.</p>
+</details>
+<p>Kiểm tra bộ đếm trước và sau bài lab:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">datname</span><span class="p">,</span><span class="w"> </span><span class="n">deadlocks</span><span class="p">,</span><span class="w"> </span><span class="n">stats_reset</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_database</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">();</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">deadlock_timeout</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Bộ đếm tích lũy theo database, có thể cập nhật trễ và bao gồm cả deadlock của workload khác. <code>deadlock_timeout</code> mặc định upstream thường là 1 giây, là thời gian chờ trước khi kiểm tra deadlock, không phải giới hạn tổng thời gian chờ lock.</p>
+<h2 id="6-lab-3-nowait-va-lock_timeout">6. Lab 3 — NOWAIT và lock_timeout<a class="headerlink" href="#6-lab-3-nowait-va-lock_timeout" title="Permanent link">&para;</a></h2>
+<p>A chạy <code>BEGIN;</code> và khóa dòng 101 bằng câu SELECT FOR UPDATE ở Lab 2. B thử hai trường hợp sau, mỗi trường hợp là transaction riêng.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">NOWAIT</label><label for="__tabbed_3_2">lock_timeout</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">stay_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">NOWAIT</span><span class="p">;</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="c1">-- SQLSTATE 55P03 nếu dòng đang bị khóa.</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">lock_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2s'</span><span class="p">;</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">statement_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'10s'</span><span class="p">;</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="k">SET</span><span class="w"> </span><span class="n">available_rooms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">available_rooms</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">stay_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span><span class="p">;</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="c1">-- Dự kiến 55P03 sau khoảng 2 giây chờ lock.</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Cuối cùng A chạy <code>ROLLBACK;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Cơ chế</th>
+<th>Công dụng</th>
+<th>SQLSTATE khi lỗi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOWAIT</td>
+<td>Không chờ row lock</td>
+<td>55P03</td>
+</tr>
+<tr>
+<td>lock_timeout</td>
+<td>Giới hạn mỗi lần yêu cầu lock</td>
+<td>55P03</td>
+</tr>
+<tr>
+<td>statement_timeout</td>
+<td>Giới hạn thời gian statement</td>
+<td>57014</td>
+</tr>
+<tr>
+<td>deadlock detection</td>
+<td>Phá vòng chờ</td>
+<td>40P01</td>
+</tr>
+<tr>
+<td>idle_in_transaction_session_timeout</td>
+<td>Ngắt phiên idle trong transaction quá lâu</td>
+<td>25P03</td>
+</tr>
+</tbody>
+</table>
+<p>NOWAIT áp dụng cho row lock của locking SELECT; table lock cần thiết vẫn có thể chờ. Timeout không thay thế việc tối ưu thiết kế transaction.</p>
+<h2 id="7-runbook-xu-ly-blocking-tren-production">7. Runbook xử lý blocking trên production<a class="headerlink" href="#7-runbook-xu-ly-blocking-tren-production" title="Permanent link">&para;</a></h2>
+<h3 id="71-xac-inh-blocker-truc-tiep">7.1. Xác định blocker trực tiếp<a class="headerlink" href="#71-xac-inh-blocker-truc-tiep" title="Permanent link">&para;</a></h3>
+<p>Chạy từ kết nối giám sát riêng, ưu tiên autocommit. Tài khoản monitoring cần quyền phù hợp, chẳng hạn <code>pg_read_all_stats</code> để xem đầy đủ thông tin phiên khác.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">waiting_pid</span><span class="p">,</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">       </span><span class="n">w</span><span class="p">.</span><span class="n">application_name</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">waiting_app</span><span class="p">,</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">       </span><span class="n">w</span><span class="p">.</span><span class="n">wait_event</span><span class="p">,</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">       </span><span class="n">clock_timestamp</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">wl</span><span class="p">.</span><span class="n">waitstart</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">lock_wait_age</span><span class="p">,</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="w">       </span><span class="n">w</span><span class="p">.</span><span class="n">query</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">waiting_query</span><span class="p">,</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="w">       </span><span class="n">p</span><span class="p">.</span><span class="n">blocker_pid</span><span class="p">,</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="w">       </span><span class="n">b</span><span class="p">.</span><span class="n">application_name</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blocker_app</span><span class="p">,</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="w">       </span><span class="n">b</span><span class="p">.</span><span class="k">state</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blocker_state</span><span class="p">,</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="w">       </span><span class="n">clock_timestamp</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">xact_start</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blocker_xact_age</span><span class="p">,</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="w">       </span><span class="n">b</span><span class="p">.</span><span class="n">query</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blocker_last_query</span>
+</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="n">w</span>
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="k">CROSS</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="k">LATERAL</span><span class="w"> </span><span class="k">unnest</span><span class="p">(</span><span class="n">pg_blocking_pids</span><span class="p">(</span><span class="n">w</span><span class="p">.</span><span class="n">pid</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">p</span><span class="p">(</span><span class="n">blocker_pid</span><span class="p">)</span>
+</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">blocker_pid</span>
+</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="k">LATERAL</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-20-15"><a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="k">min</span><span class="p">(</span><span class="n">waitstart</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">waitstart</span>
+</span><span id="__span-20-16"><a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_locks</span>
+</span><span id="__span-20-17"><a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">granted</span>
+</span><span id="__span-20-18"><a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a><span class="p">)</span><span class="w"> </span><span class="n">wl</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">true</span>
+</span><span id="__span-20-19"><a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span>
+</span><span id="__span-20-20"><a id="__codelineno-20-20" name="__codelineno-20-20" href="#__codelineno-20-20"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">wait_event_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Lock'</span>
+</span><span id="__span-20-21"><a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">lock_wait_age</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="n">NULLS</span><span class="w"> </span><span class="k">LAST</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>waitstart</code> là thời điểm bắt đầu chờ lock hiện tại; <code>query_start</code> là thời điểm bắt đầu truy vấn, không phải thời gian chờ lock chính xác. PID blocker bằng 0 có thể đại diện prepared transaction; kiểm tra <code>pg_prepared_xacts</code>. Kết quả là snapshot tức thời, có thể thay đổi trong lúc đọc.</p>
+<h3 id="72-tim-root-blocker-va-so-phien-bi-anh-huong">7.2. Tìm root blocker và số phiên bị ảnh hưởng<a class="headerlink" href="#72-tim-root-blocker-va-so-phien-bi-anh-huong" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">WITH</span><span class="w"> </span><span class="k">RECURSIVE</span><span class="w"> </span><span class="n">edges</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">MATERIALIZED</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">waiter</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blocker</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="n">a</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">    </span><span class="k">CROSS</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="k">LATERAL</span><span class="w"> </span><span class="k">unnest</span><span class="p">(</span><span class="n">pg_blocking_pids</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">pid</span><span class="p">))</span><span class="w"> </span><span class="n">p</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">wait_event_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Lock'</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="p">),</span><span class="w"> </span><span class="k">chain</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">waiter</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">origin</span><span class="p">,</span><span class="w"> </span><span class="n">blocker</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">current_pid</span><span class="p">,</span>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">           </span><span class="nb">ARRAY</span><span class="p">[</span><span class="n">waiter</span><span class="p">,</span><span class="w"> </span><span class="n">blocker</span><span class="p">]</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">path</span>
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">edges</span>
+</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w">    </span><span class="k">UNION</span><span class="w"> </span><span class="k">ALL</span>
+</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">origin</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">blocker</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">path</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">blocker</span>
+</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="k">chain</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">edges</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">waiter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">current_pid</span>
+</span><span id="__span-21-13"><a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">blocker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">ANY</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">path</span><span class="p">)</span>
+</span><span id="__span-21-14"><a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="p">)</span>
+</span><span id="__span-21-15"><a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">current_pid</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">root_blocker</span><span class="p">,</span>
+</span><span id="__span-21-16"><a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a><span class="w">       </span><span class="k">count</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">origin</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">affected_sessions</span>
+</span><span id="__span-21-17"><a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a><span class="k">FROM</span><span class="w"> </span><span class="k">chain</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-21-18"><a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">edges</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">waiter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">current_pid</span><span class="p">)</span>
+</span><span id="__span-21-19"><a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">current_pid</span>
+</span><span id="__span-21-20"><a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">affected_sessions</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Truy vấn tìm đầu cuối chuỗi chờ, không phải thuật toán lưu lịch sử deadlock. Không gọi liên tục với tần suất quá cao vì <code>pg_blocking_pids</code> phải truy cập trạng thái lock manager.</p>
+<h3 id="73-xu-ly-theo-muc-o">7.3. Xử lý theo mức độ<a class="headerlink" href="#73-xu-ly-theo-muc-o" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A[Phát hiện Lock wait] --&gt; B[Xác định root blocker]
+    B --&gt; C{Transaction có thể kết thúc an toàn?}
+    C --&gt;|Có| D[Yêu cầu ứng dụng commit hoặc rollback đúng nghiệp vụ]
+    C --&gt;|Chưa rõ| E[Đánh giá tác động và liên hệ owner]
+    E --&gt; F{Cần can thiệp khẩn cấp?}
+    F --&gt;|Có| G[Cancel hoặc terminate theo phê duyệt]
+    F --&gt;|Không| H[Theo dõi và tối ưu]
+    G --&gt; I[Kiểm tra lại lock và trạng thái ứng dụng]
+    D --&gt; I</code></pre>
+<table>
+<thead>
+<tr>
+<th>Lệnh</th>
+<th>Tác động</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pg_cancel_backend(pid)</code></td>
+<td>Gửi tín hiệu hủy statement đang chạy; không ngắt kết nối</td>
+</tr>
+<tr>
+<td><code>pg_terminate_backend(pid)</code></td>
+<td>Gửi tín hiệu kết thúc phiên, transaction chưa commit bị rollback</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Không terminate hàng loạt</p>
+<p>Xác minh PID, backend_start, application_name, user, transaction và tác động nghiệp vụ ngay trước khi can thiệp. PID có thể được tái sử dụng. Cancel một phiên idle in transaction không giải quyết transaction đang mở. Các thao tác này cần quyền phù hợp; không tự động terminate writer session chỉ vì transaction lâu. Không giả định rằng tín hiệu gửi thành công đồng nghĩa mọi lock đã được giải phóng.</p>
+</div>
+<h2 id="8-best-practices-cho-ung-dung-production">8. Best practices cho ứng dụng production<a class="headerlink" href="#8-best-practices-cho-ung-dung-production" title="Permanent link">&para;</a></h2>
+<h3 id="81-khoa-theo-thu-tu-nhat-quan">8.1. Khóa theo thứ tự nhất quán<a class="headerlink" href="#81-khoa-theo-thu-tu-nhat-quan" title="Permanent link">&para;</a></h3>
+<p>Mọi luồng cập nhật tồn kho nhiều dòng phải dùng cùng thứ tự khóa theo khóa chính bất biến.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">property_id</span><span class="p">,</span><span class="w"> </span><span class="n">room_type_id</span><span class="p">,</span><span class="w"> </span><span class="n">stay_date</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">102</span><span class="p">)</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">stay_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">property_id</span><span class="p">,</span><span class="w"> </span><span class="n">room_type_id</span><span class="p">,</span><span class="w"> </span><span class="n">stay_date</span>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span>
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="k">SET</span><span class="w"> </span><span class="n">available_rooms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">available_rooms</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">102</span><span class="p">)</span>
+</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">stay_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span><span class="p">;</span>
+</span><span id="__span-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Tất cả code path, kể cả batch, phải tuân thủ cùng quy ước. Thứ tự khóa giúp tránh vòng chờ trong nhóm tài nguyên này, không đảm bảo loại bỏ mọi deadlock do trigger, FK hoặc bảng khác.</p>
+<h3 id="82-cap-nhat-nguyen-tu-thay-cho-read-modify-write">8.2. Cập nhật nguyên tử thay cho read-modify-write<a class="headerlink" href="#82-cap-nhat-nguyen-tu-thay-cho-read-modify-write" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">available_rooms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">available_rooms</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">stay_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">available_rooms</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">available_rooms</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Không có dòng trả về nghĩa là không thỏa điều kiện (hoặc không tồn tại dòng). Ứng dụng cần xử lý kết quả này. Câu lệnh vẫn lấy lock nhưng giảm round trip và cửa sổ cạnh tranh.</p>
+<h3 id="83-job-queue-voi-skip-locked">8.3. Job queue với SKIP LOCKED<a class="headerlink" href="#83-job-queue-voi-skip-locked" title="Permanent link">&para;</a></h3>
+<p>Ví dụ độc lập, giả định bảng <code>sync_job</code> có các cột id, status và started_at:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">WITH</span><span class="w"> </span><span class="n">picked</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">sync_job</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PENDING'</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">    </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="w">    </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span>
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="w">    </span><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">SKIP</span><span class="w"> </span><span class="n">LOCKED</span>
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="p">)</span>
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">sync_job</span><span class="w"> </span><span class="n">j</span>
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'RUNNING'</span><span class="p">,</span><span class="w"> </span><span class="n">started_at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">()</span>
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="k">FROM</span><span class="w"> </span><span class="n">picked</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">j</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span>
+</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">j</span><span class="p">.</span><span class="o">*</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Commit claim job trước khi gọi API bên ngoài; cần lease/heartbeat hoặc cơ chế phục hồi job bị bỏ dở, idempotency và index hỗ trợ điều kiện chọn. SKIP LOCKED phù hợp queue nhiều worker, không phù hợp báo cáo yêu cầu snapshot đầy đủ.</p>
+<h3 id="84-retry-transaction-trong-spring-boot">8.4. Retry transaction trong Spring Boot<a class="headerlink" href="#84-retry-transaction-trong-spring-boot" title="Permanent link">&para;</a></h3>
+<p>Retry toàn bộ transaction khi gặp <code>40P01</code> hoặc <code>40001</code>, không retry statement trong transaction đã lỗi. Ví dụ Java dùng TransactionTemplate; giả định template và JDBC cùng datasource/transaction manager, phương thức được gọi ngoài transaction bao quanh.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">syncWithRetry</span><span class="p">(</span><span class="n">Runnable</span><span class="w"> </span><span class="n">databaseWork</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">maxAttempts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">attempt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="n">attempt</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="w">            </span><span class="n">transactionTemplate</span><span class="p">.</span><span class="na">executeWithoutResult</span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">databaseWork</span><span class="p">.</span><span class="na">run</span><span class="p">());</span>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="w">            </span><span class="k">return</span><span class="p">;</span>
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">RuntimeException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">attempt</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">maxAttempts</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">isRetryable</span><span class="p">(</span><span class="n">ex</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-25-9"><a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a><span class="w">                </span><span class="k">throw</span><span class="w"> </span><span class="n">ex</span><span class="p">;</span>
+</span><span id="__span-25-10"><a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-25-11"><a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-25-12"><a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="w">                </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="n">java</span><span class="p">.</span><span class="na">util</span><span class="p">.</span><span class="na">concurrent</span><span class="p">.</span><span class="na">ThreadLocalRandom</span><span class="p">.</span><span class="na">current</span><span class="p">()</span>
+</span><span id="__span-25-13"><a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a><span class="w">                    </span><span class="p">.</span><span class="na">nextLong</span><span class="p">(</span><span class="mi">50L</span><span class="p">,</span><span class="w"> </span><span class="mi">100L</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1L</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">attempt</span><span class="p">)));</span>
+</span><span id="__span-25-14"><a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">InterruptedException</span><span class="w"> </span><span class="n">interrupted</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-25-15"><a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a><span class="w">                </span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">().</span><span class="na">interrupt</span><span class="p">();</span>
+</span><span id="__span-25-16"><a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a><span class="w">                </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalStateException</span><span class="p">(</span><span class="s">"Retry interrupted"</span><span class="p">,</span><span class="w"> </span><span class="n">interrupted</span><span class="p">);</span>
+</span><span id="__span-25-17"><a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-25-18"><a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-25-19"><a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-25-20"><a id="__codelineno-25-20" name="__codelineno-25-20" href="#__codelineno-25-20"></a><span class="p">}</span>
+</span><span id="__span-25-21"><a id="__codelineno-25-21" name="__codelineno-25-21" href="#__codelineno-25-21"></a>
+</span><span id="__span-25-22"><a id="__codelineno-25-22" name="__codelineno-25-22" href="#__codelineno-25-22"></a><span class="kd">private</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">isRetryable</span><span class="p">(</span><span class="n">Throwable</span><span class="w"> </span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-25-23"><a id="__codelineno-25-23" name="__codelineno-25-23" href="#__codelineno-25-23"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Throwable</span><span class="w"> </span><span class="n">cause</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">error</span><span class="p">;</span><span class="w"> </span><span class="n">cause</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w"> </span><span class="n">cause</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cause</span><span class="p">.</span><span class="na">getCause</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-25-24"><a id="__codelineno-25-24" name="__codelineno-25-24" href="#__codelineno-25-24"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cause</span><span class="w"> </span><span class="k">instanceof</span><span class="w"> </span><span class="n">java</span><span class="p">.</span><span class="na">sql</span><span class="p">.</span><span class="na">SQLException</span><span class="w"> </span><span class="n">sql</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-25-25"><a id="__codelineno-25-25" name="__codelineno-25-25" href="#__codelineno-25-25"></a><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">java</span><span class="p">.</span><span class="na">sql</span><span class="p">.</span><span class="na">SQLException</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sql</span><span class="p">;</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getNextException</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-25-26"><a id="__codelineno-25-26" name="__codelineno-25-26" href="#__codelineno-25-26"></a><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="s">"40P01"</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">getSQLState</span><span class="p">())</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s">"40001"</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">getSQLState</span><span class="p">()))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-25-27"><a id="__codelineno-25-27" name="__codelineno-25-27" href="#__codelineno-25-27"></a><span class="w">                    </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+</span><span id="__span-25-28"><a id="__codelineno-25-28" name="__codelineno-25-28" href="#__codelineno-25-28"></a><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-25-29"><a id="__codelineno-25-29" name="__codelineno-25-29" href="#__codelineno-25-29"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-25-30"><a id="__codelineno-25-30" name="__codelineno-25-30" href="#__codelineno-25-30"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-25-31"><a id="__codelineno-25-31" name="__codelineno-25-31" href="#__codelineno-25-31"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-25-32"><a id="__codelineno-25-32" name="__codelineno-25-32" href="#__codelineno-25-32"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+</span><span id="__span-25-33"><a id="__codelineno-25-33" name="__codelineno-25-33" href="#__codelineno-25-33"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Đây là đoạn tích hợp minh họa Java 17+, không phải class hoàn chỉnh. TransactionTemplate mặc định REQUIRED nên phải bảo đảm không có transaction bên ngoài; nếu không, retry có thể tham gia transaction đã lỗi. Không đặt HTTP call hoặc side effect không idempotent trong callback. Backoff diễn ra sau rollback, không giữ connection của transaction vừa thất bại. Giới hạn retry theo latency budget; ghi metric số retry và lỗi cuối cùng.</p>
+<h3 id="85-timeout-logging-va-monitoring">8.5. Timeout, logging và monitoring<a class="headerlink" href="#85-timeout-logging-va-monitoring" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">lock_timeout</span><span class="p">;</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">statement_timeout</span><span class="p">;</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">idle_in_transaction_session_timeout</span><span class="p">;</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">deadlock_timeout</span><span class="p">;</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">log_lock_waits</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Tham số</th>
+<th>Khuyến nghị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lock_timeout</td>
+<td>Thiết lập theo workload, ví dụ 2 giây cho API cần phản hồi nhanh</td>
+</tr>
+<tr>
+<td>statement_timeout</td>
+<td>Lớn hơn lock_timeout nếu muốn phân biệt lỗi chờ lock; ví dụ 10 giây</td>
+</tr>
+<tr>
+<td>idle_in_transaction_session_timeout</td>
+<td>Ví dụ 60 giây, kiểm tra connection pool và nghiệp vụ trước</td>
+</tr>
+<tr>
+<td>log_lock_waits</td>
+<td>Bật khi cần quan sát lock wait vượt deadlock_timeout</td>
+</tr>
+<tr>
+<td>deadlock_timeout</td>
+<td>Giữ mặc định ban đầu, tránh hạ quá thấp vì tăng chi phí kiểm tra</td>
+</tr>
+</tbody>
+</table>
+<p>Các giá trị trên chỉ là điểm khởi đầu, không phải chuẩn bắt buộc. Trên Aurora, kiểm tra parameter group, apply type, quyền và phiên bản engine trước khi thay đổi. Với AWS Database Insights, theo dõi DB load phân nhóm wait event, đối chiếu log PostgreSQL và metric ứng dụng. Export log sang CloudWatch nếu cần tra cứu tập trung; lưu ý chi phí và dữ liệu nhạy cảm trong SQL.</p>
+<p>Theo dõi số phiên chờ lock, tuổi transaction, tuổi lock wait, delta của <code>pg_stat_database.deadlocks</code>, HikariCP pending connections và p95/p99 API latency. Không đánh giá deadlock từ bộ đếm tích lũy tuyệt đối. Cảnh báo dựa trên SLO và baseline thực tế.</p>
+<h2 id="9-don-dep-va-checklist">9. Dọn dẹp và checklist<a class="headerlink" href="#9-don-dep-va-checklist" title="Permanent link">&para;</a></h2>
+<p>Kết thúc transaction ở cả hai phiên bằng <code>ROLLBACK;</code> nếu còn mở. Chỉ chạy lệnh sau trong database thử nghiệm, sau khi xác minh schema do chính bài lab tạo:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">.</span><span class="n">room_inventory</span><span class="p">;</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="k">DROP</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">lock_lab</span><span class="p">;</span>
+</span></code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Tái hiện blocking và xác định đúng blocker PID.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Phân biệt <code>idle in transaction</code> và <code>active</code> đang chờ lock.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Tái hiện deadlock với SQLSTATE 40P01.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra NOWAIT và lock_timeout.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Thiết kế thứ tự lock thống nhất giữa các luồng.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Không giữ transaction khi thực hiện network I/O.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Retry có giới hạn và idempotency.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Có runbook, quyền monitoring và cảnh báo production.</li>
+</ul>
+<div class="admonition success">
+<p class="admonition-title">Ghi nhớ</p>
+<p>Lock là bình thường; blocking kéo dài là dấu hiệu cần phân tích; deadlock là vòng chờ mà PostgreSQL phải phá bằng cách hủy một transaction. Ưu tiên transaction ngắn, thứ tự lock nhất quán và quan sát bằng pg_blocking_pids thay vì chỉ nhìn CPU.</p>
+</div>
+<h2 id="10-cau-hinh-material-for-mkdocs">10. Cấu hình Material for MkDocs<a class="headerlink" href="#10-cau-hinh-material-for-mkdocs" title="Permanent link">&para;</a></h2>
+<p>Hợp nhất các mục dưới đây vào <code>mkdocs.yml</code> hiện có, không tạo hai khóa <code>markdown_extensions</code> hoặc ghi đè cấu hình đang dùng.</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="nt">markdown_extensions</span><span class="p">:</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admonition</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.details</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.highlight</span>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.superfences</span><span class="p">:</span>
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="w">      </span><span class="nt">custom_fences</span><span class="p">:</span>
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a><span class="w">          </span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
+</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="w">          </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="kt">!!python/name:pymdownx.superfences.fence_code_format</span>
+</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tabbed</span><span class="p">:</span>
+</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a><span class="w">      </span><span class="nt">alternate_style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-28-12"><a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tasklist</span><span class="p">:</span>
+</span><span id="__span-28-13"><a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a><span class="w">      </span><span class="nt">custom_checkbox</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-28-14"><a id="__codelineno-28-14" name="__codelineno-28-14" href="#__codelineno-28-14"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tables</span>
+</span></code></pre></div>
+<p>Các block admonition, details và content tabs có dòng trống sau tiêu đề và nội dung thụt 4 dấu cách. Không dùng tab ký tự để indent. Kiểm tra bằng <code>mkdocs serve</code> hoặc <code>mkdocs build --strict</code>.</p>
+<h2 id="11-tai-lieu-tham-khao">11. Tài liệu tham khảo<a class="headerlink" href="#11-tai-lieu-tham-khao" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/18/explicit-locking.html">PostgreSQL 18 — Explicit Locking</a></li>
+<li><a href="https://www.postgresql.org/docs/18/transaction-iso.html">Transaction Isolation</a></li>
+<li><a href="https://www.postgresql.org/docs/18/view-pg-locks.html">pg_locks</a></li>
+<li><a href="https://www.postgresql.org/docs/18/functions-info.html">System Information Functions</a></li>
+<li><a href="https://www.postgresql.org/docs/18/monitoring-stats.html">Monitoring Database Activity</a></li>
+<li><a href="https://www.postgresql.org/docs/18/runtime-config-client.html">Client Connection Defaults</a></li>
+<li><a href="https://www.postgresql.org/docs/18/runtime-config-locks.html">Lock Management</a></li>
+<li><a href="https://www.postgresql.org/docs/18/errcodes-appendix.html">Error Codes</a></li>
+<li><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/programmatic.html">Spring — Programmatic Transaction Management</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/reference/">Material for MkDocs — Reference</a></li>
+</ul>
+<p><em>Phạm vi kiểm chứng: ví dụ và kết quả dự kiến được xây dựng theo cơ chế PostgreSQL; chưa chạy trực tiếp trên database hoặc build MkDocs trong môi trường này.</em></p>
 
 
 
 
 
 
+
+  
+  
 
 
 

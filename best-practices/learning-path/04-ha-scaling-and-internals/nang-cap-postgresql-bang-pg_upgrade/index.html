@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hệ thống tài liệu PostgreSQL dành cho phát triển, vận hành và tối ưu hiệu năng">
+        <meta name="description" content="Cơ chế, phương thức chuyển dữ liệu, runbook nâng cấp major version và rollback trên production.">
       
       
       
@@ -7768,6 +7768,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nâng cấp PostgreSQL bằng pg_upgrade
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -7784,6 +7802,196 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tong-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Tổng quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-tai-sao-pg_upgrade-nhanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Tại sao pg_upgrade nhanh?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cac-phuong-an-nang-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Các phương án nâng cấp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cac-che-o-chuyen-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Các chế độ chuyển file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-production-runbook-postgresql-17-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Production runbook: PostgreSQL 17 → 18
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Production runbook: PostgreSQL 17 → 18">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-chuan-bi-va-kiem-tra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Chuẩn bị và kiểm tra
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-cai-phien-ban-moi-va-khoi-tao-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Cài phiên bản mới và khởi tạo cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-chay-precheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Chạy precheck
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-maintenance-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Maintenance window
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-post-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Post-upgrade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validation-va-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Validation và monitoring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Rollback
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-aws-aurora-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. AWS Aurora PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-tai-lieu-chinh-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Tài liệu chính thức
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8315,185 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tong-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Tổng quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-tai-sao-pg_upgrade-nhanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Tại sao pg_upgrade nhanh?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cac-phuong-an-nang-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Các phương án nâng cấp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cac-che-o-chuyen-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Các chế độ chuyển file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-production-runbook-postgresql-17-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Production runbook: PostgreSQL 17 → 18
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Production runbook: PostgreSQL 17 → 18">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-chuan-bi-va-kiem-tra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Chuẩn bị và kiểm tra
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-cai-phien-ban-moi-va-khoi-tao-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Cài phiên bản mới và khởi tạo cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-chay-precheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Chạy precheck
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-maintenance-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Maintenance window
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-post-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Post-upgrade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validation-va-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Validation và monitoring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Rollback
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-aws-aurora-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. AWS Aurora PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-tai-lieu-chinh-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Tài liệu chính thức
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,12 +8510,425 @@
 
 
 <h1 id="nang-cap-postgresql-bang-pg_upgrade">Nâng cấp PostgreSQL bằng pg_upgrade<a class="headerlink" href="#nang-cap-postgresql-bang-pg_upgrade" title="Permanent link">&para;</a></h1>
+<h2 id="1-tong-quan">1. Tổng quan<a class="headerlink" href="#1-tong-quan" title="Permanent link">&para;</a></h2>
+<p><code>pg_upgrade</code> là công cụ nâng cấp <strong>major version</strong> của PostgreSQL bằng cách tạo system catalog tương thích với phiên bản mới và tái sử dụng các file dữ liệu người dùng, thay vì phải xuất và nhập lại toàn bộ dữ liệu dưới dạng logical backup.</p>
+<table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Ví dụ</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minor upgrade</td>
+<td>17.2 → 17.3</td>
+<td>Cập nhật binary theo hướng dẫn bản phân phối</td>
+</tr>
+<tr>
+<td>Major upgrade</td>
+<td>17.x → 18.x</td>
+<td><code>pg_upgrade</code>, dump/restore hoặc logical replication</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Phạm vi tài liệu</p>
+<p>Ví dụ dùng PostgreSQL 17 → 18 trên Linux self-managed, cài từ package PGDG kiểu RHEL, với data directory mặc định. Đây là ví dụ cố định, không phải khẳng định 18 là phiên bản mới nhất. Với Aurora PostgreSQL, sử dụng quy trình AWS ở phần riêng.</p>
+</div>
+<h2 id="2-tai-sao-pg_upgrade-nhanh">2. Tại sao pg_upgrade nhanh?<a class="headerlink" href="#2-tai-sao-pg_upgrade-nhanh" title="Permanent link">&para;</a></h2>
+<p>Một database có hàng trăm GB dữ liệu không nhất thiết phải chuyển từng bản ghi thành SQL rồi thực thi lại SQL. PostgreSQL có thể sử dụng lại phần lớn file relation nếu định dạng lưu trữ tương thích.</p>
+<pre class="mermaid"><code>flowchart LR
+    A[Cluster PostgreSQL 17] --&gt; B[Kiểm tra tương thích]
+    B --&gt; C[Tạo catalog PostgreSQL 18]
+    A --&gt; D[File dữ liệu người dùng]
+    D --&gt; E[Copy / Link / Clone]
+    C --&gt; F[Cluster PostgreSQL 18]
+    E --&gt; F
+    F --&gt; G[Kiểm tra và tối ưu sau upgrade]</code></pre>
+<p>Công cụ xử lý việc chuyển metadata, trạng thái nội bộ cần thiết và relation files giữa hai cluster. Không được tự sao chép thư mục <code>PGDATA</code> của phiên bản cũ vào phiên bản mới rồi khởi động server.</p>
+<div class="admonition note">
+<p class="admonition-title">Cluster trong PostgreSQL</p>
+<p>Cluster ở đây là tập hợp các database thuộc một PostgreSQL instance, không phải AWS Aurora DB cluster. <code>pg_upgrade</code> nâng cấp cả PostgreSQL cluster, không chỉ một schema hoặc một database.</p>
+</div>
+<h2 id="3-cac-phuong-an-nang-cap">3. Các phương án nâng cấp<a class="headerlink" href="#3-cac-phuong-an-nang-cap" title="Permanent link">&para;</a></h2>
+<div class="grid cards">
+<ul>
+<li>
+<p><strong>pg_upgrade</strong></p>
+<hr />
+<p>Phù hợp nâng cấp tại chỗ khi có quyền truy cập hệ điều hành và file dữ liệu.</p>
+</li>
+<li>
+<p><strong>Dump / Restore</strong></p>
+<hr />
+<p>Phù hợp migration sang host khác hoặc tái cấu trúc logical database.</p>
+</li>
+<li>
+<p><strong>Logical Replication</strong></p>
+<hr />
+<p>Phù hợp khi cần giảm thời gian gián đoạn cutover; phải xử lý DDL, sequence và các đối tượng không được replicate tự động.</p>
+</li>
+<li>
+<p><strong>Managed Upgrade</strong></p>
+<hr />
+<p>Sử dụng quy trình của nhà cung cấp như Aurora hoặc RDS thay vì tự chạy binary trên DB host.</p>
+</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>pg_upgrade</th>
+<th>Dump / Restore</th>
+<th>Logical Replication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Downtime</td>
+<td>Trong quá trình upgrade</td>
+<td>Thường cao nếu dừng ghi toàn bộ</td>
+<td>Có thể thấp khi cutover</td>
+</tr>
+<tr>
+<td>Tái sử dụng file dữ liệu</td>
+<td>Có</td>
+<td>Không</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Di chuyển sang host khác</td>
+<td>Không phải mục tiêu trực tiếp</td>
+<td>Có</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>Độ phức tạp vận hành</td>
+<td>Trung bình</td>
+<td>Thấp đến trung bình</td>
+<td>Cao</td>
+</tr>
+<tr>
+<td>Đổi encoding / cấu trúc lưu trữ</td>
+<td>Hạn chế</td>
+<td>Linh hoạt</td>
+<td>Phụ thuộc thiết kế</td>
+</tr>
+</tbody>
+</table>
+<p>Không có phương án luôn tối ưu. Cần đo theo RTO, RPO, dung lượng và số lượng đối tượng database thực tế.</p>
+<h2 id="4-cac-che-o-chuyen-file">4. Các chế độ chuyển file<a class="headerlink" href="#4-cac-che-o-chuyen-file" title="Permanent link">&para;</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Copy (mặc định)</label><label for="__tabbed_1_2">Link</label><label for="__tabbed_1_3">Clone</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pg_upgrade<span class="w"> </span>--copy<span class="w"> </span>...
+</span></code></pre></div>
+<p>Tạo bản sao file dữ liệu. Cần thêm dung lượng tương ứng với dữ liệu được sao chép. Cluster cũ vẫn độc lập về file dữ liệu.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pg_upgrade<span class="w"> </span>--link<span class="w"> </span>...
+</span></code></pre></div>
+<p>Tạo hard link, giảm việc sao chép dữ liệu. Hai data directory phải đáp ứng yêu cầu filesystem của hard link. Sau khi server mới được khởi động, không được khởi động lại cluster cũ dựa trên các file chia sẻ.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pg_upgrade<span class="w"> </span>--clone<span class="w"> </span>...
+</span></code></pre></div>
+<p>Sử dụng reflink/copy-on-write trên filesystem hỗ trợ, ví dụ XFS có reflink hoặc Btrfs. Tiết kiệm thời gian sao chép ban đầu, đồng thời giữ cluster cũ độc lập về mặt logic. Cần dự phòng dung lượng khi các block bị thay đổi.</p>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Chi phí I/O chuyển file</th>
+<th>Dung lượng bổ sung ban đầu</th>
+<th>Giữ cluster cũ độc lập</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copy</td>
+<td>Theo tổng dung lượng file</td>
+<td>Cao</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>Link</td>
+<td>Chủ yếu thao tác metadata</td>
+<td>Thấp</td>
+<td>Không sau khi chạy cluster mới</td>
+</tr>
+<tr>
+<td>Clone</td>
+<td>Chủ yếu thao tác metadata nếu hỗ trợ</td>
+<td>Thấp</td>
+<td>Có</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Rollback với --link</p>
+<p>Không lựa chọn <code>--link</code> chỉ vì tốc độ nếu chưa có backup độc lập đã kiểm thử. Sau khi cluster mới được khởi động, việc bật lại cluster cũ có thể làm hỏng dữ liệu. Tham khảo mục Reverting to old cluster trong tài liệu chính thức.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Lựa chọn mặc định</p>
+<p>Chọn copy nếu đủ dung lượng và maintenance window. Chọn clone nếu đã xác nhận hỗ trợ filesystem và kiểm thử. Link chỉ phù hợp khi có kế hoạch phục hồi độc lập.</p>
+</div>
+<p>PostgreSQL 18 còn có <code>--copy-file-range</code> và <code>--swap</code>; khả năng hỗ trợ và hệ quả rollback phụ thuộc mode và nền tảng. Không đưa các mode này vào runbook mặc định.</p>
+<h2 id="5-production-runbook-postgresql-17-18">5. Production runbook: PostgreSQL 17 → 18<a class="headerlink" href="#5-production-runbook-postgresql-17-18" title="Permanent link">&para;</a></h2>
+<h3 id="51-chuan-bi-va-kiem-tra">5.1. Chuẩn bị và kiểm tra<a class="headerlink" href="#51-chuan-bi-va-kiem-tra" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Đọc release notes và mục Migration của mọi major version đi qua.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Đo thời gian nâng cấp trên bản sao gần giống production.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra PostgreSQL extensions, thư viện native, JDBC driver, locale/collation và cấu hình replication.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm thử backup và restore; xác định RTO/RPO và thời điểm quyết định rollback.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Chuẩn bị binary phiên bản mới, thư mục data và dung lượng trống.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra các job Spring Batch, scheduler, PMS/API và mọi nguồn ghi dữ liệu.</li>
+</ul>
+<div class="language-sql highlight"><span class="filename">Kiểm tra phiên bản và cấu hình nguồn</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">version</span><span class="p">();</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">data_directory</span><span class="p">;</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">server_encoding</span><span class="p">;</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">lc_collate</span><span class="p">;</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">lc_ctype</span><span class="p">;</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">data_checksums</span><span class="p">;</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">shared_preload_libraries</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="language-sql highlight"><span class="filename">Kiểm tra từng database</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">extname</span><span class="p">,</span><span class="w"> </span><span class="n">extversion</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_extension</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">extname</span><span class="p">;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">gid</span><span class="p">,</span><span class="w"> </span><span class="n">prepared</span><span class="p">,</span><span class="w"> </span><span class="k">owner</span><span class="p">,</span><span class="w"> </span><span class="k">database</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_prepared_xacts</span><span class="p">;</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">slot_name</span><span class="p">,</span><span class="w"> </span><span class="n">slot_type</span><span class="p">,</span><span class="w"> </span><span class="n">active</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_replication_slots</span><span class="p">;</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">datname</span><span class="p">,</span><span class="w"> </span><span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_database_size</span><span class="p">(</span><span class="n">datname</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">size</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_database</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">datallowconn</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kiểm tra extension trong từng database; danh sách replication slot cần được đánh giá theo loại slot và phiên bản nguồn/đích. Không tự động xóa slot hoặc prepared transaction đang phục vụ nghiệp vụ.</p>
+<h3 id="52-cai-phien-ban-moi-va-khoi-tao-cluster">5.2. Cài phiên bản mới và khởi tạo cluster<a class="headerlink" href="#52-cai-phien-ban-moi-va-khoi-tao-cluster" title="Permanent link">&para;</a></h3>
+<p>Ví dụ giả định package PostgreSQL 17/18 đã được cài song song, có các binary và systemd service tương ứng. Cài package theo hướng dẫn repository của hệ điều hành trước khi thực hiện.</p>
+<div class="language-bash highlight"><span class="filename">Kiểm tra binary và ổ đĩa</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>/usr/pgsql-17/bin/postgres<span class="w"> </span>--version
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>/usr/pgsql-18/bin/postgres<span class="w"> </span>--version
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>sudo<span class="w"> </span>du<span class="w"> </span>-sh<span class="w"> </span>/var/lib/pgsql/17/data
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>df<span class="w"> </span>-hT<span class="w"> </span>/var/lib/pgsql
+</span></code></pre></div>
+<p>Khởi tạo cluster mới bằng <code>initdb</code> của phiên bản mới hoặc công cụ của package. Đảm bảo các tùy chọn tương thích nguồn: encoding, locale provider, locale, checksum và các đặc tính build. PostgreSQL 18 bật data checksums mặc định; nếu nguồn tắt thì cần chỉ định <code>--no-data-checksums</code> khi khởi tạo.</p>
+<div class="language-bash highlight"><span class="filename">Ví dụ minh họa: chỉ khi nguồn dùng locale C, UTF8, checksum tắt</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>/usr/pgsql-18/bin/initdb<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span>-D<span class="w"> </span>/var/lib/pgsql/18/data<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span>--locale-provider<span class="o">=</span>libc<span class="w"> </span>--locale<span class="o">=</span>C<span class="w"> </span>--encoding<span class="o">=</span>UTF8<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span>--no-data-checksums
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Không sao chép nguyên cấu hình cũ</p>
+<p>Rà soát <code>postgresql.conf</code>, <code>pg_hba.conf</code>, TLS, port, extension libraries, tablespace, service configuration và các tham số bị thay đổi. Không chạy initdb trên thư mục đã chứa dữ liệu. Cài binary extension phù hợp phiên bản mới nhưng không tạo trước extension trong cluster đích nếu quy trình pg_upgrade sẽ chuyển chúng.</p>
+</div>
+<h3 id="53-chay-precheck">5.3. Chạy precheck<a class="headerlink" href="#53-chay-precheck" title="Permanent link">&para;</a></h3>
+<p>Chạy dưới OS user postgres, tại thư mục làm việc riêng có quyền ghi. Cluster mới phải dừng. Có thể chạy <code>--check</code> khi cluster cũ đang hoạt động nếu dùng port khác nhau và xác định đúng port thực tế.</p>
+<div class="language-bash highlight"><span class="filename">Chuẩn bị thư mục làm việc</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>install<span class="w"> </span>-d<span class="w"> </span>-m<span class="w"> </span><span class="m">700</span><span class="w"> </span>-o<span class="w"> </span>postgres<span class="w"> </span>-g<span class="w"> </span>postgres<span class="w"> </span>/var/lib/pgsql/upgrade-17-18
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sudo<span class="w"> </span>-iu<span class="w"> </span>postgres
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nb">cd</span><span class="w"> </span>/var/lib/pgsql/upgrade-17-18
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">Precheck với PostgreSQL 18 binary</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>/usr/pgsql-18/bin/pg_upgrade<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span>--old-bindir<span class="o">=</span>/usr/pgsql-17/bin<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span>--new-bindir<span class="o">=</span>/usr/pgsql-18/bin<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span>--old-datadir<span class="o">=</span>/var/lib/pgsql/17/data<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span>--new-datadir<span class="o">=</span>/var/lib/pgsql/18/data<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">  </span>--old-port<span class="o">=</span><span class="m">5432</span><span class="w"> </span>--new-port<span class="o">=</span><span class="m">50433</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">  </span>--username<span class="o">=</span>postgres<span class="w"> </span>--copy<span class="w"> </span>--check
+</span></code></pre></div>
+<p>Chạy precheck với đúng transfer mode dự kiến. Xử lý mọi lỗi và đọc các báo cáo được sinh ra. Kiểm tra thành công không đồng nghĩa ứng dụng tương thích hoàn toàn.</p>
+<h3 id="54-maintenance-window">5.4. Maintenance window<a class="headerlink" href="#54-maintenance-window" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A[Thông báo maintenance] --&gt; B[Dừng nguồn ghi và drain connection]
+    B --&gt; C[Chốt backup phục hồi]
+    C --&gt; D[Dừng cluster cũ và mới]
+    D --&gt; E[pg_upgrade check]
+    E --&gt; F{Check thành công?}
+    F --&gt;|Không| R[Hủy upgrade và xử lý lỗi]
+    F --&gt;|Có| G[pg_upgrade]
+    G --&gt; H[Khởi động và kiểm tra cluster mới]
+    H --&gt; I{Đạt tiêu chí go-live?}
+    I --&gt;|Có| J[Mở lại traffic]
+    I --&gt;|Không| K[Rollback theo runbook]</code></pre>
+<p>Dừng hoặc chặn toàn bộ nguồn ghi, bao gồm worker chạy độc lập, scheduler và kết nối trực tiếp. Chốt backup nhất quán có khả năng phục hồi về trạng thái trước upgrade; không dùng bản sao file thông thường của cluster đang chạy làm backup.</p>
+<div class="language-bash highlight"><span class="filename">Chạy bằng tài khoản quản trị OS</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql-17
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql-18
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>is-active<span class="w"> </span>postgresql-17<span class="w"> </span>postgresql-18
+</span></code></pre></div>
+<p>Xác nhận hai server đã dừng và không có cơ chế tự khởi động lại. Trở về user postgres và thư mục làm việc ở bước trước.</p>
+<div class="language-bash highlight"><span class="filename">Chạy pg_upgrade ở chế độ copy</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>/usr/pgsql-18/bin/pg_upgrade<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span>--old-bindir<span class="o">=</span>/usr/pgsql-17/bin<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span>--new-bindir<span class="o">=</span>/usr/pgsql-18/bin<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span>--old-datadir<span class="o">=</span>/var/lib/pgsql/17/data<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span>--new-datadir<span class="o">=</span>/var/lib/pgsql/18/data<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">  </span>--old-port<span class="o">=</span><span class="m">50432</span><span class="w"> </span>--new-port<span class="o">=</span><span class="m">50433</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span>--username<span class="o">=</span>postgres<span class="w"> </span>--copy<span class="w"> </span>--jobs<span class="o">=</span><span class="m">4</span><span class="w"> </span>--check
+</span></code></pre></div>
+<p>Nếu precheck cuối thành công, chạy lại câu lệnh trên, bỏ <code>--check</code>, thêm <code>--retain</code> nếu muốn giữ thêm artifact chẩn đoán. Chỉ tiếp tục khi exit code bằng 0. <code>--jobs=4</code> là giá trị ví dụ, cần benchmark theo CPU, IOPS, số database và tablespace.</p>
+<div class="admonition failure">
+<p class="admonition-title">Không dùng --no-sync trên production</p>
+<p>Tùy chọn này bỏ qua việc đợi đồng bộ file an toàn xuống ổ đĩa và làm tăng rủi ro hỏng cluster nếu OS gặp sự cố.</p>
+</div>
+<h3 id="55-post-upgrade">5.5. Post-upgrade<a class="headerlink" href="#55-post-upgrade" title="Permanent link">&para;</a></h3>
+<p>Trước khi start, hoàn thiện cấu hình phiên bản mới, port phục vụ, authentication, TLS và giới hạn truy cập để chỉ nhóm kiểm thử được kết nối.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>postgresql-18
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>postgresql-18
+</span></code></pre></div>
+<div class="language-sql highlight"><span class="filename">Xác minh cluster đích</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">version</span><span class="p">();</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">current_database</span><span class="p">(),</span><span class="w"> </span><span class="n">pg_is_in_recovery</span><span class="p">();</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">port</span><span class="p">;</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">extname</span><span class="p">,</span><span class="w"> </span><span class="n">extversion</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_extension</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Thực hiện các script hoặc hướng dẫn do pg_upgrade sinh ra (rebuild/reindex, cập nhật extension, statistics...). Không mở traffic trước khi xử lý các đối tượng được đánh dấu cần sửa chữa. PostgreSQL 18 có thể chuyển optimizer statistics; vẫn cần làm theo hướng dẫn cuối của công cụ, bao gồm cập nhật statistics còn thiếu nếu cần.</p>
+<div class="language-bash highlight"><span class="filename">Ví dụ làm mới optimizer statistics khi cần</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>/usr/pgsql-18/bin/vacuumdb<span class="w"> </span>--all<span class="w"> </span>--analyze-in-stages<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span>--jobs<span class="o">=</span><span class="m">4</span><span class="w"> </span>--port<span class="o">=</span><span class="m">5432</span><span class="w"> </span>--username<span class="o">=</span>postgres
+</span></code></pre></div>
+<p>Lệnh giả định cluster mới được cấu hình port phục vụ 5432. Có thể tạo tải I/O và CPU; điều chỉnh parallelism dựa trên benchmark. Không mặc định REINDEX toàn bộ nếu không có yêu cầu.</p>
+<h2 id="6-validation-va-monitoring">6. Validation và monitoring<a class="headerlink" href="#6-validation-va-monitoring" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Kiểm tra</th>
+<th>Tiêu chí</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data integrity</td>
+<td>Database/schema/table, đối soát số liệu nghiệp vụ</td>
+<td>Không sai lệch ngoài thay đổi dự kiến</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>JDBC, login, API, đồng bộ tồn kho, batch</td>
+<td>Smoke test thành công</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>p95 latency, TPS, CPU, I/O, lock waits</td>
+<td>Trong ngưỡng SLO đã thống nhất</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Kết nối, replica, backup mới</td>
+<td>Hoạt động đúng thiết kế</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Roles, grants, TLS, pg_hba.conf</td>
+<td>Không mở rộng quyền ngoài dự kiến</td>
+</tr>
+</tbody>
+</table>
+<div class="language-sql highlight"><span class="filename">Kiểm tra index chưa valid trong từng database</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">nspname</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relname</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">indisvalid</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">indisready</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_index</span><span class="w"> </span><span class="n">i</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_class</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">indexrelid</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_namespace</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relnamespace</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">indisvalid</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">indisready</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Đối chiếu với baseline trước upgrade. Với database multi-tenant, chọn mẫu tenant quan trọng và đối soát tổng hợp nghiệp vụ thay vì COUNT(*) mọi bảng lớn trên production.</p>
+<h2 id="7-rollback">7. Rollback<a class="headerlink" href="#7-rollback" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Trạng thái</th>
+<th>Phương án</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precheck thất bại</td>
+<td>Hủy nâng cấp, tiếp tục cluster cũ nếu an toàn</td>
+</tr>
+<tr>
+<td>Copy/clone thành công nhưng chưa nhận ghi mới</td>
+<td>Dừng cluster mới, xác minh và khởi động cluster cũ, chuyển endpoint/traffic</td>
+</tr>
+<tr>
+<td>Link và cluster mới đã khởi động</td>
+<td>Khôi phục từ backup độc lập; không bật cluster cũ dùng file chia sẻ</td>
+</tr>
+<tr>
+<td>Cluster mới đã nhận ghi</td>
+<td>Cần kế hoạch đồng bộ lại dữ liệu phát sinh hoặc chấp nhận RPO đã phê duyệt</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Rollback không phải downgrade</p>
+<p><code>pg_upgrade</code> không phải công cụ nâng cấp ngược major version. Bản cũ được giữ lại không tự nhận dữ liệu mới. Không chạy đồng thời hai cluster như hai writer độc lập.</p>
+</div>
+<p>Chỉ xóa cluster cũ và chạy script cleanup do công cụ tạo sau khi hết rollback window, backup mới đã được kiểm thử và có phê duyệt vận hành.</p>
+<h2 id="8-aws-aurora-postgresql">8. AWS Aurora PostgreSQL<a class="headerlink" href="#8-aws-aurora-postgresql" title="Permanent link">&para;</a></h2>
+<p>Aurora sử dụng <code>pg_upgrade</code> trong quy trình nâng cấp do AWS quản lý. Người vận hành không có quyền chạy công cụ này trực tiếp trên filesystem DB instance.</p>
+<pre class="mermaid"><code>flowchart LR
+    A[Aurora production] --&gt; B[Snapshot hoặc clone kiểm thử]
+    B --&gt; C[Managed major upgrade]
+    C --&gt; D[Test application và query plan]
+    D --&gt; E[Maintenance production]
+    E --&gt; F[Upgrade qua RDS API]
+    F --&gt; G[Validation và monitoring]</code></pre>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">AWS CLI: Linux</label><label for="__tabbed_2_2">AWS Console</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>aws<span class="w"> </span>rds<span class="w"> </span>describe-db-engine-versions<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span>--engine<span class="w"> </span>aurora-postgresql<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span>--engine-version<span class="w"> </span><span class="s2">"</span><span class="nv">$CURRENT_VERSION</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">  </span>--region<span class="w"> </span>ap-northeast-1<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">  </span>--query<span class="w"> </span><span class="s1">'DBEngineVersions[].ValidUpgradeTarget[?IsMajorVersionUpgrade == `true`].EngineVersion'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">  </span>--output<span class="w"> </span>text
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>RDS → Databases → chọn DB cluster → Modify → chọn engine version được hỗ trợ → kiểm tra parameter groups và lịch áp dụng → xác nhận thay đổi.</p>
+</div>
+</div>
+</div>
+<p>Đặt <code>CURRENT_VERSION</code> bằng engine version thực tế. Kiểm tra upgrade targets theo region; không suy diễn phiên bản hỗ trợ từ PostgreSQL community.</p>
+<p>Chuẩn bị DB cluster parameter group và DB instance parameter group đúng family, kiểm tra extension, prepared transactions, replication slots, precheck logs và query plans. Thử trên clone/snapshot restore trước. Với yêu cầu downtime thấp, đánh giá AWS Blue/Green Deployments nếu cấu hình và phiên bản đủ điều kiện.</p>
+<div class="admonition warning">
+<p class="admonition-title">Rollback Aurora</p>
+<p>Không giả định có thể đổi engine version về phiên bản cũ ngay tại chỗ. Kế hoạch phục hồi có thể cần restore snapshot thành cluster khác, thay đổi endpoint và xử lý dữ liệu ghi sau thời điểm snapshot. Đo thời gian phục hồi thực tế trước khi cam kết RTO.</p>
+</div>
+<h2 id="9-troubleshooting">9. Troubleshooting<a class="headerlink" href="#9-troubleshooting" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>New cluster data directory is not empty</summary>
+<p>Dùng cluster đích mới, chưa chứa dữ liệu ứng dụng. Không xóa thư mục khi chưa xác minh chính xác đường dẫn và backup.</p>
+</details>
+<details class="question">
+<summary>Missing loadable libraries</summary>
+<p>Cài extension binaries tương thích với target major version. Kiểm tra shared_preload_libraries và báo cáo pg_upgrade.</p>
+</details>
+<details class="question">
+<summary>Data checksum hoặc locale không tương thích</summary>
+<p>Kiểm tra thiết lập nguồn và cách initdb cluster đích. Không thay đổi tùy tiện trên production để vượt precheck.</p>
+</details>
+<details class="question">
+<summary>Ứng dụng chậm sau upgrade</summary>
+<p>Kiểm tra statistics, execution plan, index, extension và parameter changes. So sánh EXPLAIN với baseline và đo tải thực tế trước khi thay đổi cấu hình.</p>
+</details>
+<h2 id="10-tai-lieu-chinh-thuc">10. Tài liệu chính thức<a class="headerlink" href="#10-tai-lieu-chinh-thuc" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/18/pgupgrade.html">PostgreSQL 18 – pg_upgrade</a></li>
+<li><a href="https://www.postgresql.org/docs/18/upgrading.html">PostgreSQL 18 – Upgrading a PostgreSQL Cluster</a></li>
+<li><a href="https://www.postgresql.org/docs/18/app-initdb.html">PostgreSQL 18 – initdb</a></li>
+<li><a href="https://www.postgresql.org/docs/18/release-18.html">PostgreSQL 18 – Release notes</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_UpgradeDBInstance.PostgreSQL.MajorVersion.html">AWS – Aurora PostgreSQL major version upgrade</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/reference/">Material for MkDocs – Reference</a></li>
+</ul>
+<div class="admonition success">
+<p class="admonition-title">Takeaway</p>
+<p>Tối ưu downtime bằng pg_upgrade chỉ là một phần của major upgrade. Backup có thể restore, precheck, kiểm thử ứng dụng, kiểm soát nguồn ghi và rollback mới quyết định mức độ an toàn của production deployment.</p>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 

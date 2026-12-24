@@ -9205,15 +9205,15 @@ Các tác vụ như: gọi HTTP API (Rest/Feign/WebClient), upload S3, gửi mai
 </ul>
 <hr />
 <h2 id="9-checklist-kiem-tra-truoc-khi-len-production">9. Checklist kiểm tra trước khi lên Production<a class="headerlink" href="#9-checklist-kiem-tra-truoc-khi-len-production" title="Permanent link">&para;</a></h2>
-<ul>
-<li>[ ] <strong>Không gọi HTTP/Third-party API</strong> bên trong method <code>@Transactional</code>.</li>
-<li>[ ] <strong>Không thực hiện tác vụ I/O chậm</strong> (ghi file, message queue, xử lý ảnh) trong transaction.</li>
-<li>[ ] <strong>Dữ liệu trả về ngoài transaction</strong> là DTO / Record bất biến (không trả JPA Entity).</li>
-<li>[ ] <strong>Đã kiểm tra Self-Invocation:</strong> Các ranh giới transaction được gọi thông qua Spring Bean Proxy.</li>
-<li>[ ] <strong>Cấu hình <code>ApplicationName</code></strong> trong JDBC connection string của mọi microservice.</li>
-<li>[ ] <strong>Thiết lập <code>idle_in_transaction_session_timeout</code></strong> trên PostgreSQL (khuyến nghị 30s - 60s).</li>
-<li>[ ] <strong>Bật HikariCP Metrics</strong> và theo dõi <code>hikaricp.connections.pending</code>.</li>
-<li>[ ] <strong>Có Runbook xử lý khẩn cấp</strong> (<code>pg_terminate_backend</code>) phân quyền cho đội ngũ On-call.</li>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Không gọi HTTP/Third-party API</strong> bên trong method <code>@Transactional</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Không thực hiện tác vụ I/O chậm</strong> (ghi file, message queue, xử lý ảnh) trong transaction.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Dữ liệu trả về ngoài transaction</strong> là DTO / Record bất biến (không trả JPA Entity).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Đã kiểm tra Self-Invocation:</strong> Các ranh giới transaction được gọi thông qua Spring Bean Proxy.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Cấu hình <code>ApplicationName</code></strong> trong JDBC connection string của mọi microservice.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Thiết lập <code>idle_in_transaction_session_timeout</code></strong> trên PostgreSQL (khuyến nghị 30s - 60s).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Bật HikariCP Metrics</strong> và theo dõi <code>hikaricp.connections.pending</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Có Runbook xử lý khẩn cấp</strong> (<code>pg_terminate_backend</code>) phân quyền cho đội ngũ On-call.</li>
 </ul>
 <hr />
 <h2 id="10-cac-hieu-lam-kinh-ien-common-pitfalls">10. Các hiểu lầm kinh điển (Common Pitfalls)<a class="headerlink" href="#10-cac-hieu-lam-kinh-ien-common-pitfalls" title="Permanent link">&para;</a></h2>

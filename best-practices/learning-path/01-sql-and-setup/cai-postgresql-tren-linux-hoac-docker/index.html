@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hệ thống tài liệu PostgreSQL dành cho phát triển, vận hành và tối ưu hiệu năng">
+        <meta name="description" content="Hướng dẫn triển khai PostgreSQL theo tiêu chuẩn vận hành production.">
       
       
       
@@ -7165,6 +7165,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cài PostgreSQL trên Linux hoặc Docker
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -7181,6 +7199,247 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-lua-chon-mo-hinh-trien-khai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Lựa chọn mô hình triển khai
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-chuan-bi-moi-truong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Chuẩn bị môi trường
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cai-postgresql-tren-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cài PostgreSQL trên Linux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Cài PostgreSQL trên Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-kiem-tra-cai-at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Kiểm tra cài đặt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cai-postgresql-bang-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cài PostgreSQL bằng Docker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Cài PostgreSQL bằng Docker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-docker-compose-cho-moi-truong-tu-quan-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Docker Compose cho môi trường tự quản lý
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-quan-ly-phien-ban-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Quản lý phiên bản image
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-tao-database-va-phan-quyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Tạo database và phân quyền
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-cau-hinh-bao-mat-va-ket-noi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Cấu hình bảo mật và kết nối
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Cấu hình bảo mật và kết nối">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-postgresql-native-tren-private-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. PostgreSQL native trên private network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-spring-boot-va-hikaricp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Spring Boot và HikariCP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-cau-hinh-tai-nguyen-va-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Cấu hình tài nguyên và logging
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-backup-va-phuc-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Backup và phục hồi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-monitoring-va-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Monitoring và vận hành
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Monitoring và vận hành">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#canh-bao-khoi-iem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cảnh báo khởi điểm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-production-readiness-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Production readiness checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Tài liệu tham khảo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8366,236 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-lua-chon-mo-hinh-trien-khai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Lựa chọn mô hình triển khai
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-chuan-bi-moi-truong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Chuẩn bị môi trường
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cai-postgresql-tren-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Cài PostgreSQL trên Linux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Cài PostgreSQL trên Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-kiem-tra-cai-at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Kiểm tra cài đặt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cai-postgresql-bang-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cài PostgreSQL bằng Docker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Cài PostgreSQL bằng Docker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-docker-compose-cho-moi-truong-tu-quan-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Docker Compose cho môi trường tự quản lý
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-quan-ly-phien-ban-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Quản lý phiên bản image
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-tao-database-va-phan-quyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Tạo database và phân quyền
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-cau-hinh-bao-mat-va-ket-noi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Cấu hình bảo mật và kết nối
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Cấu hình bảo mật và kết nối">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-postgresql-native-tren-private-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. PostgreSQL native trên private network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-spring-boot-va-hikaricp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Spring Boot và HikariCP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-cau-hinh-tai-nguyen-va-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Cấu hình tài nguyên và logging
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-backup-va-phuc-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Backup và phục hồi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-monitoring-va-van-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Monitoring và vận hành
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Monitoring và vận hành">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#canh-bao-khoi-iem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cảnh báo khởi điểm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-production-readiness-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Production readiness checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Tài liệu tham khảo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,12 +8612,635 @@
 
 
 <h1 id="cai-postgresql-tren-linux-hoac-docker">Cài PostgreSQL trên Linux hoặc Docker<a class="headerlink" href="#cai-postgresql-tren-linux-hoac-docker" title="Permanent link">&para;</a></h1>
+<p>PostgreSQL là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở, hỗ trợ ACID, MVCC, WAL, replication và phục hồi theo thời điểm (PITR). Trong production, cài đặt database chỉ là bước đầu; bảo mật, độ bền dữ liệu, backup và giám sát mới quyết định khả năng vận hành lâu dài.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Mục tiêu</p>
+<ul>
+<li>Cài PostgreSQL bằng package manager trên Linux hoặc Docker Compose.</li>
+<li>Tách tài khoản quản trị, migration và ứng dụng.</li>
+<li>Thiết lập kết nối an toàn, persistent storage, backup và monitoring.</li>
+<li>Hiểu cách lựa chọn mô hình triển khai phù hợp với production.</li>
+</ul>
+</div>
+<h2 id="1-lua-chon-mo-hinh-trien-khai">1. Lựa chọn mô hình triển khai<a class="headerlink" href="#1-lua-chon-mo-hinh-trien-khai" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Linux native</th>
+<th>Docker Compose</th>
+<th>Managed database</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quản lý tiến trình</td>
+<td>systemd</td>
+<td>Docker Engine</td>
+<td>Nhà cung cấp</td>
+</tr>
+<tr>
+<td>Dữ liệu</td>
+<td>Filesystem/block storage</td>
+<td>Persistent volume</td>
+<td>Managed storage</td>
+</tr>
+<tr>
+<td>Nâng cấp</td>
+<td>Package manager, pg_upgrade</td>
+<td>Image mới và quy trình migration</td>
+<td>Công cụ của nhà cung cấp</td>
+</tr>
+<tr>
+<td>HA</td>
+<td>Tự xây dựng</td>
+<td>Tự xây dựng</td>
+<td>Tùy dịch vụ/cấu hình</td>
+</tr>
+<tr>
+<td>Phù hợp</td>
+<td>VM chuyên dụng, on-premise</td>
+<td>Dev, staging, production tự quản lý</td>
+<td>Production cloud cần giảm vận hành</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    A[Spring Boot / API] --&gt; B[Private network]
+    B --&gt; C[PostgreSQL]
+    C --&gt; D[(Persistent storage)]
+    C --&gt; E[Backup và WAL archive]
+    C --&gt; F[Monitoring]
+    E --&gt; G[(Offsite storage)]</code></pre>
+<div class="admonition tip">
+<p class="admonition-title">Khuyến nghị thực tế</p>
+<p>Với một ứng dụng Spring Boot triển khai trên AWS EC2, ưu tiên RDS PostgreSQL hoặc Aurora PostgreSQL khi cần HA, backup tự động và giảm công việc quản trị. Nếu phải tự quản lý, Linux native là lựa chọn đơn giản cho máy chủ database chuyên dụng; Docker Compose phù hợp khi đội ngũ đã chuẩn hóa vận hành container và persistent storage.</p>
+<p>Docker không tự cung cấp HA, replication hay backup. Một container trên một host vẫn là một điểm lỗi duy nhất (SPOF).</p>
+</div>
+<h2 id="2-chuan-bi-moi-truong">2. Chuẩn bị môi trường<a class="headerlink" href="#2-chuan-bi-moi-truong" title="Permanent link">&para;</a></h2>
+<p>Ví dụ sử dụng PostgreSQL <strong>18</strong>, Ubuntu 24.04 LTS hoặc Rocky Linux 9 (x86_64). Đây là phiên bản minh họa, không phải yêu cầu phải nâng cấp hệ thống hiện có. Kiểm tra tương thích driver JDBC, extension, công cụ backup và vòng đời hỗ trợ trước khi chọn major version.</p>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Khuyến nghị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU/RAM</td>
+<td>Bắt đầu theo workload, đo tải thực tế; ví dụ 2–4 vCPU, 8 GiB RAM cho hệ thống nhỏ</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>SSD, theo dõi IOPS, latency, dung lượng và tốc độ tăng WAL</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Private subnet; chỉ cho phép nguồn kết nối được phê duyệt</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>TCP 5432 mặc định</td>
+</tr>
+<tr>
+<td>OS</td>
+<td>Linux còn được hỗ trợ, đồng bộ thời gian, cập nhật bảo mật</td>
+</tr>
+<tr>
+<td>Backup</td>
+<td>Xác định RPO/RTO và thử phục hồi trước go-live</td>
+</tr>
+</tbody>
+</table>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cat<span class="w"> </span>/etc/os-release
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uname<span class="w"> </span>-m
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>free<span class="w"> </span>-h
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>lsblk
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>df<span class="w"> </span>-h
+</span></code></pre></div>
+<h2 id="3-cai-postgresql-tren-linux">3. Cài PostgreSQL trên Linux<a class="headerlink" href="#3-cai-postgresql-tren-linux" title="Permanent link">&para;</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Ubuntu / Debian (PGDG)</label><label for="__tabbed_1_2">Rocky Linux 9 / RHEL 9 (PGDG)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Sử dụng repository PostgreSQL chính thức để chủ động chọn major version.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>postgresql-common<span class="w"> </span>ca-certificates
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>sudo<span class="w"> </span>/usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>postgresql-18<span class="w"> </span>postgresql-client-18
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>postgresql
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>pg_lsclusters
+</span></code></pre></div>
+<p>Trên Ubuntu/Debian, package thường tự tạo cluster mặc định. Nếu chưa có cluster, kiểm tra <code>pg_lsclusters</code> rồi mới chạy <code>sudo pg_createcluster 18 main --start</code>.</p>
+</div>
+<div class="tabbed-block">
+<p>Ví dụ dành cho x86_64. Với ARM hoặc phiên bản OS khác, lấy URL repository phù hợp tại trang tải chính thức.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-x86_64/pgdg-redhat-repo-latest.noarch.rpm
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>-qy<span class="w"> </span>module<span class="w"> </span>disable<span class="w"> </span>postgresql
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>postgresql18-server
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>sudo<span class="w"> </span>/usr/pgsql-18/bin/postgresql-18-setup<span class="w"> </span>initdb
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>postgresql-18
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>postgresql-18
+</span></code></pre></div>
+<p>Chỉ chạy <code>initdb</code> khi tạo cluster mới; không chạy trên thư mục dữ liệu đang sử dụng.</p>
+</div>
+</div>
+</div>
+<h3 id="31-kiem-tra-cai-at">3.1. Kiểm tra cài đặt<a class="headerlink" href="#31-kiem-tra-cai-at" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>psql<span class="w"> </span>-c<span class="w"> </span><span class="s1">'SELECT version();'</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>psql<span class="w"> </span>-c<span class="w"> </span><span class="s1">'SHOW data_directory;'</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>psql<span class="w"> </span>-c<span class="w"> </span><span class="s1">'SHOW config_file;'</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>psql<span class="w"> </span>-c<span class="w"> </span><span class="s1">'SHOW hba_file;'</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>pg_isready<span class="w"> </span>-h<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Đường dẫn thường gặp</th>
+<th>Ubuntu / Debian</th>
+<th>Rocky / RHEL PGDG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td><code>/var/lib/postgresql/18/main</code></td>
+<td><code>/var/lib/pgsql/18/data</code></td>
+</tr>
+<tr>
+<td>Config</td>
+<td><code>/etc/postgresql/18/main/postgresql.conf</code></td>
+<td><code>/var/lib/pgsql/18/data/postgresql.conf</code></td>
+</tr>
+<tr>
+<td>HBA</td>
+<td><code>/etc/postgresql/18/main/pg_hba.conf</code></td>
+<td><code>/var/lib/pgsql/18/data/pg_hba.conf</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Không phụ thuộc cứng vào đường dẫn</p>
+<p>Luôn sử dụng <code>SHOW config_file</code>, <code>SHOW hba_file</code> và <code>SHOW data_directory</code> để xác định cấu hình của instance thực tế.</p>
+</div>
+<h2 id="4-cai-postgresql-bang-docker">4. Cài PostgreSQL bằng Docker<a class="headerlink" href="#4-cai-postgresql-bang-docker" title="Permanent link">&para;</a></h2>
+<h3 id="41-docker-compose-cho-moi-truong-tu-quan-ly">4.1. Docker Compose cho môi trường tự quản lý<a class="headerlink" href="#41-docker-compose-cho-moi-truong-tu-quan-ly" title="Permanent link">&para;</a></h3>
+<p>Cài Docker Engine và Compose plugin theo hướng dẫn chính thức của Docker. Kiểm tra <code>docker version</code> và <code>docker compose version</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>postgres-stack/secrets
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">cd</span><span class="w"> </span>postgres-stack
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">32</span><span class="w"> </span>&gt;<span class="w"> </span>secrets/postgres_password.txt
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'secrets/\n'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>.gitignore
+</span></code></pre></div>
+<p>Tạo file <code>compose.yaml</code>:</p>
+<div class="language-yaml highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">compose.yaml</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span>
+<span class="normal"><a href="#__codelineno-5-11">11</a></span>
+<span class="normal"><a href="#__codelineno-5-12">12</a></span>
+<span class="normal"><a href="#__codelineno-5-13">13</a></span>
+<span class="normal"><a href="#__codelineno-5-14">14</a></span>
+<span class="normal"><a href="#__codelineno-5-15">15</a></span>
+<span class="normal"><a href="#__codelineno-5-16">16</a></span>
+<span class="normal"><a href="#__codelineno-5-17">17</a></span>
+<span class="normal"><a href="#__codelineno-5-18">18</a></span>
+<span class="normal"><a href="#__codelineno-5-19">19</a></span>
+<span class="normal"><a href="#__codelineno-5-20">20</a></span>
+<span class="normal"><a href="#__codelineno-5-21">21</a></span>
+<span class="normal"><a href="#__codelineno-5-22">22</a></span>
+<span class="normal"><a href="#__codelineno-5-23">23</a></span>
+<span class="normal"><a href="#__codelineno-5-24">24</a></span>
+<span class="normal"><a href="#__codelineno-5-25">25</a></span>
+<span class="normal"><a href="#__codelineno-5-26">26</a></span>
+<span class="normal"><a href="#__codelineno-5-27">27</a></span>
+<span class="normal"><a href="#__codelineno-5-28">28</a></span>
+<span class="normal"><a href="#__codelineno-5-29">29</a></span>
+<span class="normal"><a href="#__codelineno-5-30">30</a></span>
+<span class="normal"><a href="#__codelineno-5-31">31</a></span>
+<span class="normal"><a href="#__codelineno-5-32">32</a></span>
+<span class="normal"><a href="#__codelineno-5-33">33</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="w">  </span><span class="nt">db</span><span class="p">:</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:18-bookworm</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="w">      </span><span class="nt">POSTGRES_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="w">      </span><span class="nt">POSTGRES_DB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="w">      </span><span class="nt">POSTGRES_PASSWORD_FILE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/secrets/postgres_password</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="w">      </span><span class="nt">POSTGRES_INITDB_ARGS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--auth-host=scram-sha-256</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10"></a><span class="w">    </span><span class="nt">secrets</span><span class="p">:</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres_password</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12"></a><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pgdata:/var/lib/postgresql</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14"></a><span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15"></a><span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD-SHELL"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"pg_isready</span><span class="nv"> </span><span class="s">-h</span><span class="nv"> </span><span class="s">127.0.0.1</span><span class="nv"> </span><span class="s">-U</span><span class="nv"> </span><span class="s">postgres</span><span class="nv"> </span><span class="s">-d</span><span class="nv"> </span><span class="s">postgres"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16"></a><span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10s</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17"></a><span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18"></a><span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19"></a><span class="w">      </span><span class="nt">start_period</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30s</span>
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20"></a><span class="w">    </span><span class="nt">stop_grace_period</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60s</span>
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21"></a><span class="w">    </span><span class="nt">shm_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256mb</span>
+</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22"></a><span class="w">    </span><span class="nt">logging</span><span class="p">:</span>
+</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23"></a><span class="w">      </span><span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">json-file</span>
+</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24"></a><span class="w">      </span><span class="nt">options</span><span class="p">:</span>
+</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25"></a><span class="w">        </span><span class="nt">max-size</span><span class="p">:</span><span class="w"> </span><span class="s">"20m"</span>
+</span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26"></a><span class="w">        </span><span class="nt">max-file</span><span class="p">:</span><span class="w"> </span><span class="s">"5"</span>
+</span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27"></a>
+</span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28"></a><span class="nt">secrets</span><span class="p">:</span>
+</span><span id="__span-5-29"><a id="__codelineno-5-29" name="__codelineno-5-29"></a><span class="w">  </span><span class="nt">postgres_password</span><span class="p">:</span>
+</span><span id="__span-5-30"><a id="__codelineno-5-30" name="__codelineno-5-30"></a><span class="w">    </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./secrets/postgres_password.txt</span>
+</span><span id="__span-5-31"><a id="__codelineno-5-31" name="__codelineno-5-31"></a>
+</span><span id="__span-5-32"><a id="__codelineno-5-32" name="__codelineno-5-32"></a><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-5-33"><a id="__codelineno-5-33" name="__codelineno-5-33"></a><span class="w">  </span><span class="nt">pgdata</span><span class="p">:</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Không publish port mặc định. Ứng dụng cùng Compose network kết nối bằng hostname <code>db:5432</code>. Nếu ứng dụng chạy native trên cùng host, có thể bổ sung vào service <code>db</code>:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">ports</span><span class="p">:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:5432:5432"</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Thay đổi volume từ PostgreSQL 18</p>
+<p>Image chính thức PostgreSQL 18 trở lên mặc định dùng PGDATA theo major version (ví dụ <code>/var/lib/postgresql/18/docker</code>) và mount tại <code>/var/lib/postgresql</code>. Image 17 trở xuống mặc định mount <code>/var/lib/postgresql/data</code>. Không đổi mount path hoặc major version tùy tiện trên database đang tồn tại.</p>
+</div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>config
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>docker<span class="w"> </span>compose<span class="w"> </span>ps
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>--tail<span class="o">=</span><span class="m">100</span><span class="w"> </span>db
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>db<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-c<span class="w"> </span><span class="s1">'SELECT version();'</span>
+</span></code></pre></div>
+<details class="info">
+<summary>Docker secrets có phải secret manager không?</summary>
+<p>Compose secret dạng file giúp tránh đặt password trực tiếp trong YAML hoặc biến môi trường thông thường. File nguồn vẫn nằm trên host; phải giới hạn quyền truy cập, bảo vệ backup và dùng secret manager phù hợp nếu cần quản lý vòng đời secret tập trung.</p>
+</details>
+<div class="admonition danger">
+<p class="admonition-title">Không xóa volume production</p>
+<p><code>docker compose down -v</code> có thể xóa named volume của database. Không dùng lệnh này để restart hoặc nâng cấp production. <code>POSTGRES_PASSWORD_FILE</code> và các biến khởi tạo chỉ có tác dụng khi data directory trống; đổi file secret không tự đổi password trong database.</p>
+</div>
+<h3 id="42-quan-ly-phien-ban-image">4.2. Quản lý phiên bản image<a class="headerlink" href="#42-quan-ly-phien-ban-image" title="Permanent link">&para;</a></h3>
+<p>Không dùng <code>postgres:latest</code>. Tag <code>18-bookworm</code> cố định major và distro nhưng vẫn thay đổi theo bản cập nhật. Production nên triển khai bằng tag minor hoặc digest đã kiểm thử, có lịch cập nhật bảo mật. Đổi major version cần <code>pg_upgrade</code>, dump/restore hoặc logical replication theo kế hoạch; không chỉ thay image rồi khởi động lại.</p>
+<h2 id="5-tao-database-va-phan-quyen">5. Tạo database và phân quyền<a class="headerlink" href="#5-tao-database-va-phan-quyen" title="Permanent link">&para;</a></h2>
+<p>Ví dụ ứng dụng quản lý khách sạn sử dụng database <code>hotel_db</code>, schema <code>hotel</code>, role migration <code>hotel_migrator</code> và role runtime <code>hotel_app</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Docker</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>psql<span class="w"> </span>-v<span class="w"> </span><span class="nv">ON_ERROR_STOP</span><span class="o">=</span><span class="m">1</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>db<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-v<span class="w"> </span><span class="nv">ON_ERROR_STOP</span><span class="o">=</span><span class="m">1</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Thực hiện trong <code>psql</code>:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">hotel_migrator</span><span class="w"> </span><span class="n">LOGIN</span><span class="p">;</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">hotel_app</span><span class="w"> </span><span class="n">LOGIN</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>\password hotel_migrator
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>\password hotel_app
+</span></code></pre></div>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">hotel_db</span><span class="w"> </span><span class="k">OWNER</span><span class="w"> </span><span class="n">hotel_migrator</span><span class="p">;</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">REVOKE</span><span class="w"> </span><span class="k">CONNECT</span><span class="p">,</span><span class="w"> </span><span class="k">TEMPORARY</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">hotel_db</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">PUBLIC</span><span class="p">;</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">CONNECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">hotel_db</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">hotel_app</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>\connect hotel_db
+</span></code></pre></div>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">REVOKE</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">PUBLIC</span><span class="p">;</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">hotel</span><span class="w"> </span><span class="k">AUTHORIZATION</span><span class="w"> </span><span class="n">hotel_migrator</span><span class="p">;</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">USAGE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">hotel</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">hotel_app</span><span class="p">;</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="p">,</span><span class="w"> </span><span class="k">INSERT</span><span class="p">,</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">,</span><span class="w"> </span><span class="k">DELETE</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="n">TABLES</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">hotel</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">hotel_app</span><span class="p">;</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">USAGE</span><span class="p">,</span><span class="w"> </span><span class="k">SELECT</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="n">SEQUENCES</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">hotel</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">hotel_app</span><span class="p">;</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">hotel_migrator</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">hotel</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">    </span><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="p">,</span><span class="w"> </span><span class="k">INSERT</span><span class="p">,</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">,</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">TABLES</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">hotel_app</span><span class="p">;</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">hotel_migrator</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">hotel</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="w">    </span><span class="k">GRANT</span><span class="w"> </span><span class="k">USAGE</span><span class="p">,</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">SEQUENCES</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">hotel_app</span><span class="p">;</span>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">hotel_app</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">hotel_db</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">search_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hotel</span><span class="p">;</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">hotel_migrator</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">hotel_db</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">search_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hotel</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="admonition important">
+<p class="admonition-title">Least privilege</p>
+<p>Flyway/Liquibase chạy bằng <code>hotel_migrator</code>; ứng dụng chạy bằng <code>hotel_app</code>. Các default privileges chỉ áp dụng cho object được tạo bởi role chỉ định. Điều chỉnh quyền CRUD theo nghiệp vụ; không cấp superuser cho ứng dụng.</p>
+</div>
+<h2 id="6-cau-hinh-bao-mat-va-ket-noi">6. Cấu hình bảo mật và kết nối<a class="headerlink" href="#6-cau-hinh-bao-mat-va-ket-noi" title="Permanent link">&para;</a></h2>
+<h3 id="61-postgresql-native-tren-private-network">6.1. PostgreSQL native trên private network<a class="headerlink" href="#61-postgresql-native-tren-private-network" title="Permanent link">&para;</a></h3>
+<p>Ví dụ DB có private IP <code>10.0.2.10</code>, application subnet <code>10.0.1.0/24</code>. Thay các địa chỉ theo hạ tầng thực tế. Nếu DB chỉ phục vụ ứng dụng cùng host, giữ listen trên localhost.</p>
+<div class="language-ini highlight"><span class="filename">postgresql.conf</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="na">listen_addresses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'localhost,10.0.2.10'</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="na">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">5432</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="na">password_encryption</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'scram-sha-256'</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="na">ssl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">on</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="na">ssl_cert_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'/etc/postgresql/tls/server.crt'</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="na">ssl_key_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'/etc/postgresql/tls/server.key'</span>
+</span></code></pre></div>
+<p>Phải provision certificate có SAN khớp DNS private, CA tin cậy và private key với quyền truy cập phù hợp trước khi bật TLS. Đường dẫn trên là ví dụ. Với Docker, cấu hình TLS tương tự bằng file cấu hình/certificate mount phù hợp; Compose ở mục 4 chưa bật TLS.</p>
+<div class="language-text highlight"><span class="filename">pg_hba.conf — ví dụ các rule ứng dụng</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>hostssl hotel_db hotel_app      10.0.1.0/24 scram-sha-256
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>hostssl hotel_db hotel_migrator 10.0.1.20/32 scram-sha-256
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>host    hotel_db all            0.0.0.0/0    reject
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>host    hotel_db all            ::/0         reject
+</span></code></pre></div>
+<p>Giữ rule local quản trị cần thiết; đặt rule cụ thể trước các rule rộng hơn. PostgreSQL dùng rule khớp đầu tiên, không thử rule tiếp theo nếu xác thực thất bại. Kiểm tra các rule hiện có để tránh chặn nhầm kết nối hoặc cho phép bypass TLS.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">line_number</span><span class="p">,</span><span class="w"> </span><span class="k">type</span><span class="p">,</span><span class="w"> </span><span class="k">database</span><span class="p">,</span><span class="w"> </span><span class="n">user_name</span><span class="p">,</span><span class="w"> </span><span class="n">address</span><span class="p">,</span><span class="w"> </span><span class="n">auth_method</span><span class="p">,</span><span class="w"> </span><span class="n">error</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_hba_file_rules</span><span class="p">;</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_reload_conf</span><span class="p">();</span>
+</span></code></pre></div>
+<p>Thay đổi <code>listen_addresses</code> cần restart. Kiểm tra parameter còn chờ restart:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="n">pending_restart</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_settings</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">pending_restart</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Ubuntu / Debian</label><label for="__tabbed_3_2">Rocky / RHEL</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>postgresql@18-main
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>postgresql-18
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Firewall và TLS</p>
+<p>Chỉ mở TCP 5432 từ application security group/subnet được duyệt. Không mở <code>0.0.0.0/0</code> trên internet. Với Docker, không dựa riêng vào UFW để bảo vệ published ports. Restart có thể gây downtime; thực hiện trong maintenance window hoặc theo quy trình HA.</p>
+</div>
+<h3 id="62-spring-boot-va-hikaricp">6.2. Spring Boot và HikariCP<a class="headerlink" href="#62-spring-boot-va-hikaricp" title="Permanent link">&para;</a></h3>
+<div class="language-yaml highlight"><span class="filename">application-production.yml</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nt">spring</span><span class="p">:</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">  </span><span class="nt">datasource</span><span class="p">:</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">jdbc:postgresql://db.internal:5432/hotel_db?sslmode=verify-full&amp;currentSchema=hotel</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">    </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hotel_app</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">    </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_PASSWORD}</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">    </span><span class="nt">hikari</span><span class="p">:</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">      </span><span class="nt">maximum-pool-size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">      </span><span class="nt">minimum-idle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">      </span><span class="nt">connection-timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30000</span>
+</span></code></pre></div>
+<p>Cấu hình CA tin cậy cho pgJDBC (ví dụ <code>sslrootcert</code> trỏ đến CA được mount). URL này dành cho DB đã bật TLS, không chạy nguyên trạng với Compose chưa cấu hình TLS. Password lấy từ secret manager hoặc cơ chế inject secret được bảo vệ.</p>
+<p>Ví dụ 8 application instances × 10 connections = 80 connections tối đa từ web; cộng thêm batch, migration, monitoring và phần dự phòng quản trị. Không tăng <code>max_connections</code> vô điều kiện. Cân nhắc PgBouncer khi nhiều client hoặc job ngắn, kiểm thử tương thích transaction pooling.</p>
+<h2 id="7-cau-hinh-tai-nguyen-va-logging">7. Cấu hình tài nguyên và logging<a class="headerlink" href="#7-cau-hinh-tai-nguyen-va-logging" title="Permanent link">&para;</a></h2>
+<p>Ví dụ baseline cho máy database chuyên dụng 8 GiB RAM, tải vừa phải; không phải cấu hình tối ưu cho mọi workload.</p>
+<div class="language-ini highlight"><span class="filename">postgresql.conf</span><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="na">shared_buffers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">2GB</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="na">effective_cache_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">5GB</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="na">work_mem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">4MB</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="na">maintenance_work_mem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">256MB</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="na">max_connections</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">100</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="na">log_min_duration_statement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1000</span>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="na">log_lock_waits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">on</span>
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="na">autovacuum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">on</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shared_buffers</code></td>
+<td>Bộ đệm PostgreSQL; khoảng 25% RAM là điểm bắt đầu cho server chuyên dụng</td>
+</tr>
+<tr>
+<td><code>effective_cache_size</code></td>
+<td>Ước lượng cache cho planner, không cấp phát RAM trực tiếp</td>
+</tr>
+<tr>
+<td><code>work_mem</code></td>
+<td>Giới hạn cơ sở cho từng thao tác sort/hash; nhiều thao tác và worker có thể nhân mức sử dụng</td>
+</tr>
+<tr>
+<td><code>maintenance_work_mem</code></td>
+<td>Bộ nhớ cho tác vụ bảo trì; cần xét các worker đồng thời</td>
+</tr>
+<tr>
+<td><code>max_connections</code></td>
+<td>Giới hạn kết nối, cần cân đối RAM và connection pool</td>
+</tr>
+<tr>
+<td><code>log_min_duration_statement</code></td>
+<td>Ghi log statement chạy từ 1 giây trong ví dụ; có thể chứa dữ liệu nhạy cảm</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Không đánh đổi tính bền vững dữ liệu để tăng tốc</p>
+<p>Không tắt <code>fsync</code> hoặc <code>full_page_writes</code> trên production thông thường. Với container, tính cấu hình theo memory limit thực tế, không chỉ theo RAM của host. Giám sát OOM và độ trễ I/O trước khi tuning thêm.</p>
+</div>
+<h2 id="8-backup-va-phuc-hoi">8. Backup và phục hồi<a class="headerlink" href="#8-backup-va-phuc-hoi" title="Permanent link">&para;</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Linux native</label><label for="__tabbed_4_2">Docker Compose</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>pg_dump<span class="w"> </span>-Fc<span class="w"> </span>hotel_db<span class="w"> </span>&gt;<span class="w"> </span>hotel_db.dump
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>pg_dumpall<span class="w"> </span>--globals-only<span class="w"> </span>&gt;<span class="w"> </span>globals.sql
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>db<span class="w"> </span>pg_dump<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-Fc<span class="w"> </span>hotel_db<span class="w"> </span>&gt;<span class="w"> </span>hotel_db.dump
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>db<span class="w"> </span>pg_dumpall<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>--globals-only<span class="w"> </span>&gt;<span class="w"> </span>globals.sql
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Kiểm tra archive bằng <code>pg_restore --list hotel_db.dump</code> (dùng client cùng major hoặc tương thích). Thử restore vào một database riêng trên môi trường kiểm thử, có role nguồn phù hợp:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>createdb<span class="w"> </span>-h<span class="w"> </span>test-db.internal<span class="w"> </span>-U<span class="w"> </span>restore_admin<span class="w"> </span>hotel_restore_test
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>pg_restore<span class="w"> </span>--exit-on-error<span class="w"> </span>-h<span class="w"> </span>test-db.internal<span class="w"> </span>-U<span class="w"> </span>restore_admin<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">  </span>-d<span class="w"> </span>hotel_restore_test<span class="w"> </span>hotel_db.dump
+</span></code></pre></div>
+<p>Tài khoản restore phải có đủ quyền và các role sở hữu object phải tồn tại; có thể dùng <code>--no-owner --no-acl</code> cho bài test độc lập nếu không cần tái hiện phân quyền.</p>
+<table>
+<thead>
+<tr>
+<th>Công cụ</th>
+<th>Use case production</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pg_dump / pg_restore</td>
+<td>Backup logical theo database, migration có chọn lọc</td>
+</tr>
+<tr>
+<td>pgBackRest / Barman</td>
+<td>Physical backup, WAL archiving, PITR</td>
+</tr>
+<tr>
+<td>Object storage (S3)</td>
+<td>Lưu backup offsite, retention, mã hóa</td>
+</tr>
+<tr>
+<td>Managed snapshots</td>
+<td>Phục hồi theo khả năng của dịch vụ managed</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Backup không đồng nghĩa với khả năng phục hồi</p>
+<p>Volume Docker không phải backup. <code>pg_dump</code> không hỗ trợ PITR. Muốn PITR cần base backup và chuỗi WAL đầy đủ; kiểm thử restore định kỳ, theo dõi tuổi backup và lỗi archive. Bảo vệ file globals vì có thể chứa password hash. Không sao chép trực tiếp PGDATA đang chạy bằng <code>cp</code>/<code>tar</code> như một bản backup nhất quán.</p>
+</div>
+<h2 id="9-monitoring-va-van-hanh">9. Monitoring và vận hành<a class="headerlink" href="#9-monitoring-va-van-hanh" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><span class="filename">Kiểm tra connection và transaction kéo dài</span><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">state</span><span class="p">;</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">usename</span><span class="p">,</span><span class="w"> </span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="n">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">xact_start</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">transaction_age</span><span class="p">,</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">       </span><span class="n">wait_event_type</span><span class="p">,</span><span class="w"> </span><span class="n">wait_event</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span>
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">xact_start</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">()</span>
+</span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">transaction_age</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="language-sql highlight"><span class="filename">Theo dõi autovacuum</span><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">schemaname</span><span class="p">,</span><span class="w"> </span><span class="n">relname</span><span class="p">,</span><span class="w"> </span><span class="n">n_live_tup</span><span class="p">,</span><span class="w"> </span><span class="n">n_dead_tup</span><span class="p">,</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">       </span><span class="n">last_autovacuum</span><span class="p">,</span><span class="w"> </span><span class="n">last_autoanalyze</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_user_tables</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">n_dead_tup</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Để phân tích SQL theo tổng thời gian thực thi, thêm <code>pg_stat_statements</code> vào danh sách <code>shared_preload_libraries</code> hiện có, restart theo lịch, sau đó chạy <code>CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code> trong database cần truy vấn thống kê.</p>
+<table>
+<thead>
+<tr>
+<th>Công cụ</th>
+<th>Công dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prometheus + postgres_exporter + Grafana</td>
+<td>Metric, dashboard, cảnh báo</td>
+</tr>
+<tr>
+<td>pg_stat_statements</td>
+<td>Xác định SQL tiêu tốn tài nguyên</td>
+</tr>
+<tr>
+<td>pgAdmin / DBeaver</td>
+<td>Quản trị và kiểm tra database qua mạng riêng</td>
+</tr>
+<tr>
+<td>CloudWatch Agent</td>
+<td>Metric/log hệ điều hành trên EC2; cần cấu hình thêm cho DB metrics</td>
+</tr>
+<tr>
+<td>Patroni + DCS</td>
+<td>Điều phối HA tự quản lý, cần thiết kế quorum, fencing và routing</td>
+</tr>
+<tr>
+<td>Flyway / Liquibase</td>
+<td>Quản lý schema migration theo phiên bản</td>
+</tr>
+</tbody>
+</table>
+<h3 id="canh-bao-khoi-iem">Cảnh báo khởi điểm<a class="headerlink" href="#canh-bao-khoi-iem" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Ví dụ ngưỡng ban đầu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disk used</td>
+<td>Warning 75%, critical 85%; thêm dự báo thời gian đầy</td>
+</tr>
+<tr>
+<td>Connections</td>
+<td>Warning 70%, critical 85% số slot sử dụng được</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Theo dõi available memory, swap, OOM; không chỉ nhìn used RAM</td>
+</tr>
+<tr>
+<td>Replication lag</td>
+<td>Theo RPO và workload, nếu có replica</td>
+</tr>
+<tr>
+<td>Backup / WAL archive</td>
+<td>Cảnh báo khi backup quá hạn hoặc archive thất bại</td>
+</tr>
+</tbody>
+</table>
+<p>Các ngưỡng là baseline minh họa; hiệu chỉnh theo workload và SLO để giảm cảnh báo giả.</p>
+<h2 id="10-troubleshooting">10. Troubleshooting<a class="headerlink" href="#10-troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection refused</td>
+<td>Service, listen_addresses, port, Docker network</td>
+</tr>
+<tr>
+<td>Connection timeout</td>
+<td>Route, security group, firewall, DNS</td>
+</tr>
+<tr>
+<td>no pg_hba.conf entry</td>
+<td>IP nguồn, database, user, TLS và thứ tự HBA</td>
+</tr>
+<tr>
+<td>password authentication failed</td>
+<td>Secret thực tế, role, SCRAM; secret init Docker không tự rotate</td>
+</tr>
+<tr>
+<td>too many clients</td>
+<td>Pool size, idle transaction, max_connections</td>
+</tr>
+<tr>
+<td>Container restart liên tục</td>
+<td><code>docker compose logs db</code>, quyền volume, OOM, disk</td>
+</tr>
+<tr>
+<td>Database files incompatible</td>
+<td>Major version và PGDATA; không initdb để sửa lỗi</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-production-readiness-checklist">11. Production readiness checklist<a class="headerlink" href="#11-production-readiness-checklist" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> PostgreSQL major version còn được hỗ trợ, bản minor đã kiểm thử.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Database không expose public internet; TLS verify-full cho kết nối từ xa.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Tài khoản runtime không phải superuser; migration role riêng.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Persistent storage được kiểm tra dung lượng, IOPS và quyền truy cập.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Password không nằm trong Git; có quy trình rotation.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Backup offsite, retention, PITR theo RPO/RTO; restore đã được kiểm thử.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Monitoring CPU, memory, disk, connections, locks, WAL và autovacuum.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Có quy trình minor update, major upgrade, rollback và maintenance window.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Có thiết kế HA/failover nếu SLA yêu cầu; kiểm thử mất host hoặc AZ.</li>
+</ul>
+<h2 id="12-tai-lieu-tham-khao">12. Tài liệu tham khảo<a class="headerlink" href="#12-tai-lieu-tham-khao" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/download/linux/">PostgreSQL Linux downloads</a></li>
+<li><a href="https://www.postgresql.org/download/linux/ubuntu/">Ubuntu packages</a></li>
+<li><a href="https://www.postgresql.org/download/linux/redhat/">Red Hat packages</a></li>
+<li><a href="https://www.postgresql.org/docs/18/">PostgreSQL 18 documentation</a></li>
+<li><a href="https://hub.docker.com/_/postgres">PostgreSQL Docker Official Image</a></li>
+<li><a href="https://docs.docker.com/engine/install/">Docker Engine installation</a></li>
+<li><a href="https://docs.docker.com/compose/how-tos/use-secrets/">Docker Compose secrets</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/reference/">Material for MkDocs reference</a></li>
+</ul>
 
 
 
 
 
 
+
+  
+  
 
 
 

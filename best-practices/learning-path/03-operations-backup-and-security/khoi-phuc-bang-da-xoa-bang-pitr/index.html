@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hệ thống tài liệu PostgreSQL dành cho phát triển, vận hành và tối ưu hiệu năng">
+        <meta name="description" content="Production runbook khôi phục bảng PostgreSQL bị DROP, TRUNCATE hoặc DELETE nhầm bằng Point-in-Time Recovery.">
       
       
       
@@ -7577,6 +7577,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Khôi phục bảng đã xóa bằng PITR
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -7593,6 +7611,407 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-ban-chat-van-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Bản chất vấn đề
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Bản chất vấn đề">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-pitr-la-gi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. PITR là gì?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-vi-sao-khong-the-pitr-truc-tiep-mot-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Vì sao không thể PITR trực tiếp một bảng?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-kien-truc-khoi-phuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Kiến trúc khôi phục
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-xac-inh-ung-thoi-iem-phuc-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Xác định đúng thời điểm phục hồi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Xác định đúng thời điểm phục hồi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-thu-thap-bang-chung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Thu thập bằng chứng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-kiem-tra-khoang-pitr-tren-aurora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Kiểm tra khoảng PITR trên Aurora
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-chuan-hoa-timezone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Chuẩn hóa timezone
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-khoi-phuc-tren-aws-aurora-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Khôi phục trên AWS Aurora PostgreSQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Khôi phục trên AWS Aurora PostgreSQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-buoc-1-tao-recovery-cluster-bang-pitr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Bước 1 – Tạo recovery cluster bằng PITR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-buoc-2-cho-cluster-va-tao-writer-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Bước 2 – Chờ cluster và tạo writer instance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-buoc-3-lay-endpoint-va-ket-noi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Bước 3 – Lấy endpoint và kết nối
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-buoc-4-xac-nhan-table-va-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Bước 4 – Xác nhận table và dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-buoc-5-export-rieng-bang-can-khoi-phuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Bước 5 – Export riêng bảng cần khôi phục
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-buoc-6-restore-thu-vao-staging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. Bước 6 – Restore thử vào staging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-buoc-7-ua-du-lieu-ve-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7. Bước 7 – Đưa dữ liệu về production
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ong-bo-sequence-sau-phuc-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Đồng bộ sequence sau phục hồi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-validation-sau-phuc-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Validation sau phục hồi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-phan-biet-drop-table-truncate-va-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Phân biệt DROP TABLE, TRUNCATE và DELETE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-pitr-tren-postgresql-self-managed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. PITR trên PostgreSQL self-managed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. PITR trên PostgreSQL self-managed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-cau-hinh-wal-archiving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Cấu hình WAL archiving
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-khoi-phuc-vao-data-directory-rieng" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Khôi phục vào data directory riêng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-production-runbook-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Production Runbook Checklist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Production Runbook Checklist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#truoc-khi-pitr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trước khi PITR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trong-khi-phuc-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trong khi phục hồi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#truoc-khi-ua-du-lieu-ve-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trước khi đưa dữ liệu về production
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sau-khi-hoan-tat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sau khi hoàn tất
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-chi-phi-va-don-dep-recovery-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Chi phí và dọn dẹp recovery cluster
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-tom-tat-va-best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Tóm tắt và Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Tài liệu tham khảo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-goi-y-vi-tri-trong-mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Gợi ý vị trí trong MkDocs
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8526,396 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-ban-chat-van-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Bản chất vấn đề
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Bản chất vấn đề">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-pitr-la-gi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. PITR là gì?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-vi-sao-khong-the-pitr-truc-tiep-mot-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Vì sao không thể PITR trực tiếp một bảng?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-kien-truc-khoi-phuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Kiến trúc khôi phục
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-xac-inh-ung-thoi-iem-phuc-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Xác định đúng thời điểm phục hồi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Xác định đúng thời điểm phục hồi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-thu-thap-bang-chung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Thu thập bằng chứng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-kiem-tra-khoang-pitr-tren-aurora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Kiểm tra khoảng PITR trên Aurora
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-chuan-hoa-timezone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Chuẩn hóa timezone
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-khoi-phuc-tren-aws-aurora-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Khôi phục trên AWS Aurora PostgreSQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Khôi phục trên AWS Aurora PostgreSQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-buoc-1-tao-recovery-cluster-bang-pitr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Bước 1 – Tạo recovery cluster bằng PITR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-buoc-2-cho-cluster-va-tao-writer-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Bước 2 – Chờ cluster và tạo writer instance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-buoc-3-lay-endpoint-va-ket-noi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Bước 3 – Lấy endpoint và kết nối
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-buoc-4-xac-nhan-table-va-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Bước 4 – Xác nhận table và dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-buoc-5-export-rieng-bang-can-khoi-phuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Bước 5 – Export riêng bảng cần khôi phục
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-buoc-6-restore-thu-vao-staging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. Bước 6 – Restore thử vào staging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-buoc-7-ua-du-lieu-ve-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7. Bước 7 – Đưa dữ liệu về production
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ong-bo-sequence-sau-phuc-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Đồng bộ sequence sau phục hồi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-validation-sau-phuc-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Validation sau phục hồi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-phan-biet-drop-table-truncate-va-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Phân biệt DROP TABLE, TRUNCATE và DELETE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-pitr-tren-postgresql-self-managed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. PITR trên PostgreSQL self-managed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. PITR trên PostgreSQL self-managed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-cau-hinh-wal-archiving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Cấu hình WAL archiving
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-khoi-phuc-vao-data-directory-rieng" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Khôi phục vào data directory riêng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-production-runbook-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Production Runbook Checklist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Production Runbook Checklist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#truoc-khi-pitr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trước khi PITR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trong-khi-phuc-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trong khi phục hồi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#truoc-khi-ua-du-lieu-ve-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trước khi đưa dữ liệu về production
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sau-khi-hoan-tat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sau khi hoàn tất
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-chi-phi-va-don-dep-recovery-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Chi phí và dọn dẹp recovery cluster
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-tom-tat-va-best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Tóm tắt và Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Tài liệu tham khảo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-goi-y-vi-tri-trong-mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Gợi ý vị trí trong MkDocs
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,12 +8932,680 @@
 
 
 <h1 id="khoi-phuc-bang-a-xoa-bang-pitr">Khôi phục bảng đã xóa bằng PITR<a class="headerlink" href="#khoi-phuc-bang-a-xoa-bang-pitr" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">Mục tiêu</p>
+<p>Khôi phục một bảng bị xóa nhầm mà không rollback toàn bộ production database về thời điểm
+trước sự cố. Cách an toàn là PITR sang một cluster/instance độc lập, trích xuất bảng từ bản
+phục hồi, kiểm tra rồi mới đưa dữ liệu cần thiết trở lại production.</p>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Nguyên tắc quan trọng</p>
+<p>PITR của PostgreSQL là cơ chế phục hồi ở cấp <strong>database cluster</strong>, không phải lệnh khôi phục
+riêng một table. Không restore đè production chỉ để lấy lại một bảng vì sẽ làm mất các
+transaction hợp lệ phát sinh sau thời điểm PITR.</p>
+</div>
+<h2 id="1-ban-chat-van-e">1. Bản chất vấn đề<a class="headerlink" href="#1-ban-chat-van-e" title="Permanent link">&para;</a></h2>
+<h3 id="11-pitr-la-gi">1.1. PITR là gì?<a class="headerlink" href="#11-pitr-la-gi" title="Permanent link">&para;</a></h3>
+<p>Point-in-Time Recovery (PITR) là kỹ thuật phục hồi database về một thời
+điểm xác định bằng cách kết hợp:</p>
+<ul>
+<li><strong>Base backup:</strong> bản backup nền làm điểm khởi đầu.</li>
+<li><strong>WAL (Write-Ahead Log):</strong> chuỗi log ghi nhận thay đổi của database.</li>
+<li><strong>Recovery target:</strong> thời điểm hoặc vị trí mà quá trình replay WAL
+  phải dừng lại.</li>
+</ul>
+<p>PostgreSQL replay WAL từ base backup để dựng lại trạng thái database.
+Trên Aurora PostgreSQL, AWS quản lý backup và log liên tục, cho phép tạo
+cluster mới tại thời điểm nằm trong backup retention period.</p>
+<h3 id="12-vi-sao-khong-the-pitr-truc-tiep-mot-bang">1.2. Vì sao không thể PITR trực tiếp một bảng?<a class="headerlink" href="#12-vi-sao-khong-the-pitr-truc-tiep-mot-bang" title="Permanent link">&para;</a></h3>
+<p>WAL ghi nhận thay đổi ở cấp storage/transaction của cluster. PITR cần
+replay WAL để dựng lại trạng thái nhất quán của toàn cluster; PostgreSQL
+không cung cấp native recovery chỉ cho một table.</p>
+<p>Vì vậy, quy trình khôi phục một bảng gồm hai pha:</p>
+<ol>
+<li><strong>Recover:</strong> dựng một bản database phụ tại thời điểm trước sự cố.</li>
+<li><strong>Extract &amp; restore:</strong> lấy đúng table hoặc row cần thiết từ bản phụ
+    và đưa vào production hiện tại.</li>
+</ol>
+<h3 id="13-kien-truc-khoi-phuc">1.3. Kiến trúc khôi phục<a class="headerlink" href="#13-kien-truc-khoi-phuc" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A["Production PostgreSQL / Aurora"] --&gt; B["Xác định thời điểm DROP / DELETE"]
+    B --&gt; C["PITR sang Recovery Cluster riêng"]
+    C --&gt; D["Kiểm tra table và dữ liệu"]
+    D --&gt; E["pg_dump / COPY dữ liệu cần lấy"]
+    E --&gt; F["Restore vào staging"]
+    F --&gt; G["Đối chiếu schema, FK, sequence, row count"]
+    G --&gt; H{"Validation đạt?"}
+    H -- "Không" --&gt; D
+    H -- "Có" --&gt; I["Import có kiểm soát vào Production"]
+    I --&gt; J["Kiểm tra ứng dụng và dữ liệu"]</code></pre>
+<div class="admonition tip">
+<p class="admonition-title">Mô hình an toàn</p>
+<p>Recovery cluster nên có identifier, security group, subnet và endpoint riêng. Không trỏ ứng
+dụng production vào cluster này; chỉ cấp quyền cho DBA hoặc recovery job.</p>
+</div>
+<h2 id="2-xac-inh-ung-thoi-iem-phuc-hoi">2. Xác định đúng thời điểm phục hồi<a class="headerlink" href="#2-xac-inh-ung-thoi-iem-phuc-hoi" title="Permanent link">&para;</a></h2>
+<h3 id="21-thu-thap-bang-chung">2.1. Thu thập bằng chứng<a class="headerlink" href="#21-thu-thap-bang-chung" title="Permanent link">&para;</a></h3>
+<p>Trước khi PITR, xác định:</p>
+<ul>
+<li>Thời điểm phát hiện sự cố.</li>
+<li>Query log, audit log, application log hoặc migration log.</li>
+<li>Role/người dùng thực hiện thao tác.</li>
+<li>Câu lệnh gây sự cố: <code>DROP TABLE</code>, <code>TRUNCATE</code> hay <code>DELETE</code>.</li>
+<li>Transaction đã commit hay rollback.</li>
+<li>Timezone của log và timezone dùng khi nhập recovery target.</li>
+</ul>
+<p>Ví dụ timeline:</p>
+<table>
+<thead>
+<tr>
+<th>Thời điểm (UTC)</th>
+<th>Sự kiện</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02:50:00</td>
+<td>Database bình thường</td>
+</tr>
+<tr>
+<td>02:59:30</td>
+<td>Bắt đầu transaction có thao tác xóa</td>
+</tr>
+<tr>
+<td>03:00:12</td>
+<td><code>DROP TABLE public.orders</code> được commit</td>
+</tr>
+<tr>
+<td>03:08:00</td>
+<td>Phát hiện lỗi</td>
+</tr>
+<tr>
+<td>03:10:00</td>
+<td>Bắt đầu recovery</td>
+</tr>
+</tbody>
+</table>
+<p>Với ví dụ này, chọn recovery target <strong>trước thời điểm transaction xóa
+được commit</strong>, chẳng hạn <code>02:59:00 UTC</code>. Không chọn thời điểm phát hiện
+lỗi vì table đã bị xóa trước đó.</p>
+<div class="admonition warning">
+<p class="admonition-title">Chú ý transaction</p>
+<p><code>DROP TABLE</code> và <code>TRUNCATE</code> là transactional trong PostgreSQL. Nếu transaction rollback thì
+thay đổi không được commit. Nếu transaction đã commit, cần phục hồi về thời điểm trước
+commit. Khi không xác định chính xác timestamp, chọn mốc sớm hơn có buffer rồi kiểm tra dữ
+liệu trên recovery cluster.</p>
+</div>
+<h3 id="22-kiem-tra-khoang-pitr-tren-aurora">2.2. Kiểm tra khoảng PITR trên Aurora<a class="headerlink" href="#22-kiem-tra-khoang-pitr-tren-aurora" title="Permanent link">&para;</a></h3>
+<p>Aurora cung cấp hai mốc:</p>
+<ul>
+<li><code>EarliestRestorableTime</code>: thời điểm sớm nhất còn có thể phục hồi.</li>
+<li><code>LatestRestorableTime</code>: thời điểm mới nhất có thể phục hồi.</li>
+</ul>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>aws<span class="w"> </span>rds<span class="w"> </span>describe-db-clusters<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>--db-cluster-identifier<span class="w"> </span>liberty-prod-aurora<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>--region<span class="w"> </span>ap-northeast-1<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>--query<span class="w"> </span><span class="s1">'DBClusters[0].{</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="s1">    Earliest: EarliestRestorableTime,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="s1">    Latest: LatestRestorableTime,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="s1">    RetentionDays: BackupRetentionPeriod</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="s1">  }'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span>--output<span class="w"> </span>table
+</span></code></pre></div>
+<p>Đảm bảo target nằm trong khoảng được hỗ trợ. Kiểm tra đúng AWS account,
+Region và retention period trước khi thực hiện.</p>
+<h3 id="23-chuan-hoa-timezone">2.3. Chuẩn hóa timezone<a class="headerlink" href="#23-chuan-hoa-timezone" title="Permanent link">&para;</a></h3>
+<p>AWS CLI nhận timestamp có timezone. Nên chuẩn hóa recovery target sang
+UTC (<code>Z</code>) để tránh nhầm giờ Việt Nam (UTC+7) và Nhật Bản (UTC+9).</p>
+<table>
+<thead>
+<tr>
+<th>Múi giờ</th>
+<th>Thời điểm tương ứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Việt Nam</td>
+<td>2026-12-23 10:00:00 +07:00</td>
+</tr>
+<tr>
+<td>Nhật Bản</td>
+<td>2026-12-23 12:00:00 +09:00</td>
+</tr>
+<tr>
+<td>UTC</td>
+<td>2026-12-23 03:00:00 Z</td>
+</tr>
+</tbody>
+</table>
+<p>Ba thời điểm trên là cùng một thời điểm. Không cộng/trừ timezone nếu
+timestamp nguồn đã có offset.</p>
+<h2 id="3-khoi-phuc-tren-aws-aurora-postgresql">3. Khôi phục trên AWS Aurora PostgreSQL<a class="headerlink" href="#3-khoi-phuc-tren-aws-aurora-postgresql" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Ví dụ: source cluster <code>liberty-prod-aurora</code>, Region <code>ap-northeast-1</code>,
+database <code>liberty</code>, table <code>public.orders</code>. Thay identifier, class,
+subnet và security group theo môi trường thực tế.</p>
+</blockquote>
+<h3 id="31-buoc-1-tao-recovery-cluster-bang-pitr">3.1. Bước 1 – Tạo recovery cluster bằng PITR<a class="headerlink" href="#31-buoc-1-tao-recovery-cluster-bang-pitr" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>aws<span class="w"> </span>rds<span class="w"> </span>restore-db-cluster-to-point-in-time<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>--source-db-cluster-identifier<span class="w"> </span>liberty-prod-aurora<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span>--db-cluster-identifier<span class="w"> </span>liberty-prod-pitr-recovery<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span>--restore-to-time<span class="w"> </span><span class="s2">"2026-12-23T02:59:00Z"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span>--region<span class="w"> </span>ap-northeast-1
+</span></code></pre></div>
+<p>Lệnh tạo <strong>cluster mới</strong>, không rollback cluster production hiện tại.</p>
+<p>Có thể chỉ định thêm DB subnet group, VPC security groups và DB cluster
+parameter group. Không mặc định cluster mới đã có đúng network/security
+configuration production; phải kiểm tra lại sau restore.</p>
+<div class="admonition warning">
+<p class="admonition-title">Network isolation</p>
+<p>Kiểm tra VPC, subnet group, security group, parameter group, encryption và quyền truy cập.
+Chỉ cho phép nguồn quản trị/recovery truy cập cluster phụ.</p>
+</div>
+<h3 id="32-buoc-2-cho-cluster-va-tao-writer-instance">3.2. Bước 2 – Chờ cluster và tạo writer instance<a class="headerlink" href="#32-buoc-2-cho-cluster-va-tao-writer-instance" title="Permanent link">&para;</a></h3>
+<p>Khi dùng AWS CLI/API, PITR tạo DB cluster nhưng cần tạo DB instance
+writer riêng. Console có thể tự tạo primary instance; với CLI cần thực
+hiện bước này.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>aws<span class="w"> </span>rds<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>db-cluster-available<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>--db-cluster-identifier<span class="w"> </span>liberty-prod-pitr-recovery<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span>--region<span class="w"> </span>ap-northeast-1
+</span></code></pre></div>
+<p>Tạo writer:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>aws<span class="w"> </span>rds<span class="w"> </span>create-db-instance<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>--db-instance-identifier<span class="w"> </span>liberty-prod-pitr-recovery-writer<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>--db-cluster-identifier<span class="w"> </span>liberty-prod-pitr-recovery<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span>--engine<span class="w"> </span>aurora-postgresql<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span>--db-instance-class<span class="w"> </span>db.r7g.large<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span>--region<span class="w"> </span>ap-northeast-1
+</span></code></pre></div>
+<p>Chờ instance sẵn sàng:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>aws<span class="w"> </span>rds<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>db-instance-available<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>--db-instance-identifier<span class="w"> </span>liberty-prod-pitr-recovery-writer<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>--region<span class="w"> </span>ap-northeast-1
+</span></code></pre></div>
+<p><code>db.r7g.large</code> chỉ là ví dụ. Chọn class được hỗ trợ bởi engine version
+và cấu hình cluster thực tế.</p>
+<h3 id="33-buoc-3-lay-endpoint-va-ket-noi">3.3. Bước 3 – Lấy endpoint và kết nối<a class="headerlink" href="#33-buoc-3-lay-endpoint-va-ket-noi" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>aws<span class="w"> </span>rds<span class="w"> </span>describe-db-clusters<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span>--db-cluster-identifier<span class="w"> </span>liberty-prod-pitr-recovery<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span>--region<span class="w"> </span>ap-northeast-1<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span>--query<span class="w"> </span><span class="s1">'DBClusters[0].{</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="s1">    Status:Status,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="s1">    EngineVersion:EngineVersion,</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="s1">    Endpoint:Endpoint,</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="s1">    Port:Port</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="s1">  }'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">  </span>--output<span class="w"> </span>table
+</span></code></pre></div>
+<p>Kết nối đến <strong>writer endpoint của recovery cluster</strong>, không sử dụng
+production endpoint:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>psql<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="s2">"host=&lt;RECOVERY_WRITER_ENDPOINT&gt; \</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="s2">   port=5432 \</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="s2">   dbname=liberty \</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="s2">   user=&lt;RECOVERY_DB_USER&gt; \</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="s2">   sslmode=verify-full"</span>
+</span></code></pre></div>
+<p>Cấu hình CA certificate theo chính sách TLS. Không đưa password trực
+tiếp vào shell history; ưu tiên secret manager hoặc cơ chế credential an
+toàn của tổ chức.</p>
+<h3 id="34-buoc-4-xac-nhan-table-va-du-lieu">3.4. Bước 4 – Xác nhận table và dữ liệu<a class="headerlink" href="#34-buoc-4-xac-nhan-table-va-du-lieu" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">SELECT</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">schemaname</span><span class="p">,</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="n">tablename</span><span class="p">,</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="n">tableowner</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_tables</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">schemaname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'public'</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">tablename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'orders'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kiểm tra số lượng dữ liệu:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">row_count</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">orders</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Nếu có cột timestamp:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">SELECT</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="k">MIN</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">min_created_at</span><span class="p">,</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="k">MAX</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">max_created_at</span><span class="p">,</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">row_count</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">orders</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Thay <code>created_at</code> bằng cột thực tế. Đối chiếu với log nghiệp vụ hoặc dữ
+liệu tham chiếu trước khi export.</p>
+<h3 id="35-buoc-5-export-rieng-bang-can-khoi-phuc">3.5. Bước 5 – Export riêng bảng cần khôi phục<a class="headerlink" href="#35-buoc-5-export-rieng-bang-can-khoi-phuc" title="Permanent link">&para;</a></h3>
+<p>Dùng custom archive format:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>pg_dump<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span>--host<span class="o">=</span>&lt;RECOVERY_WRITER_ENDPOINT&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span>--port<span class="o">=</span><span class="m">5432</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span>--username<span class="o">=</span>&lt;DB_USER&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span>--dbname<span class="o">=</span>liberty<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">  </span>--format<span class="o">=</span>custom<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span>--table<span class="o">=</span><span class="s1">'public.orders'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">  </span>--file<span class="o">=</span>orders_recovery.dump
+</span></code></pre></div>
+<p>Kiểm tra archive:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>pg_restore<span class="w"> </span>--list<span class="w"> </span>orders_recovery.dump
+</span></code></pre></div>
+<p>Custom format (<code>-Fc</code>) cho phép xem danh sách object và chọn nội dung khi
+restore.</p>
+<div class="admonition warning">
+<p class="admonition-title">Dependency của table</p>
+<p><code>pg_dump --table</code> không tự động đảm bảo lấy toàn bộ object phụ thuộc. Kiểm tra type/enum,
+sequence, function, extension, foreign key, trigger, partition, policy và object liên quan.
+Nếu cần, export thêm dependency hoặc schema/database phù hợp. Không giả định một file dump
+riêng table luôn đủ để dựng lại toàn bộ nghiệp vụ.</p>
+</div>
+<h3 id="36-buoc-6-restore-thu-vao-staging">3.6. Bước 6 – Restore thử vào staging<a class="headerlink" href="#36-buoc-6-restore-thu-vao-staging" title="Permanent link">&para;</a></h3>
+<p>Khuyến nghị tạo database recovery/staging riêng để thử restore và xác
+minh archive trước khi tác động production.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">liberty_recovery_test</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>pg_restore<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span>--host<span class="o">=</span>&lt;RECOVERY_TARGET_ENDPOINT&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span>--port<span class="o">=</span><span class="m">5432</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">  </span>--username<span class="o">=</span>&lt;DB_USER&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">  </span>--dbname<span class="o">=</span>liberty_recovery_test<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">  </span>--no-owner<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">  </span>--no-acl<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">  </span>--exit-on-error<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">  </span>--verbose<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="w">  </span>orders_recovery.dump
+</span></code></pre></div>
+<p>Kiểm tra:</p>
+<ul>
+<li>Table definition, column type và default.</li>
+<li>Primary key, unique constraint và foreign key.</li>
+<li>Index, trigger, partition và sequence.</li>
+<li>Row count và tổng kiểm tra nghiệp vụ.</li>
+<li>Owner, grants, RLS policy và quyền truy cập.</li>
+<li>Extension và object phụ thuộc.</li>
+</ul>
+<p>Không chạy restore thử nghiệm trực tiếp lên production.</p>
+<h3 id="37-buoc-7-ua-du-lieu-ve-production">3.7. Bước 7 – Đưa dữ liệu về production<a class="headerlink" href="#37-buoc-7-ua-du-lieu-ve-production" title="Permanent link">&para;</a></h3>
+<p>Cách đưa dữ liệu về production phụ thuộc trạng thái hiện tại của bảng.</p>
+<p><strong>Trường hợp A – Table vẫn chưa được tạo lại</strong></p>
+<p>Sau khi xác minh schema/dependency và có phê duyệt, có thể restore
+archive vào database production:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>pg_restore<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span>--host<span class="o">=</span>&lt;PRODUCTION_WRITER_ENDPOINT&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span>--port<span class="o">=</span><span class="m">5432</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">  </span>--username<span class="o">=</span>&lt;DB_USER&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">  </span>--dbname<span class="o">=</span>liberty<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">  </span>--no-owner<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">  </span>--no-acl<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">  </span>--exit-on-error<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">  </span>--verbose<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">  </span>orders_recovery.dump
+</span></code></pre></div>
+<p>Chỉ thực hiện khi chắc chắn table không tồn tại và dependency đã sẵn
+sàng. Kiểm tra owner/grants sau restore; <code>--no-owner --no-acl</code> không
+phục hồi owner/privilege từ archive.</p>
+<p><strong>Trường hợp B – Table đã được tạo lại hoặc chỉ mất một phần row</strong></p>
+<p>Không restore toàn bộ table một cách mù quáng. Phục hồi vào staging, so
+sánh theo primary key/business key, sau đó insert các row cần thiết.</p>
+<p>Ví dụ nguyên tắc merge:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="n">id</span><span class="p">,</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="n">property_id</span><span class="p">,</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">    </span><span class="n">status</span><span class="p">,</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">    </span><span class="n">created_at</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="p">)</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="k">SELECT</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">    </span><span class="n">s</span><span class="p">.</span><span class="n">id</span><span class="p">,</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">    </span><span class="n">s</span><span class="p">.</span><span class="n">property_id</span><span class="p">,</span>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="w">    </span><span class="n">s</span><span class="p">.</span><span class="n">status</span><span class="p">,</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="w">    </span><span class="n">s</span><span class="p">.</span><span class="n">created_at</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="k">FROM</span><span class="w"> </span><span class="n">recovery_staging</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-15-17"><a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">p</span>
+</span><span id="__span-15-18"><a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">id</span>
+</span><span id="__span-15-19"><a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a><span class="p">);</span>
+</span><span id="__span-15-20"><a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>
+</span><span id="__span-15-21"><a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a><span class="c1">-- Kiểm tra số row được thêm và dữ liệu liên quan.</span>
+</span><span id="__span-15-22"><a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a><span class="c1">-- Chỉ COMMIT sau khi xác minh kết quả.</span>
+</span><span id="__span-15-23"><a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a>
+</span><span id="__span-15-24"><a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Ví dụ giả định có thể truy vấn <code>recovery_staging.orders</code> từ database
+đích, chẳng hạn qua <code>postgres_fdw</code> hoặc cơ chế staging phù hợp.
+PostgreSQL không hỗ trợ truy vấn trực tiếp table của database khác chỉ
+bằng cú pháp <code>database.schema.table</code>.</p>
+<p>Nếu dùng CSV/<code>COPY</code>, cần bảo đảm mapping column, encoding, NULL,
+timestamp, delimiter và thứ tự cột chính xác.</p>
+<div class="admonition danger">
+<p class="admonition-title">Không dùng ON CONFLICT DO NOTHING mặc định</p>
+<p>Cách này có thể che giấu xung đột hoặc bỏ qua row cần đối soát. Phải xác định khóa nghiệp
+vụ, quy tắc merge và cách xử lý các bản ghi đã được cập nhật sau thời điểm PITR.</p>
+</div>
+<h2 id="4-ong-bo-sequence-sau-phuc-hoi">4. Đồng bộ sequence sau phục hồi<a class="headerlink" href="#4-ong-bo-sequence-sau-phuc-hoi" title="Permanent link">&para;</a></h2>
+<p>Nếu bảng sử dụng <code>SERIAL</code> hoặc <code>IDENTITY</code>, kiểm tra sequence sau khi
+import dữ liệu cũ vào production.</p>
+<p>Ví dụ với sequence gắn với cột <code>id</code> theo cấu hình thông thường:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">setval</span><span class="p">(</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">pg_get_serial_sequence</span><span class="p">(</span><span class="s1">'public.orders'</span><span class="p">,</span><span class="w"> </span><span class="s1">'id'</span><span class="p">),</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="k">COALESCE</span><span class="p">((</span><span class="k">SELECT</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">orders</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">    </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">orders</span><span class="p">)</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="p">);</span>
+</span></code></pre></div>
+<p>Xác nhận tên sequence, ownership và cách sử dụng thực tế trước khi chạy.
+Với sequence dùng chung hoặc cấu hình đặc biệt, không tự động áp dụng
+công thức này.</p>
+<h2 id="5-validation-sau-phuc-hoi">5. Validation sau phục hồi<a class="headerlink" href="#5-validation-sau-phuc-hoi" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Cách kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row count</td>
+<td><code>COUNT(*)</code> và đối chiếu nguồn</td>
+</tr>
+<tr>
+<td>Primary key</td>
+<td>Kiểm tra trùng lặp/thiếu khóa</td>
+</tr>
+<tr>
+<td>Foreign key</td>
+<td>Kiểm tra orphan records</td>
+</tr>
+<tr>
+<td>Business key</td>
+<td>Đối chiếu mã đơn hàng, property, tenant</td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td>Kiểm tra timezone và khoảng thời gian</td>
+</tr>
+<tr>
+<td>Sequence</td>
+<td>So sánh giá trị sequence với dữ liệu</td>
+</tr>
+<tr>
+<td>Index</td>
+<td>Kiểm tra index và constraint hợp lệ</td>
+</tr>
+<tr>
+<td>Permissions</td>
+<td>Owner, GRANT, RLS policy</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>Kiểm tra API, batch và luồng nghiệp vụ</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ kiểm tra orphan records:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">orphan_count</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="n">o</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">properties</span><span class="w"> </span><span class="n">p</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">property_id</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Thay bảng và khóa theo schema thực tế.</p>
+<p>Sau khi import, kiểm tra API đọc/ghi, Spring Batch/AWS Batch, tenant
+isolation, SQL constraint, connection pool và log ứng dụng.</p>
+<h2 id="6-phan-biet-drop-table-truncate-va-delete">6. Phân biệt DROP TABLE, TRUNCATE và DELETE<a class="headerlink" href="#6-phan-biet-drop-table-truncate-va-delete" title="Permanent link">&para;</a></h2>
+<p>=== “DROP TABLE”</p>
+<div class="language-text highlight"><pre><span></span><code>Table và dữ liệu không còn trong production.
+
+- PITR sang cluster phụ.
+- Export schema và data.
+- Kiểm tra dependency.
+- Tạo lại table hoặc restore có kiểm soát.
+</code></pre></div>
+<p>=== “TRUNCATE”</p>
+<div class="language-text highlight"><pre><span></span><code>Table còn nhưng dữ liệu đã bị xóa toàn bộ.
+
+- PITR sang cluster phụ.
+- Trích xuất dữ liệu trước TRUNCATE.
+- Import vào staging.
+- Kiểm tra dữ liệu phát sinh sau sự cố.
+- Merge hoặc thay thế theo quyết định nghiệp vụ.
+</code></pre></div>
+<p>=== “DELETE”</p>
+<div class="language-text highlight"><pre><span></span><code>Một phần hoặc toàn bộ row bị xóa.
+
+- PITR sang cluster phụ.
+- Lấy row tại thời điểm trước DELETE.
+- So sánh với production hiện tại bằng primary key.
+- Chỉ bổ sung row được xác nhận bị mất.
+- Không ghi đè row đã được cập nhật hợp lệ sau sự cố.
+</code></pre></div>
+<h2 id="7-pitr-tren-postgresql-self-managed">7. PITR trên PostgreSQL self-managed<a class="headerlink" href="#7-pitr-tren-postgresql-self-managed" title="Permanent link">&para;</a></h2>
+<p>Với PostgreSQL tự quản lý, PITR cần base backup hợp lệ và chuỗi WAL
+archive liên tục. <code>pg_dump</code> không thay thế được base backup cho WAL
+recovery.</p>
+<h3 id="71-cau-hinh-wal-archiving">7.1. Cấu hình WAL archiving<a class="headerlink" href="#71-cau-hinh-wal-archiving" title="Permanent link">&para;</a></h3>
+<p>Ví dụ minh họa trong <code>postgresql.conf</code>:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="na">wal_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">replica</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="na">archive_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">on</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="na">archive_command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'test ! -f /archive/%f &amp;&amp; cp %p /archive/%f'</span>
+</span></code></pre></div>
+<p>Đây chỉ là ví dụ lab. Production cần thiết kế archive storage, quyền
+truy cập, giám sát lỗi, chống ghi đè và bảo vệ WAL.</p>
+<h3 id="72-khoi-phuc-vao-data-directory-rieng">7.2. Khôi phục vào data directory riêng<a class="headerlink" href="#72-khoi-phuc-vao-data-directory-rieng" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Dừng PostgreSQL recovery instance.</li>
+<li>Khôi phục base backup vào data directory riêng.</li>
+<li>Cấu hình <code>restore_command</code> để lấy WAL archive.</li>
+<li>Cấu hình recovery target.</li>
+<li>Tạo file <code>recovery.signal</code>.</li>
+<li>Khởi động instance recovery và kiểm tra trạng thái.</li>
+</ol>
+<p>Ví dụ cấu hình:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="na">restore_command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'cp /archive/%f %p'</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="na">recovery_target_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'2026-12-23 02:59:00+00'</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="na">recovery_target_action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'pause'</span>
+</span></code></pre></div>
+<p>Tạo signal file trong data directory:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>touch<span class="w"> </span><span class="s2">"</span><span class="nv">$PGDATA</span><span class="s2">/recovery.signal"</span>
+</span></code></pre></div>
+<p>Khởi động PostgreSQL recovery instance. Cấu hình thực tế cần tuân thủ
+đúng phiên bản PostgreSQL và quy trình backup/WAL archive của hệ thống.</p>
+<div class="admonition warning">
+<p class="admonition-title">Không phục hồi trên data directory production đang hoạt động</p>
+<p>Dùng data directory và port riêng cho recovery instance. Xác minh recovery target đã đạt
+trước khi mở kết nối để export dữ liệu.</p>
+</div>
+<h2 id="8-troubleshooting">8. Troubleshooting<a class="headerlink" href="#8-troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Vấn đề</th>
+<th>Nguyên nhân / Hướng xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target time ngoài retention</td>
+<td>Kiểm tra <code>EarliestRestorableTime</code> và retention</td>
+</tr>
+<tr>
+<td>Recovery cluster không kết nối</td>
+<td>Kiểm tra VPC, subnet, SG, route, NACL, endpoint</td>
+</tr>
+<tr>
+<td>PITR xong nhưng chưa có writer</td>
+<td>Tạo DB instance writer khi dùng CLI/API</td>
+</tr>
+<tr>
+<td><code>pg_restore</code> báo object already exists</td>
+<td>Restore vào staging hoặc kiểm tra trạng thái table</td>
+</tr>
+<tr>
+<td>Thiếu type/function/extension</td>
+<td>Bổ sung dependency trước khi restore</td>
+</tr>
+<tr>
+<td>Duplicate primary key</td>
+<td>So sánh dữ liệu và chọn chiến lược merge</td>
+</tr>
+<tr>
+<td>Sequence thấp hơn MAX(id)</td>
+<td>Đồng bộ sequence sau import</td>
+</tr>
+<tr>
+<td>Thiếu permission</td>
+<td>Kiểm tra owner, GRANT, RLS</td>
+</tr>
+<tr>
+<td>Lệch thời gian</td>
+<td>Chuẩn hóa timestamp về UTC và kiểm tra offset</td>
+</tr>
+<tr>
+<td>Restore lâu</td>
+<td>Đánh giá dung lượng, network, instance class và archive format</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-production-runbook-checklist">9. Production Runbook Checklist<a class="headerlink" href="#9-production-runbook-checklist" title="Permanent link">&para;</a></h2>
+<h3 id="truoc-khi-pitr">Trước khi PITR<a class="headerlink" href="#truoc-khi-pitr" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác nhận AWS account, Region và source cluster.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác định thao tác gây mất dữ liệu và thời điểm commit.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Chọn recovery target có buffer.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra earliest/latest restorable time.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác nhận retention period đủ bao phủ sự cố.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Chuẩn bị recovery cluster identifier.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Chuẩn bị VPC, subnet, security group và IAM.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác định database, schema, table và dependency.</li>
+</ul>
+<h3 id="trong-khi-phuc-hoi">Trong khi phục hồi<a class="headerlink" href="#trong-khi-phuc-hoi" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Tạo recovery cluster độc lập.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Tạo writer instance nếu dùng CLI/API.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác nhận engine version và endpoint.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác nhận table và dữ liệu trên recovery cluster.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Export table vào archive an toàn.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Restore thử vào staging/recovery database.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra schema, row count, sequence, FK và grants.</li>
+</ul>
+<h3 id="truoc-khi-ua-du-lieu-ve-production">Trước khi đưa dữ liệu về production<a class="headerlink" href="#truoc-khi-ua-du-lieu-ve-production" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Có phê duyệt của người phụ trách dữ liệu.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Có backup/snapshot production trước thay đổi.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Đánh giá dữ liệu phát sinh sau recovery target.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Chọn restore hoặc merge phù hợp.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra transaction, lock và ảnh hưởng ứng dụng.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Có kế hoạch rollback nếu import sai.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Theo dõi API, batch và log sau phục hồi.</li>
+</ul>
+<h3 id="sau-khi-hoan-tat">Sau khi hoàn tất<a class="headerlink" href="#sau-khi-hoan-tat" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Đối chiếu dữ liệu với nguồn nghiệp vụ.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra ứng dụng và batch job.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ghi lại thời điểm, người thực hiện, archive và kết quả.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Giữ recovery cluster đến khi hết thời gian xác minh.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xóa recovery resource sau khi được phê duyệt.</li>
+</ul>
+<h2 id="10-chi-phi-va-don-dep-recovery-cluster">10. Chi phí và dọn dẹp recovery cluster<a class="headerlink" href="#10-chi-phi-va-don-dep-recovery-cluster" title="Permanent link">&para;</a></h2>
+<p>PITR tạo cluster mới và writer instance mới. Trong thời gian giữ
+recovery environment, cần tính chi phí instance, storage, I/O và tài
+nguyên liên quan theo loại Aurora/cấu hình.</p>
+<p>Chỉ xóa recovery cluster sau khi dữ liệu đã được import, đối chiếu, xác
+nhận thành công và không còn nhu cầu điều tra.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>aws<span class="w"> </span>rds<span class="w"> </span>delete-db-cluster<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">  </span>--db-cluster-identifier<span class="w"> </span>liberty-prod-pitr-recovery<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">  </span>--skip-final-snapshot<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">  </span>--region<span class="w"> </span>ap-northeast-1
+</span></code></pre></div>
+<p><code>--skip-final-snapshot</code> chỉ dùng khi recovery cluster là bản tạm, dữ
+liệu không cần giữ và đã được xác nhận không còn cần thiết. Nếu cần lưu
+trạng thái recovery để kiểm toán, tạo snapshot trước khi xóa.</p>
+<h2 id="11-tom-tat-va-best-practices">11. Tóm tắt và Best Practices<a class="headerlink" href="#11-tom-tat-va-best-practices" title="Permanent link">&para;</a></h2>
+<div class="admonition success">
+<p class="admonition-title">Quy trình khuyến nghị</p>
+<p><strong>Production → PITR Recovery Cluster → Extract Table → Staging → Validate → Controlled
+Import → Production</strong></p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Nguyên tắc</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không PITR đè production để lấy một table</td>
+<td>Tránh mất transaction mới</td>
+</tr>
+<tr>
+<td>Restore sang cluster độc lập</td>
+<td>Cô lập recovery và giảm rủi ro</td>
+</tr>
+<tr>
+<td>Chọn target trước commit destructive</td>
+<td>Đảm bảo table còn tồn tại</td>
+</tr>
+<tr>
+<td>Trích xuất table có kiểm soát</td>
+<td>Hạn chế ảnh hưởng dữ liệu khác</td>
+</tr>
+<tr>
+<td>Validate dependency và sequence</td>
+<td>Tránh lỗi cấu trúc và ghi dữ liệu</td>
+</tr>
+<tr>
+<td>Merge theo khóa nghiệp vụ</td>
+<td>Bảo toàn thay đổi hợp lệ sau sự cố</td>
+</tr>
+<tr>
+<td>Test quy trình định kỳ</td>
+<td>Đảm bảo RTO/RPO thực tế</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kết luận:</strong> PITR phục hồi trạng thái database theo thời gian. Để khôi
+phục riêng một bảng, hãy dựng một bản database phụ, trích xuất đúng phần
+dữ liệu cần thiết, rồi import có kiểm soát. Đây là cách giảm thiểu tác
+động đến production và bảo toàn transaction hợp lệ phát sinh sau sự cố.</p>
+<h2 id="12-tai-lieu-tham-khao">12. Tài liệu tham khảo<a class="headerlink" href="#12-tai-lieu-tham-khao" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/continuous-archiving.html">PostgreSQL – Continuous Archiving and Point-in-Time
+  Recovery</a></li>
+<li><a href="https://www.postgresql.org/docs/current/app-pgdump.html">PostgreSQL –
+  pg_dump</a></li>
+<li><a href="https://www.postgresql.org/docs/current/app-pgrestore.html">PostgreSQL –
+  pg_restore</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-pitr.html">AWS – Restoring an Aurora DB Cluster to a Point in
+  Time</a></li>
+<li><a href="https://docs.aws.amazon.com/cli/latest/reference/rds/restore-db-cluster-to-point-in-time.html">AWS CLI –
+  restore-db-cluster-to-point-in-time</a></li>
+<li><a href="https://docs.aws.amazon.com/cli/latest/reference/rds/create-db-instance.html">AWS CLI –
+  create-db-instance</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html">AWS – Aurora Backup and
+  Restore</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/reference/">Material for MkDocs –
+  Reference</a></li>
+</ul>
+<h2 id="13-goi-y-vi-tri-trong-mkdocs">13. Gợi ý vị trí trong MkDocs<a class="headerlink" href="#13-goi-y-vi-tri-trong-mkdocs" title="Permanent link">&para;</a></h2>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nt">nav</span><span class="p">:</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Database</span><span class="p">:</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">PostgreSQL</span><span class="p">:</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">SQL Dump</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database/postgresql/postgresql-sql-dump.md</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pg_upgrade</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database/postgresql/postgresql-pg-upgrade.md</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">postgresql.conf &amp; pg_hba.conf</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database/postgresql/postgresql-conf-pg-hba-conf.md</span>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Khôi phục bảng bằng PITR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database/postgresql/postgresql-pitr-table-recovery.md</span>
+</span></code></pre></div>
+<p>Các ví dụ AWS sử dụng Region Tokyo (<code>ap-northeast-1</code>) và Aurora
+PostgreSQL. Cần điều chỉnh identifier, engine version, instance class,
+network và quyền IAM theo môi trường thực tế.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

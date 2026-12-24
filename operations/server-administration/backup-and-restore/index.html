@@ -8097,6 +8097,264 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tong-quan-luong-xu-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tổng quan luồng xử lý
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cheat-sheet-nhanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cheat sheet nhanh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i-restore-file-snapshot-aurora-postgresql-tren-aws-ve-local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Restore file snapshot Aurora PostgreSQL trên AWS về local
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I. Restore file snapshot Aurora PostgreSQL trên AWS về local">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phan-1-tao-file-backup-tren-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phần 1: Tạo file backup trên AWS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phần 1: Tạo file backup trên AWS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#buoc-1-restore-snapshot-thanh-cluster-tam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bước 1: Restore snapshot thành cluster tạm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buoc-2-dump-tren-ec2-cung-regionvpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bước 2: Dump trên EC2 cùng region/VPC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buoc-3-ay-len-s3-va-tai-ve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bước 3: Đẩy lên S3 và tải về
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phan-2-restore-file-backup-sau-khi-a-ay-len-s3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phần 2: Restore file backup sau khi đã đẩy lên S3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phần 2: Restore file backup sau khi đã đẩy lên S3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#buoc-1-download-backup-tu-s3-va-giai-nen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bước 1: Download backup từ S3 và giải nén
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buoc-3-tao-db-va-restore-song-song" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bước 3: Tạo DB và restore song song
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sau-khi-restore-xong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sau khi restore xong
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-mot-so-xu-ly-lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Một số xử lý liên quan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Một số xử lý liên quan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-restore-mot-hoac-nhieu-bang-chi-inh-cua-schema-bat-ky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Restore một hoặc nhiều bảng chỉ định của schema bất kỳ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-restore-u-bang-sequence-pk-du-lieu-mot-lan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Restore đủ bảng + sequence + PK + dữ liệu một lần
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-lenh-bo-sung-huu-ich" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Lệnh bổ sung hữu ích
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="III. Lệnh bổ sung hữu ích">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#xem-noi-dung-mot-ban-dump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xem nội dung một bản dump
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dump-mot-phan-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dump một phần database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#export-import-csv-nhanh-mot-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export / import CSV nhanh một bảng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#db-nho-dump-ra-file-sql-thuan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DB nhỏ: dump ra file SQL thuần
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xu-ly-loi-thuong-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xử lý lỗi thường gặp
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8113,6 +8371,513 @@
 
 
 <h1 id="backup-and-restore">Backup and Restore<a class="headerlink" href="#backup-and-restore" title="Permanent link">&para;</a></h1>
+<p>!!! abstract "Ý tưởng chính" Với những dữ liệu lớn, tận dụng cơ chế backup/restore bằng <strong>directory format</strong> (<code>-Fd</code>) sẽ nhanh hơn, vì cả <code>pg_dump</code> và <code>pg_restore</code> đều chạy <strong>song song</strong> được (<code>-j</code>), dữ liệu được nén sẵn từng bảng.</p>
+<h2 id="tong-quan-luong-xu-ly">Tổng quan luồng xử lý<a class="headerlink" href="#tong-quan-luong-xu-ly" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    A[Aurora Snapshot] --&gt;|Restore snapshot| B[Cluster tạm]
+    B --&gt;|pg_dump -Fd -j 8| C[EC2 cùng region/VPC&lt;br/&gt;/data/dump_dir]
+    C --&gt;|aws s3 sync| D[(S3 bucket)]
+    D --&gt;|aws s3 sync| E[Máy local&lt;br/&gt;./dump_dir]
+    E --&gt;|pg_restore -j N| F[(PostgreSQL local)]</code></pre>
+<h2 id="cheat-sheet-nhanh">Cheat sheet nhanh<a class="headerlink" href="#cheat-sheet-nhanh" title="Permanent link">&para;</a></h2>
+<details class="tip">
+<summary>Chỉ cần nhớ lệnh? Mở phần này</summary>
+<div class="language-bash highlight"><span class="filename">Trên EC2 (cùng VPC với cluster tạm)</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tmux<span class="w"> </span>new<span class="w"> </span>-s<span class="w"> </span>dump
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>pg_dump<span class="w"> </span>-h<span class="w"> </span>&lt;tmp-cluster-endpoint&gt;<span class="w"> </span>-U<span class="w"> </span>&lt;user&gt;<span class="w"> </span>-d<span class="w"> </span>&lt;dbname&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>-Fd<span class="w"> </span>-j<span class="w"> </span><span class="m">8</span><span class="w"> </span>-Z<span class="w"> </span><span class="m">6</span><span class="w"> </span>--no-owner<span class="w"> </span>--no-privileges<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>-f<span class="w"> </span>/data/dump_dir<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>/data/dump.log
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>aws<span class="w"> </span>s3<span class="w"> </span>sync<span class="w"> </span>/data/dump_dir<span class="w"> </span>s3://&lt;bucket&gt;/dump_dir/
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">Trên máy local</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>aws<span class="w"> </span>s3<span class="w"> </span>sync<span class="w"> </span>s3://&lt;bucket&gt;/dump_dir/<span class="w"> </span>./dump_dir/
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># (chỉnh postgresql.conf cho restore nhanh rồi restart)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>createdb<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>mydb
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>pg_restore<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-d<span class="w"> </span>mydb<span class="w"> </span>-j<span class="w"> </span><span class="k">$(</span>nproc<span class="k">)</span><span class="w"> </span>--no-owner<span class="w"> </span>--no-privileges<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span>-v<span class="w"> </span>./dump_dir<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>restore.log
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># (trả lại cấu hình bình thường, restart, rồi ANALYZE)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>vacuumdb<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-d<span class="w"> </span>mydb<span class="w"> </span>--analyze-in-stages<span class="w"> </span>-j<span class="w"> </span><span class="k">$(</span>nproc<span class="k">)</span>
+</span></code></pre></div>
+</details>
+<hr />
+<h2 id="i-restore-file-snapshot-aurora-postgresql-tren-aws-ve-local">I. Restore file snapshot Aurora PostgreSQL trên AWS về local<a class="headerlink" href="#i-restore-file-snapshot-aurora-postgresql-tren-aws-ve-local" title="Permanent link">&para;</a></h2>
+<h3 id="phan-1-tao-file-backup-tren-aws">Phần 1: Tạo file backup trên AWS<a class="headerlink" href="#phan-1-tao-file-backup-tren-aws" title="Permanent link">&para;</a></h3>
+<h4 id="buoc-1-restore-snapshot-thanh-cluster-tam">Bước 1: Restore snapshot thành cluster tạm<a class="headerlink" href="#buoc-1-restore-snapshot-thanh-cluster-tam" title="Permanent link">&para;</a></h4>
+<p>Từ file snapshot trên hệ thống (có thể là thủ công hoặc tự động), chọn <strong>Restore snapshot</strong> → tạo <strong>DB cluster identifier</strong> mới.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">AWS Console</label><label for="__tabbed_1_2">AWS CLI</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>Vào <strong>RDS → Snapshots</strong> → chọn snapshot (tab <em>Manual</em> hoặc <em>System</em>).</li>
+<li><strong>Actions → Restore snapshot</strong>.</li>
+<li>Đặt <strong>DB cluster identifier</strong> mới, ví dụ <code>tmp-dump-cluster</code>.</li>
+<li>Chọn <strong>VPC / Subnet group / Security group</strong> sao cho EC2 dùng để dump kết nối được (port <code>5432</code>).</li>
+<li>Chờ trạng thái cluster và instance là <strong>Available</strong>, ghi lại <strong>Writer endpoint</strong>.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># 1. Restore cluster từ snapshot (lệnh này CHƯA tạo instance)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>aws<span class="w"> </span>rds<span class="w"> </span>restore-db-cluster-from-snapshot<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span>--db-cluster-identifier<span class="w"> </span>tmp-dump-cluster<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span>--snapshot-identifier<span class="w"> </span>&lt;snapshot-id&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span>--engine<span class="w"> </span>aurora-postgresql<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span>--db-subnet-group-name<span class="w"> </span>&lt;subnet-group&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span>--vpc-security-group-ids<span class="w"> </span>&lt;sg-id&gt;
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># 2. Tạo instance cho cluster</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>aws<span class="w"> </span>rds<span class="w"> </span>create-db-instance<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">  </span>--db-instance-identifier<span class="w"> </span>tmp-dump-instance-1<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">  </span>--db-cluster-identifier<span class="w"> </span>tmp-dump-cluster<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span>--db-instance-class<span class="w"> </span>db.r6g.xlarge<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">  </span>--engine<span class="w"> </span>aurora-postgresql
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="c1"># 3. Chờ sẵn sàng và lấy endpoint</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>aws<span class="w"> </span>rds<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>db-instance-available<span class="w"> </span>--db-instance-identifier<span class="w"> </span>tmp-dump-instance-1
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>aws<span class="w"> </span>rds<span class="w"> </span>describe-db-clusters<span class="w"> </span>--db-cluster-identifier<span class="w"> </span>tmp-dump-cluster<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">  </span>--query<span class="w"> </span><span class="s1">'DBClusters[0].Endpoint'</span><span class="w"> </span>--output<span class="w"> </span>text
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>!!! tip "Mẹo" - Cluster tạm không phục vụ traffic nào khác, nên có thể dump với <code>-j</code> cao mà không ảnh hưởng production. - Chọn instance class đủ CPU/RAM nếu muốn tăng <code>-j</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Nhớ xóa cluster tạm sau khi dump xong để tránh phát sinh chi phí</p>
+</div>
+<p><code>bash
+    aws rds delete-db-instance --db-instance-identifier tmp-dump-instance-1
+    aws rds delete-db-cluster --db-cluster-identifier tmp-dump-cluster --skip-final-snapshot</code></p>
+<h4 id="buoc-2-dump-tren-ec2-cung-regionvpc">Bước 2: Dump trên EC2 cùng region/VPC<a class="headerlink" href="#buoc-2-dump-tren-ec2-cung-regionvpc" title="Permanent link">&para;</a></h4>
+<p>Dump file backup từ một EC2 instance trong <strong>cùng VPC</strong> với Aurora PostgreSQL để tốc độ được tối ưu.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pg_dump<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>-h<span class="w"> </span>&lt;tmp-cluster-endpoint&gt;<span class="w"> </span>-U<span class="w"> </span>&lt;user&gt;<span class="w"> </span>-d<span class="w"> </span>&lt;dbname&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>-Fd<span class="w"> </span>-j<span class="w"> </span><span class="m">8</span><span class="w"> </span>-Z<span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span>--no-owner<span class="w"> </span>--no-privileges<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span>-f<span class="w"> </span>/data/dump_dir<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>/data/dump.log
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Tham số</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-Fd</code></td>
+<td>Format directory (nén sẵn, hỗ trợ dump/restore song song)</td>
+</tr>
+<tr>
+<td><code>-j 8</code></td>
+<td>Số worker song song (tăng theo CPU và khả năng chịu tải của Aurora)</td>
+</tr>
+<tr>
+<td><code>-Z 6</code></td>
+<td>Mức nén (0–9). Cao hơn → file nhỏ hơn nhưng tốn CPU hơn</td>
+</tr>
+<tr>
+<td><code>--no-owner</code></td>
+<td>Không ghi lệnh <code>ALTER ... OWNER</code>, tránh lỗi role không tồn tại ở local</td>
+</tr>
+<tr>
+<td><code>--no-privileges</code></td>
+<td>Không dump <code>GRANT/REVOKE</code></td>
+</tr>
+<tr>
+<td><code>-f /data/dump_dir</code></td>
+<td>Thư mục output (pg_dump tự tạo, <strong>không được tồn tại sẵn</strong>)</td>
+</tr>
+<tr>
+<td><code>2&gt;&amp;1 \| tee</code></td>
+<td>Vừa hiện log ra màn hình vừa ghi vào file</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Chạy trong <code>tmux</code> hoặc <code>nohup</code> để không bị mất khi rớt SSH</p>
+</div>
+<p>Với <strong>70GB</strong>, bước này thường mất khoảng <strong>20–60 phút</strong>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">tmux</label><label for="__tabbed_2_2">nohup</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>tmux<span class="w"> </span>new<span class="w"> </span>-s<span class="w"> </span>dump<span class="w">               </span><span class="c1"># chạy lệnh pg_dump trong tmux, thoát bằng Ctrl+B rồi D</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>tmux<span class="w"> </span>attach<span class="w"> </span>-t<span class="w"> </span>dump<span class="w">            </span><span class="c1"># vào lại session</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>watch<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s1">'du -sh /data/dump_dir'</span><span class="w">   </span><span class="c1"># theo dõi tiến độ</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>tail<span class="w"> </span>-f<span class="w"> </span>/data/dump.log<span class="w">         </span><span class="c1"># log chi tiết (từng bảng đang dump)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>nohup<span class="w"> </span>pg_dump<span class="w"> </span>-h<span class="w"> </span>&lt;tmp-cluster-endpoint&gt;<span class="w"> </span>-U<span class="w"> </span>&lt;user&gt;<span class="w"> </span>-d<span class="w"> </span>&lt;dbname&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span>-Fd<span class="w"> </span>-j<span class="w"> </span><span class="m">8</span><span class="w"> </span>-Z<span class="w"> </span><span class="m">6</span><span class="w"> </span>--no-owner<span class="w"> </span>--no-privileges<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span>-f<span class="w"> </span>/data/dump_dir<span class="w"> </span>&gt;<span class="w"> </span>/data/dump.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>tail<span class="w"> </span>-f<span class="w"> </span>/data/dump.log
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<details class="note">
+<summary>Chuẩn bị trước khi dump (nên kiểm tra)</summary>
+<p><strong>1. Phiên bản <code>pg_dump</code> phải ≥ phiên bản server</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pg_dump<span class="w"> </span>--version
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>psql<span class="w"> </span>-h<span class="w"> </span>&lt;tmp-cluster-endpoint&gt;<span class="w"> </span>-U<span class="w"> </span>&lt;user&gt;<span class="w"> </span>-d<span class="w"> </span>&lt;dbname&gt;<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT version();"</span>
+</span></code></pre></div>
+<p><strong>2. Không để <code>pg_dump</code> hỏi mật khẩu</strong> (quan trọng khi chạy nền/tmux) – dùng file <code>~/.pgpass</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"&lt;tmp-cluster-endpoint&gt;:5432:&lt;dbname&gt;:&lt;user&gt;:&lt;password&gt;"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.pgpass
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~/.pgpass
+</span></code></pre></div>
+<p><strong>3. Đủ dung lượng đĩa</strong> cho thư mục <code>/data</code> (thường ~20–40% dung lượng DB sau khi nén):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>df<span class="w"> </span>-h<span class="w"> </span>/data
+</span></code></pre></div>
+<p><strong>4. <code>-j 8</code> mở 9 kết nối</strong> (1 leader + 8 worker), đảm bảo <code>max_connections</code> của cluster đủ.</p>
+</details>
+<h4 id="buoc-3-ay-len-s3-va-tai-ve">Bước 3: Đẩy lên S3 và tải về<a class="headerlink" href="#buoc-3-ay-len-s3-va-tai-ve" title="Permanent link">&para;</a></h4>
+<p>Nén thành file trước khi upload lên S3 (tuỳ chọn):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>tar<span class="w"> </span>-czvf<span class="w"> </span>ten_file_nen.tar.gz<span class="w"> </span>/duong/dan/den/thu_muc
+</span></code></pre></div>
+<p>Đồng bộ thư mục lên S3 và tải về local:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>aws<span class="w"> </span>s3<span class="w"> </span>sync<span class="w"> </span>/data/dump_dir<span class="w"> </span>s3://&lt;bucket&gt;/dump_dir/
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># trên máy local</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>aws<span class="w"> </span>s3<span class="w"> </span>sync<span class="w"> </span>s3://&lt;bucket&gt;/dump_dir/<span class="w"> </span>./dump_dir/
+</span></code></pre></div>
+<div class="admonition success">
+<p class="admonition-title">Nên dùng <code>sync</code> thay vì <code>tar</code> một file lớn</p>
+</div>
+<p>Nếu bị đứt kết nối, chạy lại <code>aws s3 sync</code> sẽ <strong>tiếp tục phần còn thiếu</strong> thay vì upload/download lại từ đầu.</p>
+<div class="admonition tip">
+<p class="admonition-title">Lưu ý khi dùng tar</p>
+</div>
+<p>Các file <code>*.dat.gz</code> trong dump đã được nén bởi <code>-Z 6</code>, nên <code>tar -z</code> gần như không giảm thêm dung lượng mà tốn CPU.
+Nếu chỉ muốn gom thành 1 file, dùng <code>tar -cvf ten_file.tar ...</code> (không <code>-z</code>).</p>
+<details class="note">
+<summary>Kiểm tra sau khi upload</summary>
+</details>
+<p>````bash # Tổng số file và dung lượng trên S3
+aws s3 ls s3://<bucket>/dump_dir/ --recursive --summarize --human-readable | tail -n 2</p>
+<div class="language-text highlight"><pre><span></span><code># So sánh với local
+find /data/dump_dir -type f | wc -l
+du -sh /data/dump_dir
+```
+EC2 cần có **IAM role** (hoặc credentials) được quyền `s3:PutObject`, `s3:ListBucket` trên bucket.
+</code></pre></div>
+<hr />
+<h3 id="phan-2-restore-file-backup-sau-khi-a-ay-len-s3">Phần 2: Restore file backup sau khi đã đẩy lên S3<a class="headerlink" href="#phan-2-restore-file-backup-sau-khi-a-ay-len-s3" title="Permanent link">&para;</a></h3>
+<h4 id="buoc-1-download-backup-tu-s3-va-giai-nen">Bước 1: Download backup từ S3 và giải nén<a class="headerlink" href="#buoc-1-download-backup-tu-s3-va-giai-nen" title="Permanent link">&para;</a></h4>
+<p>Download backup từ S3 về, giải nén sao cho <strong>bên trong thư mục có file <code>toc.dat</code> + nhiều file <code>*.dat.gz</code></strong>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Nếu đã upload dạng thư mục</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>aws<span class="w"> </span>s3<span class="w"> </span>sync<span class="w"> </span>s3://&lt;bucket&gt;/dump_dir/<span class="w"> </span>./dump_dir/
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="c1"># Nếu đã upload dạng file tar</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>tar<span class="w"> </span>-xzvf<span class="w"> </span>ten_file_nen.tar.gz<span class="w">      </span><span class="c1"># hoặc: tar -xvf ten_file.tar</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="c1"># Kiểm tra cấu trúc</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>ls<span class="w"> </span>./dump_dir<span class="w"> </span><span class="p">|</span><span class="w"> </span>head
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="c1"># toc.dat  4012.dat.gz  4013.dat.gz  ...</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="sb">````</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>!!!<span class="w"> </span>warning<span class="w"> </span><span class="s2">"Đường dẫn khi giải nén tar"</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>Nếu<span class="w"> </span>lúc<span class="w"> </span>nén<span class="w"> </span>dùng<span class="w"> </span>đường<span class="w"> </span>dẫn<span class="w"> </span>tuyệt<span class="w"> </span>đối<span class="w"> </span><span class="o">(</span><span class="sb">`</span>/data/dump_dir<span class="sb">`</span><span class="o">)</span>,<span class="w"> </span>tar<span class="w"> </span>sẽ<span class="w"> </span>giải<span class="w"> </span>nén<span class="w"> </span>thành<span class="w"> </span><span class="sb">`</span>./data/dump_dir<span class="sb">`</span>.
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>Đường<span class="w"> </span>dẫn<span class="w"> </span>đưa<span class="w"> </span>vào<span class="w"> </span><span class="sb">`</span>pg_restore<span class="sb">`</span><span class="w"> </span>phải<span class="w"> </span>là<span class="w"> </span>thư<span class="w"> </span>mục<span class="w"> </span>**trực<span class="w"> </span>tiếp<span class="w"> </span>chứa<span class="w"> </span><span class="sb">`</span>toc.dat<span class="sb">`</span>**.
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="c1">#### Bước 2: Tối ưu PostgreSQL local tạm thời</span>
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>Sửa<span class="w"> </span><span class="sb">`</span>postgresql.conf<span class="sb">`</span>,<span class="w"> </span>rồi<span class="w"> </span>**restart**<span class="w"> </span>PostgreSQL:
+</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>
+</span><span id="__span-11-20"><a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="sb">```</span>ini<span class="w"> </span><span class="nv">title</span><span class="o">=</span><span class="s2">"postgresql.conf (chỉ dùng trong lúc restore)"</span>
+</span><span id="__span-11-21"><a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="nv">shared_buffers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>2GB
+</span><span id="__span-11-22"><a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a><span class="nv">maintenance_work_mem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>2GB
+</span><span id="__span-11-23"><a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a><span class="nv">max_wal_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>32GB
+</span><span id="__span-11-24"><a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a><span class="nv">checkpoint_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>30min
+</span><span id="__span-11-25"><a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a><span class="nv">wal_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>minimal
+</span><span id="__span-11-26"><a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a><span class="nv">max_wal_senders</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+</span><span id="__span-11-27"><a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a><span class="nv">archive_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>off
+</span><span id="__span-11-28"><a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a><span class="nv">synchronous_commit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>off
+</span><span id="__span-11-29"><a id="__codelineno-11-29" name="__codelineno-11-29" href="#__codelineno-11-29"></a><span class="nv">fsync</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>off
+</span><span id="__span-11-30"><a id="__codelineno-11-30" name="__codelineno-11-30" href="#__codelineno-11-30"></a><span class="nv">full_page_writes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>off
+</span><span id="__span-11-31"><a id="__codelineno-11-31" name="__codelineno-11-31" href="#__codelineno-11-31"></a><span class="nv">autovacuum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>off
+</span><span id="__span-11-32"><a id="__codelineno-11-32" name="__codelineno-11-32" href="#__codelineno-11-32"></a><span class="nv">max_parallel_maintenance_workers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span>
+</span></code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Cảnh báo</p>
+</div>
+<p><code>fsync = off</code> và <code>full_page_writes = off</code> <strong>chỉ dùng khi restore</strong>. Nếu mất điện giữa chừng thì phải restore lại.
+<strong>Bật lại sau khi xong.</strong></p>
+<details class="info">
+<summary>Giải thích từng tham số</summary>
+<table>
+<thead>
+<tr>
+<th>Tham số</th>
+<th>Tác dụng khi restore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shared_buffers</code></td>
+<td>Bộ nhớ đệm chung (thường ~25% RAM máy)</td>
+</tr>
+<tr>
+<td><code>maintenance_work_mem</code></td>
+<td>RAM cho <code>CREATE INDEX</code>, <code>ADD FOREIGN KEY</code> → tạo index nhanh hơn</td>
+</tr>
+<tr>
+<td><code>max_wal_size</code>, <code>checkpoint_timeout</code></td>
+<td>Giảm số lần checkpoint trong lúc ghi lượng lớn</td>
+</tr>
+<tr>
+<td><code>wal_level = minimal</code></td>
+<td>Giảm lượng WAL ghi ra (bắt buộc đi kèm <code>max_wal_senders = 0</code>)</td>
+</tr>
+<tr>
+<td><code>archive_mode = off</code></td>
+<td>Không archive WAL</td>
+</tr>
+<tr>
+<td><code>synchronous_commit = off</code></td>
+<td>Không chờ WAL flush xuống đĩa khi commit</td>
+</tr>
+<tr>
+<td><code>fsync</code>, <code>full_page_writes = off</code></td>
+<td>Bỏ đảm bảo an toàn dữ liệu khi crash → ghi nhanh hơn nhiều</td>
+</tr>
+<tr>
+<td><code>autovacuum = off</code></td>
+<td>Không để autovacuum tranh tài nguyên trong lúc nạp dữ liệu</td>
+</tr>
+<tr>
+<td><code>max_parallel_maintenance_workers</code></td>
+<td>Số worker song song khi tạo index B-tree</td>
+</tr>
+</tbody>
+</table>
+<p>Các tham số <code>shared_buffers</code>, <code>wal_level</code>, <code>max_wal_senders</code>, <code>archive_mode</code> <strong>bắt buộc restart</strong> mới có hiệu lực.</p>
+</details>
+<details class="tip">
+<summary>Cách khác: dùng <code>ALTER SYSTEM</code> thay vì sửa tay <code>postgresql.conf</code></summary>
+</details>
+<p>Đăng nhập <code>psql -U postgres</code> rồi chạy (giá trị được ghi vào <code>postgresql.auto.conf</code>):</p>
+<div class="language-text highlight"><pre><span></span><code>```sql
+ALTER SYSTEM SET shared_buffers = '2GB';
+ALTER SYSTEM SET maintenance_work_mem = '2GB';
+ALTER SYSTEM SET max_wal_size = '32GB';
+ALTER SYSTEM SET checkpoint_timeout = '30min';
+ALTER SYSTEM SET wal_level = 'minimal';
+ALTER SYSTEM SET max_wal_senders = 0;
+ALTER SYSTEM SET archive_mode = 'off';
+ALTER SYSTEM SET synchronous_commit = 'off';
+ALTER SYSTEM SET fsync = 'off';
+ALTER SYSTEM SET full_page_writes = 'off';
+ALTER SYSTEM SET autovacuum = 'off';
+ALTER SYSTEM SET max_parallel_maintenance_workers = 4;
+```
+
+Tìm vị trí file cấu hình: `SHOW config_file;`
+</code></pre></div>
+<p>Restart PostgreSQL:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Linux (systemd)</label><label for="__tabbed_3_2">Windows</label><label for="__tabbed_3_3">Docker</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>postgresql
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c"># Tên service tuỳ phiên bản, ví dụ postgresql-x64-16</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nb">Restart-Service</span> <span class="n">postgresql-x64</span><span class="p">-</span><span class="n">16</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c"># hoặc</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">pg_ctl</span> <span class="n">restart</span> <span class="n">-D</span> <span class="s2">"C:\Program Files\PostgreSQL\16\data"</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>docker<span class="w"> </span>restart<span class="w"> </span>&lt;container_name&gt;
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<h4 id="buoc-3-tao-db-va-restore-song-song">Bước 3: Tạo DB và restore song song<a class="headerlink" href="#buoc-3-tao-db-va-restore-song-song" title="Permanent link">&para;</a></h4>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>createdb<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>mydb
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>pg_restore<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-d<span class="w"> </span>mydb<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">  </span>-j<span class="w"> </span><span class="m">8</span><span class="w"> </span>--no-owner<span class="w"> </span>--no-privileges<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">  </span>-v<span class="w"> </span>/path/to/dump_dir<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>restore.log
+</span></code></pre></div>
+<ul>
+<li><code>-j</code>: bằng <strong>số core CPU</strong> của máy (kiểm tra bằng <code>nproc</code> trên Linux, <code>echo %NUMBER_OF_PROCESSORS%</code> trên Windows).</li>
+<li>Nên chạy trong <strong>tmux</strong> để không mất khi rớt SSH.</li>
+<li>Lần này có <code>-v</code> và <code>tee</code>, nên xem tiến độ được bằng <code>tail -f restore.log</code>.</li>
+</ul>
+<p>!!! note "Lưu ý" - Mỗi bảng chỉ được nạp bởi <strong>1 worker</strong>, nên bảng lớn nhất sẽ quyết định thời gian tối thiểu dù <code>-j</code> cao. - Nếu DB nguồn dùng extension (<code>postgis</code>, <code>pg_trgm</code>, <code>uuid-ossp</code>, ...) thì máy local phải <strong>cài sẵn</strong> extension đó. - <code>pg_restore</code> mặc định gặp lỗi vẫn chạy tiếp và báo <code>errors ignored on restore: N</code> ở cuối. Kiểm tra:
+<code>bash
+      grep -iE "error|warning" restore.log</code>
+Thêm <code>--exit-on-error</code> nếu muốn dừng ngay khi có lỗi (không dùng được cùng lúc với ý định bỏ qua lỗi role/extension của Aurora).</p>
+<h4 id="sau-khi-restore-xong">Sau khi restore xong<a class="headerlink" href="#sau-khi-restore-xong" title="Permanent link">&para;</a></h4>
+<p>Trả lại cấu hình bình thường trong <code>postgresql.conf</code>.</p>
+<p>Nên cấu hình trong <code>postgresql.auto.conf</code> bằng lệnh <code>ALTER SYSTEM</code> sau khi đăng nhập <code>psql</code>:</p>
+<div class="language-sql highlight"><span class="filename">Trả lại cấu hình mặc định</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">RESET</span><span class="w"> </span><span class="n">fsync</span><span class="p">;</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">RESET</span><span class="w"> </span><span class="n">full_page_writes</span><span class="p">;</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">RESET</span><span class="w"> </span><span class="n">synchronous_commit</span><span class="p">;</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">RESET</span><span class="w"> </span><span class="n">autovacuum</span><span class="p">;</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">RESET</span><span class="w"> </span><span class="n">wal_level</span><span class="p">;</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">RESET</span><span class="w"> </span><span class="n">max_wal_senders</span><span class="p">;</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">RESET</span><span class="w"> </span><span class="n">archive_mode</span><span class="p">;</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">RESET</span><span class="w"> </span><span class="n">max_wal_size</span><span class="p">;</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">RESET</span><span class="w"> </span><span class="n">checkpoint_timeout</span><span class="p">;</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="c1">-- giữ lại shared_buffers / maintenance_work_mem nếu phù hợp với RAM máy</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="c1">-- hoặc reset toàn bộ những gì đã ALTER SYSTEM:</span>
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="c1">-- ALTER SYSTEM RESET ALL;</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Nếu đã sửa tay trong <code>postgresql.conf</code></p>
+</div>
+<p><code>ALTER SYSTEM RESET</code> chỉ xóa giá trị trong <code>postgresql.auto.conf</code>. Giá trị sửa tay trong <code>postgresql.conf</code>
+phải <strong>sửa lại tay</strong> (comment dòng đó hoặc đặt lại giá trị cũ). Sau đó <strong>restart</strong>.</p>
+<p>Chạy <code>ANALYZE</code> để planner có thống kê (vì <code>autovacuum</code> đã tắt trong lúc restore, nếu bỏ qua bước này query có thể rất chậm):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>vacuumdb<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-d<span class="w"> </span>mydb<span class="w"> </span>--analyze-in-stages<span class="w"> </span>-j<span class="w"> </span><span class="m">8</span>
+</span></code></pre></div>
+<p>Checklist kiểm tra:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>fsync</code>, <code>full_page_writes</code>, <code>autovacuum</code> đã bật lại (<code>SHOW fsync;</code> → <code>on</code>)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Đã restart PostgreSQL</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Đã chạy <code>ANALYZE</code> / <code>vacuumdb --analyze-in-stages</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>restore.log</code> không có lỗi nghiêm trọng</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Số lượng bản ghi các bảng quan trọng khớp với nguồn</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Đã xóa cluster tạm trên AWS</li>
+</ul>
+<div class="language-sql highlight"><span class="filename">Kiểm tra nhanh dữ liệu</span><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1">-- Dung lượng DB</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_database_size</span><span class="p">(</span><span class="s1">'mydb'</span><span class="p">));</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="c1">-- Top bảng theo số dòng (ước lượng, chính xác sau khi ANALYZE)</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">schemaname</span><span class="p">,</span><span class="w"> </span><span class="n">relname</span><span class="p">,</span><span class="w"> </span><span class="n">n_live_tup</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_user_tables</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">n_live_tup</span><span class="w"> </span><span class="k">DESC</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="c1">-- Đếm chính xác bảng quan trọng</span>
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">schema_name</span><span class="p">.</span><span class="n">ten_bang</span><span class="p">;</span>
+</span></code></pre></div>
+<hr />
+<h2 id="ii-mot-so-xu-ly-lien-quan">II. Một số xử lý liên quan<a class="headerlink" href="#ii-mot-so-xu-ly-lien-quan" title="Permanent link">&para;</a></h2>
+<h3 id="1-restore-mot-hoac-nhieu-bang-chi-inh-cua-schema-bat-ky">1. Restore một hoặc nhiều bảng chỉ định của schema bất kỳ<a class="headerlink" href="#1-restore-mot-hoac-nhieu-bang-chi-inh-cua-schema-bat-ky" title="Permanent link">&para;</a></h3>
+<p>Chỉ lấy dữ liệu hoặc chỉ cấu trúc:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Windows</label><label for="__tabbed_4_2">Linux / macOS</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c"># Chỉ cấu trúc bảng (không có dữ liệu)</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">pg_restore</span> <span class="n">-U</span> <span class="n">postgres</span> <span class="n">-d</span> <span class="n">mydb</span> <span class="n">-n</span> <span class="n">schema_name</span> <span class="n">-t</span> <span class="n">ten_bang</span> <span class="p">-</span><span class="n">-schema-only</span> <span class="n">-v</span> <span class="s2">"D:\restore\dump_dir"</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="c"># Chỉ dữ liệu (bảng phải đã tồn tại ở DB đích)</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="n">pg_restore</span> <span class="n">-U</span> <span class="n">postgres</span> <span class="n">-d</span> <span class="n">mydb</span> <span class="n">-n</span> <span class="n">schema_name</span> <span class="n">-t</span> <span class="n">ten_bang</span> <span class="p">-</span><span class="n">-data-only</span> <span class="n">-v</span> <span class="s2">"D:\restore\dump_dir"</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># Chỉ cấu trúc bảng (không có dữ liệu)</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>pg_restore<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-d<span class="w"> </span>mydb<span class="w"> </span>-n<span class="w"> </span>schema_name<span class="w"> </span>-t<span class="w"> </span>ten_bang<span class="w"> </span>--schema-only<span class="w"> </span>-v<span class="w"> </span>/path/to/dump_dir
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="c1"># Chỉ dữ liệu (bảng phải đã tồn tại ở DB đích)</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>pg_restore<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-d<span class="w"> </span>mydb<span class="w"> </span>-n<span class="w"> </span>schema_name<span class="w"> </span>-t<span class="w"> </span>ten_bang<span class="w"> </span>--data-only<span class="w"> </span>-v<span class="w"> </span>/path/to/dump_dir
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Nhiều bảng cùng lúc</p>
+</div>
+<p>Lặp lại tham số <code>-t</code>: <code>-t bang_1 -t bang_2 -t bang_3</code>.
+<code>-t</code> chỉ nhận <strong>tên bảng</strong> (không ghi <code>schema.bang</code>), schema chỉ định bằng <code>-n</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý</p>
+</div>
+<p><code>-t</code> chỉ restore <strong>bảng và dữ liệu</strong> – không kéo theo index, primary key, foreign key, sequence.
+Nếu có khóa ngoại hoặc sequence, xem cách bên dưới sẽ đầy đủ hơn.</p>
+<h3 id="2-restore-u-bang-sequence-pk-du-lieu-mot-lan">2. Restore đủ bảng + sequence + PK + dữ liệu một lần<a class="headerlink" href="#2-restore-u-bang-sequence-pk-du-lieu-mot-lan" title="Permanent link">&para;</a></h3>
+<p>Dùng <strong>TOC list</strong> (<code>-l</code> để xuất danh sách, <code>-L</code> để restore theo danh sách):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>pg_restore<span class="w"> </span>-l<span class="w"> </span>/path/to/dump_dir<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span><span class="s2">"airbnb_property_listings"</span><span class="w"> </span>&gt;<span class="w"> </span>list_airbnb.txt
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>cat<span class="w"> </span>list_airbnb.txt<span class="w">   </span><span class="c1"># kiểm tra có đủ TABLE, SEQUENCE, OWNED BY, SEQUENCE SET, TABLE DATA, CONSTRAINT</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>pg_restore<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-d<span class="w"> </span>mydb<span class="w"> </span>-L<span class="w"> </span>list_airbnb.txt<span class="w"> </span>--no-owner<span class="w"> </span>--no-privileges<span class="w"> </span>-v<span class="w"> </span>/path/to/dump_dir
+</span></code></pre></div>
+<details class="example">
+<summary>Ví dụ nội dung <code>list_airbnb.txt</code></summary>
+</details>
+<p><code>text
+    245; 1259 16390 TABLE public airbnb_property_listings admin
+    246; 1259 16389 SEQUENCE public airbnb_property_listings_id_seq admin
+    4321; 0 0 SEQUENCE OWNED BY public airbnb_property_listings_id_seq admin
+    4120; 0 16390 TABLE DATA public airbnb_property_listings admin
+    4330; 0 0 SEQUENCE SET public airbnb_property_listings_id_seq admin
+    3980; 2606 16395 CONSTRAINT public airbnb_property_listings airbnb_property_listings_pkey admin
+    3990; 1259 16400 INDEX public idx_airbnb_property_listings_city admin</code></p>
+<p>!!! tip "Mẹo khi làm việc với TOC list" - Nhiều bảng: <code>grep -iE "bang_1|bang_2"</code>. - Bỏ qua một dòng: thêm dấu <code>;</code> ở đầu dòng đó trong file list. - <code>pg_restore -L</code> restore <strong>theo đúng thứ tự trong file</strong>, <code>grep</code> giữ nguyên thứ tự gốc nên an toàn. - <code>grep</code> theo tên bảng có thể <strong>bỏ sót</strong> những object có tên khác (index đặt tên tùy ý, trigger, sequence không theo quy tắc <code>&lt;bang&gt;_&lt;cot&gt;_seq</code>) hoặc <strong>lấy thừa</strong> bảng có tên chứa chuỗi đó (<code>airbnb_property_listings_history</code>). Luôn <code>cat</code> kiểm tra lại. - <code>FK CONSTRAINT</code> tham chiếu tới bảng khác sẽ lỗi nếu bảng kia chưa tồn tại ở DB đích – restore bảng cha trước hoặc bỏ dòng đó.</p>
+<hr />
+<h2 id="iii-lenh-bo-sung-huu-ich">III. Lệnh bổ sung hữu ích<a class="headerlink" href="#iii-lenh-bo-sung-huu-ich" title="Permanent link">&para;</a></h2>
+<h3 id="xem-noi-dung-mot-ban-dump">Xem nội dung một bản dump<a class="headerlink" href="#xem-noi-dung-mot-ban-dump" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>pg_restore<span class="w"> </span>-l<span class="w"> </span>/path/to/dump_dir<span class="w"> </span><span class="p">|</span><span class="w"> </span>less<span class="w">                       </span><span class="c1"># toàn bộ TOC</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>pg_restore<span class="w"> </span>-l<span class="w"> </span>/path/to/dump_dir<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"TABLE DATA"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">  </span><span class="c1"># số bảng có dữ liệu</span>
+</span></code></pre></div>
+<h3 id="dump-mot-phan-database">Dump một phần database<a class="headerlink" href="#dump-mot-phan-database" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1"># Chỉ một schema</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>pg_dump<span class="w"> </span>-h<span class="w"> </span>&lt;host&gt;<span class="w"> </span>-U<span class="w"> </span>&lt;user&gt;<span class="w"> </span>-d<span class="w"> </span>&lt;dbname&gt;<span class="w"> </span>-Fd<span class="w"> </span>-j<span class="w"> </span><span class="m">4</span><span class="w"> </span>-n<span class="w"> </span>schema_name<span class="w"> </span>-f<span class="w"> </span>./dump_schema
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="c1"># Chỉ một số bảng (dạng schema.bang)</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>pg_dump<span class="w"> </span>-h<span class="w"> </span>&lt;host&gt;<span class="w"> </span>-U<span class="w"> </span>&lt;user&gt;<span class="w"> </span>-d<span class="w"> </span>&lt;dbname&gt;<span class="w"> </span>-Fd<span class="w"> </span>-j<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="w">  </span>-t<span class="w"> </span><span class="s1">'public.bang_1'</span><span class="w"> </span>-t<span class="w"> </span><span class="s1">'public.bang_2'</span><span class="w"> </span>-f<span class="w"> </span>./dump_tables
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="c1"># Bỏ dữ liệu các bảng log/audit lớn nhưng vẫn giữ cấu trúc</span>
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>pg_dump<span class="w"> </span>-h<span class="w"> </span>&lt;host&gt;<span class="w"> </span>-U<span class="w"> </span>&lt;user&gt;<span class="w"> </span>-d<span class="w"> </span>&lt;dbname&gt;<span class="w"> </span>-Fd<span class="w"> </span>-j<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="w">  </span>--exclude-table-data<span class="o">=</span><span class="s1">'public.audit_log*'</span><span class="w"> </span>-f<span class="w"> </span>./dump_dir
+</span></code></pre></div>
+<h3 id="export-import-csv-nhanh-mot-bang">Export / import CSV nhanh một bảng<a class="headerlink" href="#export-import-csv-nhanh-mot-bang" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1">-- Trong psql (chạy phía client, không cần quyền superuser)</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="err">\</span><span class="k">copy</span><span class="w"> </span><span class="k">schema_name</span><span class="p">.</span><span class="n">ten_bang</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'ten_bang.csv'</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="p">(</span><span class="n">FORMAT</span><span class="w"> </span><span class="n">csv</span><span class="p">,</span><span class="w"> </span><span class="n">HEADER</span><span class="p">)</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="err">\</span><span class="k">copy</span><span class="w"> </span><span class="k">schema_name</span><span class="p">.</span><span class="n">ten_bang</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="s1">'ten_bang.csv'</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="p">(</span><span class="n">FORMAT</span><span class="w"> </span><span class="n">csv</span><span class="p">,</span><span class="w"> </span><span class="n">HEADER</span><span class="p">)</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="c1">-- Export theo câu query</span>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="err">\</span><span class="k">copy</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">'2026-01-01'</span><span class="p">)</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'orders_2026.csv'</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="p">(</span><span class="n">FORMAT</span><span class="w"> </span><span class="n">csv</span><span class="p">,</span><span class="w"> </span><span class="n">HEADER</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="db-nho-dump-ra-file-sql-thuan">DB nhỏ: dump ra file SQL thuần<a class="headerlink" href="#db-nho-dump-ra-file-sql-thuan" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>pg_dump<span class="w"> </span>-h<span class="w"> </span>&lt;host&gt;<span class="w"> </span>-U<span class="w"> </span>&lt;user&gt;<span class="w"> </span>-d<span class="w"> </span>&lt;dbname&gt;<span class="w"> </span>--no-owner<span class="w"> </span>--no-privileges<span class="w"> </span>-f<span class="w"> </span>dump.sql
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>psql<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-d<span class="w"> </span>mydb<span class="w"> </span>-f<span class="w"> </span>dump.sql
+</span></code></pre></div>
+<h3 id="xu-ly-loi-thuong-gap">Xử lý lỗi thường gặp<a class="headerlink" href="#xu-ly-loi-thuong-gap" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Lỗi</th>
+<th>Nguyên nhân / cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unsupported version (x.y) in file header</code></td>
+<td><code>pg_restore</code> cũ hơn <code>pg_dump</code> đã tạo bản dump → nâng cấp client PostgreSQL ở local</td>
+</tr>
+<tr>
+<td><code>server version mismatch</code> khi dump</td>
+<td><code>pg_dump</code> cũ hơn server Aurora → cài client đúng hoặc mới hơn phiên bản server</td>
+</tr>
+<tr>
+<td><code>role "xxx" does not exist</code></td>
+<td>Thiếu <code>--no-owner</code> / <code>--no-privileges</code></td>
+</tr>
+<tr>
+<td><code>extension "xxx" is not available</code></td>
+<td>Cài extension tương ứng ở máy local trước khi restore</td>
+</tr>
+<tr>
+<td><code>out of shared memory</code> + gợi ý <code>max_locks_per_transaction</code></td>
+<td>DB có rất nhiều bảng, <code>pg_dump</code> khóa từng bảng → tăng <code>max_locks_per_transaction</code> qua parameter group của cluster tạm</td>
+</tr>
+<tr>
+<td><code>too many clients already</code></td>
+<td>Giảm <code>-j</code> hoặc tăng <code>max_connections</code></td>
+</tr>
+<tr>
+<td><code>directory "/data/dump_dir" exists</code></td>
+<td>Thư mục output của <code>pg_dump -Fd</code> phải chưa tồn tại → xóa hoặc đổi tên</td>
+</tr>
+<tr>
+<td>Restore xong nhưng query rất chậm</td>
+<td>Chưa chạy <code>ANALYZE</code> / <code>vacuumdb --analyze-in-stages</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
 
 
 

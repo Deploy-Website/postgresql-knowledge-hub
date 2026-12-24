@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hệ thống tài liệu PostgreSQL dành cho phát triển, vận hành và tối ưu hiệu năng">
+        <meta name="description" content="Cấu hình PostgreSQL, kiểm soát kết nối và quy trình thay đổi an toàn trên production.">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>SQL Dump - PostgreSQL Handbook</title>
+        <title>postgresql.conf và pg_hba.conf - PostgreSQL Handbook</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#backup-restore" class="md-skip">
+        <a href="#postgresqlconf-va-pg_hbaconf" class="md-skip">
           Bỏ qua
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              SQL Dump
+              postgresql.conf và pg_hba.conf
             
           </span>
         </div>
@@ -3848,10 +3848,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#dump-custom-format" class="md-nav__link">
+  <a href="#1-ban-chat-van-e" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Dump custom format
+        1. Bản chất vấn đề
       
     </span>
   </a>
@@ -3859,10 +3859,409 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#restore-vao-database-a-tao" class="md-nav__link">
+  <a href="#2-kien-truc-va-vi-tri-file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Restore vào database đã tạo
+        2. Kiến trúc và vị trí file
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Kiến trúc và vị trí file">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-xac-inh-file-ang-su-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Xác định file đang sử dụng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-postgresqlconf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. postgresql.conf
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. postgresql.conf">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-cu-phap-va-cach-to-chuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Cú pháp và cách tổ chức
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-thu-tu-uu-tien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Thứ tự ưu tiên
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-alter-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. ALTER SYSTEM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-reload-va-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Reload và Restart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cac-tham-so-quan-trong-tren-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Các tham số quan trọng trên production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Các tham số quan trọng trên production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-network-va-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Network và connection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-wal-checkpoint-va-durability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. WAL, checkpoint và durability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-autovacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Autovacuum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-logging-va-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Logging và timeout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-pg_hbaconf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. pg_hba.conf
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. pg_hba.conf">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-cau-truc-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Cấu trúc rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-first-match-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. First-match rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-phuong-thuc-xac-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Phương thức xác thực
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-cidr-thuong-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. CIDR thường gặp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-cau-hinh-minh-hoa-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5. Cấu hình minh họa production
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-tls-va-phan-quyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6. TLS và phân quyền
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-runbook-thay-oi-cau-hinh-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Runbook thay đổi cấu hình production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Runbook thay đổi cấu hình production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-kiem-tra-truoc-khi-thay-oi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Kiểm tra trước khi thay đổi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-validate-file-truoc-khi-reload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Validate file trước khi reload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-apply-va-xac-minh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Apply và xác minh
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-spring-boot-va-he-thong-multi-tenant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Spring Boot và hệ thống multi-tenant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-aws-aurora-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. AWS Aurora PostgreSQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. AWS Aurora PostgreSQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-kiem-tra-parameter-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Kiểm tra parameter group
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-dynamic-va-static-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Dynamic và static parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-pg_hbaconf-tren-aurora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. pg_hba.conf trên Aurora
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-production-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Production checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-cau-hinh-material-for-mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Cấu hình Material for MkDocs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Tài liệu tham khảo
       
     </span>
   </a>
@@ -8173,10 +8572,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#dump-custom-format" class="md-nav__link">
+  <a href="#1-ban-chat-van-e" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Dump custom format
+        1. Bản chất vấn đề
       
     </span>
   </a>
@@ -8184,10 +8583,409 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#restore-vao-database-a-tao" class="md-nav__link">
+  <a href="#2-kien-truc-va-vi-tri-file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Restore vào database đã tạo
+        2. Kiến trúc và vị trí file
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Kiến trúc và vị trí file">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-xac-inh-file-ang-su-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Xác định file đang sử dụng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-postgresqlconf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. postgresql.conf
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. postgresql.conf">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-cu-phap-va-cach-to-chuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Cú pháp và cách tổ chức
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-thu-tu-uu-tien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Thứ tự ưu tiên
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-alter-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. ALTER SYSTEM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-reload-va-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Reload và Restart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cac-tham-so-quan-trong-tren-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Các tham số quan trọng trên production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Các tham số quan trọng trên production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-network-va-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Network và connection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-wal-checkpoint-va-durability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. WAL, checkpoint và durability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-autovacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Autovacuum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-logging-va-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Logging và timeout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-pg_hbaconf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. pg_hba.conf
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. pg_hba.conf">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-cau-truc-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Cấu trúc rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-first-match-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. First-match rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-phuong-thuc-xac-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Phương thức xác thực
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-cidr-thuong-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. CIDR thường gặp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-cau-hinh-minh-hoa-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5. Cấu hình minh họa production
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-tls-va-phan-quyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6. TLS và phân quyền
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-runbook-thay-oi-cau-hinh-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Runbook thay đổi cấu hình production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Runbook thay đổi cấu hình production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-kiem-tra-truoc-khi-thay-oi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Kiểm tra trước khi thay đổi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-validate-file-truoc-khi-reload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Validate file trước khi reload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-apply-va-xac-minh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Apply và xác minh
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-spring-boot-va-he-thong-multi-tenant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Spring Boot và hệ thống multi-tenant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-aws-aurora-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. AWS Aurora PostgreSQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. AWS Aurora PostgreSQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-kiem-tra-parameter-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Kiểm tra parameter group
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-dynamic-va-static-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Dynamic và static parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-pg_hbaconf-tren-aurora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. pg_hba.conf trên Aurora
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-production-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Production checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-cau-hinh-material-for-mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Cấu hình Material for MkDocs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Tài liệu tham khảo
       
     </span>
   </a>
@@ -8211,26 +9009,872 @@
 
 
 
-<h1 id="backup-restore">Backup &amp; Restore<a class="headerlink" href="#backup-restore" title="Permanent link">&para;</a></h1>
-<p><code>pg_dump</code> tạo backup logic cho một database; <code>pg_restore</code> khôi phục archive được tạo ở custom/directory/tar format.</p>
-<h2 id="dump-custom-format">Dump custom format<a class="headerlink" href="#dump-custom-format" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pg_dump<span class="w"> </span>-h<span class="w"> </span>localhost<span class="w"> </span>-U<span class="w"> </span>app<span class="w"> </span>-d<span class="w"> </span>appdb<span class="w"> </span>-Fc<span class="w"> </span>-f<span class="w"> </span>appdb.dump
+<h1 id="postgresqlconf-va-pg_hbaconf">postgresql.conf và pg_hba.conf<a class="headerlink" href="#postgresqlconf-va-pg_hbaconf" title="Permanent link">&para;</a></h1>
+<h2 id="1-ban-chat-van-e">1. Bản chất vấn đề<a class="headerlink" href="#1-ban-chat-van-e" title="Permanent link">&para;</a></h2>
+<p>PostgreSQL sử dụng <code>postgresql.conf</code> để thiết lập cách database server vận hành và <code>pg_hba.conf</code> để quyết định client nào được phép thực hiện xác thực, theo phương thức nào.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"/></svg></span> <strong>postgresql.conf</strong></p>
+<hr />
+<p>Điều chỉnh bộ nhớ, connection, WAL, logging, autovacuum và network listener.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg></span> <strong>pg_hba.conf</strong></p>
+<hr />
+<p>Kiểm soát loại kết nối, database, role, địa chỉ client và phương thức xác thực.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.11 0-2 .89-2 2v16a2 2 0 0 0 2 2h6.68a7 7 0 0 1-.68-3 7 7 0 0 1 7-7 7 7 0 0 1 1 .08V8l-6-6zm7 1.5L18.5 9H13zM18 14a.26.26 0 0 0-.26.21l-.19 1.32c-.3.13-.59.29-.85.47l-1.24-.5c-.11 0-.24 0-.31.13l-1 1.73c-.06.11-.04.24.06.32l1.06.82a4.2 4.2 0 0 0 0 1l-1.06.82a.26.26 0 0 0-.06.32l1 1.73c.06.13.19.13.31.13l1.24-.5c.26.18.54.35.85.47l.19 1.32c.02.12.12.21.26.21h2c.11 0 .22-.09.24-.21l.19-1.32c.3-.13.57-.29.84-.47l1.23.5c.13 0 .26 0 .33-.13l1-1.73a.26.26 0 0 0-.06-.32l-1.07-.82c.02-.17.04-.33.04-.5s-.01-.33-.04-.5l1.06-.82a.26.26 0 0 0 .06-.32l-1-1.73c-.06-.13-.19-.13-.32-.13l-1.23.5c-.27-.18-.54-.35-.85-.47l-.19-1.32A.236.236 0 0 0 20 14zm1 3.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5c-.84 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5"/></svg></span> <strong>postgresql.auto.conf</strong></p>
+<hr />
+<p>Lưu các thiết lập được tạo bởi <code>ALTER SYSTEM</code>; có ưu tiên cao hơn <code>postgresql.conf</code>.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 10v2H9v2H7v-2H5.8c-.4 1.2-1.5 2-2.8 2-1.7 0-3-1.3-3-3s1.3-3 3-3c1.3 0 2.4.8 2.8 2zm-8 0c-.6 0-1 .4-1 1s.4 1 1 1 1-.4 1-1-.4-1-1-1m13 4c2.7 0 8 1.3 8 4v2H8v-2c0-2.7 5.3-4 8-4m0-2c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4"/></svg></span> <strong>pg_ident.conf</strong></p>
+<hr />
+<p>Ánh xạ danh tính bên ngoài sang database role khi phương thức xác thực hỗ trợ.</p>
+</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>postgresql.conf</th>
+<th>pg_hba.conf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mục đích</td>
+<td>Cấu hình engine</td>
+<td>Xác thực client</td>
+</tr>
+<tr>
+<td>Định dạng</td>
+<td><code>name = value</code></td>
+<td>Các rule theo thứ tự</td>
+</tr>
+<tr>
+<td>Khi trùng</td>
+<td>Giá trị cuối trong luồng đọc file thắng</td>
+<td>Rule khớp đầu tiên thắng</td>
+</tr>
+<tr>
+<td>Áp dụng</td>
+<td>Tùy context: reload, restart hoặc session mới</td>
+<td>Reload trên Linux; kết nối mới trên Windows</td>
+</tr>
+<tr>
+<td>Kiểm tra</td>
+<td><code>pg_settings</code>, <code>pg_file_settings</code></td>
+<td><code>pg_hba_file_rules</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Phạm vi</p>
+<p>Ví dụ dành cho PostgreSQL 18 self-managed trên Linux, Spring Boot/HikariCP và AWS Aurora PostgreSQL. Các tham số cần đối chiếu với major version thực tế. Không áp dụng nguyên xi cấu hình tài nguyên minh họa lên production.</p>
+</div>
+<h2 id="2-kien-truc-va-vi-tri-file">2. Kiến trúc và vị trí file<a class="headerlink" href="#2-kien-truc-va-vi-tri-file" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TD
+    A[Spring Boot / psql] --&gt; B[Firewall / Security Group]
+    B --&gt; C[PostgreSQL listener]
+    C --&gt; D[pg_hba.conf]
+    D --&gt; E[Authentication]
+    E --&gt; F[CONNECT privilege]
+    F --&gt; G[Database session]
+    G --&gt; H[Schema / Table privileges]
+    I[postgresql.conf] -. Engine settings .-&gt; C
+    I -. Runtime settings .-&gt; G</code></pre>
+<h3 id="21-xac-inh-file-ang-su-dung">2.1. Xác định file đang sử dụng<a class="headerlink" href="#21-xac-inh-file-ang-su-dung" title="Permanent link">&para;</a></h3>
+<p>Không suy đoán đường dẫn dựa trên distribution. Truy vấn trực tiếp server:</p>
+<div class="language-sql highlight"><span class="filename">Locate configuration files</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">server_version</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">config_file</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">hba_file</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">ident_file</span><span class="p">;</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">data_directory</span><span class="p">;</span>
 </span></code></pre></div>
-<h2 id="restore-vao-database-a-tao">Restore vào database đã tạo<a class="headerlink" href="#restore-vao-database-a-tao" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>createdb<span class="w"> </span>-h<span class="w"> </span>localhost<span class="w"> </span>-U<span class="w"> </span>app<span class="w"> </span>appdb_restore
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>pg_restore<span class="w"> </span>-h<span class="w"> </span>localhost<span class="w"> </span>-U<span class="w"> </span>app<span class="w"> </span>-d<span class="w"> </span>appdb_restore<span class="w"> </span>--no-owner<span class="w"> </span>appdb.dump
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Ubuntu / Debian</label><label for="__tabbed_1_2">RHEL / Rocky Linux</label><label for="__tabbed_1_3">Docker</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Với cluster cài bằng package của Debian/Ubuntu, đường dẫn thường là:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/etc/postgresql/18/main/postgresql.conf
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>/etc/postgresql/18/main/pg_hba.conf
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>/var/lib/postgresql/18/main/
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Với package PGDG, đường dẫn thường là:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>/var/lib/pgsql/18/data/postgresql.conf
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>/var/lib/pgsql/18/data/pg_hba.conf
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Kiểm tra <code>PGDATA</code>, volume mount và command arguments. Đường dẫn có thể khác theo tag image; luôn dùng <code>SHOW config_file</code> và <code>SHOW hba_file</code> để xác nhận.</p>
+</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Managed database</p>
+<p>Trên Aurora/RDS không có quyền SSH vào database host để sửa các file này. Dùng Parameter Group, Security Group và SQL quản lý role/privilege.</p>
+</div>
+<h2 id="3-postgresqlconf">3. postgresql.conf<a class="headerlink" href="#3-postgresqlconf" title="Permanent link">&para;</a></h2>
+<h3 id="31-cu-phap-va-cach-to-chuc">3.1. Cú pháp và cách tổ chức<a class="headerlink" href="#31-cu-phap-va-cach-to-chuc" title="Permanent link">&para;</a></h3>
+<div class="language-ini highlight"><span class="filename">postgresql.conf</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Network</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">listen_addresses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'localhost,10.0.1.10'</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="na">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">5432</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># Memory</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="na">shared_buffers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'2GB'</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="na">work_mem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'4MB'</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="c1"># Load managed configuration fragments</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="na">include_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'conf.d'</span>
+</span></code></pre></div>
+<p>Các dòng bắt đầu bằng <code>#</code> là comment. Dùng đơn vị rõ ràng cho memory/time; nếu bỏ đơn vị, PostgreSQL dùng đơn vị mặc định của từng tham số (<code>pg_settings.unit</code>).</p>
+<div class="language-text highlight"><span class="filename">Suggested configuration layout</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>postgresql.conf
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>postgresql.auto.conf
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>pg_hba.conf
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>conf.d/
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  10-network.conf
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>  20-memory.conf
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>  30-wal.conf
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>  40-autovacuum.conf
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>  50-logging.conf
+</span></code></pre></div>
+<p><code>include</code> yêu cầu file tồn tại; <code>include_if_exists</code> cho phép thiếu file; <code>include_dir</code> đọc các file <code>.conf</code> hợp lệ theo thứ tự tên kiểu C locale. Giá trị xuất hiện sau trong luồng đọc cấu hình ghi đè giá trị trước.</p>
+<h3 id="32-thu-tu-uu-tien">3.2. Thứ tự ưu tiên<a class="headerlink" href="#32-thu-tu-uu-tien" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart LR
+    A[Default] --&gt; B[postgresql.conf + includes]
+    B --&gt; C[postgresql.auto.conf]
+    C --&gt; D[Server command line]
+    D --&gt; E[Database defaults]
+    E --&gt; F[Role defaults]
+    F --&gt; G[Role in database]
+    G --&gt; H[Client startup options]
+    H --&gt; I[SET / SET LOCAL]</code></pre>
+<p>Đây là thứ tự khái quát từ thấp đến cao, chỉ áp dụng nếu context và quyền cho phép. Không phải mọi tham số đều có thể thay đổi ở session. <code>ALTER ROLE ... IN DATABASE</code> cụ thể hơn thiết lập riêng theo database hoặc role.</p>
+<div class="language-sql highlight"><span class="filename">Configuration scope</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">statement_timeout</span><span class="p">;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">statement_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'30s'</span><span class="p">;</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">RESET</span><span class="w"> </span><span class="n">statement_timeout</span><span class="p">;</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">statement_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'5s'</span><span class="p">;</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">app_user</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">appdb</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">statement_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'30s'</span><span class="p">;</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="c1">-- Reset default for subsequent connections:</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">app_user</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">appdb</span><span class="w"> </span><span class="k">RESET</span><span class="w"> </span><span class="n">statement_timeout</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>SET LOCAL</code> kết thúc cùng transaction; thiết lập bằng <code>ALTER ROLE</code>/<code>ALTER DATABASE</code> áp dụng cho session mới. Với connection pool, cần tái tạo connection nếu muốn nhận default mới.</p>
+<h3 id="33-alter-system">3.3. ALTER SYSTEM<a class="headerlink" href="#33-alter-system" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><span class="filename">Change a server-wide reloadable setting</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">log_min_duration_statement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'1000ms'</span><span class="p">;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_reload_conf</span><span class="p">();</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">log_min_duration_statement</span><span class="p">;</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1">-- Remove the override (the underlying configuration becomes effective)</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">RESET</span><span class="w"> </span><span class="n">log_min_duration_statement</span><span class="p">;</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_reload_conf</span><span class="p">();</span>
 </span></code></pre></div>
 <div class="admonition warning">
-<p class="admonition-title">Kiểm thử restore</p>
-<p>Backup chỉ thực sự hữu ích khi có thể restore thành công. Kiểm thử định kỳ trên môi trường cô lập và kiểm tra quyền/extension/schema. <code>pg_dump</code> không thay thế chiến lược PITR (point-in-time recovery) khi cần RPO thấp.</p>
+<p class="admonition-title">Warning</p>
+<p><code>ALTER SYSTEM</code> ghi vào <code>postgresql.auto.conf</code>, không sửa <code>postgresql.conf</code>, và không được thực thi trong transaction block. Cần quyền phù hợp. Không dùng đồng thời IaC và <code>ALTER SYSTEM</code> mà không có quy ước quản lý override. Không chỉnh tay <code>postgresql.auto.conf</code> khi server đang chạy.</p>
 </div>
-<p>Tham khảo: <a href="https://www.postgresql.org/docs/current/backup.html">Backup and Restore</a>.</p>
+<h2 id="4-reload-va-restart">4. Reload và Restart<a class="headerlink" href="#4-reload-va-restart" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Context trong pg_settings</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>internal</code></td>
+<td>Không thay đổi trực tiếp</td>
+</tr>
+<tr>
+<td><code>postmaster</code></td>
+<td>Cần restart server</td>
+</tr>
+<tr>
+<td><code>sighup</code></td>
+<td>Reload cấu hình</td>
+</tr>
+<tr>
+<td><code>backend</code></td>
+<td>Thay đổi default cho kết nối mới; có thể đặt lúc khởi tạo kết nối</td>
+</tr>
+<tr>
+<td><code>superuser-backend</code></td>
+<td>Tương tự backend nhưng giới hạn quyền khi đặt qua client</td>
+</tr>
+<tr>
+<td><code>superuser</code></td>
+<td>Có thể SET trong session với quyền phù hợp</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>Người dùng thông thường có thể SET</td>
+</tr>
+</tbody>
+</table>
+<div class="language-sql highlight"><span class="filename">Inspect runtime settings and restart requirements</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="k">source</span><span class="p">,</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">       </span><span class="n">sourcefile</span><span class="p">,</span><span class="w"> </span><span class="n">sourceline</span><span class="p">,</span><span class="w"> </span><span class="n">pending_restart</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_settings</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="s1">'max_connections'</span><span class="p">,</span><span class="w"> </span><span class="s1">'shared_buffers'</span><span class="p">,</span><span class="w"> </span><span class="s1">'work_mem'</span><span class="p">,</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="s1">'log_min_duration_statement'</span><span class="p">,</span><span class="w"> </span><span class="s1">'listen_addresses'</span><span class="p">,</span><span class="w"> </span><span class="s1">'ssl'</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">)</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="n">context</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_settings</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">pending_restart</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">SQL</label><label for="__tabbed_2_2">Ubuntu / Debian</label><label for="__tabbed_2_3">PGDG / systemd</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_reload_conf</span><span class="p">();</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>pg_ctlcluster<span class="w"> </span><span class="m">18</span><span class="w"> </span>main<span class="w"> </span>reload
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="c1"># Only in an approved maintenance window:</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>sudo<span class="w"> </span>pg_ctlcluster<span class="w"> </span><span class="m">18</span><span class="w"> </span>main<span class="w"> </span>restart
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Confirm actual service name first</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>systemctl<span class="w"> </span>list-units<span class="w"> </span><span class="s1">'postgresql*'</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>postgresql-18
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="c1"># Only in an approved maintenance window:</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>postgresql-18
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><code>pg_reload_conf()</code> trả về true chỉ cho biết tín hiệu reload đã được gửi thành công, không chứng minh mọi giá trị đã áp dụng. Kiểm tra server log, giá trị runtime, <code>pending_restart</code> và thử kết nối mới. Reload không tự ngắt session hiện có; restart làm gián đoạn kết nối trên instance.</p>
+</div>
+<h2 id="5-cac-tham-so-quan-trong-tren-production">5. Các tham số quan trọng trên production<a class="headerlink" href="#5-cac-tham-so-quan-trong-tren-production" title="Permanent link">&para;</a></h2>
+<h3 id="51-network-va-connection">5.1. Network và connection<a class="headerlink" href="#51-network-va-connection" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tham số</th>
+<th>Vai trò</th>
+<th>Lưu ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>listen_addresses</code></td>
+<td>Interface lắng nghe TCP</td>
+<td>Giới hạn interface cần thiết; restart</td>
+</tr>
+<tr>
+<td><code>port</code></td>
+<td>Cổng TCP</td>
+<td>Mặc định 5432; restart</td>
+</tr>
+<tr>
+<td><code>max_connections</code></td>
+<td>Giới hạn kết nối</td>
+<td>Tăng có thể làm tăng tài nguyên; restart</td>
+</tr>
+<tr>
+<td><code>superuser_reserved_connections</code></td>
+<td>Dự phòng kết nối quản trị</td>
+<td>Không cấp quyền superuser cho ứng dụng</td>
+</tr>
+<tr>
+<td><code>ssl</code></td>
+<td>Bật TLS</td>
+<td>Cần certificate/key hợp lệ</td>
+</tr>
+<tr>
+<td><code>password_encryption</code></td>
+<td>Kiểu lưu mật khẩu mới</td>
+<td>Ưu tiên SCRAM; không tự chuyển mật khẩu cũ</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-memory">5.2. Memory<a class="headerlink" href="#52-memory" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tham số</th>
+<th>Công dụng</th>
+<th>Rủi ro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shared_buffers</code></td>
+<td>Buffer cache dùng chung</td>
+<td>Quá lớn làm giảm RAM cho OS/process khác</td>
+</tr>
+<tr>
+<td><code>work_mem</code></td>
+<td>Bộ nhớ cơ sở cho mỗi sort/hash operation</td>
+<td>Nhân theo query operation, session và worker</td>
+</tr>
+<tr>
+<td><code>hash_mem_multiplier</code></td>
+<td>Hệ số giới hạn cho hash operation</td>
+<td>Có thể tăng memory peak</td>
+</tr>
+<tr>
+<td><code>maintenance_work_mem</code></td>
+<td>VACUUM, CREATE INDEX và maintenance</td>
+<td>Cạnh tranh RAM khi chạy đồng thời</td>
+</tr>
+<tr>
+<td><code>autovacuum_work_mem</code></td>
+<td>Bộ nhớ mỗi autovacuum worker</td>
+<td><code>-1</code> kế thừa maintenance_work_mem</td>
+</tr>
+<tr>
+<td><code>effective_cache_size</code></td>
+<td>Ước lượng cache cho planner</td>
+<td>Không cấp phát RAM thực tế</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">Ví dụ sizing, không phải cấu hình mặc định</p>
+<p>Với PostgreSQL dedicated server 16 GiB RAM, có thể bắt đầu thử <code>shared_buffers = '4GB'</code>, <code>work_mem = '4MB'</code>, <code>maintenance_work_mem = '256MB'</code>, <code>effective_cache_size = '10GB'</code>. Đo workload thực tế trước khi chốt. Aurora có cơ chế quản lý bộ nhớ riêng, không sao chép các tỷ lệ này một cách máy móc.</p>
+<p>Một query có nhiều sort/hash node và parallel worker có thể sử dụng nhiều lần <code>work_mem</code>. Công thức <code>max_connections × work_mem</code> không phải giới hạn RAM chính xác.</p>
+</div>
+<h3 id="53-wal-checkpoint-va-durability">5.3. WAL, checkpoint và durability<a class="headerlink" href="#53-wal-checkpoint-va-durability" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tham số</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wal_level</code></td>
+<td>Mức thông tin WAL phục vụ recovery/replication</td>
+</tr>
+<tr>
+<td><code>max_wal_size</code></td>
+<td>Ngưỡng mềm điều phối checkpoint; không phải giới hạn disk cứng</td>
+</tr>
+<tr>
+<td><code>checkpoint_timeout</code></td>
+<td>Khoảng thời gian tối đa giữa automatic checkpoint</td>
+</tr>
+<tr>
+<td><code>checkpoint_completion_target</code></td>
+<td>Phân bổ công việc checkpoint theo thời gian</td>
+</tr>
+<tr>
+<td><code>wal_compression</code></td>
+<td>Nén full-page images, đổi CPU lấy giảm WAL</td>
+</tr>
+<tr>
+<td><code>fsync</code></td>
+<td>Đảm bảo flush dữ liệu phục vụ durability</td>
+</tr>
+<tr>
+<td><code>synchronous_commit</code></td>
+<td>Điều khiển thời điểm xác nhận commit</td>
+</tr>
+<tr>
+<td><code>full_page_writes</code></td>
+<td>Bảo vệ trước partial page write</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Không đánh đổi durability tùy tiện</p>
+<p>Không tắt <code>fsync</code> hoặc <code>full_page_writes</code> trên production để tăng TPS. Không đặt <code>synchronous_commit = off</code> toàn hệ thống nếu chưa chấp nhận rủi ro mất transaction đã được xác nhận khi crash.</p>
+</div>
+<h3 id="54-autovacuum">5.4. Autovacuum<a class="headerlink" href="#54-autovacuum" title="Permanent link">&para;</a></h3>
+<p>Giữ autovacuum hoạt động để tái sử dụng không gian dead tuples, cập nhật thống kê và ngăn transaction ID wraparound. Với bảng tồn kho cập nhật liên tục, cân nhắc tuning theo bảng thay vì giảm scale factor toàn hệ thống.</p>
+<div class="language-sql highlight"><span class="filename">Identify frequently updated tables</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">schemaname</span><span class="p">,</span><span class="w"> </span><span class="n">relname</span><span class="p">,</span><span class="w"> </span><span class="n">n_live_tup</span><span class="p">,</span><span class="w"> </span><span class="n">n_dead_tup</span><span class="p">,</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">       </span><span class="n">last_autovacuum</span><span class="p">,</span><span class="w"> </span><span class="n">last_autoanalyze</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_user_tables</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">n_dead_tup</span><span class="w"> </span><span class="k">DESC</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="language-sql highlight"><span class="filename">Illustrative table-level tuning</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1">-- Replace schema/table and validate workload first.</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">hotel</span><span class="p">.</span><span class="n">inventory</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="n">autovacuum_vacuum_scale_factor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">05</span><span class="p">,</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="n">autovacuum_analyze_scale_factor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">02</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="p">);</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="c1">-- Rollback:</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">hotel</span><span class="p">.</span><span class="n">inventory</span><span class="w"> </span><span class="k">RESET</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">    </span><span class="n">autovacuum_vacuum_scale_factor</span><span class="p">,</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">    </span><span class="n">autovacuum_analyze_scale_factor</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="55-logging-va-timeout">5.5. Logging và timeout<a class="headerlink" href="#55-logging-va-timeout" title="Permanent link">&para;</a></h3>
+<div class="language-ini highlight"><span class="filename">Illustrative observability configuration</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="na">log_min_duration_statement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'1000ms'</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="na">log_lock_waits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">on</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="na">log_temp_files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'64MB'</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="na">log_statement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'none'</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Tham số</th>
+<th>Mục đích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>log_min_duration_statement</code></td>
+<td>Ghi statement chạy chậm</td>
+</tr>
+<tr>
+<td><code>log_lock_waits</code></td>
+<td>Ghi lock wait vượt deadlock_timeout</td>
+</tr>
+<tr>
+<td><code>log_temp_files</code></td>
+<td>Theo dõi temporary files do xử lý vượt memory</td>
+</tr>
+<tr>
+<td><code>statement_timeout</code></td>
+<td>Hạn chế thời gian statement</td>
+</tr>
+<tr>
+<td><code>lock_timeout</code></td>
+<td>Hạn chế thời gian chờ lock</td>
+</tr>
+<tr>
+<td><code>idle_in_transaction_session_timeout</code></td>
+<td>Ngắt session idle trong transaction kéo dài</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Kiểm soát chi phí log</p>
+<p>Tránh bật <code>log_statement = 'all'</code> thường trực. SQL/log có thể chứa dữ liệu nhạy cảm. Đặt retention, phân quyền đọc log và theo dõi dung lượng/chi phí CloudWatch. Khi cần chẩn đoán, bật logging chi tiết có giới hạn thời gian.</p>
+</div>
+<p>Nên cấu hình timeout theo role/workload thay vì dùng một timeout chung cho cả Web API, migration và batch đồng bộ dài.</p>
+<h2 id="6-pg_hbaconf">6. pg_hba.conf<a class="headerlink" href="#6-pg_hbaconf" title="Permanent link">&para;</a></h2>
+<h3 id="61-cau-truc-rule">6.1. Cấu trúc rule<a class="headerlink" href="#61-cau-truc-rule" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><span class="filename">Host-based authentication syntax</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a># TYPE  DATABASE  USER  ADDRESS       METHOD       OPTIONS
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>hostssl appdb     app   10.0.2.0/24   scram-sha-256
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a># Unix socket has no ADDRESS field:
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>local   all       postgres           peer
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TYPE</td>
+<td>Loại kết nối</td>
+</tr>
+<tr>
+<td>DATABASE</td>
+<td>Database đích; <code>all</code>, <code>sameuser</code>, <code>samerole</code>, tên cụ thể...</td>
+</tr>
+<tr>
+<td>USER</td>
+<td>Role cụ thể, <code>all</code>, hoặc <code>+role</code> cho thành viên role</td>
+</tr>
+<tr>
+<td>ADDRESS</td>
+<td>IP/CIDR hoặc hostname (chỉ rule TCP)</td>
+</tr>
+<tr>
+<td>METHOD</td>
+<td>Phương thức xác thực</td>
+</tr>
+<tr>
+<td>OPTIONS</td>
+<td>Tùy chọn của phương thức</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>TYPE</th>
+<th>Kết nối</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>local</code></td>
+<td>Unix-domain socket</td>
+</tr>
+<tr>
+<td><code>host</code></td>
+<td>TCP, có hoặc không có SSL</td>
+</tr>
+<tr>
+<td><code>hostssl</code></td>
+<td>TCP có SSL/TLS</td>
+</tr>
+<tr>
+<td><code>hostnossl</code></td>
+<td>TCP không SSL/TLS</td>
+</tr>
+<tr>
+<td><code>hostgssenc</code></td>
+<td>TCP mã hóa GSSAPI</td>
+</tr>
+<tr>
+<td><code>hostnogssenc</code></td>
+<td>TCP không mã hóa GSSAPI</td>
+</tr>
+</tbody>
+</table>
+<p><code>replication</code> trong DATABASE là từ khóa cho physical replication; logical replication kết nối tới database cụ thể.</p>
+<h3 id="62-first-match-rule">6.2. First-match rule<a class="headerlink" href="#62-first-match-rule" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A[New connection] --&gt; B{Rule matches type, DB, user, IP?}
+    B --&gt;|No| C{More rules?}
+    C --&gt;|Yes| B
+    C --&gt;|No| D[Reject]
+    B --&gt;|Yes| E{Authentication succeeds?}
+    E --&gt;|No| D
+    E --&gt;|Yes| F[Check CONNECT and other permissions]</code></pre>
+<div class="admonition danger">
+<p class="admonition-title">Không có fallback</p>
+<p>Khi một rule đã khớp, PostgreSQL không thử rule bên dưới nếu xác thực thất bại. Đặt rule đặc thù trước rule tổng quát. Nếu không có rule khớp, kết nối bị từ chối.</p>
+</div>
+<h3 id="63-phuong-thuc-xac-thuc">6.3. Phương thức xác thực<a class="headerlink" href="#63-phuong-thuc-xac-thuc" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Cơ chế</th>
+<th>Khuyến nghị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scram-sha-256</code></td>
+<td>Challenge-response dùng SCRAM</td>
+<td>Ưu tiên cho password authentication</td>
+</tr>
+<tr>
+<td><code>md5</code></td>
+<td>Cơ chế cũ; có thể tự chuyển sang SCRAM nếu role lưu SCRAM secret</td>
+<td>Không dùng cho triển khai mới; đã deprecated trong PG18</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>Gửi mật khẩu dạng cleartext ở lớp PostgreSQL protocol</td>
+<td>Tránh; TLS chỉ bảo vệ đường truyền</td>
+</tr>
+<tr>
+<td><code>peer</code></td>
+<td>Xác thực qua OS user trên Unix socket</td>
+<td>Hữu ích cho local admin</td>
+</tr>
+<tr>
+<td><code>cert</code></td>
+<td>Xác thực bằng client TLS certificate</td>
+<td>Phù hợp PKI được quản lý tốt</td>
+</tr>
+<tr>
+<td><code>trust</code></td>
+<td>Không yêu cầu bằng chứng danh tính</td>
+<td>Không dùng cho remote production</td>
+</tr>
+<tr>
+<td><code>reject</code></td>
+<td>Từ chối vô điều kiện nếu khớp</td>
+<td>Explicit deny</td>
+</tr>
+</tbody>
+</table>
+<p>SCRAM xác thực mật khẩu, không mã hóa toàn bộ traffic. Kết hợp TLS để bảo mật dữ liệu trên đường truyền.</p>
+<h3 id="64-cidr-thuong-gap">6.4. CIDR thường gặp<a class="headerlink" href="#64-cidr-thuong-gap" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>CIDR</th>
+<th>Phạm vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10.0.2.15/32</code></td>
+<td>Một IPv4 host</td>
+</tr>
+<tr>
+<td><code>10.0.2.0/24</code></td>
+<td>256 địa chỉ IPv4</td>
+</tr>
+<tr>
+<td><code>127.0.0.1/32</code></td>
+<td>IPv4 loopback</td>
+</tr>
+<tr>
+<td><code>::1/128</code></td>
+<td>IPv6 loopback</td>
+</tr>
+<tr>
+<td><code>0.0.0.0/0</code></td>
+<td>Mọi IPv4</td>
+</tr>
+<tr>
+<td><code>::/0</code></td>
+<td>Mọi IPv6</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Địa chỉ dùng để match là IP client mà PostgreSQL quan sát được, có thể là proxy, NAT hoặc bastion thay vì IP máy người dùng ban đầu. Kiểm tra bằng <code>inet_client_addr()</code>.</p>
+</div>
+<h3 id="65-cau-hinh-minh-hoa-production">6.5. Cấu hình minh họa production<a class="headerlink" href="#65-cau-hinh-minh-hoa-production" title="Permanent link">&para;</a></h3>
+<p>Giả định DB nằm tại private subnet, Web API ở <code>10.0.2.0/24</code>, Batch ở <code>10.0.3.0/24</code>, DBA qua bastion <code>10.0.4.10</code>. Cần chuẩn bị TLS và role trước khi áp dụng.</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">pg_hba.conf — example, not a drop-in replacement</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-15-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-15-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-15-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-15-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-15-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-15-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-15-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-15-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-15-10">10</a></span>
+<span class="normal"><a href="#__codelineno-15-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1"></a># Local administrative access
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2"></a>local   all      postgres      peer
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3"></a>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4"></a># TLS required for application and DBA
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5"></a>hostssl appdb    app_web       10.0.2.0/24    scram-sha-256
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6"></a>hostssl appdb    app_batch     10.0.3.0/24    scram-sha-256
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7"></a>hostssl all      dba_user      10.0.4.10/32   scram-sha-256
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8"></a>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9"></a># Explicitly deny remaining TCP connections
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10"></a>host    all      all           0.0.0.0/0      reject
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11"></a>host    all      all           ::/0           reject
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition warning">
+<p class="admonition-title">Kiểm tra các luồng phụ thuộc</p>
+<p>Ví dụ không bao gồm health checks, backup, monitoring, replication, HA agents hay local application connections. Phải bổ sung rule phù hợp trước khi áp dụng; physical replication cần rule riêng. Giữ session quản trị hiện hữu để rollback khi thử nghiệm.</p>
+</div>
+<h3 id="66-tls-va-phan-quyen">6.6. TLS và phân quyền<a class="headerlink" href="#66-tls-va-phan-quyen" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><span class="filename">TLS verification with psql</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>psql<span class="w"> </span><span class="s2">"host=db.internal port=5432 dbname=appdb user=app_web sslmode=verify-full sslrootcert=/path/to/ca.pem"</span>
+</span></code></pre></div>
+<div class="language-properties highlight"><span class="filename">Spring Boot application.properties</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="na">spring.datasource.url</span><span class="o">=</span><span class="s">jdbc:postgresql://db.internal:5432/appdb?sslmode=verify-full&amp;sslrootcert=/path/to/ca.pem</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="na">spring.datasource.username</span><span class="o">=</span><span class="s">app_web</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="na">spring.datasource.password</span><span class="o">=</span><span class="s">${DB_PASSWORD}</span>
+</span></code></pre></div>
+<p><code>hostssl</code> yêu cầu TLS ở server nhưng không tự ép client xác minh danh tính server. <code>verify-full</code> kiểm tra CA và hostname; dùng hostname khớp certificate. Quản lý password bằng secret store; không commit vào Git.</p>
+<div class="language-sql highlight"><span class="filename">Inspect actual session encryption</span><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">current_user</span><span class="p">,</span><span class="w"> </span><span class="n">current_database</span><span class="p">(),</span><span class="w"> </span><span class="n">inet_client_addr</span><span class="p">(),</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">       </span><span class="n">s</span><span class="p">.</span><span class="n">ssl</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="k">version</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">cipher</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_ssl</span><span class="w"> </span><span class="n">s</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">();</span>
+</span></code></pre></div>
+<p>Authentication không thay thế authorization. Role còn cần quyền <code>CONNECT</code>, <code>USAGE</code> và quyền phù hợp trên object. Tách role migration/owner khỏi role runtime; với multi-tenant, cấp quyền theo schema và kiểm tra quyền PUBLIC/default privileges. Không cấp <code>SUPERUSER</code> cho application.</p>
+<h2 id="7-runbook-thay-oi-cau-hinh-production">7. Runbook thay đổi cấu hình production<a class="headerlink" href="#7-runbook-thay-oi-cau-hinh-production" title="Permanent link">&para;</a></h2>
+<h3 id="71-kiem-tra-truoc-khi-thay-oi">7.1. Kiểm tra trước khi thay đổi<a class="headerlink" href="#71-kiem-tra-truoc-khi-thay-oi" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><span class="filename">Check effective configuration</span><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="k">source</span><span class="p">,</span><span class="w"> </span><span class="n">pending_restart</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_settings</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">Back up config files on self-managed Linux</span><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Replace paths with the actual SHOW results; protect backup permissions.</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="nv">CONF_DIR</span><span class="o">=</span>/etc/postgresql/18/main
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>sudo<span class="w"> </span>cp<span class="w"> </span>-a<span class="w"> </span><span class="s2">"</span><span class="nv">$CONF_DIR</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CONF_DIR</span><span class="si">}</span><span class="s2">.backup.</span><span class="k">$(</span>date<span class="w"> </span>+%Y%m%d-%H%M%S<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="c1"># Also back up external included files and postgresql.auto.conf in PGDATA if relevant.</span>
+</span></code></pre></div>
+<h3 id="72-validate-file-truoc-khi-reload">7.2. Validate file trước khi reload<a class="headerlink" href="#72-validate-file-truoc-khi-reload" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><span class="filename">Detect file parsing / configuration problems</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sourcefile</span><span class="p">,</span><span class="w"> </span><span class="n">sourceline</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="n">applied</span><span class="p">,</span><span class="w"> </span><span class="n">error</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_file_settings</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">applied</span><span class="p">;</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_hba_file_rules</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>applied = false</code> có thể chỉ là tham số bị ghi đè bởi dòng sau, không nhất thiết là lỗi. Các view đọc nội dung file hiện tại, không khẳng định đó là cấu hình đang chạy. Cần quyền quản trị thích hợp để xem.</p>
+<h3 id="73-apply-va-xac-minh">7.3. Apply và xác minh<a class="headerlink" href="#73-apply-va-xac-minh" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_reload_conf</span><span class="p">();</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="k">source</span><span class="p">,</span><span class="w"> </span><span class="n">pending_restart</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_settings</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'log_min_duration_statement'</span><span class="p">,</span><span class="w"> </span><span class="s1">'max_connections'</span><span class="p">);</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">Test a new connection from the application host</span><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>psql<span class="w"> </span><span class="s2">"host=db.internal dbname=appdb user=app_web sslmode=verify-full sslrootcert=/path/to/ca.pem connect_timeout=5"</span><span class="w"> </span>-X<span class="w"> </span>-v<span class="w"> </span><span class="nv">ON_ERROR_STOP</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-c<span class="w"> </span><span class="s1">'SELECT current_user, current_database();'</span>
+</span></code></pre></div>
+<p>Kiểm tra cả positive test (client hợp lệ) và negative test (role/IP không được phép) từ nguồn được phê duyệt. Theo dõi database logs, connection pool, latency và memory. Với thay đổi <code>postmaster</code>, thực hiện restart trong maintenance window đã được duyệt.</p>
+<h3 id="74-rollback">7.4. Rollback<a class="headerlink" href="#74-rollback" title="Permanent link">&para;</a></h3>
+<p>Khôi phục đúng file đã thay đổi và include fragments, hoặc <code>ALTER SYSTEM RESET</code> nếu thay đổi tạo bằng SQL; reload/restart theo context. Xác nhận giá trị runtime và thử kết nối mới. Các session đã xác thực không bị thu hồi chỉ vì HBA thay đổi; nếu cần ngắt session, thực hiện theo quy trình incident có phê duyệt.</p>
+<h2 id="8-spring-boot-va-he-thong-multi-tenant">8. Spring Boot và hệ thống multi-tenant<a class="headerlink" href="#8-spring-boot-va-he-thong-multi-tenant" title="Permanent link">&para;</a></h2>
+<p>Connection budget cần tính tổng số replica, pool Web, pool Batch, monitoring và dự phòng quản trị. Không đặt pool size bằng <code>max_connections</code> cho mỗi ứng dụng.</p>
+<div class="language-properties highlight"><span class="filename">Illustrative HikariCP pool settings</span><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="na">spring.datasource.hikari.maximum-pool-size</span><span class="o">=</span><span class="s">10</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="na">spring.datasource.hikari.minimum-idle</span><span class="o">=</span><span class="s">2</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="na">spring.datasource.hikari.connection-timeout</span><span class="o">=</span><span class="s">30000</span>
+</span></code></pre></div>
+<p>Ví dụ: 4 Web replicas × 10 + 6 Batch jobs đồng thời × 3 = 58 potential application connections, chưa tính các nguồn khác. Đây là giới hạn theo giả định, không phải số connection đang dùng. Điều chỉnh dựa trên DB capacity, concurrency và latency; HikariCP timeout trên là thời gian đợi lấy connection từ pool, không phải SQL statement timeout.</p>
+<div class="language-sql highlight"><span class="filename">Observe connection usage</span><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">datname</span><span class="p">,</span><span class="w"> </span><span class="n">usename</span><span class="p">,</span><span class="w"> </span><span class="n">application_name</span><span class="p">,</span><span class="w"> </span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">connections</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">backend_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'client backend'</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">datname</span><span class="p">,</span><span class="w"> </span><span class="n">usename</span><span class="p">,</span><span class="w"> </span><span class="n">application_name</span><span class="p">,</span><span class="w"> </span><span class="k">state</span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">connections</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="9-aws-aurora-postgresql">9. AWS Aurora PostgreSQL<a class="headerlink" href="#9-aws-aurora-postgresql" title="Permanent link">&para;</a></h2>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 7c0-2.21 3.58-4 8-4s8 1.79 8 4-3.58 4-8 4-8-1.79-8-4m8.08 11H12c-4.42 0-8-1.79-8-4v3c0 2.21 3.58 4 8 4h.29a7.4 7.4 0 0 1-.29-2c0-.34.03-.67.08-1M20 12.08V9c0 2.21-3.58 4-8 4s-8-1.79-8-4v3c0 2.21 3.58 4 8 4h.69c1.13-2.37 3.53-4 6.31-4 .34 0 .67.03 1 .08m3.8 8.32c.1 0 .1.1 0 .2l-1 1.7c-.1.1-.2.1-.3.1l-1.2-.4c-.3.2-.5.3-.8.5l-.2 1.3c0 .1-.1.2-.2.2h-2c-.1 0-.2-.1-.3-.2l-.2-1.3c-.3-.1-.6-.3-.8-.5l-1.2.5c-.1 0-.2 0-.3-.1l-1-1.7c-.1-.1 0-.2.1-.3l1.1-.8v-1l-1.1-.8c-.1-.1-.1-.2-.1-.3l1-1.7c.1-.1.2-.1.3-.1l1.2.5c.3-.2.5-.3.8-.5l.2-1.3c0-.1.1-.2.3-.2h2c.1 0 .2.1.2.2l.2 1.3c.3.1.6.3.9.5l1.2-.5c.1 0 .3 0 .3.1l1 1.7c.1.1 0 .2-.1.3l-1.1.8v1zM20.5 19c0-.8-.7-1.5-1.5-1.5s-1.5.7-1.5 1.5.7 1.5 1.5 1.5 1.5-.7 1.5-1.5"/></svg></span> <strong>DB cluster parameter group</strong></p>
+<hr />
+<p>Quản lý tham số cấp cluster và default tương ứng cho instance.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg></span> <strong>DB parameter group</strong></p>
+<hr />
+<p>Quản lý tham số cấp DB instance, có thể khác giữa writer và reader.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10 17-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9m-6-8L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5z"/></svg></span> <strong>VPC Security Group</strong></p>
+<hr />
+<p>Giới hạn nguồn TCP 5432; ưu tiên tham chiếu Security Group ứng dụng thay vì mở public CIDR.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 17a2 2 0 0 0 2-2 2 2 0 0 0-2-2 2 2 0 0 0-2 2 2 2 0 0 0 2 2m6-9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h1V6a5 5 0 0 1 5-5 5 5 0 0 1 5 5v2zm-6-5a3 3 0 0 0-3 3v2h6V6a3 3 0 0 0-3-3"/></svg></span> <strong>TLS / PostgreSQL roles / IAM</strong></p>
+<hr />
+<p>Xác thực và phân quyền; dùng IAM database authentication khi phù hợp với workload.</p>
+</li>
+</ul>
+</div>
+<h3 id="91-kiem-tra-parameter-group">9.1. Kiểm tra parameter group<a class="headerlink" href="#91-kiem-tra-parameter-group" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><span class="filename">AWS CLI — read-only inventory</span><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nv">REGION</span><span class="o">=</span>ap-northeast-1
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="nv">CLUSTER_ID</span><span class="o">=</span>my-aurora-cluster
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>aws<span class="w"> </span>rds<span class="w"> </span>describe-db-clusters<span class="w"> </span>--region<span class="w"> </span><span class="s2">"</span><span class="nv">$REGION</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="w">  </span>--db-cluster-identifier<span class="w"> </span><span class="s2">"</span><span class="nv">$CLUSTER_ID</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="w">  </span>--query<span class="w"> </span><span class="s1">'DBClusters[0].{Version:EngineVersion,Group:DBClusterParameterGroup,Members:DBClusterMembers}'</span>
+</span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a>
+</span><span id="__span-26-8"><a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a>aws<span class="w"> </span>rds<span class="w"> </span>describe-db-instances<span class="w"> </span>--region<span class="w"> </span><span class="s2">"</span><span class="nv">$REGION</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-26-9"><a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a><span class="w">  </span>--filters<span class="w"> </span><span class="s2">"Name=db-cluster-id,Values=</span><span class="nv">$CLUSTER_ID</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-26-10"><a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a><span class="w">  </span>--query<span class="w"> </span><span class="s1">'DBInstances[].{Instance:DBInstanceIdentifier,Groups:DBParameterGroups}'</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">Inspect parameter metadata</span><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="nv">GROUP</span><span class="o">=</span>my-custom-cluster-group
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>aws<span class="w"> </span>rds<span class="w"> </span>describe-db-cluster-parameters<span class="w"> </span>--region<span class="w"> </span><span class="s2">"</span><span class="nv">$REGION</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">  </span>--db-cluster-parameter-group-name<span class="w"> </span><span class="s2">"</span><span class="nv">$GROUP</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">  </span>--query<span class="w"> </span><span class="s2">"Parameters[?ParameterName=='rds.force_ssl' || ParameterName=='log_min_duration_statement'].{Name:ParameterName,Value:ParameterValue,Type:ApplyType,Modifiable:IsModifiable,Source:Source}"</span>
+</span></code></pre></div>
+<h3 id="92-dynamic-va-static-parameters">9.2. Dynamic và static parameters<a class="headerlink" href="#92-dynamic-va-static-parameters" title="Permanent link">&para;</a></h3>
+<p>Dynamic có thể áp dụng không cần reboot khi dùng <code>immediate</code> trong trường hợp được hỗ trợ; static yêu cầu <code>pending-reboot</code>. Việc gắn parameter group mới cũng có thể cần reboot. Kiểm tra apply status của từng instance và cluster member; không giả định reboot reader tự áp dụng thay đổi cho writer.</p>
+<div class="admonition danger">
+<p class="admonition-title">Shared parameter group</p>
+<p>Sửa custom parameter group có thể ảnh hưởng nhiều cluster/instance đang dùng chung. Kiểm tra phạm vi trước khi thay đổi. Không sửa default group trực tiếp; tạo custom group đúng engine family và kiểm thử trên staging.</p>
+</div>
+<h3 id="93-pg_hbaconf-tren-aurora">9.3. pg_hba.conf trên Aurora<a class="headerlink" href="#93-pg_hbaconf-tren-aurora" title="Permanent link">&para;</a></h3>
+<p>AWS quản lý HBA; không chỉnh trực tiếp file. Để giới hạn truy cập, phối hợp Security Group, private network, database role/password hoặc IAM, quyền SQL và <code>rds.force_ssl</code> khi được hỗ trợ. Kiểm tra giá trị <code>rds.force_ssl</code> theo engine version thay vì giả định mặc định. Security Group không thay thế quyền database. Khi bật TLS bắt buộc, kiểm thử JDBC/psql với AWS RDS CA bundle và hostname endpoint trước.</p>
+<div class="language-sql highlight"><span class="filename">Verify settings on each Aurora instance</span><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">max_connections</span><span class="p">;</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">shared_buffers</span><span class="p">;</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">log_min_duration_statement</span><span class="p">;</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">rds</span><span class="p">.</span><span class="n">force_ssl</span><span class="p">;</span>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="k">source</span><span class="p">,</span><span class="w"> </span><span class="n">pending_restart</span>
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_settings</span>
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">pending_restart</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="10-troubleshooting">10. Troubleshooting<a class="headerlink" href="#10-troubleshooting" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Connection refused</summary>
+<p>Kiểm tra service, hostname/port và listener (<code>SHOW listen_addresses</code>, <code>ss -lnt</code> trên self-managed host). Firewall có thể chủ động reject; trên Aurora kiểm tra endpoint, trạng thái instance và mạng. Lỗi xảy ra trước khi xác thực HBA.</p>
+</details>
+<details class="question">
+<summary>Connection timed out</summary>
+<p>Kiểm tra routing, Security Group, NACL, VPN/tunnel và DNS. Không mặc định quy lỗi cho pg_hba.conf.</p>
+</details>
+<details class="question">
+<summary>no pg_hba.conf entry for host ...</summary>
+<p>Kiểm tra IP thực tế, role, database, loại SSL và thứ tự rule. Trên Aurora kiểm tra cả yêu cầu TLS. Không giải quyết bằng cách mở <code>trust</code> hoặc toàn bộ Internet.</p>
+</details>
+<details class="question">
+<summary>password authentication failed</summary>
+<p>Kiểm tra password, role LOGIN, secret rotation, driver hỗ trợ SCRAM và rule khớp đầu tiên. Khi chuyển từ MD5 sang SCRAM, kiểm tra client compatibility rồi đặt lại password cho role bằng kênh an toàn trước khi siết HBA; đổi <code>password_encryption</code> không tự nâng cấp verifier cũ.</p>
+</details>
+<details class="question">
+<summary>Đã sửa file nhưng giá trị không đổi</summary>
+<p>Kiểm tra <code>SHOW config_file</code>, <code>pg_settings.source</code>, <code>sourcefile</code>, <code>pg_file_settings.error</code>, <code>postgresql.auto.conf</code>, session override và <code>pending_restart</code>. Với pool, thử kết nối mới.</p>
+</details>
+<details class="question">
+<summary>too many clients already</summary>
+<p>Kiểm tra <code>pg_stat_activity</code>, pool sizing, idle transaction và số Batch job chạy đồng thời. Không tăng <code>max_connections</code> ngay nếu chưa đánh giá RAM và DB concurrency.</p>
+</details>
+<h2 id="11-production-checklist">11. Production checklist<a class="headerlink" href="#11-production-checklist" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác định major version, loại triển khai và đúng file/parameter group.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Sao lưu cấu hình và ghi lại giá trị runtime trước thay đổi.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra quyền, dependency, phạm vi ảnh hưởng và rollback plan.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Dùng private network, TLS verify-full và SCRAM hoặc cơ chế xác thực phù hợp.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Không dùng <code>trust</code> cho remote production; giới hạn CIDR và role.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác định context reload/restart và maintenance window.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Validate lỗi file, kiểm tra rule order, giữ đường quản trị dự phòng.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm thử cả kết nối được phép và bị từ chối.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Theo dõi CPU, memory, connection, lock, latency, log và disk.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Cập nhật IaC/config repository, change ticket và runbook.</li>
+</ul>
+<h2 id="12-cau-hinh-material-for-mkdocs">12. Cấu hình Material for MkDocs<a class="headerlink" href="#12-cau-hinh-material-for-mkdocs" title="Permanent link">&para;</a></h2>
+<p>Bổ sung vào cấu hình hiện có (không ghi đè toàn bộ <code>mkdocs.yml</code>):</p>
+<div class="language-yaml highlight"><span class="filename">mkdocs.yml</span><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="nt">theme</span><span class="p">:</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">material</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">  </span><span class="nt">features</span><span class="p">:</span>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">content.code.copy</span>
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">content.code.annotate</span>
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="nt">markdown_extensions</span><span class="p">:</span>
+</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admonition</span>
+</span><span id="__span-29-8"><a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">attr_list</span>
+</span><span id="__span-29-9"><a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">md_in_html</span>
+</span><span id="__span-29-10"><a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.details</span>
+</span><span id="__span-29-11"><a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.highlight</span><span class="p">:</span>
+</span><span id="__span-29-12"><a id="__codelineno-29-12" name="__codelineno-29-12" href="#__codelineno-29-12"></a><span class="w">      </span><span class="nt">anchor_linenums</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-29-13"><a id="__codelineno-29-13" name="__codelineno-29-13" href="#__codelineno-29-13"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.inlinehilite</span>
+</span><span id="__span-29-14"><a id="__codelineno-29-14" name="__codelineno-29-14" href="#__codelineno-29-14"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.superfences</span><span class="p">:</span>
+</span><span id="__span-29-15"><a id="__codelineno-29-15" name="__codelineno-29-15" href="#__codelineno-29-15"></a><span class="w">      </span><span class="nt">custom_fences</span><span class="p">:</span>
+</span><span id="__span-29-16"><a id="__codelineno-29-16" name="__codelineno-29-16" href="#__codelineno-29-16"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
+</span><span id="__span-29-17"><a id="__codelineno-29-17" name="__codelineno-29-17" href="#__codelineno-29-17"></a><span class="w">          </span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
+</span><span id="__span-29-18"><a id="__codelineno-29-18" name="__codelineno-29-18" href="#__codelineno-29-18"></a><span class="w">          </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="kt">!!python/name:pymdownx.superfences.fence_code_format</span>
+</span><span id="__span-29-19"><a id="__codelineno-29-19" name="__codelineno-29-19" href="#__codelineno-29-19"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tabbed</span><span class="p">:</span>
+</span><span id="__span-29-20"><a id="__codelineno-29-20" name="__codelineno-29-20" href="#__codelineno-29-20"></a><span class="w">      </span><span class="nt">alternate_style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-29-21"><a id="__codelineno-29-21" name="__codelineno-29-21" href="#__codelineno-29-21"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tasklist</span><span class="p">:</span>
+</span><span id="__span-29-22"><a id="__codelineno-29-22" name="__codelineno-29-22" href="#__codelineno-29-22"></a><span class="w">      </span><span class="nt">custom_checkbox</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-29-23"><a id="__codelineno-29-23" name="__codelineno-29-23" href="#__codelineno-29-23"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.emoji</span><span class="p">:</span>
+</span><span id="__span-29-24"><a id="__codelineno-29-24" name="__codelineno-29-24" href="#__codelineno-29-24"></a><span class="w">      </span><span class="nt">emoji_index</span><span class="p">:</span><span class="w"> </span><span class="kt">!!python/name:material.extensions.emoji.twemoji</span>
+</span><span id="__span-29-25"><a id="__codelineno-29-25" name="__codelineno-29-25" href="#__codelineno-29-25"></a><span class="w">      </span><span class="nt">emoji_generator</span><span class="p">:</span><span class="w"> </span><span class="kt">!!python/name:material.extensions.emoji.to_svg</span>
+</span></code></pre></div>
+<h2 id="13-tai-lieu-tham-khao">13. Tài liệu tham khảo<a class="headerlink" href="#13-tai-lieu-tham-khao" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/18/config-setting.html">PostgreSQL 18 — Setting Parameters</a></li>
+<li><a href="https://www.postgresql.org/docs/18/runtime-config.html">PostgreSQL 18 — Server Configuration</a></li>
+<li><a href="https://www.postgresql.org/docs/18/auth-pg-hba-conf.html">PostgreSQL 18 — pg_hba.conf</a></li>
+<li><a href="https://www.postgresql.org/docs/18/auth-password.html">PostgreSQL 18 — Password Authentication</a></li>
+<li><a href="https://www.postgresql.org/docs/18/view-pg-settings.html">PostgreSQL 18 — pg_settings</a></li>
+<li><a href="https://www.postgresql.org/docs/18/view-pg-file-settings.html">PostgreSQL 18 — pg_file_settings</a></li>
+<li><a href="https://www.postgresql.org/docs/18/view-pg-hba-file-rules.html">PostgreSQL 18 — pg_hba_file_rules</a></li>
+<li><a href="https://www.postgresql.org/docs/18/runtime-config-resource.html">PostgreSQL 18 — Resource Consumption</a></li>
+<li><a href="https://www.postgresql.org/docs/18/libpq-ssl.html">PostgreSQL 18 — SSL Support</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.Reference.ParameterGroups.html">AWS — Aurora PostgreSQL Parameters</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/reference/">Material for MkDocs — Reference</a></li>
+</ul>
+<div class="admonition success">
+<p class="admonition-title">Takeaway</p>
+<p><code>postgresql.conf</code> quyết định server vận hành như thế nào; <code>pg_hba.conf</code> quyết định client được xác thực bằng cách nào. Quản trị production tốt cần phối hợp network security, authentication, authorization, resource sizing và quy trình thay đổi có kiểm chứng.</p>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 

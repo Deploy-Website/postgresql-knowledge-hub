@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hệ thống tài liệu PostgreSQL dành cho phát triển, vận hành và tối ưu hiệu năng">
+        <meta name="description" content="Lựa chọn index PostgreSQL theo workload production, thực hành SQL và đo hiệu năng.">
       
       
       
@@ -7414,6 +7414,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    So sánh B-Tree, GIN và BRIN
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -7430,6 +7448,374 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tong-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Tổng quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-bang-so-sanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Bảng so sánh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-b-tree-lua-chon-mac-inh-cho-oltp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. B-Tree — lựa chọn mặc định cho OLTP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. B-Tree — lựa chọn mặc định cho OLTP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-co-che-hoat-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-ung-dung-production-booking-theo-khach-san" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Ứng dụng production: booking theo khách sạn
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-gin-tim-kiem-ben-trong-du-lieu-phuc-hop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. GIN — tìm kiếm bên trong dữ liệu phức hợp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. GIN — tìm kiếm bên trong dữ liệu phức hợp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-co-che-hoat-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-jsonb-payload-ong-bo-otapms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. JSONB: payload đồng bộ OTA/PMS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-full-text-search-va-tim-kiem-ten-khach-san" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Full-text search và tìm kiếm tên khách sạn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-chi-phi-ghi-va-pending-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. Chi phí ghi và pending list
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-brin-toi-uu-bang-lich-su-quy-mo-lon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. BRIN — tối ưu bảng lịch sử quy mô lớn
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. BRIN — tối ưu bảng lịch sử quy mô lớn">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-co-che-hoat-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-ung-dung-production-lich-su-ong-bo-ton-kho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Ứng dụng production: lịch sử đồng bộ tồn kho
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-kiem-tra-tuong-quan-vat-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Kiểm tra tương quan vật lý
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-tuning-pages_per_range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Tuning pages_per_range
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-quy-trinh-lua-chon-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Quy trình lựa chọn index
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-lab-benchmark-co-the-tai-lap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Lab: benchmark có thể tái lập
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Lab: benchmark có thể tái lập">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-tao-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Tạo dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-o-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Đo baseline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-so-sanh-b-tree-va-brin-tren-cung-truy-van-thoi-gian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. So sánh B-Tree và BRIN trên cùng truy vấn thời gian
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-o-gin-tren-truy-van-jsonb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Đo GIN trên truy vấn JSONB
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-trien-khai-va-van-hanh-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Triển khai và vận hành production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Triển khai và vận hành production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-tao-index-an-toan-hon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Tạo index an toàn hơn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-giam-sat-muc-su-dung-va-dung-luong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Giám sát mức sử dụng và dung lượng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-checklist-truoc-va-sau-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Checklist trước và sau deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-cac-loi-thuong-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Các lỗi thường gặp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-tong-ket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Tổng kết
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Tài liệu tham khảo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8493,363 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tong-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Tổng quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-bang-so-sanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Bảng so sánh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-b-tree-lua-chon-mac-inh-cho-oltp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. B-Tree — lựa chọn mặc định cho OLTP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. B-Tree — lựa chọn mặc định cho OLTP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-co-che-hoat-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-ung-dung-production-booking-theo-khach-san" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Ứng dụng production: booking theo khách sạn
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-gin-tim-kiem-ben-trong-du-lieu-phuc-hop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. GIN — tìm kiếm bên trong dữ liệu phức hợp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. GIN — tìm kiếm bên trong dữ liệu phức hợp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-co-che-hoat-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-jsonb-payload-ong-bo-otapms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. JSONB: payload đồng bộ OTA/PMS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-full-text-search-va-tim-kiem-ten-khach-san" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Full-text search và tìm kiếm tên khách sạn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-chi-phi-ghi-va-pending-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. Chi phí ghi và pending list
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-brin-toi-uu-bang-lich-su-quy-mo-lon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. BRIN — tối ưu bảng lịch sử quy mô lớn
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. BRIN — tối ưu bảng lịch sử quy mô lớn">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-co-che-hoat-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-ung-dung-production-lich-su-ong-bo-ton-kho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Ứng dụng production: lịch sử đồng bộ tồn kho
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-kiem-tra-tuong-quan-vat-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Kiểm tra tương quan vật lý
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-tuning-pages_per_range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Tuning pages_per_range
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-quy-trinh-lua-chon-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Quy trình lựa chọn index
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-lab-benchmark-co-the-tai-lap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Lab: benchmark có thể tái lập
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Lab: benchmark có thể tái lập">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-tao-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Tạo dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-o-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Đo baseline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-so-sanh-b-tree-va-brin-tren-cung-truy-van-thoi-gian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. So sánh B-Tree và BRIN trên cùng truy vấn thời gian
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-o-gin-tren-truy-van-jsonb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Đo GIN trên truy vấn JSONB
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-trien-khai-va-van-hanh-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Triển khai và vận hành production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Triển khai và vận hành production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-tao-index-an-toan-hon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Tạo index an toàn hơn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-giam-sat-muc-su-dung-va-dung-luong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Giám sát mức sử dụng và dung lượng
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-checklist-truoc-va-sau-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Checklist trước và sau deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-cac-loi-thuong-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Các lỗi thường gặp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-tong-ket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Tổng kết
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-tai-lieu-tham-khao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Tài liệu tham khảo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,12 +8866,665 @@
 
 
 <h1 id="so-sanh-b-tree-gin-va-brin">So sánh B-Tree, GIN và BRIN<a class="headerlink" href="#so-sanh-b-tree-gin-va-brin" title="Permanent link">&para;</a></h1>
+<h2 id="1-tong-quan">1. Tổng quan<a class="headerlink" href="#1-tong-quan" title="Permanent link">&para;</a></h2>
+<p>Index không phải là bản sao toàn bộ bảng mà là cấu trúc truy cập phụ trợ giúp PostgreSQL giảm lượng dữ liệu cần đọc. Mỗi loại index tối ưu cho một dạng truy vấn và phân bố dữ liệu khác nhau.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Kiến thức trọng tâm</p>
+<ul>
+<li><strong>B-Tree:</strong> tìm kiếm giá trị, khoảng giá trị, sắp xếp và ràng buộc duy nhất.</li>
+<li><strong>GIN (Generalized Inverted Index):</strong> tìm thành phần bên trong JSONB, array, văn bản và chuỗi với <code>pg_trgm</code>.</li>
+<li><strong>BRIN (Block Range Index):</strong> loại bỏ các vùng block không liên quan trên bảng lớn có tương quan giữa giá trị và vị trí vật lý.</li>
+</ul>
+</div>
+<p>Ví dụ trong hệ thống Hotel Channel Manager: tìm booking theo mã sử dụng B-Tree; tìm thuộc tính trong payload OTA sử dụng GIN; truy vấn lịch sử đồng bộ nhiều tháng có thể sử dụng BRIN.</p>
+<h2 id="2-bang-so-sanh">2. Bảng so sánh<a class="headerlink" href="#2-bang-so-sanh" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>B-Tree</th>
+<th>GIN</th>
+<th>BRIN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cấu trúc</td>
+<td>Cây cân bằng nhiều tầng</td>
+<td>Chỉ mục đảo theo key</td>
+<td>Tóm tắt nhóm block</td>
+</tr>
+<tr>
+<td>Truy vấn điển hình</td>
+<td><code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>BETWEEN</code>, <code>IN</code></td>
+<td><code>@&gt;</code>, <code>?</code>, <code>&amp;&amp;</code>, <code>@@</code> tùy operator class</td>
+<td>Khoảng giá trị với operator class phù hợp</td>
+</tr>
+<tr>
+<td><code>ORDER BY</code> trực tiếp</td>
+<td>Có, nếu phù hợp thứ tự index</td>
+<td>Không</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Unique index</td>
+<td>Có</td>
+<td>Không</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Index-only scan</td>
+<td>Có điều kiện</td>
+<td>Không</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Dung lượng</td>
+<td>Thường tăng theo số dòng</td>
+<td>Phụ thuộc số key và posting list</td>
+<td>Thường rất nhỏ</td>
+</tr>
+<tr>
+<td>Chi phí ghi</td>
+<td>Thường vừa phải</td>
+<td>Có thể cao khi mỗi dòng chứa nhiều key</td>
+<td>Thường thấp với dữ liệu append-only</td>
+</tr>
+<tr>
+<td>Tương quan vật lý</td>
+<td>Không bắt buộc</td>
+<td>Không bắt buộc</td>
+<td>Quan trọng với minmax</td>
+</tr>
+<tr>
+<td>Scan phổ biến</td>
+<td>Index Scan, Index Only Scan, Bitmap</td>
+<td>Bitmap Index Scan</td>
+<td>Bitmap Index Scan (lossy)</td>
+</tr>
+<tr>
+<td>Workload</td>
+<td>OLTP</td>
+<td>Search, JSONB</td>
+<td>Log, audit, time series</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Không có index nhanh nhất cho mọi trường hợp</p>
+<p>Planner có thể chọn Sequential Scan ngay cả khi tồn tại index. Quyết định phụ thuộc selectivity, thống kê, chi phí I/O, dữ liệu trong cache và số dòng cần trả về.</p>
+</div>
+<h2 id="3-b-tree-lua-chon-mac-inh-cho-oltp">3. B-Tree — lựa chọn mặc định cho OLTP<a class="headerlink" href="#3-b-tree-lua-chon-mac-inh-cho-oltp" title="Permanent link">&para;</a></h2>
+<h3 id="31-co-che-hoat-ong">3.1. Cơ chế hoạt động<a class="headerlink" href="#31-co-che-hoat-ong" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    R[Root page] --&gt; A[Internal page: key nhỏ]
+    R --&gt; B[Internal page: key lớn]
+    A --&gt; L1[Leaf page: 1001, 1002]
+    A --&gt; L2[Leaf page: 1003, 1004]
+    B --&gt; L3[Leaf page: 2001, 2002]
+    L2 --&gt; H[Heap tuple references]</code></pre>
+<p>Các page lá lưu key theo thứ tự và tham chiếu đến tuple trong heap. Việc tìm một key có chi phí lý thuyết xấp xỉ O(log N); truy vấn trả về K kết quả còn phải đọc các mục phù hợp và có thể truy cập heap. Không thể suy ra latency thực tế chỉ từ Big-O.</p>
+<h3 id="32-ung-dung-production-booking-theo-khach-san">3.2. Ứng dụng production: booking theo khách sạn<a class="headerlink" href="#32-ung-dung-production-booking-theo-khach-san" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><span class="filename">Schema minh họa</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">bookings</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">property_id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">external_booking_id</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">check_in</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">created_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">(),</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="k">UNIQUE</span><span class="w"> </span><span class="p">(</span><span class="n">property_id</span><span class="p">,</span><span class="w"> </span><span class="n">external_booking_id</span><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">);</span>
+</span></code></pre></div>
+<p>Primary key và unique constraint đã tự tạo index B-Tree; không tạo lại index trùng lặp.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Composite index</label><label for="__tabbed_1_2">Top-N và covering index</label><label for="__tabbed_1_3">Partial index</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_bookings_property_checkin</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">bookings</span><span class="w"> </span><span class="p">(</span><span class="n">property_id</span><span class="p">,</span><span class="w"> </span><span class="n">check_in</span><span class="p">);</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">check_in</span><span class="p">,</span><span class="w"> </span><span class="n">status</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">bookings</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">check_in</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">check_in</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-02-01'</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">check_in</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Đặt cột lọc bằng trước cột lọc khoảng là lựa chọn phù hợp với truy vấn này. Không áp dụng máy móc cho mọi workload.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_bookings_recent</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">bookings</span><span class="w"> </span><span class="p">(</span><span class="n">property_id</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="p">)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">INCLUDE</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="p">);</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">,</span><span class="w"> </span><span class="n">status</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">bookings</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>INCLUDE</code> hỗ trợ khả năng index-only scan; PostgreSQL vẫn có thể phải đọc heap nếu visibility map chưa đánh dấu page all-visible.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_bookings_pending</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">bookings</span><span class="w"> </span><span class="p">(</span><span class="n">property_id</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PENDING'</span><span class="p">;</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">bookings</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PENDING'</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">created_at</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Hữu ích nếu booking PENDING chỉ chiếm phần nhỏ. Predicate truy vấn phải suy ra được predicate index tại thời điểm lập kế hoạch; generic prepared plan có tham số status có thể không dùng được index này.</p>
+</div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Best practice</p>
+<p>Ưu tiên B-Tree cho khóa ngoại thường dùng khi JOIN hoặc khi xóa/cập nhật bản ghi được tham chiếu. PostgreSQL không tự tạo index trên cột tham chiếu của foreign key.</p>
+</div>
+<h2 id="4-gin-tim-kiem-ben-trong-du-lieu-phuc-hop">4. GIN — tìm kiếm bên trong dữ liệu phức hợp<a class="headerlink" href="#4-gin-tim-kiem-ben-trong-du-lieu-phuc-hop" title="Permanent link">&para;</a></h2>
+<h3 id="41-co-che-hoat-ong">4.1. Cơ chế hoạt động<a class="headerlink" href="#41-co-che-hoat-ong" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart LR
+    A[Row 101: wifi, pool] --&gt; W[wifi]
+    B[Row 102: wifi, parking] --&gt; W
+    A --&gt; P[pool]
+    B --&gt; K[parking]
+    W --&gt; L[Posting list: 101, 102]
+    P --&gt; M[Posting list: 101]
+    K --&gt; N[Posting list: 102]</code></pre>
+<p>GIN trích xuất nhiều key từ một giá trị và lưu danh sách tham chiếu đến các tuple chứa key đó. Posting tree có thể được dùng khi danh sách lớn. Chi phí phụ thuộc số key, số kết quả và phép kết hợp posting list, không có một công thức Big-O đơn giản đại diện mọi truy vấn GIN.</p>
+<h3 id="42-jsonb-payload-ong-bo-otapms">4.2. JSONB: payload đồng bộ OTA/PMS<a class="headerlink" href="#42-jsonb-payload-ong-bo-otapms" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ota_events</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">payload</span><span class="w"> </span><span class="n">jsonb</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">);</span>
+</span></code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">jsonb_ops — linh hoạt</label><label for="__tabbed_2_2">jsonb_path_ops — chuyên biệt</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_ota_payload_ops</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">ota_events</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">gin</span><span class="w"> </span><span class="p">(</span><span class="n">payload</span><span class="p">);</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ota_events</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">payload</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'errorCode'</span><span class="p">;</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ota_events</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">payload</span><span class="w"> </span><span class="o">@&gt;</span><span class="w"> </span><span class="s1">'{"provider":"BOOKING"}'</span><span class="p">;</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_ota_payload_path</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">ota_events</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">gin</span><span class="w"> </span><span class="p">(</span><span class="n">payload</span><span class="w"> </span><span class="n">jsonb_path_ops</span><span class="p">);</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ota_events</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">payload</span><span class="w"> </span><span class="o">@&gt;</span><span class="w"> </span><span class="s1">'{"provider":"BOOKING"}'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Thường nhỏ hơn và hiệu quả hơn cho containment có tính chọn lọc; không hỗ trợ các toán tử kiểm tra tồn tại key <code>?</code>, <code>?|</code>, <code>?&amp;</code>.</p>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>jsonb_ops</th>
+<th>jsonb_path_ops</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@&gt;</code></td>
+<td>Có</td>
+<td>Có</td>
+</tr>
+<tr>
+<td><code>?</code>, <code>?|</code>, <code>?&amp;</code></td>
+<td>Có</td>
+<td>Không</td>
+</tr>
+<tr>
+<td><code>@?</code>, <code>@@</code></td>
+<td>Có</td>
+<td>Có</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Không tạo cả hai theo mặc định</p>
+<p>Hai index trên là các phương án lựa chọn. <code>jsonb_path_ops</code> cũng không tạo entry cho cấu trúc không chứa giá trị như <code>{"a": {}}</code>; truy vấn containment dạng này có thể phải scan toàn index.</p>
+</div>
+<p>Nếu chỉ lọc một thuộc tính scalar cố định, expression B-Tree có thể tốt hơn GIN toàn payload:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_ota_provider</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">ota_events</span><span class="w"> </span><span class="p">((</span><span class="n">payload</span><span class="w"> </span><span class="o">-&gt;&gt;</span><span class="w"> </span><span class="s1">'provider'</span><span class="p">));</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ota_events</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">payload</span><span class="w"> </span><span class="o">-&gt;&gt;</span><span class="w"> </span><span class="s1">'provider'</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'BOOKING'</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="43-full-text-search-va-tim-kiem-ten-khach-san">4.3. Full-text search và tìm kiếm tên khách sạn<a class="headerlink" href="#43-full-text-search-va-tim-kiem-ten-khach-san" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Full-text search</label><label for="__tabbed_3_2">Substring search với pg_trgm</label><label for="__tabbed_3_3">Array</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">hotels</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="n">description</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="n">search_vector</span><span class="w"> </span><span class="n">tsvector</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">        </span><span class="n">to_tsvector</span><span class="p">(</span><span class="s1">'simple'</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">' '</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">description</span><span class="p">)</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="n">STORED</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="p">);</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_hotels_fts</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">hotels</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">gin</span><span class="w"> </span><span class="p">(</span><span class="n">search_vector</span><span class="p">);</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">hotels</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">search_vector</span><span class="w"> </span><span class="o">@@</span><span class="w"> </span><span class="n">plainto_tsquery</span><span class="p">(</span><span class="s1">'simple'</span><span class="p">,</span><span class="w"> </span><span class="s1">'hotel pool'</span><span class="p">);</span>
+</span></code></pre></div>
+<p><code>simple</code> là cấu hình minh họa, không phải bộ phân tích ngôn ngữ tối ưu cho tiếng Nhật hoặc tiếng Việt. Cần đánh giá tokenization theo ngôn ngữ thực tế.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">pg_trgm</span><span class="p">;</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_hotels_name_trgm</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">hotels</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">gin</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="n">gin_trgm_ops</span><span class="p">);</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">hotels</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">ILIKE</span><span class="w"> </span><span class="s1">'%tokyo%'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trigram phù hợp tìm kiếm chuỗi con. Pattern quá ngắn hoặc không trích xuất được trigram hữu ích có thể dẫn đến scan kém hiệu quả. Kiểm tra quyền và hỗ trợ extension trên Aurora trước khi cài.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">hotels</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">amenities</span><span class="w"> </span><span class="nb">text</span><span class="p">[]</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">'{}'</span><span class="p">;</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_hotels_amenities</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">hotels</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">gin</span><span class="w"> </span><span class="p">(</span><span class="n">amenities</span><span class="p">);</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">hotels</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">amenities</span><span class="w"> </span><span class="o">@&gt;</span><span class="w"> </span><span class="nb">ARRAY</span><span class="p">[</span><span class="s1">'wifi'</span><span class="p">,</span><span class="w"> </span><span class="s1">'parking'</span><span class="p">]::</span><span class="nb">text</span><span class="p">[];</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="44-chi-phi-ghi-va-pending-list">4.4. Chi phí ghi và pending list<a class="headerlink" href="#44-chi-phi-ghi-va-pending-list" title="Permanent link">&para;</a></h3>
+<p>GIN mặc định sử dụng <code>fastupdate = on</code>, gom các entry vào pending list trước khi hợp nhất vào cấu trúc chính. Điều này có thể giảm chi phí ghi trung bình nhưng truy vấn phải xét cả pending list và việc flush có thể gây latency spike.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">relname</span><span class="p">,</span><span class="w"> </span><span class="n">reloptions</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_class</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'idx_ota_payload_ops'</span><span class="p">::</span><span class="n">regclass</span><span class="p">;</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1">-- Tùy chọn chẩn đoán, cần extension và quyền thích hợp</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">pgstattuple</span><span class="p">;</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pgstatginindex</span><span class="p">(</span><span class="s1">'idx_ota_payload_ops'</span><span class="p">);</span>
+</span></code></pre></div>
+<div class="admonition caution">
+<p class="admonition-title">Tuning GIN</p>
+<p>Theo dõi <code>pending_pages</code>, <code>pending_tuples</code>, autovacuum, WAL và p95/p99 latency. Không tắt fastupdate hoặc tăng gin_pending_list_limit một cách đại trà. Tắt fastupdate không tự dọn pending list cũ; <code>VACUUM</code> hoặc <code>gin_clean_pending_list</code> có thể thực hiện việc đó. Thực hiện bảo trì có kiểm soát.</p>
+</div>
+<h2 id="5-brin-toi-uu-bang-lich-su-quy-mo-lon">5. BRIN — tối ưu bảng lịch sử quy mô lớn<a class="headerlink" href="#5-brin-toi-uu-bang-lich-su-quy-mo-lon" title="Permanent link">&para;</a></h2>
+<h3 id="51-co-che-hoat-ong">5.1. Cơ chế hoạt động<a class="headerlink" href="#51-co-che-hoat-ong" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    Q[Query: ngày 10 đến 12] --&gt; R1[Range 1: ngày 1 đến 5]
+    Q --&gt; R2[Range 2: ngày 6 đến 12]
+    Q --&gt; R3[Range 3: ngày 13 đến 20]
+    R1 --&gt; S1[Bỏ qua]
+    R2 --&gt; S2[Đọc heap và recheck]
+    R3 --&gt; S3[Bỏ qua]</code></pre>
+<p>BRIN minmax lưu min/max cho mỗi range của heap page. Nếu range có thể chứa giá trị cần tìm, toàn bộ page thuộc range đó được đưa vào bitmap để kiểm tra lại. Đây là cơ chế lossy, không phải tra cứu chính xác từng dòng.</p>
+<p>Với P heap page và R = <code>pages_per_range</code>, số range xấp xỉ ceil(P/R). Ví dụ 1.280.000 page, R=128 tạo khoảng 10.000 range; đây là số range, không phải số byte index. BRIN không bảo đảm truy vấn O(log N).</p>
+<h3 id="52-ung-dung-production-lich-su-ong-bo-ton-kho">5.2. Ứng dụng production: lịch sử đồng bộ tồn kho<a class="headerlink" href="#52-ung-dung-production-lich-su-ong-bo-ton-kho" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">sync_history</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="n">property_id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="n">event_time</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">    </span><span class="n">detail</span><span class="w"> </span><span class="n">jsonb</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">'{}'</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="p">);</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_sync_history_time_brin</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">sync_history</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">brin</span><span class="w"> </span><span class="p">(</span><span class="n">event_time</span><span class="p">)</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">    </span><span class="k">WITH</span><span class="w"> </span><span class="p">(</span><span class="n">pages_per_range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">128</span><span class="p">,</span><span class="w"> </span><span class="n">autosummarize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">on</span><span class="p">);</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="k">FROM</span><span class="w"> </span><span class="n">sync_history</span>
+</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">event_time</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-12-01 00:00:00+09'</span>
+</span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">event_time</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-12-02 00:00:00+09'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Dùng khoảng nửa mở <code>[start, end)</code> để tránh trùng dữ liệu tại biên. Chọn timezone nghiệp vụ rõ ràng.</p>
+<h3 id="53-kiem-tra-tuong-quan-vat-ly">5.3. Kiểm tra tương quan vật lý<a class="headerlink" href="#53-kiem-tra-tuong-quan-vat-ly" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">sync_history</span><span class="p">;</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">schemaname</span><span class="p">,</span><span class="w"> </span><span class="n">tablename</span><span class="p">,</span><span class="w"> </span><span class="n">attname</span><span class="p">,</span><span class="w"> </span><span class="n">correlation</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stats</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">schemaname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'public'</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">tablename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'sync_history'</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">attname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'event_time'</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>correlation</th>
+<th>Nhận định sơ bộ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gần +1 hoặc -1</td>
+<td>Tương quan mạnh, BRIN minmax đáng thử</td>
+</tr>
+<tr>
+<td>Gần 0</td>
+<td>Dữ liệu vật lý xáo trộn, khả năng loại block thường thấp</td>
+</tr>
+</tbody>
+</table>
+<p>Không có ngưỡng correlation chính thức bảo đảm hiệu quả. Late-arriving events, backfill và outlier có thể làm rộng min/max của range.</p>
+<h3 id="54-tuning-pages_per_range">5.4. Tuning pages_per_range<a class="headerlink" href="#54-tuning-pages_per_range" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Giá trị thử nghiệm</th>
+<th>Đánh đổi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32</td>
+<td>Nhiều summary hơn, có thể loại block chính xác hơn</td>
+</tr>
+<tr>
+<td>128 (mặc định)</td>
+<td>Điểm bắt đầu hợp lý</td>
+</tr>
+<tr>
+<td>512</td>
+<td>Ít summary hơn, có thể đọc dư nhiều block</td>
+</tr>
+</tbody>
+</table>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1">-- Tổng hợp các range chưa được summarize; trả về số range xử lý</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">brin_summarize_new_values</span><span class="p">(</span><span class="s1">'idx_sync_history_time_brin'</span><span class="p">::</span><span class="n">regclass</span><span class="p">);</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">BRIN không thay thế partitioning</p>
+<p>Partitioning hỗ trợ pruning và quản lý vòng đời dữ liệu (drop/detach partition). BRIN hỗ trợ giảm đọc block trong bảng hoặc partition. Có thể phối hợp cả hai. Với truy vấn lấy 20 sự kiện mới nhất của một property, B-Tree <code>(property_id, event_time DESC)</code> thường phù hợp hơn.</p>
+</div>
+<h2 id="6-quy-trinh-lua-chon-index">6. Quy trình lựa chọn index<a class="headerlink" href="#6-quy-trinh-lua-chon-index" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TD
+    A[Phân tích WHERE và ORDER BY] --&gt; B{Tìm phần tử hoặc văn bản?}
+    B --&gt;|Có| G[GIN với operator class phù hợp]
+    B --&gt;|Không| C{Cần unique, point lookup hoặc top-N?}
+    C --&gt;|Có| T[B-Tree]
+    C --&gt;|Không| D{Bảng lớn và giá trị tương quan vật lý?}
+    D --&gt;|Có| R[Thử BRIN và so sánh B-Tree]
+    D --&gt;|Không| T
+    G --&gt; E[EXPLAIN ANALYZE BUFFERS]
+    T --&gt; E
+    R --&gt; E</code></pre>
+<table>
+<thead>
+<tr>
+<th>Nghiệp vụ</th>
+<th>Index đề xuất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Booking theo mã OTA và property</td>
+<td>Unique B-Tree composite</td>
+</tr>
+<tr>
+<td>Danh sách booking theo ngày</td>
+<td>B-Tree <code>(property_id, check_in)</code></td>
+</tr>
+<tr>
+<td>Job pending</td>
+<td>Partial B-Tree</td>
+</tr>
+<tr>
+<td>JSONB metadata linh hoạt</td>
+<td>GIN jsonb_ops</td>
+</tr>
+<tr>
+<td>JSONB containment chủ yếu</td>
+<td>GIN jsonb_path_ops</td>
+</tr>
+<tr>
+<td>Tìm kiếm tên chứa chuỗi</td>
+<td>GIN pg_trgm</td>
+</tr>
+<tr>
+<td>Audit log theo thời gian</td>
+<td>BRIN nếu tương quan tốt</td>
+</tr>
+<tr>
+<td>Lịch sử sự kiện mới nhất từng property</td>
+<td>B-Tree composite</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-lab-benchmark-co-the-tai-lap">7. Lab: benchmark có thể tái lập<a class="headerlink" href="#7-lab-benchmark-co-the-tai-lap" title="Permanent link">&para;</a></h2>
+<div class="admonition danger">
+<p class="admonition-title">Chỉ chạy trên môi trường thử nghiệm</p>
+<p>Lab tạo 1 triệu dòng và nhiều index, tiêu thụ CPU, RAM, disk và WAL. Không chạy trên production. Dùng database riêng và bảo đảm đủ dung lượng.</p>
+</div>
+<h3 id="71-tao-du-lieu">7.1. Tạo dữ liệu<a class="headerlink" href="#71-tao-du-lieu" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">index_lab</span><span class="p">;</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">index_lab</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="n">event_time</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="n">payload</span><span class="w"> </span><span class="n">jsonb</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="p">);</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">index_lab</span><span class="p">.</span><span class="n">events</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">g</span><span class="p">,</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">       </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-01-01 00:00:00+00'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">g</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="s1">'1 minute'</span><span class="p">,</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">       </span><span class="n">jsonb_build_object</span><span class="p">(</span><span class="s1">'provider'</span><span class="p">,</span><span class="w"> </span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="k">g</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="w">           </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'BOOKING'</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="s1">'OTHER'</span><span class="w"> </span><span class="k">END</span><span class="p">,</span><span class="w"> </span><span class="s1">'property_id'</span><span class="p">,</span><span class="w"> </span><span class="k">g</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">997</span><span class="p">)</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1000000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">g</span><span class="p">;</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="k">VACUUM</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">)</span><span class="w"> </span><span class="n">index_lab</span><span class="p">.</span><span class="n">events</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Dữ liệu được chèn theo thứ tự thời gian, tạo điều kiện thuận lợi cho BRIN. Không đại diện tất cả workload production.</p>
+<h3 id="72-o-baseline">7.2. Đo baseline<a class="headerlink" href="#72-o-baseline" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">)</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">index_lab</span><span class="p">.</span><span class="n">events</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">event_time</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-06-01 00:00:00+00'</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">event_time</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-06-02 00:00:00+00'</span><span class="p">;</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">)</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">index_lab</span><span class="p">.</span><span class="n">events</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">payload</span><span class="w"> </span><span class="o">@&gt;</span><span class="w"> </span><span class="s1">'{"provider":"BOOKING"}'</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="73-so-sanh-b-tree-va-brin-tren-cung-truy-van-thoi-gian">7.3. So sánh B-Tree và BRIN trên cùng truy vấn thời gian<a class="headerlink" href="#73-so-sanh-b-tree-va-brin-tren-cung-truy-van-thoi-gian" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">B-Tree</label><label for="__tabbed_4_2">BRIN</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">events_time_btree</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">index_lab</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="p">(</span><span class="n">event_time</span><span class="p">);</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">)</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">index_lab</span><span class="p">.</span><span class="n">events</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">event_time</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-06-01 00:00:00+00'</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">event_time</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-06-02 00:00:00+00'</span><span class="p">;</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_relation_size</span><span class="p">(</span><span class="s1">'index_lab.events_time_btree'</span><span class="p">));</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">index_lab</span><span class="p">.</span><span class="n">events_time_btree</span><span class="p">;</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">events_time_brin</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">index_lab</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">brin</span><span class="w"> </span><span class="p">(</span><span class="n">event_time</span><span class="p">);</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">)</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">index_lab</span><span class="p">.</span><span class="n">events</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">event_time</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-06-01 00:00:00+00'</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">event_time</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="s1">'2026-06-02 00:00:00+00'</span><span class="p">;</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_relation_size</span><span class="p">(</span><span class="s1">'index_lab.events_time_brin'</span><span class="p">));</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="74-o-gin-tren-truy-van-jsonb">7.4. Đo GIN trên truy vấn JSONB<a class="headerlink" href="#74-o-gin-tren-truy-van-jsonb" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">events_payload_gin</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">index_lab</span><span class="p">.</span><span class="n">events</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">USING</span><span class="w"> </span><span class="n">gin</span><span class="w"> </span><span class="p">(</span><span class="n">payload</span><span class="w"> </span><span class="n">jsonb_path_ops</span><span class="p">);</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">)</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">index_lab</span><span class="p">.</span><span class="n">events</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">payload</span><span class="w"> </span><span class="o">@&gt;</span><span class="w"> </span><span class="s1">'{"provider":"BOOKING"}'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>GIN được so sánh với baseline JSONB, không so sánh latency trực tiếp với hai truy vấn thời gian khác nghiệp vụ.</p>
+<h3 id="75-oc-ket-qua">7.5. Đọc kết quả<a class="headerlink" href="#75-oc-ket-qua" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Execution Time</td>
+<td>Thời gian thực thi phía server</td>
+</tr>
+<tr>
+<td>shared hit/read</td>
+<td>Block lấy từ shared buffers / block phải đọc vào shared buffers (không đồng nghĩa physical disk I/O)</td>
+</tr>
+<tr>
+<td>Heap Fetches</td>
+<td>Lần truy cập heap trong Index Only Scan</td>
+</tr>
+<tr>
+<td>Heap Blocks: lossy</td>
+<td>Heap page cần recheck, thường gặp với BRIN</td>
+</tr>
+<tr>
+<td>Rows Removed by Index Recheck</td>
+<td>Dòng bị loại sau kiểm tra lại</td>
+</tr>
+<tr>
+<td>Index size</td>
+<td>Dung lượng lưu trữ index</td>
+</tr>
+</tbody>
+</table>
+<p>Chạy mỗi truy vấn nhiều lần, ghi median và tail latency, kiểm soát điều kiện cache và thử nhiều khoảng thời gian. Đo thêm insert/update throughput với và không có index. Thử dữ liệu nhập không theo thứ tự để đánh giá độ nhạy BRIN. Không tắt <code>enable_seqscan</code> để ép planner trong benchmark chính.</p>
+<details class="info">
+<summary>Mẫu bảng ghi kết quả (điền sau khi chạy)</summary>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Median ms</th>
+<th>Buffers hit/read</th>
+<th>Index size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time baseline</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Time B-Tree</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Time BRIN</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>JSONB baseline</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>JSONB GIN</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</details>
+<div class="language-sql highlight"><span class="filename">Dọn dữ liệu thử nghiệm</span><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1">-- Chỉ xóa schema do lab này tạo ra.</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="k">DROP</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">index_lab</span><span class="w"> </span><span class="k">CASCADE</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="8-trien-khai-va-van-hanh-production">8. Triển khai và vận hành production<a class="headerlink" href="#8-trien-khai-va-van-hanh-production" title="Permanent link">&para;</a></h2>
+<h3 id="81-tao-index-an-toan-hon">8.1. Tạo index an toàn hơn<a class="headerlink" href="#81-tao-index-an-toan-hon" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1">-- Chạy ngoài transaction block; ví dụ qua psql autocommit</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">lock_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'5s'</span><span class="p">;</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_sync_property_time</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">sync_history</span><span class="w"> </span><span class="p">(</span><span class="n">property_id</span><span class="p">,</span><span class="w"> </span><span class="n">event_time</span><span class="w"> </span><span class="k">DESC</span><span class="p">);</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="k">RESET</span><span class="w"> </span><span class="n">lock_timeout</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>CONCURRENTLY</code> cho phép DML thông thường tiếp tục nhưng vẫn tốn tài nguyên, chờ transaction và có các lock cần thiết. Có thể lâu hơn tạo index thường; không bảo đảm zero downtime. Không chạy trong migration transaction tự động. Trên bảng partitioned, cần kiểm tra hạn chế tạo index concurrent ở parent theo phiên bản.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">relid</span><span class="p">::</span><span class="n">regclass</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">index_relid</span><span class="p">::</span><span class="n">regclass</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">index_name</span><span class="p">,</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">       </span><span class="n">phase</span><span class="p">,</span><span class="w"> </span><span class="n">blocks_done</span><span class="p">,</span><span class="w"> </span><span class="n">blocks_total</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_progress_create_index</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kiểm tra index invalid sau khi lỗi hoặc hủy:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">indexrelid</span><span class="p">::</span><span class="n">regclass</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">index_name</span><span class="p">,</span><span class="w"> </span><span class="n">indisvalid</span><span class="p">,</span><span class="w"> </span><span class="n">indisready</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_index</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">indisvalid</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="82-giam-sat-muc-su-dung-va-dung-luong">8.2. Giám sát mức sử dụng và dung lượng<a class="headerlink" href="#82-giam-sat-muc-su-dung-va-dung-luong" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">schemaname</span><span class="p">,</span><span class="w"> </span><span class="n">relname</span><span class="p">,</span><span class="w"> </span><span class="n">indexrelname</span><span class="p">,</span><span class="w"> </span><span class="n">idx_scan</span><span class="p">,</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">       </span><span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_relation_size</span><span class="p">(</span><span class="n">indexrelid</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">index_size</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_user_indexes</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">pg_relation_size</span><span class="p">(</span><span class="n">indexrelid</span><span class="p">)</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">idx_scan = 0 không đồng nghĩa index thừa</p>
+<p>Thống kê có thể bị reset, workload hiếm có thể chưa xuất hiện và index có thể phục vụ unique constraint. Trên Aurora cần xem xét workload và thống kê từng instance phục vụ truy vấn, không chỉ writer. Kiểm tra dependencies và kế hoạch truy vấn trước khi xóa.</p>
+</div>
+<h3 id="83-checklist-truoc-va-sau-deployment">8.3. Checklist trước và sau deployment<a class="headerlink" href="#83-checklist-truoc-va-sau-deployment" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác định truy vấn tốn tài nguyên từ <code>pg_stat_statements</code> hoặc hệ thống giám sát.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra operator class, thứ tự cột, selectivity và index trùng lặp.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Benchmark trên staging với dữ liệu gần production.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra CPU, free storage phù hợp với nền tảng, WAL, I/O và replica lag.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Chọn thời điểm tải thấp và kiểm tra transaction kéo dài.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Tạo index ngoài transaction nếu sử dụng <code>CONCURRENTLY</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác nhận index valid và so sánh execution plan trước/sau.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Theo dõi p95/p99 query latency, write throughput và autovacuum.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Chuẩn bị rollback nếu index không hiệu quả (DROP INDEX CONCURRENTLY với index độc lập phù hợp, ngoài transaction).</li>
+</ul>
+<h2 id="9-cac-loi-thuong-gap">9. Các lỗi thường gặp<a class="headerlink" href="#9-cac-loi-thuong-gap" title="Permanent link">&para;</a></h2>
+<details class="failure">
+<summary>Tạo B-Tree nhưng truy vấn sử dụng hàm trên cột</summary>
+<p><code>WHERE event_time::date = DATE '2026-12-01'</code> thường không tận dụng B-Tree thông thường thành điều kiện tìm kiếm khoảng. Với timestamptz, phép cast còn phụ thuộc timezone session. Viết khoảng nửa mở với timezone nghiệp vụ rõ ràng.</p>
+</details>
+<details class="failure">
+<summary>Tạo GIN nhưng dùng operator không phù hợp</summary>
+<p>GIN trên payload không tự tối ưu mọi biểu thức <code>payload -&gt;&gt; 'key' = 'value'</code>. Dùng containment phù hợp ngữ nghĩa hoặc expression B-Tree. Cần kiểm tra kiểu JSON: số 42 khác chuỗi "42".</p>
+</details>
+<details class="failure">
+<summary>Dùng BRIN cho dữ liệu phân bố ngẫu nhiên</summary>
+<p>Min/max của mỗi range có thể chồng lấn quá rộng. Kiểm tra correlation và actual heap blocks; thử B-Tree thay thế hoặc đánh giá operator class BRIN khác nếu phù hợp.</p>
+</details>
+<h2 id="10-tong-ket">10. Tổng kết<a class="headerlink" href="#10-tong-ket" title="Permanent link">&para;</a></h2>
+<div class="admonition success">
+<p class="admonition-title">Quy tắc lựa chọn</p>
+<p>Bắt đầu với B-Tree cho OLTP; dùng GIN khi truy vấn thực sự tìm các thành phần bên trong dữ liệu; thử BRIN khi bảng lớn có tương quan vật lý tốt. Luôn xác nhận bằng workload, execution plan và chi phí ghi thực tế.</p>
+</div>
+<h2 id="11-tai-lieu-tham-khao">11. Tài liệu tham khảo<a class="headerlink" href="#11-tai-lieu-tham-khao" title="Permanent link">&para;</a></h2>
+<p>Ví dụ hướng đến PostgreSQL 16–18; kiểm tra phiên bản engine và extension được hỗ trợ nếu dùng Aurora PostgreSQL. Các ví dụ và benchmark chưa được thực thi trên database thực tế; không có số liệu hiệu năng giả định được trình bày như kết quả đo.</p>
+<ul>
+<li><a href="https://www.postgresql.org/docs/18/indexes-types.html">PostgreSQL 18 — Index Types</a></li>
+<li><a href="https://www.postgresql.org/docs/18/indexes-multicolumn.html">PostgreSQL 18 — Multicolumn Indexes</a></li>
+<li><a href="https://www.postgresql.org/docs/18/gin.html">PostgreSQL 18 — GIN</a></li>
+<li><a href="https://www.postgresql.org/docs/18/brin.html">PostgreSQL 18 — BRIN</a></li>
+<li><a href="https://www.postgresql.org/docs/18/datatype-json.html#JSON-INDEXING">PostgreSQL 18 — JSONB indexing</a></li>
+<li><a href="https://www.postgresql.org/docs/18/pgtrgm.html">PostgreSQL 18 — pg_trgm</a></li>
+<li><a href="https://www.postgresql.org/docs/18/sql-createindex.html">PostgreSQL 18 — CREATE INDEX</a></li>
+<li><a href="https://www.postgresql.org/docs/18/using-explain.html">PostgreSQL 18 — Using EXPLAIN</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/reference/">Material for MkDocs — Reference</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/reference/admonitions/">Material for MkDocs — Admonitions</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/reference/content-tabs/">Material for MkDocs — Content tabs</a></li>
+</ul>
 
 
 
 
 
 
+
+  
+  
 
 
 

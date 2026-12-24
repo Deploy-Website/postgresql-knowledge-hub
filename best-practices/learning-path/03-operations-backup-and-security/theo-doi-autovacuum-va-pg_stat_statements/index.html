@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hệ thống tài liệu PostgreSQL dành cho phát triển, vận hành và tối ưu hiệu năng">
+        <meta name="description" content="Production handbook về giám sát Autovacuum, dead tuples, transaction ID wraparound và phân tích SQL bằng pg_stat_statements trong PostgreSQL.">
       
       
       
@@ -7605,6 +7605,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theo dõi Autovacuum và pg_stat_statements
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -7621,6 +7639,729 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-ban-chat-van-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Bản chất vấn đề
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Bản chất vấn đề">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-vi-sao-can-theo-doi-autovacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Vì sao cần theo dõi Autovacuum?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-vi-sao-can-pg_stat_statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Vì sao cần pg_stat_statements?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-moi-quan-he-giua-hai-thanh-phan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Mối quan hệ giữa hai thành phần
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-autovacuum-hoat-ong-nhu-the-nao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Autovacuum hoạt động như thế nào?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Autovacuum hoạt động như thế nào?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-co-che-tong-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Cơ chế tổng quan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-dead-tuples-hinh-thanh-nhu-the-nao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Dead tuples hình thành như thế nào?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-nguong-kich-hoat-autovacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Ngưỡng kích hoạt Autovacuum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-cac-tham-so-autovacuum-quan-trong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Các tham số Autovacuum quan trọng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-theo-doi-autovacuum-bang-system-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Theo dõi Autovacuum bằng system views
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Theo dõi Autovacuum bằng system views">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-xac-inh-table-co-nhieu-dead-tuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Xác định table có nhiều dead tuples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-xac-inh-table-ang-at-nguong-vacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Xác định table đang đạt ngưỡng vacuum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-theo-doi-vacuum-ang-chay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Theo dõi vacuum đang chạy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-xac-inh-autovacuum-worker-va-thoi-gian-chay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Xác định autovacuum worker và thời gian chạy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-tim-transaction-co-the-can-tro-vacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Tìm transaction có thể cản trở vacuum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-theo-doi-transaction-id-wraparound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. Theo dõi transaction ID wraparound
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-kiem-tra-replication-slot-co-giu-wal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7. Kiểm tra replication slot có giữ WAL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-toi-uu-autovacuum-tren-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tối ưu Autovacuum trên production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Tối ưu Autovacuum trên production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-khong-nen-chi-tang-autovacuum_max_workers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Không nên chỉ tăng autovacuum_max_workers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-ieu-chinh-rieng-cho-table-co-workload-ghi-lon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Điều chỉnh riêng cho table có workload ghi lớn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-bat-log-autovacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Bật log Autovacuum
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-pg_stat_statements-la-gi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. pg_stat_statements là gì?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. pg_stat_statements là gì?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-co-che-hoat-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-nhung-chi-so-quan-trong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Những chỉ số quan trọng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-cai-at-pg_stat_statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Cài đặt pg_stat_statements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Cài đặt pg_stat_statements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-kiem-tra-extension-a-uoc-preload-chua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Kiểm tra extension đã được preload chưa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-cau-hinh-postgresql-self-managed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Cấu hình PostgreSQL self-managed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-tao-extension-trong-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Tạo extension trong database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-phan-quyen-cho-tai-khoan-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. Phân quyền cho tài khoản monitoring
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-phan-tich-sql-bang-pg_stat_statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Phân tích SQL bằng pg_stat_statements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Phân tích SQL bằng pg_stat_statements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-top-sql-theo-tong-execution-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Top SQL theo tổng execution time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-top-query-theo-thoi-gian-trung-binh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Top query theo thời gian trung bình
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-top-query-theo-so-lan-goi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Top query theo số lần gọi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-top-query-theo-shared-block-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Top query theo shared block read
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-tim-query-tao-temporary-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. Tìm query tạo temporary blocks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-phan-tich-planning-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6. Phân tích planning time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#77-hieu-ung-pham-vi-thoi-gian-cua-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7. Hiểu đúng phạm vi thời gian của statistics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#78-kiem-tra-thoi-iem-reset-va-entry-bi-loai-bo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.8. Kiểm tra thời điểm reset và entry bị loại bỏ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#79-reset-statistics-co-kiem-soat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.9. Reset statistics có kiểm soát
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-ket-hop-autovacuum-va-pg_stat_statements-e-ieu-tra-cham" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Kết hợp Autovacuum và pg_stat_statements để điều tra chậm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Kết hợp Autovacuum và pg_stat_statements để điều tra chậm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-tinh-huong-query-cham-dan-theo-thoi-gian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Tình huống: Query chậm dần theo thời gian
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-tinh-huong-batch-job-lam-database-tang-tai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Tình huống: Batch Job làm database tăng tải
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-tinh-huong-table-tang-dung-luong-lien-tuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Tình huống: Table tăng dung lượng liên tục
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-giam-sat-tren-aws-aurora-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Giám sát trên AWS Aurora PostgreSQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Giám sát trên AWS Aurora PostgreSQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-parameter-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Parameter Group
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-kiem-tra-parameter-tren-aurora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Kiểm tra parameter trên Aurora
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-ket-hop-cloudwatch-va-database-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. Kết hợp CloudWatch và database views
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-aurora-specific-query-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4. Aurora-specific query statistics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-thiet-ke-monitoring-va-canh-bao-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Thiết kế monitoring và cảnh báo production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Thiết kế monitoring và cảnh báo production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-cac-tin-hieu-can-canh-bao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1. Các tín hiệu cần cảnh báo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-goi-y-nguong-ban-au" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2. Gợi ý ngưỡng ban đầu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-lay-mau-inh-ky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3. Lấy mẫu định kỳ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-production-runbook-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Production Runbook Checklist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Production Runbook Checklist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#autovacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autovacuum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pg_stat_statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pg_stat_statements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aurora-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aurora PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-tom-tat-va-best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Tóm tắt và Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-tai-lieu-tham-khao-chinh-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Tài liệu tham khảo chính thức
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8107,6 +8848,718 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-ban-chat-van-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Bản chất vấn đề
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Bản chất vấn đề">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-vi-sao-can-theo-doi-autovacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Vì sao cần theo dõi Autovacuum?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-vi-sao-can-pg_stat_statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Vì sao cần pg_stat_statements?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-moi-quan-he-giua-hai-thanh-phan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Mối quan hệ giữa hai thành phần
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-autovacuum-hoat-ong-nhu-the-nao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Autovacuum hoạt động như thế nào?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Autovacuum hoạt động như thế nào?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-co-che-tong-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Cơ chế tổng quan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-dead-tuples-hinh-thanh-nhu-the-nao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Dead tuples hình thành như thế nào?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-nguong-kich-hoat-autovacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Ngưỡng kích hoạt Autovacuum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-cac-tham-so-autovacuum-quan-trong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Các tham số Autovacuum quan trọng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-theo-doi-autovacuum-bang-system-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Theo dõi Autovacuum bằng system views
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Theo dõi Autovacuum bằng system views">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-xac-inh-table-co-nhieu-dead-tuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Xác định table có nhiều dead tuples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-xac-inh-table-ang-at-nguong-vacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Xác định table đang đạt ngưỡng vacuum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-theo-doi-vacuum-ang-chay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Theo dõi vacuum đang chạy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-xac-inh-autovacuum-worker-va-thoi-gian-chay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Xác định autovacuum worker và thời gian chạy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-tim-transaction-co-the-can-tro-vacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Tìm transaction có thể cản trở vacuum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-theo-doi-transaction-id-wraparound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. Theo dõi transaction ID wraparound
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-kiem-tra-replication-slot-co-giu-wal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7. Kiểm tra replication slot có giữ WAL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-toi-uu-autovacuum-tren-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tối ưu Autovacuum trên production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Tối ưu Autovacuum trên production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-khong-nen-chi-tang-autovacuum_max_workers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Không nên chỉ tăng autovacuum_max_workers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-ieu-chinh-rieng-cho-table-co-workload-ghi-lon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Điều chỉnh riêng cho table có workload ghi lớn
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-bat-log-autovacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Bật log Autovacuum
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-pg_stat_statements-la-gi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. pg_stat_statements là gì?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. pg_stat_statements là gì?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-co-che-hoat-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-nhung-chi-so-quan-trong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Những chỉ số quan trọng
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-cai-at-pg_stat_statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Cài đặt pg_stat_statements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Cài đặt pg_stat_statements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-kiem-tra-extension-a-uoc-preload-chua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Kiểm tra extension đã được preload chưa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-cau-hinh-postgresql-self-managed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Cấu hình PostgreSQL self-managed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-tao-extension-trong-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Tạo extension trong database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-phan-quyen-cho-tai-khoan-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. Phân quyền cho tài khoản monitoring
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-phan-tich-sql-bang-pg_stat_statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Phân tích SQL bằng pg_stat_statements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Phân tích SQL bằng pg_stat_statements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-top-sql-theo-tong-execution-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Top SQL theo tổng execution time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-top-query-theo-thoi-gian-trung-binh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Top query theo thời gian trung bình
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-top-query-theo-so-lan-goi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Top query theo số lần gọi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-top-query-theo-shared-block-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Top query theo shared block read
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-tim-query-tao-temporary-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. Tìm query tạo temporary blocks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-phan-tich-planning-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6. Phân tích planning time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#77-hieu-ung-pham-vi-thoi-gian-cua-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7. Hiểu đúng phạm vi thời gian của statistics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#78-kiem-tra-thoi-iem-reset-va-entry-bi-loai-bo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.8. Kiểm tra thời điểm reset và entry bị loại bỏ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#79-reset-statistics-co-kiem-soat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.9. Reset statistics có kiểm soát
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-ket-hop-autovacuum-va-pg_stat_statements-e-ieu-tra-cham" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Kết hợp Autovacuum và pg_stat_statements để điều tra chậm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Kết hợp Autovacuum và pg_stat_statements để điều tra chậm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-tinh-huong-query-cham-dan-theo-thoi-gian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Tình huống: Query chậm dần theo thời gian
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-tinh-huong-batch-job-lam-database-tang-tai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Tình huống: Batch Job làm database tăng tải
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-tinh-huong-table-tang-dung-luong-lien-tuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Tình huống: Table tăng dung lượng liên tục
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-giam-sat-tren-aws-aurora-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Giám sát trên AWS Aurora PostgreSQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Giám sát trên AWS Aurora PostgreSQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-parameter-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Parameter Group
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-kiem-tra-parameter-tren-aurora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Kiểm tra parameter trên Aurora
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-ket-hop-cloudwatch-va-database-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. Kết hợp CloudWatch và database views
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-aurora-specific-query-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4. Aurora-specific query statistics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-thiet-ke-monitoring-va-canh-bao-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Thiết kế monitoring và cảnh báo production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Thiết kế monitoring và cảnh báo production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-cac-tin-hieu-can-canh-bao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1. Các tín hiệu cần cảnh báo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-goi-y-nguong-ban-au" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2. Gợi ý ngưỡng ban đầu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-lay-mau-inh-ky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3. Lấy mẫu định kỳ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-production-runbook-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Production Runbook Checklist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Production Runbook Checklist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#autovacuum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autovacuum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pg_stat_statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pg_stat_statements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aurora-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aurora PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-tom-tat-va-best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Tóm tắt và Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-tai-lieu-tham-khao-chinh-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Tài liệu tham khảo chính thức
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,12 +9576,1108 @@
 
 
 <h1 id="theo-doi-autovacuum-va-pg_stat_statements">Theo dõi Autovacuum và pg_stat_statements<a class="headerlink" href="#theo-doi-autovacuum-va-pg_stat_statements" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">Mục tiêu</p>
+<p>Hướng dẫn theo dõi sức khỏe PostgreSQL và tìm nguyên nhân gây suy giảm hiệu năng bằng hai công cụ quan trọng: <strong>Autovacuum</strong> và <strong>pg_stat_statements</strong>. Nội dung tập trung vào truy vấn giám sát, cách đọc chỉ số, cảnh báo, xử lý sự cố và tối ưu trên production.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Phạm vi</p>
+<p>Các ví dụ lấy PostgreSQL 18 làm phiên bản tham chiếu. Phần AWS đề cập Aurora PostgreSQL. Một số view/column hoặc tính năng có thể khác giữa các major version và phiên bản Aurora; hãy kiểm tra tài liệu đúng engine version trước khi áp dụng.</p>
+</div>
+<h2 id="1-ban-chat-van-e">1. Bản chất vấn đề<a class="headerlink" href="#1-ban-chat-van-e" title="Permanent link">&para;</a></h2>
+<h3 id="11-vi-sao-can-theo-doi-autovacuum">1.1. Vì sao cần theo dõi Autovacuum?<a class="headerlink" href="#11-vi-sao-can-theo-doi-autovacuum" title="Permanent link">&para;</a></h3>
+<p>PostgreSQL sử dụng cơ chế MVCC (Multi-Version Concurrency Control). Khi một row được <code>UPDATE</code> hoặc <code>DELETE</code>, PostgreSQL không đơn giản ghi đè hoặc xóa ngay phiên bản row cũ. Phiên bản cũ có thể vẫn cần thiết cho transaction đang đọc snapshot trước đó.</p>
+<p>Các phiên bản row không còn transaction nào cần đến được gọi là <strong>dead tuples</strong>. Nếu không được dọn dẹp, chúng có thể làm tăng dung lượng table/index, tăng I/O và khiến truy vấn phải đọc qua nhiều dữ liệu không còn hữu ích.</p>
+<p>Autovacuum tự động thực hiện hai công việc chính:</p>
+<ul>
+<li><strong>VACUUM:</strong> đánh dấu vùng chứa dead tuples có thể tái sử dụng và thực hiện freeze khi cần.</li>
+<li><strong>ANALYZE:</strong> cập nhật statistics để query planner lựa chọn execution plan phù hợp.</li>
+</ul>
+<h3 id="12-vi-sao-can-pg_stat_statements">1.2. Vì sao cần pg_stat_statements?<a class="headerlink" href="#12-vi-sao-can-pg_stat_statements" title="Permanent link">&para;</a></h3>
+<p>Một hệ thống có thể có hàng trăm hoặc hàng nghìn câu SQL được gọi liên tục từ Spring Boot, API và Batch Job. Khi database chậm, chỉ nhìn CPU hoặc RAM thường không đủ để biết câu SQL nào gây tải.</p>
+<p><code>pg_stat_statements</code> gom các câu SQL có cùng cấu trúc thành nhóm và thống kê:</p>
+<ul>
+<li>Số lần thực thi (<code>calls</code>).</li>
+<li>Tổng và trung bình thời gian thực thi.</li>
+<li>Số row trả về hoặc xử lý.</li>
+<li>Số block đọc từ shared buffers hoặc cache miss.</li>
+<li>Temporary blocks phát sinh.</li>
+<li>Planning time nếu bật thu thập planning statistics.</li>
+</ul>
+<p>Nhờ đó có thể ưu tiên tối ưu SQL dựa trên dữ liệu thực tế thay vì phỏng đoán.</p>
+<h3 id="13-moi-quan-he-giua-hai-thanh-phan">1.3. Mối quan hệ giữa hai thành phần<a class="headerlink" href="#13-moi-quan-he-giua-hai-thanh-phan" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A["Application / Spring Boot / Batch"] --&gt; B["SQL workload"]
+    B --&gt; C["PostgreSQL"]
+    C --&gt; D["pg_stat_statements"]
+    D --&gt; E["Tìm SQL tốn thời gian, I/O, temp blocks"]
+    C --&gt; F["MVCC: dead tuples"]
+    F --&gt; G["Autovacuum / Autoanalyze"]
+    G --&gt; H["Thu hồi vùng dữ liệu có thể tái sử dụng"]
+    G --&gt; I["Cập nhật planner statistics"]
+    E --&gt; J["Tối ưu SQL / Index / Transaction"]
+    H --&gt; K["Duy trì sức khỏe database"]
+    I --&gt; K
+    J --&gt; K</code></pre>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Câu hỏi cần trả lời</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autovacuum</td>
+<td>Table nào tích tụ dead tuples? Vacuum có chạy không? Có bị chặn không?</td>
+</tr>
+<tr>
+<td>Autoanalyze</td>
+<td>Statistics có đủ mới để planner chọn execution plan phù hợp không?</td>
+</tr>
+<tr>
+<td>pg_stat_statements</td>
+<td>SQL nào tiêu tốn nhiều tổng thời gian, thời gian trung bình hoặc I/O?</td>
+</tr>
+<tr>
+<td>Kết hợp</td>
+<td>Query chậm do SQL/index, do statistics cũ, hay do vacuum bị trì hoãn?</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-autovacuum-hoat-ong-nhu-the-nao">2. Autovacuum hoạt động như thế nào?<a class="headerlink" href="#2-autovacuum-hoat-ong-nhu-the-nao" title="Permanent link">&para;</a></h2>
+<h3 id="21-co-che-tong-quan">2.1. Cơ chế tổng quan<a class="headerlink" href="#21-co-che-tong-quan" title="Permanent link">&para;</a></h3>
+<p>Autovacuum gồm một tiến trình launcher và các worker. Launcher theo dõi statistics của các database/table, sau đó phân công worker thực hiện vacuum hoặc analyze khi đạt ngưỡng.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Autovacuum Launcher"] --&gt; B["Đọc table statistics"]
+    B --&gt; C{"Đạt ngưỡng VACUUM?"}
+    C -- "Có" --&gt; D["Autovacuum Worker: VACUUM"]
+    C -- "Không" --&gt; E{"Đạt ngưỡng ANALYZE?"}
+    E -- "Có" --&gt; F["Autovacuum Worker: ANALYZE"]
+    E -- "Không" --&gt; G["Tiếp tục theo dõi"]
+    D --&gt; H["Cập nhật trạng thái / statistics"]
+    F --&gt; H
+    H --&gt; A</code></pre>
+<p>Autovacuum cần statistics collection hoạt động (<code>track_counts = on</code>). Trong cấu hình PostgreSQL thông thường, <code>autovacuum</code> được bật mặc định. Không nên tắt autovacuum trên production.</p>
+<h3 id="22-dead-tuples-hinh-thanh-nhu-the-nao">2.2. Dead tuples hình thành như thế nào?<a class="headerlink" href="#22-dead-tuples-hinh-thanh-nhu-the-nao" title="Permanent link">&para;</a></h3>
+<p>Ví dụ:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">orders</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'CONFIRMED'</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1001</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Với MVCC, PostgreSQL tạo phiên bản row mới và phiên bản cũ trở thành phiên bản cần được dọn dẹp khi không còn snapshot nào cần nó.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["UPDATE row"] --&gt; B["Tuple version cũ"]
+    A --&gt; C["Tuple version mới"]
+    B --&gt; D["Dead tuple khi không còn snapshot cần"]
+    D --&gt; E["VACUUM"]
+    E --&gt; F["Space có thể tái sử dụng"]</code></pre>
+<p>Lưu ý: <code>VACUUM</code> thông thường chủ yếu làm cho không gian bên trong relation có thể được tái sử dụng; nó không đảm bảo file table giảm kích thước trên filesystem. <code>VACUUM FULL</code> mới rewrite table để thu hồi dung lượng về hệ điều hành, nhưng cần lock mạnh và thêm không gian đĩa tạm thời.</p>
+<h3 id="23-nguong-kich-hoat-autovacuum">2.3. Ngưỡng kích hoạt Autovacuum<a class="headerlink" href="#23-nguong-kich-hoat-autovacuum" title="Permanent link">&para;</a></h3>
+<p>Ngưỡng vacuum dựa trên số tuple ước lượng của table:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>vacuum threshold =
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    autovacuum_vacuum_threshold
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    + autovacuum_vacuum_scale_factor * reltuples
+</span></code></pre></div>
+<p>Ngưỡng analyze:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>analyze threshold =
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    autovacuum_analyze_threshold
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    + autovacuum_analyze_scale_factor * reltuples
+</span></code></pre></div>
+<p>Trong đó:</p>
+<ul>
+<li><code>autovacuum_vacuum_threshold</code>: số dead tuples tối thiểu.</li>
+<li><code>autovacuum_vacuum_scale_factor</code>: tỷ lệ trên số row ước lượng của table.</li>
+<li><code>autovacuum_analyze_threshold</code>: số thay đổi tối thiểu trước khi analyze.</li>
+<li><code>autovacuum_analyze_scale_factor</code>: tỷ lệ thay đổi trên quy mô table.</li>
+</ul>
+<p>Ví dụ minh họa: table có khoảng 10 triệu row, <code>autovacuum_vacuum_threshold = 50</code> và <code>autovacuum_vacuum_scale_factor = 0.2</code>.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>vacuum threshold = 50 + (0.2 * 10,000,000)
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>                 = 2,000,050 dead tuples
+</span></code></pre></div>
+<p>Với table rất lớn, scale factor mặc định có thể khiến ngưỡng tuyệt đối quá cao. Vì vậy, workload có tần suất UPDATE/DELETE lớn thường cần đánh giá lại ngưỡng theo từng table.</p>
+<div class="admonition warning">
+<p class="admonition-title">Không áp dụng một scale factor cho mọi table</p>
+<p>Table nhỏ, table lớn, table có tỷ lệ cập nhật cao và table gần như chỉ append dữ liệu có đặc tính khác nhau. Hãy điều chỉnh dựa trên tốc độ phát sinh dead tuples, thời gian vacuum và dung lượng index, không chỉ dựa trên kích thước table.</p>
+</div>
+<h3 id="24-cac-tham-so-autovacuum-quan-trong">2.4. Các tham số Autovacuum quan trọng<a class="headerlink" href="#24-cac-tham-so-autovacuum-quan-trong" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Ý nghĩa</th>
+<th>Điều cần lưu ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>autovacuum</code></td>
+<td>Bật/tắt launcher</td>
+<td>Nên bật trên production</td>
+</tr>
+<tr>
+<td><code>track_counts</code></td>
+<td>Thu thập tuple statistics</td>
+<td>Autovacuum cần tham số này</td>
+</tr>
+<tr>
+<td><code>autovacuum_naptime</code></td>
+<td>Khoảng thời gian launcher kiểm tra</td>
+<td>Không phải chu kỳ vacuum cố định của từng table</td>
+</tr>
+<tr>
+<td><code>autovacuum_max_workers</code></td>
+<td>Số worker tối đa chạy đồng thời</td>
+<td>Tăng worker làm tăng cạnh tranh I/O/CPU</td>
+</tr>
+<tr>
+<td><code>autovacuum_work_mem</code></td>
+<td>Memory cho mỗi autovacuum worker</td>
+<td>Cân đối với số worker và RAM</td>
+</tr>
+<tr>
+<td><code>autovacuum_vacuum_threshold</code></td>
+<td>Ngưỡng dead tuples tối thiểu</td>
+<td>Kết hợp scale factor</td>
+</tr>
+<tr>
+<td><code>autovacuum_vacuum_scale_factor</code></td>
+<td>Tỷ lệ dead tuples theo table size</td>
+<td>Table lớn có thể cần giá trị thấp hơn</td>
+</tr>
+<tr>
+<td><code>autovacuum_analyze_threshold</code></td>
+<td>Ngưỡng thay đổi tối thiểu để analyze</td>
+<td>Quan trọng với table thay đổi liên tục</td>
+</tr>
+<tr>
+<td><code>autovacuum_analyze_scale_factor</code></td>
+<td>Tỷ lệ thay đổi để analyze</td>
+<td>Ảnh hưởng độ mới của planner statistics</td>
+</tr>
+<tr>
+<td><code>autovacuum_vacuum_cost_limit</code></td>
+<td>Ngân sách cost cho vacuum</td>
+<td>Tác động tốc độ và I/O</td>
+</tr>
+<tr>
+<td><code>autovacuum_vacuum_cost_delay</code></td>
+<td>Thời gian nghỉ theo cost-based delay</td>
+<td>Tăng delay có thể làm vacuum lâu hơn</td>
+</tr>
+<tr>
+<td><code>autovacuum_freeze_max_age</code></td>
+<td>Ngưỡng tuổi XID để vacuum freeze</td>
+<td>Liên quan trực tiếp đến wraparound</td>
+</tr>
+<tr>
+<td><code>log_autovacuum_min_duration</code></td>
+<td>Ghi log hoạt động vacuum đủ lâu</td>
+<td>Hữu ích cho troubleshooting</td>
+</tr>
+</tbody>
+</table>
+<p>Có thể kiểm tra giá trị hiện tại:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">SELECT</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">name</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">setting</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="n">unit</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="k">source</span><span class="p">,</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="n">pending_restart</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_settings</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'autovacuum%'</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">   </span><span class="k">OR</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'track_counts'</span><span class="p">,</span><span class="w"> </span><span class="s1">'log_autovacuum_min_duration'</span><span class="p">)</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="3-theo-doi-autovacuum-bang-system-views">3. Theo dõi Autovacuum bằng system views<a class="headerlink" href="#3-theo-doi-autovacuum-bang-system-views" title="Permanent link">&para;</a></h2>
+<h3 id="31-xac-inh-table-co-nhieu-dead-tuples">3.1. Xác định table có nhiều dead tuples<a class="headerlink" href="#31-xac-inh-table-co-nhieu-dead-tuples" title="Permanent link">&para;</a></h3>
+<p>View <code>pg_stat_user_tables</code> cung cấp statistics ở cấp table.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">SELECT</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">schemaname</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">relname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">table_name</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="n">n_live_tup</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="n">n_dead_tup</span><span class="p">,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">        </span><span class="mi">100</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n_dead_tup</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">        </span><span class="o">/</span><span class="w"> </span><span class="k">NULLIF</span><span class="p">(</span><span class="n">n_live_tup</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n_dead_tup</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">        </span><span class="mi">2</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">dead_tuple_pct</span><span class="p">,</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="n">last_vacuum</span><span class="p">,</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">    </span><span class="n">last_autovacuum</span><span class="p">,</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="n">last_analyze</span><span class="p">,</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">    </span><span class="n">last_autoanalyze</span><span class="p">,</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="n">vacuum_count</span><span class="p">,</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="n">autovacuum_count</span><span class="p">,</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">    </span><span class="n">analyze_count</span><span class="p">,</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">    </span><span class="n">autoanalyze_count</span><span class="p">,</span>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">    </span><span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_total_relation_size</span><span class="p">(</span><span class="n">relid</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_size</span>
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_user_tables</span>
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">n_dead_tup</span><span class="w"> </span><span class="k">DESC</span>
+</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Cách đọc:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n_live_tup</code></td>
+<td>Số live tuples ước lượng</td>
+</tr>
+<tr>
+<td><code>n_dead_tup</code></td>
+<td>Số dead tuples ước lượng</td>
+</tr>
+<tr>
+<td><code>dead_tuple_pct</code></td>
+<td>Tỷ lệ dead tuples ước lượng</td>
+</tr>
+<tr>
+<td><code>last_autovacuum</code></td>
+<td>Thời điểm autovacuum gần nhất</td>
+</tr>
+<tr>
+<td><code>last_autoanalyze</code></td>
+<td>Thời điểm autoanalyze gần nhất</td>
+</tr>
+<tr>
+<td><code>autovacuum_count</code></td>
+<td>Số lần autovacuum được ghi nhận</td>
+</tr>
+<tr>
+<td><code>total_size</code></td>
+<td>Kích thước table, index và TOAST liên quan</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Statistics là giá trị ước lượng</p>
+<p><code>n_live_tup</code> và <code>n_dead_tup</code> không phải phép đếm chính xác tại thời điểm query. Không nên kết luận table bị bloat chỉ dựa trên <code>n_dead_tup</code>; cần xem xu hướng qua nhiều lần lấy mẫu, kích thước relation, tốc độ phát sinh dữ liệu và hiệu quả vacuum.</p>
+</div>
+<h3 id="32-xac-inh-table-ang-at-nguong-vacuum">3.2. Xác định table đang đạt ngưỡng vacuum<a class="headerlink" href="#32-xac-inh-table-ang-at-nguong-vacuum" title="Permanent link">&para;</a></h3>
+<p>Query dưới đây ước lượng ngưỡng autovacuum dựa trên parameter hiện hành và <code>reltuples</code>:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">WITH</span><span class="w"> </span><span class="n">settings</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">SELECT</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">        </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'autovacuum_vacuum_threshold'</span><span class="p">)::</span><span class="nb">numeric</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">vacuum_threshold</span><span class="p">,</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">        </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'autovacuum_vacuum_scale_factor'</span><span class="p">)::</span><span class="nb">numeric</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">vacuum_scale_factor</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="p">),</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">table_stats</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="k">SELECT</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="n">relid</span><span class="p">,</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="n">schemaname</span><span class="p">,</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="n">relname</span><span class="p">,</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="n">n_live_tup</span><span class="p">,</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="n">n_dead_tup</span><span class="p">,</span>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">        </span><span class="n">GREATEST</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">reltuples</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">estimated_rows</span><span class="p">,</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="n">last_autovacuum</span>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_user_tables</span><span class="w"> </span><span class="n">s</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">    </span><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_class</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">relid</span>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="p">)</span>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="k">SELECT</span>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">schemaname</span><span class="p">,</span>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">relname</span><span class="p">,</span>
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">n_dead_tup</span><span class="p">,</span>
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">estimated_rows</span><span class="p">,</span>
+</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span>
+</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="w">        </span><span class="n">st</span><span class="p">.</span><span class="n">vacuum_threshold</span>
+</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="w">        </span><span class="o">+</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="n">vacuum_scale_factor</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">estimated_rows</span>
+</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">estimated_vacuum_threshold</span><span class="p">,</span>
+</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">last_autovacuum</span><span class="p">,</span>
+</span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">n_dead_tup</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="w">        </span><span class="n">st</span><span class="p">.</span><span class="n">vacuum_threshold</span>
+</span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="w">        </span><span class="o">+</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="n">vacuum_scale_factor</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">estimated_rows</span>
+</span><span id="__span-6-31"><a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">appears_over_threshold</span>
+</span><span id="__span-6-32"><a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a><span class="k">FROM</span><span class="w"> </span><span class="n">table_stats</span><span class="w"> </span><span class="n">t</span>
+</span><span id="__span-6-33"><a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a><span class="k">CROSS</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">settings</span><span class="w"> </span><span class="n">st</span>
+</span><span id="__span-6-34"><a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">n_dead_tup</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Đây là phép ước lượng theo ngưỡng cơ bản. Nó chưa tính đầy đủ các trường hợp như insert-triggered vacuum, per-table reloptions, freeze-triggered vacuum và các thay đổi theo phiên bản PostgreSQL.</p>
+<p>Kiểm tra cấu hình riêng của table:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">SELECT</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">n</span><span class="p">.</span><span class="n">nspname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">schema_name</span><span class="p">,</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="k">c</span><span class="p">.</span><span class="n">relname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">table_name</span><span class="p">,</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="k">c</span><span class="p">.</span><span class="n">reloptions</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_class</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_namespace</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relnamespace</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relkind</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'r'</span><span class="p">,</span><span class="w"> </span><span class="s1">'m'</span><span class="p">)</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">reloptions</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">nspname</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relname</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="33-theo-doi-vacuum-ang-chay">3.3. Theo dõi vacuum đang chạy<a class="headerlink" href="#33-theo-doi-vacuum-ang-chay" title="Permanent link">&para;</a></h3>
+<p><code>pg_stat_progress_vacuum</code> cho biết tiến độ của các tiến trình VACUUM đang hoạt động.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">SELECT</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">p</span><span class="p">.</span><span class="n">pid</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">p</span><span class="p">.</span><span class="n">datname</span><span class="p">,</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="n">p</span><span class="p">.</span><span class="n">relid</span><span class="p">::</span><span class="n">regclass</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">table_name</span><span class="p">,</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="n">p</span><span class="p">.</span><span class="n">phase</span><span class="p">,</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="n">p</span><span class="p">.</span><span class="n">heap_blks_total</span><span class="p">,</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="n">p</span><span class="p">.</span><span class="n">heap_blks_scanned</span><span class="p">,</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="n">p</span><span class="p">.</span><span class="n">heap_blks_vacuumed</span><span class="p">,</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">        </span><span class="mi">100</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">heap_blks_scanned</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">        </span><span class="o">/</span><span class="w"> </span><span class="k">NULLIF</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">heap_blks_total</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">        </span><span class="mi">2</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">heap_scan_pct</span><span class="p">,</span>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="w">    </span><span class="n">NOW</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">query_start</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">duration</span><span class="p">,</span>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">wait_event_type</span><span class="p">,</span>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">wait_event</span><span class="p">,</span>
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">query</span>
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_progress_vacuum</span><span class="w"> </span><span class="n">p</span>
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">pid</span>
+</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">query_start</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Các phase thường gặp gồm:</p>
+<ul>
+<li><code>initializing</code></li>
+<li><code>scanning heap</code></li>
+<li><code>vacuuming indexes</code></li>
+<li><code>vacuuming heap</code></li>
+<li><code>cleaning up indexes</code></li>
+<li><code>truncating heap</code></li>
+<li><code>performing final cleanup</code></li>
+</ul>
+<p>Không phải mọi phase đều xuất hiện trong mọi lần vacuum. Phần trăm <code>heap_scan_pct</code> chỉ phản ánh tiến độ scan heap, không phải phần trăm tổng thời gian vacuum đã hoàn thành.</p>
+<h3 id="34-xac-inh-autovacuum-worker-va-thoi-gian-chay">3.4. Xác định autovacuum worker và thời gian chạy<a class="headerlink" href="#34-xac-inh-autovacuum-worker-va-thoi-gian-chay" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">SELECT</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">pid</span><span class="p">,</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">datname</span><span class="p">,</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="n">usename</span><span class="p">,</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span><span class="n">application_name</span><span class="p">,</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span><span class="n">backend_type</span><span class="p">,</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="k">state</span><span class="p">,</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">    </span><span class="n">NOW</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">query_start</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">running_duration</span><span class="p">,</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">    </span><span class="n">wait_event_type</span><span class="p">,</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">    </span><span class="n">wait_event</span><span class="p">,</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">    </span><span class="n">query</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">backend_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'autovacuum worker'</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">query_start</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Nếu không có worker tại thời điểm query, không đồng nghĩa autovacuum bị lỗi. Launcher chỉ tạo worker khi có công việc cần xử lý và có worker slot phù hợp.</p>
+<h3 id="35-tim-transaction-co-the-can-tro-vacuum">3.5. Tìm transaction có thể cản trở vacuum<a class="headerlink" href="#35-tim-transaction-co-the-can-tro-vacuum" title="Permanent link">&para;</a></h3>
+<p>Transaction tồn tại lâu hoặc session <code>idle in transaction</code> có thể giữ snapshot cũ, khiến PostgreSQL chưa thể loại bỏ một số tuple cũ.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">SELECT</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">pid</span><span class="p">,</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">usename</span><span class="p">,</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="n">application_name</span><span class="p">,</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="n">client_addr</span><span class="p">,</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="k">state</span><span class="p">,</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span><span class="n">xact_start</span><span class="p">,</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="n">NOW</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">xact_start</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">transaction_age</span><span class="p">,</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">    </span><span class="n">backend_xmin</span><span class="p">,</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">    </span><span class="n">wait_event_type</span><span class="p">,</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">    </span><span class="n">wait_event</span><span class="p">,</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">    </span><span class="k">LEFT</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">query</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">xact_start</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">xact_start</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Tập trung kiểm tra:</p>
+<ul>
+<li>Transaction chạy lâu bất thường.</li>
+<li>Session <code>idle in transaction</code>.</li>
+<li><code>backend_xmin</code> giữ một snapshot cũ trong thời gian dài.</li>
+<li>Batch Job mở transaction trong lúc xử lý dữ liệu lớn.</li>
+<li>Application giữ transaction trong khi chờ gọi API hoặc xử lý tác vụ bên ngoài.</li>
+</ul>
+<p>Không kết thúc session chỉ dựa trên thời gian chạy. Xác minh owner, nghiệp vụ, lock và khả năng rollback trước khi cân nhắc <code>pg_cancel_backend</code> hoặc <code>pg_terminate_backend</code>.</p>
+<h3 id="36-theo-doi-transaction-id-wraparound">3.6. Theo dõi transaction ID wraparound<a class="headerlink" href="#36-theo-doi-transaction-id-wraparound" title="Permanent link">&para;</a></h3>
+<p>PostgreSQL sử dụng transaction ID (XID) có phạm vi hữu hạn. VACUUM freeze giúp ngăn dữ liệu cũ gây ra transaction ID wraparound.</p>
+<p>Kiểm tra tuổi XID ở cấp database:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">SELECT</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">datname</span><span class="p">,</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="n">age</span><span class="p">(</span><span class="n">datfrozenxid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">xid_age</span><span class="p">,</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'autovacuum_freeze_max_age'</span><span class="p">)::</span><span class="nb">bigint</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">freeze_max_age</span><span class="p">,</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">        </span><span class="mi">100</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">age</span><span class="p">(</span><span class="n">datfrozenxid</span><span class="p">)</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">        </span><span class="o">/</span><span class="w"> </span><span class="k">NULLIF</span><span class="p">(</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">            </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'autovacuum_freeze_max_age'</span><span class="p">)::</span><span class="nb">bigint</span><span class="p">,</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">            </span><span class="mi">0</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">        </span><span class="p">),</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">        </span><span class="mi">2</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">freeze_age_pct</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_database</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">datallowconn</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">xid_age</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kiểm tra relation có <code>relfrozenxid</code> cũ:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">SELECT</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="n">n</span><span class="p">.</span><span class="n">nspname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">schema_name</span><span class="p">,</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="k">c</span><span class="p">.</span><span class="n">relname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">table_name</span><span class="p">,</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="n">age</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">relfrozenxid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">xid_age</span><span class="p">,</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_total_relation_size</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">oid</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_size</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_class</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_namespace</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relnamespace</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relkind</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'r'</span><span class="p">,</span><span class="w"> </span><span class="s1">'m'</span><span class="p">)</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">age</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">relfrozenxid</span><span class="p">)</span><span class="w"> </span><span class="k">DESC</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Transaction ID wraparound</p>
+<p>Đây là rủi ro nghiêm trọng. Khi database tiến gần giới hạn an toàn, PostgreSQL có thể buộc thực hiện aggressive vacuum và cuối cùng từ chối một số thao tác ghi để bảo vệ dữ liệu. Không tắt autovacuum hoặc trì hoãn xử lý freeze-age cảnh báo.</p>
+</div>
+<p>Ngay cả khi <code>autovacuum = off</code>, PostgreSQL vẫn có thể khởi chạy các worker vacuum bắt buộc để ngăn transaction ID wraparound. Đây không phải lý do để tắt autovacuum: các lần vacuum bắt buộc có thể diễn ra trong tình huống khẩn cấp và gây ảnh hưởng lớn đến workload.</p>
+<h3 id="37-kiem-tra-replication-slot-co-giu-wal">3.7. Kiểm tra replication slot có giữ WAL<a class="headerlink" href="#37-kiem-tra-replication-slot-co-giu-wal" title="Permanent link">&para;</a></h3>
+<p>Replication slot bị bỏ quên có thể giữ WAL lâu, làm tăng dung lượng WAL cần lưu. Đây là vấn đề khác với dead tuples nhưng thường cần kiểm tra cùng lúc khi điều tra dung lượng tăng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">SELECT</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="n">slot_name</span><span class="p">,</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="n">slot_type</span><span class="p">,</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="k">database</span><span class="p">,</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="n">active</span><span class="p">,</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">    </span><span class="n">restart_lsn</span><span class="p">,</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">    </span><span class="k">CASE</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">        </span><span class="k">WHEN</span><span class="w"> </span><span class="n">restart_lsn</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">        </span><span class="k">THEN</span><span class="w"> </span><span class="n">pg_size_pretty</span><span class="p">(</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="w">            </span><span class="n">pg_wal_lsn_diff</span><span class="p">(</span><span class="n">pg_current_wal_lsn</span><span class="p">(),</span><span class="w"> </span><span class="n">restart_lsn</span><span class="p">)::</span><span class="nb">bigint</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="w">        </span><span class="p">)</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">retained_wal</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_replication_slots</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">restart_lsn</span><span class="w"> </span><span class="n">NULLS</span><span class="w"> </span><span class="k">LAST</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Query trên áp dụng cho PostgreSQL self-managed có quyền đọc view và hàm tương ứng. Với Aurora, cách tính/ý nghĩa WAL retention và quyền truy cập có thể khác; cần đối chiếu tài liệu engine và chỉ số AWS.</p>
+<h2 id="4-toi-uu-autovacuum-tren-production">4. Tối ưu Autovacuum trên production<a class="headerlink" href="#4-toi-uu-autovacuum-tren-production" title="Permanent link">&para;</a></h2>
+<h3 id="41-khong-nen-chi-tang-autovacuum_max_workers">4.1. Không nên chỉ tăng autovacuum_max_workers<a class="headerlink" href="#41-khong-nen-chi-tang-autovacuum_max_workers" title="Permanent link">&para;</a></h3>
+<p>Tăng worker có thể giúp xử lý nhiều table đồng thời, nhưng cũng tăng cạnh tranh CPU, memory và I/O. Trước khi thay đổi cần xác định:</p>
+<ol>
+<li>Có nhiều table cùng vượt ngưỡng hay không?</li>
+<li>Worker có thường xuyên chạy hết thời gian chờ?</li>
+<li>Vacuum có bị chặn bởi transaction cũ?</li>
+<li>Worker có thiếu memory để xử lý index cleanup?</li>
+<li>I/O hoặc CPU đã ở mức cao hay chưa?</li>
+</ol>
+<p>Tối ưu đúng nguyên nhân thường hiệu quả hơn tăng đồng loạt worker.</p>
+<h3 id="42-ieu-chinh-rieng-cho-table-co-workload-ghi-lon">4.2. Điều chỉnh riêng cho table có workload ghi lớn<a class="headerlink" href="#42-ieu-chinh-rieng-cho-table-co-workload-ghi-lon" title="Permanent link">&para;</a></h3>
+<p>Ví dụ table <code>public.orders</code> có tốc độ UPDATE/DELETE cao:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="n">autovacuum_vacuum_threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span><span class="p">,</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="n">autovacuum_vacuum_scale_factor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">02</span><span class="p">,</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="n">autovacuum_analyze_threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span><span class="p">,</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="n">autovacuum_analyze_scale_factor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">01</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="p">);</span>
+</span></code></pre></div>
+<p>Các con số trên chỉ là giá trị minh họa để giải thích cách cấu hình theo table, không phải preset production. Cần benchmark và theo dõi sau thay đổi.</p>
+<p>Kiểm tra lại:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">SELECT</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">c</span><span class="p">.</span><span class="n">relname</span><span class="p">,</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="k">c</span><span class="p">.</span><span class="n">reloptions</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_class</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'public.orders'</span><span class="p">::</span><span class="n">regclass</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Khôi phục về cấu hình kế thừa từ cấp database/server:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="k">RESET</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">autovacuum_vacuum_threshold</span><span class="p">,</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="n">autovacuum_vacuum_scale_factor</span><span class="p">,</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">    </span><span class="n">autovacuum_analyze_threshold</span><span class="p">,</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">    </span><span class="n">autovacuum_analyze_scale_factor</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="43-bat-log-autovacuum">4.3. Bật log Autovacuum<a class="headerlink" href="#43-bat-log-autovacuum" title="Permanent link">&para;</a></h3>
+<p>Cấu hình minh họa trong <code>postgresql.conf</code>:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="na">log_autovacuum_min_duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1000</span>
+</span></code></pre></div>
+<p>Giá trị <code>1000</code> tương đương 1 giây. Thiết lập này ghi log các hoạt động autovacuum có thời gian bằng hoặc lớn hơn ngưỡng; giá trị <code>0</code> ghi tất cả hoạt động, còn <code>-1</code> tắt ghi log autovacuum theo tham số này.</p>
+<p>Cần cân nhắc lượng log phát sinh, retention và chi phí lưu trữ/ingestion trên production.</p>
+<h2 id="5-pg_stat_statements-la-gi">5. pg_stat_statements là gì?<a class="headerlink" href="#5-pg_stat_statements-la-gi" title="Permanent link">&para;</a></h2>
+<h3 id="51-co-che-hoat-ong">5.1. Cơ chế hoạt động<a class="headerlink" href="#51-co-che-hoat-ong" title="Permanent link">&para;</a></h3>
+<p><code>pg_stat_statements</code> là extension chính thức của PostgreSQL, thu thập thống kê planning và execution của SQL statement.</p>
+<p>Ví dụ hai query:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1001</span><span class="p">;</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1002</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Các giá trị literal được chuẩn hóa thành tham số, vì vậy hai câu lệnh có thể được gom vào cùng một query entry:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Điều này giúp phân tích workload theo cấu trúc query thay vì từng giá trị đầu vào.</p>
+<h3 id="52-nhung-chi-so-quan-trong">5.2. Những chỉ số quan trọng<a class="headerlink" href="#52-nhung-chi-so-quan-trong" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>queryid</code></td>
+<td>Định danh query</td>
+</tr>
+<tr>
+<td><code>calls</code></td>
+<td>Số lần thực thi</td>
+</tr>
+<tr>
+<td><code>total_exec_time</code></td>
+<td>Tổng execution time (ms)</td>
+</tr>
+<tr>
+<td><code>mean_exec_time</code></td>
+<td>Execution time trung bình (ms)</td>
+</tr>
+<tr>
+<td><code>min_exec_time</code></td>
+<td>Execution time nhỏ nhất (ms)</td>
+</tr>
+<tr>
+<td><code>max_exec_time</code></td>
+<td>Execution time lớn nhất (ms)</td>
+</tr>
+<tr>
+<td><code>stddev_exec_time</code></td>
+<td>Độ lệch chuẩn execution time</td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td>Tổng số row được trả về/ảnh hưởng</td>
+</tr>
+<tr>
+<td><code>shared_blks_hit</code></td>
+<td>Số shared buffer block hit</td>
+</tr>
+<tr>
+<td><code>shared_blks_read</code></td>
+<td>Số shared buffer block phải đọc vào</td>
+</tr>
+<tr>
+<td><code>temp_blks_read</code></td>
+<td>Số temporary block đọc</td>
+</tr>
+<tr>
+<td><code>temp_blks_written</code></td>
+<td>Số temporary block ghi</td>
+</tr>
+<tr>
+<td><code>blk_read_time</code></td>
+<td>Thời gian đọc block nếu bật I/O timing</td>
+</tr>
+<tr>
+<td><code>blk_write_time</code></td>
+<td>Thời gian ghi block nếu bật I/O timing</td>
+</tr>
+<tr>
+<td><code>total_plan_time</code></td>
+<td>Tổng planning time nếu bật track planning</td>
+</tr>
+</tbody>
+</table>
+<p><code>shared_blks_read</code> không đồng nghĩa chắc chắn phải đọc vật lý từ storage: block có thể được phục vụ từ OS cache. Hãy kết hợp với I/O timing, OS/CloudWatch metrics và đặc tính storage để kết luận.</p>
+<h2 id="6-cai-at-pg_stat_statements">6. Cài đặt pg_stat_statements<a class="headerlink" href="#6-cai-at-pg_stat_statements" title="Permanent link">&para;</a></h2>
+<h3 id="61-kiem-tra-extension-a-uoc-preload-chua">6.1. Kiểm tra extension đã được preload chưa<a class="headerlink" href="#61-kiem-tra-extension-a-uoc-preload-chua" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">shared_preload_libraries</span><span class="p">;</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">compute_query_id</span><span class="p">;</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">pg_stat_statements</span><span class="p">.</span><span class="n">track</span><span class="p">;</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">pg_stat_statements</span><span class="p">.</span><span class="k">max</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>pg_stat_statements</code> cần được nạp qua <code>shared_preload_libraries</code> vì sử dụng shared memory. Việc thêm hoặc gỡ module này yêu cầu restart PostgreSQL. Query identifier phải được bật; <code>compute_query_id = auto</code> hoặc <code>on</code> đáp ứng yêu cầu trong cấu hình thông thường.</p>
+<div class="admonition warning">
+<p class="admonition-title">Không ghi đè danh sách shared_preload_libraries</p>
+<p>Nếu đã có extension khác như <code>auto_explain</code> hoặc module giám sát, phải giữ lại các giá trị hiện tại và bổ sung <code>pg_stat_statements</code>, không thay thế toàn bộ danh sách một cách thiếu kiểm tra.</p>
+</div>
+<h3 id="62-cau-hinh-postgresql-self-managed">6.2. Cấu hình PostgreSQL self-managed<a class="headerlink" href="#62-cau-hinh-postgresql-self-managed" title="Permanent link">&para;</a></h3>
+<p>Ví dụ:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="na">shared_preload_libraries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'pg_stat_statements'</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="na">compute_query_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">auto</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="na">pg_stat_statements.max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">10000</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="na">pg_stat_statements.track</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">top</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="na">pg_stat_statements.track_utility</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">on</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="na">pg_stat_statements.track_planning</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">off</span>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="na">pg_stat_statements.save</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">on</span>
+</span></code></pre></div>
+<p>Giải thích:</p>
+<ul>
+<li><code>shared_preload_libraries</code>: nạp extension lúc server khởi động.</li>
+<li><code>compute_query_id</code>: bật query identifier.</li>
+<li><code>pg_stat_statements.max</code>: số statement entry tối đa được theo dõi.</li>
+<li><code>track = top</code>: chỉ theo dõi statement cấp cao nhất.</li>
+<li><code>track_utility</code>: có theo dõi utility commands hay không.</li>
+<li><code>track_planning</code>: có thu thập planning statistics hay không.</li>
+<li><code>save</code>: lưu thống kê qua server shutdown theo cơ chế extension.</li>
+</ul>
+<p><code>track_planning</code> mặc định tắt. Bật nó có thể gây overhead đáng kể trong workload có nhiều session đồng thời thực thi cùng cấu trúc query; chỉ bật khi cần phân tích planning time và đã đánh giá tác động.</p>
+<p>Sau khi cập nhật <code>shared_preload_libraries</code>, restart PostgreSQL theo maintenance procedure.</p>
+<h3 id="63-tao-extension-trong-database">6.3. Tạo extension trong database<a class="headerlink" href="#63-tao-extension-trong-database" title="Permanent link">&para;</a></h3>
+<p>Sau khi module đã được preload và server khởi động lại:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">pg_stat_statements</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Extension được tạo trong từng database cần truy vấn view. Module được preload ở cấp server; view/function của extension cần được cài trong database tương ứng.</p>
+<p>Kiểm tra:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">extname</span><span class="p">,</span><span class="w"> </span><span class="n">extversion</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_extension</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">extname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pg_stat_statements'</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="64-phan-quyen-cho-tai-khoan-monitoring">6.4. Phân quyền cho tài khoản monitoring<a class="headerlink" href="#64-phan-quyen-cho-tai-khoan-monitoring" title="Permanent link">&para;</a></h3>
+<p>Có thể cấp quyền đọc statistics thông qua predefined role phù hợp:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">GRANT</span><span class="w"> </span><span class="n">pg_monitor</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">monitoring_user</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Hoặc cân nhắc <code>pg_read_all_stats</code> nếu chỉ cần quyền đọc thống kê phù hợp. Kiểm tra chính sách bảo mật trước khi cấp role.</p>
+<div class="admonition warning">
+<p class="admonition-title">Bảo vệ query text</p>
+<p>Query text có thể tiết lộ tên bảng, cấu trúc dữ liệu hoặc thông tin nhạy cảm trong một số loại statement. Hạn chế quyền đọc, export và chia sẻ dữ liệu thống kê theo nguyên tắc least privilege.</p>
+</div>
+<h2 id="7-phan-tich-sql-bang-pg_stat_statements">7. Phân tích SQL bằng pg_stat_statements<a class="headerlink" href="#7-phan-tich-sql-bang-pg_stat_statements" title="Permanent link">&para;</a></h2>
+<h3 id="71-top-sql-theo-tong-execution-time">7.1. Top SQL theo tổng execution time<a class="headerlink" href="#71-top-sql-theo-tong-execution-time" title="Permanent link">&para;</a></h3>
+<p>Đây thường là truy vấn đầu tiên khi điều tra database load:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">SELECT</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="n">queryid</span><span class="p">,</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">    </span><span class="n">calls</span><span class="p">,</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span><span class="n">total_exec_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_exec_ms</span><span class="p">,</span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span><span class="n">mean_exec_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">avg_exec_ms</span><span class="p">,</span>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span><span class="n">max_exec_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">max_exec_ms</span><span class="p">,</span>
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="w">    </span><span class="k">rows</span><span class="p">,</span>
+</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="w">    </span><span class="n">shared_blks_hit</span><span class="p">,</span>
+</span><span id="__span-25-9"><a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a><span class="w">    </span><span class="n">shared_blks_read</span><span class="p">,</span>
+</span><span id="__span-25-10"><a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a><span class="w">    </span><span class="n">temp_blks_written</span><span class="p">,</span>
+</span><span id="__span-25-11"><a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="w">    </span><span class="k">LEFT</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">query</span>
+</span><span id="__span-25-12"><a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_statements</span>
+</span><span id="__span-25-13"><a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">dbid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-25-14"><a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">oid</span>
+</span><span id="__span-25-15"><a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_database</span>
+</span><span id="__span-25-16"><a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span>
+</span><span id="__span-25-17"><a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a><span class="p">)</span>
+</span><span id="__span-25-18"><a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">total_exec_time</span><span class="w"> </span><span class="k">DESC</span>
+</span><span id="__span-25-19"><a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Cách đọc:</p>
+<ul>
+<li><code>total_exec_time</code> cao: query tiêu tốn nhiều thời gian cộng dồn, thường đáng ưu tiên nếu xuất hiện thường xuyên.</li>
+<li><code>avg_exec_ms</code> cao: mỗi lần chạy chậm; kiểm tra execution plan và dữ liệu đầu vào.</li>
+<li><code>calls</code> cao: query được gọi quá thường xuyên có thể tạo tổng tải lớn dù mỗi lần nhanh.</li>
+<li><code>shared_blks_read</code> cao: cần điều tra truy cập dữ liệu, cache và I/O.</li>
+<li><code>temp_blks_written</code> cao: có thể có sort/hash spill ra temporary files.</li>
+</ul>
+<p>Không nên chỉ sắp xếp theo <code>max_exec_time</code>: một lần chạy bất thường chưa chắc gây ra phần lớn tải database.</p>
+<h3 id="72-top-query-theo-thoi-gian-trung-binh">7.2. Top query theo thời gian trung bình<a class="headerlink" href="#72-top-query-theo-thoi-gian-trung-binh" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">SELECT</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="n">queryid</span><span class="p">,</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">    </span><span class="n">calls</span><span class="p">,</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span><span class="n">mean_exec_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">avg_exec_ms</span><span class="p">,</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span><span class="n">max_exec_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">max_exec_ms</span><span class="p">,</span>
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="w">    </span><span class="k">rows</span><span class="p">,</span>
+</span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="w">    </span><span class="k">LEFT</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">query</span>
+</span><span id="__span-26-8"><a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_statements</span>
+</span><span id="__span-26-9"><a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">dbid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-26-10"><a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">oid</span>
+</span><span id="__span-26-11"><a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_database</span>
+</span><span id="__span-26-12"><a id="__codelineno-26-12" name="__codelineno-26-12" href="#__codelineno-26-12"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span>
+</span><span id="__span-26-13"><a id="__codelineno-26-13" name="__codelineno-26-13" href="#__codelineno-26-13"></a><span class="p">)</span>
+</span><span id="__span-26-14"><a id="__codelineno-26-14" name="__codelineno-26-14" href="#__codelineno-26-14"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">calls</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span>
+</span><span id="__span-26-15"><a id="__codelineno-26-15" name="__codelineno-26-15" href="#__codelineno-26-15"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">mean_exec_time</span><span class="w"> </span><span class="k">DESC</span>
+</span><span id="__span-26-16"><a id="__codelineno-26-16" name="__codelineno-26-16" href="#__codelineno-26-16"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>calls &gt;= 10</code> chỉ là điều kiện lọc minh họa để giảm ảnh hưởng của query mới chạy một lần. Điều chỉnh theo workload.</p>
+<h3 id="73-top-query-theo-so-lan-goi">7.3. Top query theo số lần gọi<a class="headerlink" href="#73-top-query-theo-so-lan-goi" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">SELECT</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">    </span><span class="n">queryid</span><span class="p">,</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">    </span><span class="n">calls</span><span class="p">,</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span><span class="n">total_exec_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_exec_ms</span><span class="p">,</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span><span class="n">mean_exec_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">avg_exec_ms</span><span class="p">,</span>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="w">    </span><span class="k">rows</span><span class="p">,</span>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="w">    </span><span class="k">LEFT</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">query</span>
+</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_statements</span>
+</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">dbid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-27-10"><a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">oid</span>
+</span><span id="__span-27-11"><a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_database</span>
+</span><span id="__span-27-12"><a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span>
+</span><span id="__span-27-13"><a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a><span class="p">)</span>
+</span><span id="__span-27-14"><a id="__codelineno-27-14" name="__codelineno-27-14" href="#__codelineno-27-14"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">calls</span><span class="w"> </span><span class="k">DESC</span>
+</span><span id="__span-27-15"><a id="__codelineno-27-15" name="__codelineno-27-15" href="#__codelineno-27-15"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Query có latency nhỏ nhưng <code>calls</code> rất lớn có thể tạo tải đáng kể. Trong ứng dụng Spring Boot, kiểm tra N+1 queries, vòng lặp gọi database, polling quá thường xuyên và việc gọi cùng một query nhiều lần trong một request.</p>
+<h3 id="74-top-query-theo-shared-block-read">7.4. Top query theo shared block read<a class="headerlink" href="#74-top-query-theo-shared-block-read" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">SELECT</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="n">queryid</span><span class="p">,</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span><span class="n">calls</span><span class="p">,</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">    </span><span class="n">shared_blks_hit</span><span class="p">,</span>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="w">    </span><span class="n">shared_blks_read</span><span class="p">,</span>
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span>
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="w">        </span><span class="mi">100</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">shared_blks_hit</span>
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a><span class="w">        </span><span class="o">/</span><span class="w"> </span><span class="k">NULLIF</span><span class="p">(</span><span class="n">shared_blks_hit</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">shared_blks_read</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="w">        </span><span class="mi">2</span>
+</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">shared_buffer_hit_pct</span><span class="p">,</span>
+</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span><span class="n">total_exec_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_exec_ms</span><span class="p">,</span>
+</span><span id="__span-28-12"><a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a><span class="w">    </span><span class="k">LEFT</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">query</span>
+</span><span id="__span-28-13"><a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_statements</span>
+</span><span id="__span-28-14"><a id="__codelineno-28-14" name="__codelineno-28-14" href="#__codelineno-28-14"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">dbid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-28-15"><a id="__codelineno-28-15" name="__codelineno-28-15" href="#__codelineno-28-15"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">oid</span>
+</span><span id="__span-28-16"><a id="__codelineno-28-16" name="__codelineno-28-16" href="#__codelineno-28-16"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_database</span>
+</span><span id="__span-28-17"><a id="__codelineno-28-17" name="__codelineno-28-17" href="#__codelineno-28-17"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span>
+</span><span id="__span-28-18"><a id="__codelineno-28-18" name="__codelineno-28-18" href="#__codelineno-28-18"></a><span class="p">)</span>
+</span><span id="__span-28-19"><a id="__codelineno-28-19" name="__codelineno-28-19" href="#__codelineno-28-19"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">shared_blks_read</span><span class="w"> </span><span class="k">DESC</span>
+</span><span id="__span-28-20"><a id="__codelineno-28-20" name="__codelineno-28-20" href="#__codelineno-28-20"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Tỷ lệ trên là tỷ lệ hit trong shared buffer của riêng query entry, không phải cache hit ratio tổng thể của database. <code>shared_blks_read</code> không nhất thiết là physical disk read.</p>
+<h3 id="75-tim-query-tao-temporary-blocks">7.5. Tìm query tạo temporary blocks<a class="headerlink" href="#75-tim-query-tao-temporary-blocks" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">SELECT</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="n">queryid</span><span class="p">,</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">    </span><span class="n">calls</span><span class="p">,</span>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="w">    </span><span class="n">temp_blks_read</span><span class="p">,</span>
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="w">    </span><span class="n">temp_blks_written</span><span class="p">,</span>
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span><span class="n">total_exec_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_exec_ms</span><span class="p">,</span>
+</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="w">    </span><span class="k">LEFT</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">query</span>
+</span><span id="__span-29-8"><a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_statements</span>
+</span><span id="__span-29-9"><a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">dbid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-29-10"><a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">oid</span>
+</span><span id="__span-29-11"><a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_database</span>
+</span><span id="__span-29-12"><a id="__codelineno-29-12" name="__codelineno-29-12" href="#__codelineno-29-12"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span>
+</span><span id="__span-29-13"><a id="__codelineno-29-13" name="__codelineno-29-13" href="#__codelineno-29-13"></a><span class="p">)</span>
+</span><span id="__span-29-14"><a id="__codelineno-29-14" name="__codelineno-29-14" href="#__codelineno-29-14"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">temp_blks_written</span><span class="w"> </span><span class="k">DESC</span>
+</span><span id="__span-29-15"><a id="__codelineno-29-15" name="__codelineno-29-15" href="#__codelineno-29-15"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Temporary blocks có thể phát sinh từ sort, hash join, hash aggregate hoặc các thao tác cần spill ra disk khi memory không đủ. Kiểm tra execution plan, cardinality estimate, <code>work_mem</code> và số operation đồng thời trước khi tăng memory.</p>
+<h3 id="76-phan-tich-planning-time">7.6. Phân tích planning time<a class="headerlink" href="#76-phan-tich-planning-time" title="Permanent link">&para;</a></h3>
+<p>Nếu đã bật <code>pg_stat_statements.track_planning</code>:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">SELECT</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="n">queryid</span><span class="p">,</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">    </span><span class="n">calls</span><span class="p">,</span>
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span><span class="n">total_plan_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_plan_ms</span><span class="p">,</span>
+</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span><span class="n">mean_plan_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">avg_plan_ms</span><span class="p">,</span>
+</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span><span class="n">total_exec_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_exec_ms</span><span class="p">,</span>
+</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="w">    </span><span class="n">ROUND</span><span class="p">(</span><span class="n">mean_exec_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">avg_exec_ms</span><span class="p">,</span>
+</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a><span class="w">    </span><span class="k">LEFT</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">query</span>
+</span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_statements</span>
+</span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">dbid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-30-11"><a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">oid</span>
+</span><span id="__span-30-12"><a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_database</span>
+</span><span id="__span-30-13"><a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span>
+</span><span id="__span-30-14"><a id="__codelineno-30-14" name="__codelineno-30-14" href="#__codelineno-30-14"></a><span class="p">)</span>
+</span><span id="__span-30-15"><a id="__codelineno-30-15" name="__codelineno-30-15" href="#__codelineno-30-15"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">total_plan_time</span><span class="w"> </span><span class="k">DESC</span>
+</span><span id="__span-30-16"><a id="__codelineno-30-16" name="__codelineno-30-16" href="#__codelineno-30-16"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Nếu không bật planning tracking, các planning statistics không có giá trị hữu ích để so sánh. Không bật chỉ để thu thập mọi thứ nếu chưa đánh giá overhead.</p>
+<h3 id="77-hieu-ung-pham-vi-thoi-gian-cua-statistics">7.7. Hiểu đúng phạm vi thời gian của statistics<a class="headerlink" href="#77-hieu-ung-pham-vi-thoi-gian-cua-statistics" title="Permanent link">&para;</a></h3>
+<p>Các counter trong <code>pg_stat_statements</code> là số liệu tích lũy kể từ lần reset gần nhất hoặc từ khi entry được tạo lại. Vì vậy, <code>total_exec_time</code> không mặc định là thời gian tiêu tốn trong 5 phút gần nhất hay trong ngày hôm nay.</p>
+<p>Để phân tích theo thời gian:</p>
+<ol>
+<li>Lưu snapshot kết quả vào một kho monitoring riêng theo chu kỳ.</li>
+<li>Ghi lại <code>stats_reset</code> và thời điểm lấy mẫu.</li>
+<li>Tính chênh lệch counter giữa hai snapshot cho cùng <code>dbid</code>, <code>userid</code>, <code>queryid</code> và <code>toplevel</code> nếu có.</li>
+<li>Xử lý trường hợp reset hoặc entry bị deallocate/recreate; không lấy delta âm làm số liệu workload hợp lệ.</li>
+</ol>
+<p>Nếu không có hệ thống snapshot, hãy đọc các counter như số liệu tích lũy từ mốc reset hiện tại, không diễn giải chúng thành rate theo phút/giờ.</p>
+<h3 id="78-kiem-tra-thoi-iem-reset-va-entry-bi-loai-bo">7.8. Kiểm tra thời điểm reset và entry bị loại bỏ<a class="headerlink" href="#78-kiem-tra-thoi-iem-reset-va-entry-bi-loai-bo" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">SELECT</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="n">dealloc</span><span class="p">,</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">    </span><span class="n">stats_reset</span>
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_statements_info</span><span class="p">;</span>
+</span></code></pre></div>
+<ul>
+<li><code>stats_reset</code>: thời điểm thống kê được reset gần nhất.</li>
+<li><code>dealloc</code>: số lần entry bị loại khỏi bảng theo dõi do giới hạn entry.</li>
+</ul>
+<p>Nếu <code>dealloc</code> tăng nhanh, có thể cần xem lại <code>pg_stat_statements.max</code> và mức độ đa dạng query. Tăng <code>max</code> làm tăng shared memory sử dụng; không nên tăng vô hạn.</p>
+<h3 id="79-reset-statistics-co-kiem-soat">7.9. Reset statistics có kiểm soát<a class="headerlink" href="#79-reset-statistics-co-kiem-soat" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_stat_statements_reset</span><span class="p">();</span>
+</span></code></pre></div>
+<p>Lệnh này reset statistics của extension theo phạm vi hàm được gọi. Không chạy định kỳ một cách tùy tiện vì sẽ mất baseline để phân tích xu hướng.</p>
+<p>Khuyến nghị:</p>
+<ol>
+<li>Export hoặc snapshot thống kê trước khi reset.</li>
+<li>Ghi lại thời điểm reset.</li>
+<li>Chỉ reset khi bắt đầu một đợt benchmark hoặc điều tra có chủ đích.</li>
+<li>Không reset trong lúc cần giữ bằng chứng sự cố production.</li>
+</ol>
+<h2 id="8-ket-hop-autovacuum-va-pg_stat_statements-e-ieu-tra-cham">8. Kết hợp Autovacuum và pg_stat_statements để điều tra chậm<a class="headerlink" href="#8-ket-hop-autovacuum-va-pg_stat_statements-e-ieu-tra-cham" title="Permanent link">&para;</a></h2>
+<h3 id="81-tinh-huong-query-cham-dan-theo-thoi-gian">8.1. Tình huống: Query chậm dần theo thời gian<a class="headerlink" href="#81-tinh-huong-query-cham-dan-theo-thoi-gian" title="Permanent link">&para;</a></h3>
+<p>Quy trình điều tra:</p>
+<ol>
+<li>Dùng <code>pg_stat_statements</code> xác định query có tổng/mean execution time tăng.</li>
+<li>Kiểm tra <code>n_dead_tup</code>, <code>last_autovacuum</code>, <code>last_autoanalyze</code> của các table liên quan.</li>
+<li>Kiểm tra autovacuum worker có chạy và có bị chặn không.</li>
+<li>Kiểm tra transaction dài, <code>idle in transaction</code> và replication slot.</li>
+<li>Kiểm tra execution plan và statistics.</li>
+<li>Sau khi xử lý, theo dõi lại cùng query trong một khoảng thời gian tương đương.</li>
+</ol>
+<p>Không kết luận query chậm là do thiếu vacuum chỉ vì dead tuples cao. Cần xác minh bằng execution plan, buffer reads, wait events và trạng thái vacuum.</p>
+<h3 id="82-tinh-huong-batch-job-lam-database-tang-tai">8.2. Tình huống: Batch Job làm database tăng tải<a class="headerlink" href="#82-tinh-huong-batch-job-lam-database-tang-tai" title="Permanent link">&para;</a></h3>
+<p>Đối với hệ thống Spring Batch/AWS Batch:</p>
+<ul>
+<li>So sánh <code>calls</code> và <code>total_exec_time</code> trước/sau khi batch chạy.</li>
+<li>Tìm query có <code>temp_blks_written</code> cao.</li>
+<li>Kiểm tra các table bị UPDATE/DELETE nhiều.</li>
+<li>Theo dõi autovacuum workers và I/O trong cùng khoảng thời gian.</li>
+<li>Kiểm tra transaction batch có giữ snapshot quá lâu không.</li>
+<li>Tránh chạy nhiều batch ghi dữ liệu lớn đồng thời nếu gây tranh chấp tài nguyên.</li>
+</ul>
+<h3 id="83-tinh-huong-table-tang-dung-luong-lien-tuc">8.3. Tình huống: Table tăng dung lượng liên tục<a class="headerlink" href="#83-tinh-huong-table-tang-dung-luong-lien-tuc" title="Permanent link">&para;</a></h3>
+<p>Cần phân biệt:</p>
+<ul>
+<li>Dead tuples đang chờ vacuum.</li>
+<li>Không gian trống bên trong relation có thể tái sử dụng.</li>
+<li>Index bloat hoặc table bloat.</li>
+<li>WAL bị giữ bởi replication slot.</li>
+<li>Dữ liệu nghiệp vụ thực tế tăng.</li>
+</ul>
+<p><code>VACUUM</code> thông thường không đảm bảo giảm kích thước file trên filesystem. Không sử dụng <code>VACUUM FULL</code> như biện pháp định kỳ nếu chưa đánh giá lock, thời gian rewrite và dung lượng đĩa.</p>
+<h2 id="9-giam-sat-tren-aws-aurora-postgresql">9. Giám sát trên AWS Aurora PostgreSQL<a class="headerlink" href="#9-giam-sat-tren-aws-aurora-postgresql" title="Permanent link">&para;</a></h2>
+<h3 id="91-parameter-group">9.1. Parameter Group<a class="headerlink" href="#91-parameter-group" title="Permanent link">&para;</a></h3>
+<p>Trên Aurora, cấu hình engine được quản lý thông qua DB cluster parameter group và DB parameter group. Phạm vi của từng parameter cần được xác định theo tài liệu Aurora và engine version.</p>
+<p>Với <code>pg_stat_statements</code>:</p>
+<ol>
+<li>Kiểm tra <code>shared_preload_libraries</code> trong DB parameter group.</li>
+<li>Giữ nguyên các extension đã có và xác nhận <code>pg_stat_statements</code> nằm trong danh sách.</li>
+<li>Kiểm tra <code>compute_query_id</code>.</li>
+<li>Áp dụng thay đổi theo trạng thái apply type.</li>
+<li>Reboot DB instance nếu thay đổi yêu cầu restart.</li>
+<li>Kết nối vào database cần giám sát và chạy <code>CREATE EXTENSION</code>.</li>
+</ol>
+<p>Không copy nguyên cấu hình parameter group từ một engine version sang version khác mà chưa đối chiếu compatibility.</p>
+<h3 id="92-kiem-tra-parameter-tren-aurora">9.2. Kiểm tra parameter trên Aurora<a class="headerlink" href="#92-kiem-tra-parameter-tren-aurora" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">shared_preload_libraries</span><span class="p">;</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">compute_query_id</span><span class="p">;</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">autovacuum</span><span class="p">;</span>
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">autovacuum_max_workers</span><span class="p">;</span>
+</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">autovacuum_vacuum_scale_factor</span><span class="p">;</span>
+</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">log_autovacuum_min_duration</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kiểm tra trạng thái parameter trên AWS Console/CLI vì <code>SHOW</code> phản ánh giá trị đang được engine sử dụng, không thay thế việc kiểm tra cấu hình mong muốn và trạng thái apply/reboot pending trong Parameter Group.</p>
+<h3 id="93-ket-hop-cloudwatch-va-database-views">9.3. Kết hợp CloudWatch và database views<a class="headerlink" href="#93-ket-hop-cloudwatch-va-database-views" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Nguồn</th>
+<th>Chỉ số nên theo dõi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CloudWatch</td>
+<td>CPUUtilization</td>
+</tr>
+<tr>
+<td>CloudWatch</td>
+<td>FreeableMemory</td>
+</tr>
+<tr>
+<td>CloudWatch</td>
+<td>DatabaseConnections</td>
+</tr>
+<tr>
+<td>CloudWatch</td>
+<td>ReadIOPS / WriteIOPS</td>
+</tr>
+<tr>
+<td>CloudWatch</td>
+<td>ReadLatency / WriteLatency</td>
+</tr>
+<tr>
+<td>CloudWatch</td>
+<td>FreeLocalStorage nếu metric được hỗ trợ</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>n_dead_tup</code>, <code>last_autovacuum</code></td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>pg_stat_progress_vacuum</code></td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>age(datfrozenxid)</code></td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>Top SQL từ <code>pg_stat_statements</code></td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>Temporary blocks và block read/write time</td>
+</tr>
+</tbody>
+</table>
+<p>Tên metric và khả năng hỗ trợ phụ thuộc loại Aurora, engine version và cấu hình. Không phải metric EC2/EBS nào cũng có cùng ý nghĩa trên Aurora.</p>
+<h3 id="94-aurora-specific-query-statistics">9.4. Aurora-specific query statistics<a class="headerlink" href="#94-aurora-specific-query-statistics" title="Permanent link">&para;</a></h3>
+<p>Một số phiên bản Aurora PostgreSQL cung cấp hàm mở rộng <code>aurora_stat_statements</code>, bổ sung các thống kê liên quan đến Aurora storage/cache và peak memory so với view chuẩn.</p>
+<p>Ví dụ tham khảo:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">aurora_stat_statements</span><span class="p">(</span><span class="k">true</span><span class="p">)</span>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'SELECT%'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Đây là API riêng của Aurora, không phải PostgreSQL core. Kiểm tra engine version, chữ ký hàm và danh sách column được hỗ trợ trước khi tích hợp vào dashboard.</p>
+<h2 id="10-thiet-ke-monitoring-va-canh-bao-production">10. Thiết kế monitoring và cảnh báo production<a class="headerlink" href="#10-thiet-ke-monitoring-va-canh-bao-production" title="Permanent link">&para;</a></h2>
+<h3 id="101-cac-tin-hieu-can-canh-bao">10.1. Các tín hiệu cần cảnh báo<a class="headerlink" href="#101-cac-tin-hieu-can-canh-bao" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Warning</th>
+<th>Critical / Điều tra ngay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dead tuples</td>
+<td>Tỷ lệ hoặc số lượng tăng liên tục qua nhiều lần lấy mẫu</td>
+<td>Dead tuples tăng nhanh, table lớn và vacuum không theo kịp</td>
+</tr>
+<tr>
+<td>Autovacuum</td>
+<td>Table quan trọng lâu chưa vacuum theo workload</td>
+<td>Worker không chạy, bị block hoặc vacuum backlog tăng</td>
+</tr>
+<tr>
+<td>Autoanalyze</td>
+<td>Statistics cũ sau đợt thay đổi dữ liệu lớn</td>
+<td>Query plan suy giảm rõ rệt do estimate không phù hợp</td>
+</tr>
+<tr>
+<td>XID age</td>
+<td>Tiến gần ngưỡng vận hành đã đặt</td>
+<td>Tiến gần <code>autovacuum_freeze_max_age</code> hoặc xuất hiện cảnh báo wraparound</td>
+</tr>
+<tr>
+<td>Long transaction</td>
+<td>Transaction vượt SLA thông thường</td>
+<td>Transaction giữ snapshot lâu, cản trở cleanup</td>
+</tr>
+<tr>
+<td>Query latency</td>
+<td>Mean/total execution time tăng</td>
+<td>SQL quan trọng vượt SLO hoặc gây database load cao</td>
+</tr>
+<tr>
+<td>Temp blocks</td>
+<td>Tăng so với baseline</td>
+<td>Temporary I/O tăng mạnh và ảnh hưởng workload</td>
+</tr>
+<tr>
+<td>Statement entries</td>
+<td><code>dealloc</code> tăng dần</td>
+<td>Entry churn cao làm mất khả năng quan sát query</td>
+</tr>
+</tbody>
+</table>
+<h3 id="102-goi-y-nguong-ban-au">10.2. Gợi ý ngưỡng ban đầu<a class="headerlink" href="#102-goi-y-nguong-ban-au" title="Permanent link">&para;</a></h3>
+<p>Không có một ngưỡng dead tuple hoặc query latency phù hợp cho mọi database. Có thể bắt đầu bằng quy tắc vận hành sau, sau đó hiệu chỉnh theo baseline:</p>
+<ul>
+<li>Dead tuple ratio: cảnh báo khi vượt 20–30% <strong>và</strong> số lượng dead tuples đủ lớn, kéo dài qua nhiều lần lấy mẫu.</li>
+<li>Autovacuum: cảnh báo nếu table quan trọng không được vacuum theo chu kỳ thay đổi dữ liệu dự kiến.</li>
+<li>XID age: đặt warning/critical theo tỷ lệ so với <code>autovacuum_freeze_max_age</code>, ví dụ 50% và 75% làm mốc khởi đầu để đánh giá.</li>
+<li>Query latency: cảnh báo theo SLO của từng nhóm SQL/API, không dùng một ngưỡng chung.</li>
+<li>Temporary blocks: cảnh báo khi tăng đột biến so với baseline cùng khung giờ.</li>
+<li>Long transaction: cảnh báo theo SLA transaction của ứng dụng và khả năng giữ snapshot.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Ngưỡng chỉ là điểm khởi đầu</p>
+<p>Các tỷ lệ trên không phải ngưỡng mặc định hay bảo đảm an toàn của PostgreSQL. Cần kiểm tra phiên bản, workload, table size, transaction age, retention và khả năng phục hồi trước khi đưa vào alarm production.</p>
+</div>
+<h3 id="103-lay-mau-inh-ky">10.3. Lấy mẫu định kỳ<a class="headerlink" href="#103-lay-mau-inh-ky" title="Permanent link">&para;</a></h3>
+<p>Có thể chạy các query monitoring qua công cụ giám sát hoặc job DBA theo chu kỳ phù hợp. Nên lưu kết quả theo timestamp ở hệ thống monitoring riêng để xem trend.</p>
+<p>Không nên chỉ dựa vào một lần chạy query vì các statistics là counter tích lũy hoặc estimate. Cần so sánh delta giữa các khoảng thời gian và lưu lại mốc reset.</p>
+<h2 id="11-production-runbook-checklist">11. Production Runbook Checklist<a class="headerlink" href="#11-production-runbook-checklist" title="Permanent link">&para;</a></h2>
+<h3 id="autovacuum">Autovacuum<a class="headerlink" href="#autovacuum" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác nhận <code>autovacuum = on</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác nhận <code>track_counts = on</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Theo dõi <code>n_dead_tup</code> và dead tuple ratio theo table.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Theo dõi <code>last_autovacuum</code> và <code>last_autoanalyze</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra <code>pg_stat_progress_vacuum</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra transaction dài và <code>idle in transaction</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Theo dõi <code>age(datfrozenxid)</code> và relation <code>relfrozenxid</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra per-table reloptions.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Bật log autovacuum với mức phù hợp.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Không tắt autovacuum để xử lý vấn đề hiệu năng ngắn hạn.</li>
+</ul>
+<h3 id="pg_stat_statements">pg_stat_statements<a class="headerlink" href="#pg_stat_statements" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra <code>shared_preload_libraries</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra query identifier calculation.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Tạo extension trong database cần giám sát.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Cấp quyền monitoring theo least privilege.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Theo dõi top SQL theo total execution time.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Theo dõi mean/max latency và calls.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Theo dõi shared block reads và temporary blocks.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra <code>pg_stat_statements_info</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lưu baseline trước khi reset statistics.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Đánh giá overhead nếu bật planning tracking hoặc track all.</li>
+</ul>
+<h3 id="aurora-postgresql">Aurora PostgreSQL<a class="headerlink" href="#aurora-postgresql" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra DB cluster/instance parameter group.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác nhận apply type và pending reboot.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác nhận writer/reader instance có cấu hình mong muốn.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Đối chiếu CloudWatch metrics với PostgreSQL statistics.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra Aurora-specific views/functions theo engine version.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Đánh giá chi phí log và monitoring retention.</li>
+</ul>
+<h2 id="12-tom-tat-va-best-practices">12. Tóm tắt và Best Practices<a class="headerlink" href="#12-tom-tat-va-best-practices" title="Permanent link">&para;</a></h2>
+<div class="admonition success">
+<p class="admonition-title">Mô hình giám sát khuyến nghị</p>
+<p><strong>Autovacuum monitoring + pg_stat_statements + CloudWatch metrics + Query Plan analysis</strong></p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Công cụ</th>
+<th>Vai trò</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pg_stat_user_tables</code></td>
+<td>Theo dõi live/dead tuples và lịch sử vacuum/analyze</td>
+</tr>
+<tr>
+<td><code>pg_stat_progress_vacuum</code></td>
+<td>Theo dõi tiến độ vacuum đang chạy</td>
+</tr>
+<tr>
+<td><code>pg_stat_activity</code></td>
+<td>Tìm transaction dài, worker và wait event</td>
+</tr>
+<tr>
+<td><code>pg_database</code> / <code>pg_class</code></td>
+<td>Theo dõi XID age và freeze age</td>
+</tr>
+<tr>
+<td><code>pg_stat_statements</code></td>
+<td>Tìm SQL tiêu tốn thời gian và I/O</td>
+</tr>
+<tr>
+<td><code>pg_stat_statements_info</code></td>
+<td>Theo dõi reset và entry deallocation</td>
+</tr>
+<tr>
+<td>CloudWatch</td>
+<td>Theo dõi tài nguyên instance/storage ở cấp AWS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kết luận:</strong></p>
+<ul>
+<li>Không đợi database chậm mới kiểm tra Autovacuum.</li>
+<li>Không tối ưu SQL dựa trên cảm giác; hãy bắt đầu từ <code>pg_stat_statements</code>.</li>
+<li>Không tăng worker, memory hoặc <code>work_mem</code> đồng loạt khi chưa xác định bottleneck.</li>
+<li>Luôn theo dõi XID age để tránh rủi ro wraparound.</li>
+<li>Lưu snapshot statistics theo thời gian để phân tích xu hướng và đo hiệu quả sau tối ưu.</li>
+</ul>
+<h2 id="13-tai-lieu-tham-khao-chinh-thuc">13. Tài liệu tham khảo chính thức<a class="headerlink" href="#13-tai-lieu-tham-khao-chinh-thuc" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/18/routine-vacuuming.html">PostgreSQL 18 – Routine Vacuuming</a></li>
+<li><a href="https://www.postgresql.org/docs/18/runtime-config-vacuum.html">PostgreSQL 18 – Autovacuum Configuration</a></li>
+<li><a href="https://www.postgresql.org/docs/18/monitoring-stats.html">PostgreSQL 18 – Monitoring Statistics</a></li>
+<li><a href="https://www.postgresql.org/docs/18/progress-reporting.html">PostgreSQL 18 – Progress Reporting</a></li>
+<li><a href="https://www.postgresql.org/docs/18/pgstatstatements.html">PostgreSQL 18 – pg_stat_statements</a></li>
+<li><a href="https://www.postgresql.org/docs/18/sql-createextension.html">PostgreSQL 18 – CREATE EXTENSION</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Appendix.PostgreSQL.CommonDBATasks.Autovacuum.html">AWS – Working with Autovacuum on Aurora PostgreSQL</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.Reference.ParameterGroups.html">AWS – Aurora PostgreSQL Parameters</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora_stat_statements.html">AWS – aurora_stat_statements</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.Monitoring.Query.Plans.html">AWS – Monitoring Query Plans and Peak Memory</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/reference/">Material for MkDocs – Reference</a></li>
+</ul>
 
 
 
 
 
 
+
+  
+  
 
 
 
