@@ -4,3 +4,13 @@ Các playbook dưới đây ưu tiên **thu thập chứng cứ trước**, khô
 
 - [Không thể kết nối PostgreSQL](connections.md)
 - [Query bị block / lock](locking.md)
+
+## Thu hẹp phạm vi trong lần kiểm tra đầu
+| Triệu chứng | Kiểm tra | Quyết định tiếp theo |
+| --- | --- | --- |
+| Connection refused | Host, cổng và trạng thái listener | Thử từ cùng môi trường mạng với ứng dụng |
+| Đã đăng nhập nhưng request treo | PID, wait_event_type và transaction | Tra blocker nếu đang chờ Lock |
+| SELECT trả dữ liệu cũ | Địa chỉ backend và trạng thái recovery | So replay với mốc ghi trên [primary](../operations/server-administration/replication-and-high-availability/streaming-replication.md) |
+| Dung lượng giảm liên tục | Dung lượng từng volume, WAL, index và log | Xem [bảo trì định kỳ](../operations/server-administration/routine-database-maintenance/index.md) |
+
+Ghi thời điểm kèm múi giờ, phiên bản ứng dụng, database, mã lỗi SQLSTATE nếu có và thao tác cuối thành công. Sau xử lý, thử lại từ cùng client và đối chiếu tỷ lệ lỗi trong khoảng tải tương đương. Xóa tham số nhạy cảm trước khi chia sẻ log.

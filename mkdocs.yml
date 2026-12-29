@@ -321,5 +321,5 @@ nav:
       - Tổng quan: troubleshooting/index.md
       - Lỗi kết nối: troubleshooting/connections.md
       - Truy vấn bị khóa: troubleshooting/locking.md
-      - Component khi tạo file 1: troubleshooting/components-share.md
+      - Viết bài xử lý sự cố: troubleshooting/components-share.md
   - Quản trị: admin.md

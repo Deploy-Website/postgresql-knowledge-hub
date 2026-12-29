@@ -5,3 +5,4 @@ site_url: https://deploy-website.github.io/postgresql-knowledge-hub/
 
 exclude_docs: |
   admin.md
+  tasks/
