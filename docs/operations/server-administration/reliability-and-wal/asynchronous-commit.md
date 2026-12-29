@@ -32,6 +32,20 @@ COMMIT;
 
 Chỉ tạo bảng một lần. Lặp lại phần từ BEGIN, thu thời gian COMMIT qua các lượt và so trung vị cùng p95. Một lệnh nạp 10000 hàng rồi commit chỉ đo một lần chờ xác nhận.
 
+## Đánh giá tình huống trả thành công trước khi mất điện
+
+Giả sử hệ thống ghi nhật ký truy cập và giao dịch thanh toán trên cùng instance. Kiểm tra cấu hình phiên và vai trò đồng bộ trước khi cho phép giảm độ bền riêng cho dòng nhật ký.
+
+```sql
+SELECT name, setting, unit, source
+FROM pg_settings WHERE name IN
+('synchronous_commit','wal_writer_delay','fsync','synchronous_standby_names');
+```
+
+Khi synchronous_commit là off, PostgreSQL mô tả độ trễ flush tối đa thông thường bằng ba lần wal_writer_delay. Với 200 ms, khoảng này có thể tới 600 ms. Không dùng con số đó làm cam kết RPO của toàn hệ thống. Một giao dịch đồng bộ khác có thể flush WAL sớm hơn.
+
+Nếu ứng dụng dùng connection pool, đặt SET LOCAL trong chính transaction ghi log và kiểm tra giá trị trong transaction thanh toán tiếp theo. Tách việc phát thông báo bên ngoài khỏi giao dịch có nguy cơ mất sau khi báo thành công.
+
 !!! warning "Lưu ý khi áp dụng"
 
     Sau sự cố có thể mất giao dịch vừa được xác nhận. Tránh dùng cho thanh toán hoặc phát sự kiện không thể thu hồi. Giữ fsync bật để bảo vệ tính nhất quán.

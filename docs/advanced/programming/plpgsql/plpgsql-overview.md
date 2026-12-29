@@ -37,6 +37,20 @@ FROM expected;
 
 Không có dòng nghĩa là năm ca khớp. Đổi ngưỡng của hàm sang phép lớn hơn nghiêm ngặt và chạy lại để thấy ca 500000 phát hiện sai lệch.
 
+## Đọc thuộc tính hàm trong catalog
+
+Khi ứng dụng có nhiều overload, tên hàm đơn lẻ chưa đủ xác định đối tượng được triển khai. Dùng chữ ký gồm kiểu đối số và kiểm tra những thuộc tính ảnh hưởng cách gọi.
+
+```sql
+SELECT oid::regprocedure, proisstrict, provolatile, prosecdef
+FROM pg_proc
+WHERE oid='pg_temp.shipping(bigint)'::regprocedure;
+```
+
+Với hàm đã tạo, proisstrict là true, provolatile là i và prosecdef là false. Hàm chạy theo quyền người gọi. Nếu đổi sang bảng phí theo khách, kiểm tra lại quyền đọc và tính ổn định của kết quả trong câu lệnh.
+
+Thay kiểu tham số trong CREATE OR REPLACE có thể tạo overload mới và để lại hàm cũ. Kiểm tra các chữ ký tồn tại trong pg_proc và chạy thử cả câu gọi của client cũ trước khi gỡ overload.
+
 !!! warning "Lưu ý khi áp dụng"
 
     IMMUTABLE phù hợp với công thức cố định. Khi đọc bảng chính sách phí, đánh giá lại volatility. Hàm pg_temp chỉ tồn tại trong phiên thử.

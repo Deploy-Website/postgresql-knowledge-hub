@@ -629,31 +629,6 @@ ORDER BY xact_start NULLS LAST;
 
     Thiết kế tốt là thiết kế mà trạng thái dữ liệu sai khó hoặc không thể được ghi vào database, ngay cả khi có nhiều ứng dụng và worker hoạt động đồng thời. Constraint phải phản ánh đúng invariant nghiệp vụ, không phải mọi quy tắc UI hay workflow đều nên chuyển xuống database.
 
-## 12. Cấu hình Material for MkDocs
-
-Gộp các extension vào cấu hình hiện có, không tạo hai khóa markdown_extensions. Nội dung admonition và tab được thụt đúng bốn dấu cách.
-
-```yaml
-theme:
-  name: material
-markdown_extensions:
-  - admonition
-  - pymdownx.details
-  - pymdownx.highlight:
-      anchor_linenums: true
-  - pymdownx.inlinehilite
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.tabbed:
-      alternate_style: true
-  - pymdownx.tasklist:
-      custom_checkbox: true
-  - tables
-```
-
 ## 13. Tài liệu chính thức
 
 - [PostgreSQL 18 — Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html)
@@ -666,8 +641,5 @@ markdown_extensions:
 - [Range types](https://www.postgresql.org/docs/18/rangetypes.html)
 - [Transaction isolation](https://www.postgresql.org/docs/18/transaction-iso.html)
 - [SQLSTATE error codes](https://www.postgresql.org/docs/18/errcodes-appendix.html)
-- [Material for MkDocs — Reference](https://squidfunk.github.io/mkdocs-material/reference/)
-- [Material for MkDocs — Admonitions](https://squidfunk.github.io/mkdocs-material/reference/admonitions/)
 
 Các ví dụ sử dụng schema giả lập, không phải schema production hiện có. Chưa chạy integration test trên PostgreSQL hoặc build trong dự án MkDocs thực tế.
-

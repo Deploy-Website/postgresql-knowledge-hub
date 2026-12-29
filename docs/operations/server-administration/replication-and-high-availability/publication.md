@@ -19,6 +19,21 @@ WHERE pubname='shop_pub';
 
 Kỳ vọng một bảng thuộc schema public. Ghi lại cấu trúc để tạo trước ở subscriber. Cấp cho role replication quyền kết nối, USAGE schema và SELECT trên bảng để sao chép lần đầu.
 
+## Cấp quyền và kiểm tra replica identity
+
+Trước khi tạo subscription, chuẩn bị role repl có LOGIN và REPLICATION ở publisher. Trong lab giả định quyền CONNECT vào shop đã có. Chạy GRANT USAGE bằng chủ schema hoặc quản trị viên. Dùng chủ bảng để cấp SELECT cho lần copy ban đầu.
+
+```sql
+GRANT USAGE ON SCHEMA public TO repl;
+GRANT SELECT ON public.lab_orders TO repl;
+SELECT relreplident, relpersistence FROM pg_class
+WHERE oid='public.lab_orders'::regclass;
+```
+
+Với bảng vừa tạo, d là replica identity mặc định và dùng primary key hiện có. Nếu không có khóa thích hợp, UPDATE hoặc DELETE có thể lỗi ở publisher khi bảng thuộc publication phát loại thay đổi đó. Ưu tiên khóa ổn định để định danh hàng.
+
+Logical replication kết nối đến database cụ thể. Quy tắc HBA dùng database shop và IP subscriber. Từ khóa replication trong trường database của HBA dành cho physical replication. Khi thêm bảng, cấp quyền cho bảng mới và refresh publication ở subscriber.
+
 ## Kiểm tra thay đổi sau initial copy
 
 Chỉ chạy đoạn này khi subscriber đã có đơn đầu tiên và bảng đã đạt trạng thái ready. Cập nhật một hàng có khóa xác định để dễ đối chiếu.

@@ -13,13 +13,18 @@ psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -c "SELECT version()"
 
 accepting connections cho biết server đang nhận kết nối. Bước đăng nhập còn phụ thuộc mật khẩu và HBA. Thay user, port theo cài đặt thực tế.
 
-## Bài thực hành liên quan
+## Chọn môi trường để bắt đầu
+
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [Installation](installation.md) | Chọn gói Ubuntu khi cần học cấu trúc service, đường dẫn cấu hình và quyền hệ điều hành |
+| [Chạy PostgreSQL bằng Docker](docker.md) | Chọn Docker khi cần lab riêng theo major version, kiểm tra volume và cổng trước khi tạo dữ liệu |
+| [Kết nối PostgreSQL bằng psql](psql.md) | Kết nối bằng đúng role, xác nhận database, thử một giao dịch rollback và ghi lại mã lỗi |
+
+### Đọc thêm
 
 - [Architectural Fundamentals](architectural-fundamentals.md)
 - [Creating a Database](creating-a-database.md)
-- [Chạy PostgreSQL bằng Docker](docker.md)
-- [Installation](installation.md)
-- [Kết nối PostgreSQL bằng psql](psql.md)
 
 !!! tip "Bài tập tự kiểm tra"
 

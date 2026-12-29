@@ -691,29 +691,6 @@ DROP EVENT TRIGGER IF EXISTS trigger_lab_ddl_audit;
 DROP SCHEMA trigger_lab CASCADE;
 ```
 
-## 16. Cấu hình Material for MkDocs
-
-Gộp các extension dưới đây vào cấu hình hiện tại; không tạo hai khóa `markdown_extensions`.
-
-```yaml
-theme:
-  name: material
-markdown_extensions:
-  - admonition
-  - pymdownx.details
-  - pymdownx.highlight
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.tabbed:
-      alternate_style: true
-  - pymdownx.tasklist:
-      custom_checkbox: true
-  - tables
-```
-
 !!! success "Ghi nhớ"
 
     Function mở rộng khả năng biểu đạt SQL; Trigger tự động hóa hành vi DML; Event Trigger quản trị sự kiện DDL. Cả ba đều cần transaction design, kiểm soát quyền và đo hiệu năng. Không chuyển toàn bộ nghiệp vụ ứng dụng vào trigger chỉ vì có thể.
@@ -732,4 +709,3 @@ markdown_extensions:
 - [CREATE EVENT TRIGGER](https://www.postgresql.org/docs/18/sql-createeventtrigger.html)
 - [Event trigger helper functions](https://www.postgresql.org/docs/18/functions-event-triggers.html)
 - [Monitoring statistics](https://www.postgresql.org/docs/18/monitoring-stats.html)
-- [Material for MkDocs — Reference](https://squidfunk.github.io/mkdocs-material/reference/)

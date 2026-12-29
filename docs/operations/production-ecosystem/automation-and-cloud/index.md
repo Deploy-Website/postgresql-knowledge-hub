@@ -14,12 +14,17 @@ WHERE name IN ('max_connections','work_mem');
 
 Sau triển khai, đối chiếu giá trị thực với cấu hình mong muốn và nguồn áp dụng. pending_restart cho biết cần lên lịch restart để nhận thay đổi file.
 
-## Bài thực hành liên quan
+## Quyết định lớp nào chịu trách nhiệm thay đổi
 
-- [Ansible](ansible.md)
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [Terraform](terraform.md) | Khi thay storage hoặc network, xem plan có thay thế tài nguyên và làm mất đường kết nối hiện tại hay không |
+| [Ansible](ansible.md) | Trên máy ảo, kiểm tra diff của file cấu hình và thử reload lần lượt từng máy trong inventory lab |
+| [Kubernetes Operators](kubernetes-operators.md) | Với cụm Kubernetes, sửa custom resource và theo dõi controller tới khi trạng thái thực khớp cấu hình |
+
+### Đọc thêm
+
 - [CloudNativePG](cloudnativepg.md)
-- [Kubernetes Operators](kubernetes-operators.md)
-- [Terraform](terraform.md)
 - [Zalando Postgres Operator](zalando-postgres-operator.md)
 
 !!! tip "Bài tập tự kiểm tra"

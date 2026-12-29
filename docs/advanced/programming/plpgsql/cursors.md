@@ -44,6 +44,25 @@ LIMIT 2;
 
 Kết quả là 3 và 4. Nếu thứ tự dựa vào created_at có giá trị trùng nhau, dùng cặp (created_at,id) trong cả điều kiện và ORDER BY. Mỗi request mới có thể thấy snapshot khác.
 
+## Quan sát vòng đời cursor
+
+Ví dụ SQL dưới minh họa cách nhìn thấy portal của chính phiên. Chạy trong cùng psql, tách biệt khỏi giao dịch đã kết thúc ở ví dụ đầu.
+
+```sql
+BEGIN;
+DECLARE page_lab NO SCROLL CURSOR FOR
+    SELECT generate_series(1,4) AS n;
+FETCH FORWARD 2 FROM page_lab;
+SELECT name, is_holdable, is_scrollable FROM pg_cursors
+WHERE name='page_lab';
+COMMIT;
+SELECT count(*) FROM pg_cursors WHERE name='page_lab';
+```
+
+Trong giao dịch, pg_cursors trả một dòng với cả hai cờ false. Sau COMMIT, số portal cùng tên là 0. Nếu ứng dụng báo cursor does not exist, tìm COMMIT sớm hoặc lần đổi backend do pool.
+
+WITH HOLD có thể giữ kết quả sau commit trong cùng session nhưng phải lưu kết quả còn cần vào bộ nhớ hoặc file tạm. Đừng chọn cách này nếu request tiếp theo có thể nhận backend khác.
+
 !!! warning "Lưu ý khi áp dụng"
 
     Cursor thường phụ thuộc transaction. Client chậm có thể giữ snapshot lâu và cản VACUUM. Với API phân trang qua nhiều request, cân nhắc keyset trên khóa có thứ tự duy nhất.

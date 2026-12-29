@@ -15,11 +15,16 @@ GROUP BY table_type;
 
 Không có hàng nghĩa là role hiện tại chưa thấy đối tượng phù hợp trong public. Chọn schema từ schemata rồi đi sâu xuống columns.
 
-## Bài thực hành liên quan
+## Đối chiếu schema trước khi phát hành
 
-- [Columns](columns.md)
-- [Tables](tables.md)
-- [The Schema](the-schema.md)
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [The Schema](the-schema.md) | Đăng nhập bằng tài khoản triển khai và tài khoản dịch vụ, ghi schema nhìn thấy của từng bên |
+| [Tables](tables.md) | Kiểm tra bảng đích là bảng thường hay view và người chạy job có được đọc toàn bảng |
+| [Columns](columns.md) | Xuất danh sách cột theo ordinal_position, đánh dấu cột bắt buộc chưa được client cũ truyền |
+
+### Đọc thêm
+
 - [Views](views.md)
 
 !!! tip "Bài tập tự kiểm tra"

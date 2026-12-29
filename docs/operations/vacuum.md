@@ -28,4 +28,18 @@ Còn 10000 hàng. Các hàng bị xóa nằm xen kẽ nên phần cuối file c�
 
 Bảng tạm do chính phiên sở hữu bảo trì. Với bảng ứng dụng, xem [autovacuum](server-administration/routine-database-maintenance/autovacuum.md) và kiểm tra snapshot lâu trước khi tăng tần suất dọn.
 
+## Phân biệt thiếu thống kê với thiếu dung lượng tái sử dụng
+
+Sau batch, xem biến động trên từng bảng thường. Dùng thời gian của cả thao tác tự động và thủ công. Các bộ đếm là ước lượng, có thể cập nhật chậm sau khi transaction kết thúc.
+
+```sql
+SELECT relname, n_dead_tup, n_mod_since_analyze,
+       last_vacuum, last_autovacuum, last_analyze, last_autoanalyze
+FROM pg_stat_user_tables ORDER BY n_mod_since_analyze DESC LIMIT 10;
+```
+
+Nếu plan ước lượng sai sau khi nhập dữ liệu nhưng ít phiên bản chết, chạy ANALYZE trên đúng bảng lab và so plan. Nếu n_dead_tup cao sau UPDATE, kiểm tra vacuum đang chạy và snapshot cũ. Với bảng partition, xem cả parent khi thống kê ở cấp parent đã lỗi thời.
+
+Không chạy VACUUM FULL theo lịch chỉ vì file chưa giảm. Đo nhu cầu thu hồi dung lượng thật, khoảng khóa độc quyền và chỗ trống cho bản ghi lại. Với bảng cập nhật liên tục, tái sử dụng chỗ cũ có thể phù hợp hơn.
+
 Tham khảo: [Routine VACUUM](https://www.postgresql.org/docs/current/routine-vacuuming.html), [VACUUM](https://www.postgresql.org/docs/current/sql-vacuum.html).

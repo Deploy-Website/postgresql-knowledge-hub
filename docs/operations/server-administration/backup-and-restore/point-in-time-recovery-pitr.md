@@ -24,6 +24,22 @@ SELECT pg_is_in_recovery(), pg_last_xact_replay_timestamp(),
 
 Chờ trạng thái paused và kiểm tra khóa đơn hàng đã biết. Timestamp cuối có thể sớm hơn target khi không có giao dịch ở khoảng giữa. Xuất dữ liệu cần thiết trước khi cho replay tiếp vì thao tác resume ở đích có thể kết thúc recovery.
 
+## Tạo mốc khôi phục không phụ thuộc đồng hồ
+
+Trong lab đã có base backup hoàn thành và archive đang hoạt động, dùng restore point có tên duy nhất để đánh dấu ngay trước thao tác sai. Chạy từng lệnh dưới bằng tài khoản được phép, bật autocommit và chỉ dùng bảng thử mới.
+
+```sql
+CREATE TABLE public.pitr_marker(id int PRIMARY KEY);
+INSERT INTO public.pitr_marker VALUES(101);
+SELECT pg_create_restore_point('before_delete_lab_01');
+DELETE FROM public.pitr_marker WHERE id=101;
+SELECT pg_switch_wal();
+```
+
+Xác nhận đoạn WAL chứa mốc đã vào kho. Trên bản sao, thay dòng recovery_target_time bằng `recovery_target_name = 'before_delete_lab_01'`. Chỉ đặt một loại target. Giữ recovery_target_action ở pause rồi khởi động như hướng dẫn trên. Khi đã pause, SELECT trên bảng phải còn id 101, trong khi nguồn lab không còn hàng đó.
+
+Nếu bảng chưa tồn tại, kiểm tra timeline, database và log replay trước khi tiếp tục. Restore point chỉ hữu ích khi đã tạo trước sự cố. Với sự cố thật không có mốc tên, sử dụng timestamp có múi giờ hoặc LSN đã xác minh từ nhật ký.
+
 !!! warning "Lưu ý khi áp dụng"
 
     Thời điểm đích dựa vào commit. Có thể mất cả giao dịch hợp lệ trong giây cuối. Nếu thiếu WAL hoặc chọn sai timeline, dừng để tìm segment và history phù hợp. Đừng promote chỉ để bỏ qua lỗi.

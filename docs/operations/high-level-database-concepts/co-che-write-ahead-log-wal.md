@@ -8,13 +8,13 @@ status: new
 # Write-Ahead Log (WAL)
 
 !!! abstract "Nguyên lý cốt lõi"
-    Mọi thay đổi dữ liệu đều phải được ghi tuần tự vào nhật ký **WAL** (`pg_wal`) trên ổ cứng **trước khi** các trang dữ liệu thực tế trong RAM (`shared_buffers`) được ghi đè xuống bảng. Cơ chế này biến Random I/O thành Sequential I/O và đảm bảo tính **Durability**.
+    Đối với trang dữ liệu được bảo vệ bằng WAL, bản ghi WAL mô tả thay đổi phải được flush bền vững trước khi PostgreSQL ghi trang đã sửa ra đĩa. Nhờ đó, khi commit đồng bộ, server có thể xác nhận giao dịch sau khi flush WAL mà chưa cần ghi ngay mọi trang dữ liệu. Bảng tạm và phần dữ liệu của bảng UNLOGGED có quy tắc khác.
 
 ## 1. Luồng xử lý & Crash Recovery
 
-1. **WAL Buffer -> `pg_wal`:** Giao dịch ghi thay đổi vào WAL Buffer, sau đó tiến trình **WAL Writer** (hoặc backend khi `COMMIT`) xả tuần tự xuống các segment 16MB trong `pg_wal`.
+1. **WAL Buffer -> `pg_wal`:** Giao dịch ghi thay đổi vào WAL Buffer, sau đó tiến trình **WAL Writer** (hoặc backend khi `COMMIT`) xả tuần tự xuống các segment mặc định 16 MiB (xem `SHOW wal_segment_size;`) trong `pg_wal`.
 2. **Checkpoint:** Tiến trình **Checkpointer** định kỳ xả các *Dirty Pages* từ `shared_buffers` xuống file bảng trên đĩa và ghi dấu mốc Checkpoint vào WAL.
-3. **Crash Recovery:** Khi khởi động lại sau sự cố mất điện, PostgreSQL đọc từ mốc **Checkpoint gần nhất** và chạy lại (*replay*) toàn bộ bản ghi WAL để khôi phục dữ liệu đã `COMMIT`.
+3. **Crash Recovery:** Khi khởi động lại sau sự cố mất điện, PostgreSQL bắt đầu redo từ vị trí được chỉ ra bởi checkpoint hợp lệ gần nhất. Replay có thể gồm thay đổi vật lý của giao dịch chưa commit. MVCC quyết định phiên bản nào thấy được sau phục hồi.
 
 ```mermaid
 flowchart LR
@@ -32,13 +32,13 @@ flowchart LR
 | Tham số / Khái niệm | Vai trò & Khuyến nghị Production |
 | :--- | :--- |
 | **`fsync = on`** | Ép OS xả dữ liệu xuống đĩa vật lý. **Bắt buộc giữ `on`** để tránh hỏng DB khi mất điện. |
-| **`synchronous_commit`** | Giữ `on` cho hệ thống Tài chính/Thanh toán. Có thể đặt `off` cho Logging/Tracking để tăng tốc ghi (chấp nhận mất vài ms dữ liệu cuối nếu sập nguồn). |
+| **`synchronous_commit`** | Giữ `on` với ghi cần xác nhận bền vững. Khi đặt `off`, có thể mất giao dịch vừa báo thành công nếu server gặp sự cố trước khi WAL được flush. |
 | **`wal_level`** | `replica` (mặc định, hỗ trợ Streaming Replication & PITR) hoặc `logical` (hỗ trợ Logical Replication / CDC). |
-| **`max_wal_size` & `checkpoint_timeout`** | Tăng dung lượng WAL tối đa (4GB–16GB) và `checkpoint_completion_target = 0.9` để tránh nghẽn cổ chai I/O (*Checkpoint spikes*). |
+| **`max_wal_size` & `checkpoint_timeout`** | Đo WAL sinh ra trong giờ cao điểm, tần suất checkpoint và dung lượng đĩa. `max_wal_size` là ngưỡng mềm, không giới hạn cứng pg_wal. |
 
 === "PITR & Replication"
-    * **PITR (Point-in-Time Recovery):** Kết hợp Physical Backup (`pg_basebackup`, `pgBackRest`, `WAL-G`) với WAL Archiving để khôi phục DB về chính xác từng giây trước sự cố.
-    * **Replication:** Streaming Replication và Logical Replication đều hoạt động dựa trên việc truyền tải luồng bản ghi WAL từ Primary sang Standby.
+    * **PITR (Point-in-Time Recovery):** Kết hợp Physical Backup (`pg_basebackup`, `pgBackRest`, `WAL-G`) với WAL Archiving để khôi phục DB tới mốc giao dịch được chọn nếu có đủ WAL.
+    * **Replication:** Physical streaming truyền WAL vật lý. Logical replication giải mã thay đổi từ WAL và gửi các thay đổi logic thuộc publication.
 
 === "Lệnh kiểm tra thực tế"
     ```sql
@@ -51,4 +51,10 @@ flowchart LR
     ```
 
 !!! warning "Sự cố đầy ổ cứng do `pg_wal`"
-    Nếu `archive_command` bị lỗi hoặc một **Replication Slot** bị ngắt kết nối lâu ngày, PostgreSQL không thể xóa các file WAL cũ, dẫn đến tràn ổ đĩa và sập DB. Luôn thiết lập `max_slot_wal_keep_size` để giới hạn ngưỡng giữ WAL an toàn.
+    Nếu `archive_command` bị lỗi hoặc một **Replication Slot** bị ngắt kết nối lâu ngày, PostgreSQL không thể xóa các file WAL cũ, dẫn đến tràn ổ đĩa và sập DB. Nếu giới hạn bằng `max_slot_wal_keep_size`, một slot chậm có thể mất WAL cần thiết sau checkpoint và phải khởi tạo lại consumer. Theo dõi khoảng cách LSN, lưu lượng phát sinh và dung lượng trước khi chọn mức giới hạn.
+
+## Liên quan
+
+- [Đo checkpoint](../server-administration/reliability-and-wal/wal-configuration-checkpoints.md)
+- [Nguyên lý WAL](https://www.postgresql.org/docs/current/wal-intro.html)
+- [Độ bền khi commit bất đồng bộ](https://www.postgresql.org/docs/current/wal-async-commit.html)

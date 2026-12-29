@@ -629,38 +629,6 @@ WHERE pending_restart;
 - [ ] Theo dõi CPU, memory, connection, lock, latency, log và disk.
 - [ ] Cập nhật IaC/config repository, change ticket và runbook.
 
-## 12. Cấu hình Material for MkDocs
-
-Bổ sung vào cấu hình hiện có (không ghi đè toàn bộ `mkdocs.yml`):
-
-```yaml title="mkdocs.yml"
-theme:
-  name: material
-  features:
-    - content.code.copy
-    - content.code.annotate
-markdown_extensions:
-  - admonition
-  - attr_list
-  - md_in_html
-  - pymdownx.details
-  - pymdownx.highlight:
-      anchor_linenums: true
-  - pymdownx.inlinehilite
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.tabbed:
-      alternate_style: true
-  - pymdownx.tasklist:
-      custom_checkbox: true
-  - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
-```
-
 ## 13. Tài liệu tham khảo
 
 - [PostgreSQL 18 — Setting Parameters](https://www.postgresql.org/docs/18/config-setting.html)
@@ -673,8 +641,6 @@ markdown_extensions:
 - [PostgreSQL 18 — Resource Consumption](https://www.postgresql.org/docs/18/runtime-config-resource.html)
 - [PostgreSQL 18 — SSL Support](https://www.postgresql.org/docs/18/libpq-ssl.html)
 - [AWS — Aurora PostgreSQL Parameters](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.Reference.ParameterGroups.html)
-- [Material for MkDocs — Reference](https://squidfunk.github.io/mkdocs-material/reference/)
 
 !!! success "Takeaway"
     `postgresql.conf` quyết định server vận hành như thế nào; `pg_hba.conf` quyết định client được xác thực bằng cách nào. Quản trị production tốt cần phối hợp network security, authentication, authorization, resource sizing và quy trình thay đổi có kiểm chứng.
-

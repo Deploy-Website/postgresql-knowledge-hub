@@ -13,11 +13,13 @@ FROM pg_database;
 
 Chạy bằng role có quyền đo mọi database. Tổng trên chỉ để ước lượng dữ liệu nguồn. Đo thêm WAL, tốc độ tải và thời gian replay bằng restore thật.
 
-## Bài thực hành liên quan
+## So sánh ba cách tổ chức một buổi restore
 
-- [Barman](barman.md)
-- [pgBackRest](pgbackrest.md)
-- [WAL-G](wal-g.md)
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [Barman](barman.md) | Nếu quản lý nhiều máy chủ tập trung, thử chọn server và backup ID ở máy Barman rồi đo thời gian chuyển dữ liệu |
+| [pgBackRest](pgbackrest.md) | Nếu cần kiểm soát chuỗi full, differential và incremental, thử khôi phục đúng nhãn cũ trong một stanza riêng |
+| [WAL-G](wal-g.md) | Nếu lưu trên object storage, thử lấy một segment từ môi trường của tài khoản chạy dịch vụ với đúng khóa giải mã |
 
 !!! tip "Bài tập tự kiểm tra"
 

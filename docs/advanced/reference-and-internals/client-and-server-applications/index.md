@@ -14,16 +14,21 @@ psql -X -d postgres -c "SHOW server_version"
 
 Hai lệnh đầu đọc binary trên PATH. Lệnh cuối hỏi server qua kết nối mặc định. Nếu phiên bản khác nhau, xác định chính xác đường dẫn binary trước khi backup hoặc nâng cấp.
 
-## Bài thực hành liên quan
+## Diễn tập chuyển một database sang máy mới
+
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [pg_dump](pg_dump.md) | Chụp bản dump và mục lục, ghi thời gian bắt đầu, phiên bản, mã thoát và dung lượng |
+| [pg_restore](pg_restore.md) | Nạp bản sao vào database trống, dừng ở lỗi đầu và kiểm tra lại quyền cần cấp |
+| [psql](psql.md) | Dùng cùng script kiểm tra trên hai máy, lưu kết quả số hàng và mã nghiệp vụ đã chốt |
+
+### Đọc thêm
 
 - [initdb](initdb.md)
 - [pg_basebackup](pg_basebackup.md)
 - [pg_ctl](pg_ctl.md)
-- [pg_dump](pg_dump.md)
-- [pg_restore](pg_restore.md)
 - [pg_upgrade](pg_upgrade.md)
 - [pgbench](pgbench.md)
-- [psql](psql.md)
 
 !!! tip "Bài tập tự kiểm tra"
 

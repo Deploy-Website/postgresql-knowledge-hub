@@ -24,6 +24,21 @@ FROM pg_stat_wal_receiver;
 
 Nếu view rỗng, kiểm tra node có đang recovery và dùng archive hay không. Nếu last_msg_receipt_time cũ, xem log kết nối trước khi kết luận replay chậm.
 
+## Ước lượng thời gian bắt kịp
+
+Tính tốc độ phát sinh WAL và tốc độ replay giữa hai mẫu trong cùng khoảng. Ví dụ backlog ban đầu là 600 MiB, primary phát 5 MiB/s và standby áp dụng 8 MiB/s.
+
+```sql
+WITH sample(backlog_mib, produced, applied) AS (VALUES (600,5,8))
+SELECT CASE WHEN applied>produced
+            THEN backlog_mib::numeric/(applied-produced) END AS seconds
+FROM sample;
+```
+
+Standby giảm backlog 3 MiB mỗi giây, cần khoảng 200 giây nếu tốc độ giữ nguyên. Khi tốc độ áp dụng thấp hơn hoặc bằng tốc độ phát sinh, kết quả NULL vì không có thời gian hội tụ hữu hạn theo giả định đó.
+
+Đo lại sau khi batch kết thúc hoặc thay đổi tải đọc ở standby. Không chia backlog cho riêng tốc độ replay nếu nguồn vẫn tiếp tục ghi. Khi connection đặt lại hoặc timeline thay đổi, bắt đầu cửa sổ đo mới.
+
 !!! warning "Lưu ý khi áp dụng"
 
     Đơn vị là byte. Bản ghi phản hồi có độ trễ, NULL có thể là chưa nhận trạng thái. View chỉ thể hiện các kết nối trực tiếp nên cần kiểm tra riêng từng tầng cascading.

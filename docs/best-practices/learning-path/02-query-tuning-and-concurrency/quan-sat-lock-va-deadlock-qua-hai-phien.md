@@ -543,29 +543,6 @@ DROP SCHEMA lock_lab;
 
     Lock là bình thường; blocking kéo dài là dấu hiệu cần phân tích; deadlock là vòng chờ mà PostgreSQL phải phá bằng cách hủy một transaction. Ưu tiên transaction ngắn, thứ tự lock nhất quán và quan sát bằng pg_blocking_pids thay vì chỉ nhìn CPU.
 
-## 10. Cấu hình Material for MkDocs
-
-Hợp nhất các mục dưới đây vào `mkdocs.yml` hiện có, không tạo hai khóa `markdown_extensions` hoặc ghi đè cấu hình đang dùng.
-
-```yaml
-markdown_extensions:
-  - admonition
-  - pymdownx.details
-  - pymdownx.highlight
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.tabbed:
-      alternate_style: true
-  - pymdownx.tasklist:
-      custom_checkbox: true
-  - tables
-```
-
-Các block admonition, details và content tabs có dòng trống sau tiêu đề và nội dung thụt 4 dấu cách. Không dùng tab ký tự để indent. Kiểm tra bằng `mkdocs serve` hoặc `mkdocs build --strict`.
-
 ## 11. Tài liệu tham khảo
 
 - [PostgreSQL 18 — Explicit Locking](https://www.postgresql.org/docs/18/explicit-locking.html)
@@ -577,7 +554,5 @@ Các block admonition, details và content tabs có dòng trống sau tiêu đ�
 - [Lock Management](https://www.postgresql.org/docs/18/runtime-config-locks.html)
 - [Error Codes](https://www.postgresql.org/docs/18/errcodes-appendix.html)
 - [Spring — Programmatic Transaction Management](https://docs.spring.io/spring-framework/reference/data-access/transaction/programmatic.html)
-- [Material for MkDocs — Reference](https://squidfunk.github.io/mkdocs-material/reference/)
 
-*Phạm vi kiểm chứng: ví dụ và kết quả dự kiến được xây dựng theo cơ chế PostgreSQL; chưa chạy trực tiếp trên database hoặc build MkDocs trong môi trường này.*
-
+*Phạm vi kiểm chứng: ví dụ và kết quả dự kiến được xây dựng theo cơ chế PostgreSQL; chưa chạy trực tiếp trên database trong buổi diễn tập này.*

@@ -40,6 +40,16 @@ WHERE slot_type='physical';
 
 Với stream và không chỉ định slot cố định, phiên bản hỗ trợ có thể dùng slot tạm. Slot tạm biến mất sau phiên. Nếu dùng slot lâu dài cho standby, phải theo dõi tới khi standby bắt đầu nhận WAL.
 
+## Chọn mục đích trước khi khởi động bản sao
+
+| Mục đích | Việc kiểm tra trước start | Kết quả cần xác nhận |
+| --- | --- | --- |
+| Thử restore độc lập | Cách ly mạng, job nền, archive và tablespace khỏi nguồn | Đọc được mốc đã commit và recovery đã kết thúc |
+| Dựng standby | Dùng -R khi lấy bản sao, chuẩn bị passfile, HBA và kế hoạch giữ WAL | Standby vẫn ở recovery và replay tiến sau khi nguồn ghi |
+| Khôi phục theo thời gian | Dùng bản sao kết thúc trước mốc, cấu hình recovery.signal và nguồn WAL | Log cho biết đạt target, dữ liệu sau mốc chưa xuất hiện |
+
+Đọc tiếp [diễn tập khởi động bản sao](../../../advanced/reference-and-internals/client-and-server-applications/pg_basebackup.md) và [cấu hình PITR](point-in-time-recovery-pitr.md).
+
 !!! warning "Lưu ý khi áp dụng"
 
     Dự trù dung lượng cho WAL giữ lại nếu client chậm. Với backup từ standby, kiểm tra giới hạn của phiên bản và tránh promote giữa chừng.

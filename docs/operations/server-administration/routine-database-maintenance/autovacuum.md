@@ -31,6 +31,21 @@ LIMIT 10;
 
 Một xmin rất cũ là tín hiệu để tra cứu thêm. Nếu không thấy phiên phù hợp, kiểm tra pg_replication_slots và pg_prepared_xacts. Chỉ kết thúc phiên sau khi đánh giá tác động nghiệp vụ.
 
+## Điều chỉnh riêng bảng có tốc độ cập nhật cao
+
+Giả sử một bảng hàng đợi có khoảng 2 triệu hàng và mục tiêu thử là kích hoạt vacuum sau khoảng 41000 hàng thay đổi do UPDATE hoặc DELETE. Trên lab, lưu reloptions ban đầu rồi đặt ngưỡng 1000 cộng hệ số 0,02.
+
+```sql
+SELECT reloptions FROM pg_class WHERE oid='public.queue_lab'::regclass;
+ALTER TABLE public.queue_lab SET (
+    autovacuum_vacuum_threshold=1000, autovacuum_vacuum_scale_factor=0.02
+);
+```
+
+Bảng thử phải là bảng thường do tài khoản lab sở hữu. Phép tính dùng reltuples và không cam kết worker bắt đầu ngay. Theo dõi n_dead_tup, last_autovacuum, số lượt vacuum và I/O qua một chu kỳ tải. Với bảng chủ yếu INSERT cần kiểm tra ngưỡng insert riêng.
+
+Nếu hai tùy chọn trước đó chưa được đặt, hoàn nguyên bằng `ALTER TABLE public.queue_lab RESET (autovacuum_vacuum_threshold, autovacuum_vacuum_scale_factor);`. Nếu đã có giá trị riêng, khôi phục đúng hai giá trị cũ. Theo dõi thời gian chờ khóa của DDL.
+
 !!! warning "Lưu ý khi áp dụng"
 
     Số hàng chỉ là ước lượng. Snapshot dài, slot hoặc transaction chuẩn bị có thể giữ lại hàng chết. Giảm hệ số từng bảng sau khi đo tốc độ phát sinh và tốc độ dọn.

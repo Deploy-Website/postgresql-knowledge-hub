@@ -14,11 +14,13 @@ WHERE pid=pg_backend_pid();
 
 Phiên đang chạy câu kiểm tra thường active. Dùng phiên thứ hai để quan sát khi phiên đầu chạy SELECT pg_sleep(5) và tìm wait event PgSleep.
 
-## Bài thực hành liên quan
+## Điều tra phiên chạy báo cáo
 
-- [Query Path](query-path.md)
-- [System Catalogs](system-catalogs.md)
-- [System Views](system-views.md)
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [System Views](system-views.md) | Chụp PID, database, trạng thái chờ cùng mốc backend_start để tránh ghép nhầm phiên |
+| [System Catalogs](system-catalogs.md) | Tra OID bảng, schema và những ràng buộc liên quan thay vì tìm theo tên ngắn |
+| [Query Path](query-path.md) | Trên dữ liệu thử có cùng phân bố, đọc plan từ nút lá và nhân actual rows với loops |
 
 !!! tip "Bài tập tự kiểm tra"
 

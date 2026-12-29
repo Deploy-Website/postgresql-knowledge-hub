@@ -31,6 +31,20 @@ ROLLBACK;
 
 Chọn khóa chưa tồn tại và kiểm tra trigger không phát sự kiện ra ngoài trước khi chạy. Thao tác thử giúp phát hiện thiếu quyền ghi. Để kiểm tra độ bền sau commit cần ca riêng có dữ liệu được phép giữ.
 
+## Chấm kết quả bằng RPO và RTO
+
+Trước buổi diễn tập, lưu danh sách mã giao dịch đã xác nhận cùng thời điểm ở hệ thống độc lập. Câu sau minh họa cách đối chiếu khi đã trích được danh sách mã trong bản phục hồi. Đổi hai CTE thành bảng staging thực tế trong buổi diễn tập.
+
+```sql
+WITH acknowledged(id) AS (VALUES (101),(102),(103)),
+     restored(id) AS (VALUES (101),(103))
+SELECT id FROM acknowledged EXCEPT SELECT id FROM restored;
+```
+
+Kết quả thiếu 102 dù MAX(id) vẫn là 103. Không dùng mã lớn nhất để kết luận không mất dữ liệu. Với sự cố lúc 10 giờ và mốc liên tục khôi phục được tới 09 giờ 56, cửa sổ mất dữ liệu là 4 phút. Nếu có lỗ hổng trước mốc này, phải đối soát lại.
+
+Nếu mục tiêu RTO 30 phút và thực tế mất 8 phút cấp máy, 12 phút tải, 7 phút replay, 6 phút kiểm tra thì tổng là 33 phút. Ghi rõ phần vượt 3 phút, người xử lý và ngày diễn tập lại. Không bỏ bước xác minh để đạt chỉ tiêu.
+
 !!! warning "Lưu ý khi áp dụng"
 
     Constraint NOT VALID có thể tồn tại sẵn. Kết quả rỗng không chứng minh dữ liệu đúng. Kiểm tra thêm sequence, extension, quyền và job nền đã được cách ly.

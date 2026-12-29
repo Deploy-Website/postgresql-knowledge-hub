@@ -27,6 +27,23 @@ ORDER BY 1,2;
 
 Với bảng orders chia theo tháng, đọc orders đã bao gồm các tháng. Khi tính tổng dung lượng thay vì số hàng, duyệt từng partition lá vì bảng cha phân vùng không lưu heap riêng.
 
+## Lập danh sách bảng được phép xuất
+
+Khi một job chạy bằng role chỉ đọc, danh sách bảng nhìn thấy có thể rộng hơn danh sách được SELECT toàn bảng. Kết hợp metadata với kiểm tra đặc quyền trước khi chạy job.
+
+```sql
+SELECT t.table_schema, t.table_name,
+       has_table_privilege(format('%I.%I',t.table_schema,t.table_name),
+                           'SELECT') AS can_select
+FROM information_schema.tables t
+WHERE t.table_type='BASE TABLE' AND t.table_schema='public'
+ORDER BY t.table_name;
+```
+
+Chạy ở role quản trị rồi bằng role của job trong cùng database. Bảng không xuất hiện và bảng xuất hiện với false là hai tình huống khác nhau. Kiểm tra quyền cột, USAGE trên schema và danh sách role kế thừa.
+
+Khi can_select đúng, RLS vẫn có thể giới hạn số hàng. Đối chiếu một tập mã kiểm thử giữa hai phiên trước khi dùng danh sách này để xuất báo cáo tài chính.
+
 !!! warning "Lưu ý khi áp dụng"
 
     Bảng cha partition và các partition có thể cùng xuất hiện. Đọc cả cha lẫn con có thể đếm trùng. Kiểm tra pg_inherits trước khi tự động hóa.

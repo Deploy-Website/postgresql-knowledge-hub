@@ -13,7 +13,15 @@ SHOW search_path;
 
 Dùng cùng truy vấn với role triển khai và role ứng dụng. Nếu kết quả khác, kiểm tra tên schema đầy đủ trước khi so execution plan.
 
-## Bài thực hành liên quan
+## Lần theo một lỗi ghi đơn hàng
+
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [Columns](programming/information-schema/columns.md) | Khi INSERT thiếu cột bắt buộc, kiểm tra default và identity theo role ứng dụng |
+| [Trigger Functions](programming/plpgsql/trigger-functions.md) | Khi giá trị sau INSERT khác payload, liệt kê trigger và thử với RETURNING |
+| [System Catalogs](reference-and-internals/system-catalogs-and-views/system-catalogs.md) | Khi lỗi UNIQUE nhắc tên lạ, tra constraint và index theo OID |
+
+### Đọc thêm
 
 - [Extending SQL, Triggers & Event Triggers](programming/extensions-and-triggers/index.md)
 - [The Information Schema](programming/information-schema/index.md)

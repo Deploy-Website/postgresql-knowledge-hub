@@ -575,33 +575,6 @@ Không dùng `pg_trigger_depth()` như biện pháp chung để chặn mọi rec
 DROP SCHEMA trigger_lab CASCADE;
 ```
 
-## 18. Cấu hình Material for MkDocs
-
-Hợp nhất các extension sau vào `mkdocs.yml` hiện có, không khai báo trùng khóa `markdown_extensions`.
-
-```yaml
-markdown_extensions:
-  - admonition
-  - attr_list
-  - pymdownx.details
-  - pymdownx.highlight
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.tabbed:
-      alternate_style: true
-  - pymdownx.tasklist:
-      custom_checkbox: true
-```
-
-Admonition và content tabs cần nội dung thụt đúng 4 spaces, có dòng trống sau tiêu đề. Nếu website muốn có nút tải bản Markdown, đặt một bản sao trong `docs/assets/downloads/postgresql-triggers.md` và dùng đường dẫn tương đối phù hợp với vị trí trang. Ví dụ với trang nằm trực tiếp trong `docs/`:
-
-```markdown
-[Tải file Markdown](assets/downloads/postgresql-triggers.md){ .md-button .md-button--primary download="postgresql-triggers.md" }
-```
-
 ## 19. Tài liệu chính thức
 
 - [Overview of Trigger Behavior](https://www.postgresql.org/docs/18/trigger-definition.html)
@@ -612,9 +585,6 @@ Admonition và content tabs cần nội dung thụt đúng 4 spaces, có dòng t
 - [Monitoring Database Activity](https://www.postgresql.org/docs/18/monitoring-stats.html)
 - [EXPLAIN](https://www.postgresql.org/docs/18/sql-explain.html)
 - [Transaction Isolation](https://www.postgresql.org/docs/18/transaction-iso.html)
-- [Material for MkDocs – Admonitions](https://squidfunk.github.io/mkdocs-material/reference/admonitions/)
-- [Material for MkDocs – Content tabs](https://squidfunk.github.io/mkdocs-material/reference/content-tabs/)
-- [Material for MkDocs – Buttons](https://squidfunk.github.io/mkdocs-material/reference/buttons/)
 
 !!! note "Phạm vi kiểm chứng"
 

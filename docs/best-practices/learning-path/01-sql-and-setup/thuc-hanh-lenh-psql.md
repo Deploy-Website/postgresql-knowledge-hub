@@ -510,37 +510,6 @@ Ctrl+C để dừng. Không đặt interval quá ngắn hoặc chạy truy vấn
 
     Mở hai session trên database lab. Session A chạy `BEGIN;` rồi `UPDATE psql_lab.bookings SET status = 'CONFIRMED' WHERE id = 1;`. Session B chạy `SET lock_timeout = '5s';` rồi UPDATE cùng dòng. Quan sát blocking bằng session thứ ba trong khoảng thời gian chờ. Kết thúc bằng `ROLLBACK;` ở session A, reset timeout ở B bằng `RESET lock_timeout;`. Không mô phỏng lock trên production.
 
-## 12. Cấu hình Material for MkDocs
-
-Gộp các extension sau vào cấu hình hiện có, không tạo hai khóa `markdown_extensions` trùng nhau.
-
-```yaml
-theme:
-  name: material
-  features:
-    - content.code.copy
-markdown_extensions:
-  - admonition
-  - pymdownx.details
-  - pymdownx.highlight
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.tabbed:
-      alternate_style: true
-  - pymdownx.tasklist:
-      custom_checkbox: true
-  - tables
-```
-
-!!! tip "Nếu admonition không hiển thị"
-
-    Kiểm tra extension `admonition`, `pymdownx.details` và indent nội dung bằng 4 dấu cách. Đặt một dòng trống sau tiêu đề admonition. Không bọc toàn bộ bài viết trong code fence Markdown.
-
-Kiểm tra bằng `mkdocs build --strict` và `mkdocs serve` trong project.
-
 ## 13. Tài liệu tham khảo
 
 - [PostgreSQL 18 — psql](https://www.postgresql.org/docs/18/app-psql.html)
@@ -549,7 +518,5 @@ Kiểm tra bằng `mkdocs build --strict` và `mkdocs serve` trong project.
 - [PostgreSQL — Monitoring statistics](https://www.postgresql.org/docs/18/monitoring-stats.html)
 - [PostgreSQL — EXPLAIN](https://www.postgresql.org/docs/18/sql-explain.html)
 - [AWS — Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html)
-- [Material for MkDocs — Reference](https://squidfunk.github.io/mkdocs-material/reference/)
 
 *Phạm vi kiểm chứng: các cú pháp dựa trên tài liệu chính thức PostgreSQL 18; ví dụ chưa được thực thi trên database hoặc build trong project MkDocs của người đọc. Thay hostname, role, database và đường dẫn mẫu trước khi sử dụng.*
-

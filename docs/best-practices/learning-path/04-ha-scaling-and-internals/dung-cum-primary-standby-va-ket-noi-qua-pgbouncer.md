@@ -2,6 +2,22 @@
 
 Dựng lab Linux có primary pg1, standby pg2 cùng major và PgBouncer tại pool.lab. Giả định DNS nội bộ hoạt động, role repl đã có LOGIN REPLICATION và pg1 cho phép replication từ pg2 bằng SCRAM.
 
+## Chuẩn bị primary và kiểm tra HBA
+
+Ví dụ mạng riêng có pg1 ở 10.20.0.11, pg2 ở 10.20.0.12. Cả hai dùng PostgreSQL 16 và storage độc lập. Chạy trên pg1 bằng role quản trị trước bước sao chép. Nếu cần tạo repl, chạy CREATE ROLE repl LOGIN REPLICATION rồi dùng `\password repl` trong psql.
+
+```sql
+SHOW wal_level;
+SHOW max_wal_senders;
+SELECT rolname, rolcanlogin, rolreplication FROM pg_roles WHERE rolname='repl';
+SELECT line_number, database, user_name, address, auth_method, error
+FROM pg_hba_file_rules WHERE error IS NOT NULL OR 'repl'=ANY(user_name);
+```
+
+Cần wal_level replica hoặc logical và hai WAL sender còn trống. Với TLS đã cấu hình, thêm dòng `hostssl replication repl 10.20.0.12/32 scram-sha-256` theo đúng thứ tự HBA rồi reload. Trên pg2, đặt passfile quyền 0600, dùng replication ở trường database và hostname khớp pg1. Xác minh chứng thư với sslmode=verify-full và CA của lab.
+
+Trước khi start pg2, kiểm tra bản sao có mang listen_addresses riêng của pg1 hay đường dẫn tuyệt đối ra ngoài PGDATA. Cấu hình lại địa chỉ của pg2 và HBA cho client kiểm thử. Không cho hai instance dùng chung thư mục dữ liệu. Nếu pg_is_in_recovery trả false trên pg2, cô lập instance và kiểm tra standby.signal trước khi cấp traffic.
+
 ## Thực hành trên dòng lệnh
 
 ```bash

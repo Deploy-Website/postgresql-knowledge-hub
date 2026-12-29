@@ -32,6 +32,22 @@ FROM tickets;
 
 Thử riêng UPDATE open_tickets SET state='closed' WHERE id=1 trong autocommit. PostgreSQL từ chối thay đổi qua view. Lệnh tương đương trên bảng gốc vẫn chịu các quyền và constraint của bảng gốc.
 
+## Đối chiếu quyền ghi thực tế
+
+Giữ phiên đã tạo open_tickets. Truy vấn sau tách khả năng cập nhật của định nghĩa view khỏi quyền UPDATE được cấp cho tài khoản hiện tại.
+
+```sql
+SELECT table_name, check_option, is_updatable,
+       has_table_privilege('open_tickets','UPDATE') AS may_update
+FROM information_schema.views
+WHERE table_schema=pg_my_temp_schema()::regnamespace::text
+  AND table_name='open_tickets';
+```
+
+Trong phiên chủ sở hữu, kỳ vọng LOCAL, YES và true. Điều kiện CHECK OPTION vẫn có thể từ chối bản ghi sau cập nhật. Để kiểm tra quyền ứng dụng, cần view thường trong schema lab vì bảng tạm chỉ dùng được trong một phiên.
+
+Nếu view lồng nhau, phân biệt LOCAL với CASCADED. LOCAL chỉ kiểm tra điều kiện của chính view và các điều kiện đã được yêu cầu ở tầng dưới. CASCADED mở rộng kiểm tra qua các view nền có thể cập nhật.
+
 !!! warning "Lưu ý khi áp dụng"
 
     Định nghĩa có thể là NULL khi role không sở hữu view. Phần preview bị cắt, dùng pg_get_viewdef để xem đầy đủ. Materialized view nằm trong pg_matviews.

@@ -637,22 +637,7 @@ dữ liệu cần thiết, rồi import có kiểm soát. Đây là cách giảm
   create-db-instance](https://docs.aws.amazon.com/cli/latest/reference/rds/create-db-instance.html)
 - [AWS – Aurora Backup and
   Restore](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html)
-- [Material for MkDocs –
-  Reference](https://squidfunk.github.io/mkdocs-material/reference/)
-
-## 13. Gợi ý vị trí trong MkDocs
-
-``` yaml
-nav:
-  - Database:
-      - PostgreSQL:
-          - SQL Dump: database/postgresql/postgresql-sql-dump.md
-          - pg_upgrade: database/postgresql/postgresql-pg-upgrade.md
-          - postgresql.conf & pg_hba.conf: database/postgresql/postgresql-conf-pg-hba-conf.md
-          - Khôi phục bảng bằng PITR: database/postgresql/postgresql-pitr-table-recovery.md
-```
 
 Các ví dụ AWS sử dụng Region Tokyo (`ap-northeast-1`) và Aurora
 PostgreSQL. Cần điều chỉnh identifier, engine version, instance class,
 network và quyền IAM theo môi trường thực tế.
-

@@ -16,11 +16,13 @@ ORDER BY 3 DESC;
 
 Active chờ Lock cần tra blocker. Idle với ClientRead thường đang đợi lệnh từ client. Active không có wait event cần kiểm tra cả CPU và kế hoạch truy vấn.
 
-## Bài thực hành liên quan
+## Triage khi API tăng thời gian phản hồi
 
-- [Dynamic Tracing](dynamic-tracing.md)
-- [Standard Unix Tools](standard-unix-tools.md)
-- [USE, RED & Golden Signals](use-red-golden-signals.md)
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [USE, RED & Golden Signals](use-red-golden-signals.md) | Chọn một endpoint, ghi tốc độ, lỗi, p95 và độ dài hàng đợi cùng một cửa sổ |
+| [Standard Unix Tools](standard-unix-tools.md) | Tìm PID và thiết bị thực, đối chiếu CPU, I/O với wait event để đặt giả thuyết có thể kiểm tra |
+| [Dynamic Tracing](dynamic-tracing.md) | Chỉ thu probe của PID lab khi mẫu định kỳ không giải thích được sự kiện ngắn, giới hạn thời lượng và chi phí |
 
 !!! tip "Bài tập tự kiểm tra"
 

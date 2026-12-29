@@ -27,6 +27,19 @@ SHOW hot_standby_feedback;
 
 Nếu standby phục vụ failover, ghi lại lượng WAL chưa replay khi tăng thời gian chờ. Với replica dùng cho báo cáo, đo thêm dung lượng bảng nguồn trước và sau khi bật feedback.
 
+## Phân biệt dữ liệu cũ và snapshot cũ
+
+Trên primary đã commit đơn thử, ghi lại LSN bằng pg_current_wal_flush_lsn() khi synchronous_commit đang bật. Truy vấn sau trên standby dùng LSN minh họa. Thay nó bằng giá trị vừa lấy từ đúng primary trên cùng timeline.
+
+```sql
+SELECT pg_is_in_recovery(), pg_last_wal_replay_lsn() AS replayed,
+       pg_last_wal_replay_lsn() >= '0/3000040'::pg_lsn AS caught_up;
+```
+
+Nếu chưa đạt mốc, đợi có giới hạn hoặc đọc qua primary. Nếu đã đạt, mở transaction mới rồi đọc theo khóa đơn. Với Repeatable Read, transaction mở trước đó vẫn có thể giữ snapshot cũ dù replay đã vượt mốc.
+
+Cần kiểm tra thêm database, schema, role và chính sách RLS khi bản ghi chưa xuất hiện. Sau failover, xác minh lịch sử timeline trước khi dùng phép so LSN. Giá trị lớn hơn ở một nhánh khác chưa đảm bảo chứa cùng giao dịch.
+
 !!! warning "Lưu ý khi áp dụng"
 
     hot_standby_feedback có thể giảm xung đột snapshot nhưng kéo dài thời gian giữ dead tuple trên primary. max_standby_streaming_delay giới hạn thời gian trì hoãn replay tích lũy.

@@ -14,11 +14,13 @@ ORDER BY customer,amount;
 
 Ba hàng vẫn xuất hiện. Hai dòng của An đều có total bằng 50. GROUP BY theo khách sẽ chỉ còn hai dòng.
 
-## Bài thực hành liên quan
+## Từ mô hình đơn hàng tới báo cáo
 
-- [Foreign Keys trong PostgreSQL](foreign-keys.md)
-- [Views trong PostgreSQL](views.md)
-- [Window Functions trong PostgreSQL](window-functions.md)
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [Foreign Keys trong PostgreSQL](foreign-keys.md) | Chặn dòng hàng tham chiếu đơn không tồn tại và chọn hành vi khi xóa đơn cha |
+| [Views trong PostgreSQL](views.md) | Đóng gói phép nối thành view, xác nhận một đơn có ba dòng hàng không bị tính tiền ba lần |
+| [Window Functions trong PostgreSQL](window-functions.md) | Tính lũy kế theo khách với thứ tự gồm ngày và mã đơn để tránh kết quả không xác định khi trùng ngày |
 
 !!! tip "Bài tập tự kiểm tra"
 

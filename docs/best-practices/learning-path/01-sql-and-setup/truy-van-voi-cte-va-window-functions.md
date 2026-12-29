@@ -607,32 +607,6 @@ Không có một độ phức tạp chung cho mọi window function hoặc CTE. 
 
     Kết quả: 101 có 1 lần, 102 có 0 lần; không tính lần đầu tiên.
 
-## 10. Cấu hình Material for MkDocs
-
-Bổ sung các extension còn thiếu vào cấu hình hiện tại (không thay thế toàn bộ `mkdocs.yml`).
-
-```yaml title="mkdocs.yml"
-markdown_extensions:
-  - admonition
-  - tables
-  - pymdownx.details
-  - pymdownx.highlight
-  - pymdownx.inlinehilite
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.tabbed:
-      alternate_style: true
-  - pymdownx.tasklist:
-      custom_checkbox: true
-```
-
-!!! tip "Quy tắc indentation"
-
-    Nội dung bên trong admonition, collapsible block và content tab phải thụt ít nhất 4 dấu cách so với dòng khai báo. Chừa dòng trống trước nội dung. Không bọc toàn bộ bài trong code fence.
-
 ## 11. Tổng kết
 
 CTE giúp chia nhỏ logic nghiệp vụ; Window Functions giúp phân tích dữ liệu mà giữ được chi tiết từng dòng. Kết hợp hai kỹ thuật để xây dựng truy vấn latest snapshot, top N, audit thay đổi và báo cáo tích lũy. Hiệu năng phụ thuộc execution plan, số dòng và tài nguyên chứ không phụ thuộc đơn thuần việc có dùng WITH hay OVER.
@@ -645,7 +619,3 @@ CTE giúp chia nhỏ logic nghiệp vụ; Window Functions giúp phân tích d�
 - [PostgreSQL 18 — EXPLAIN](https://www.postgresql.org/docs/18/sql-explain.html)
 - [PostgreSQL 18 — SELECT](https://www.postgresql.org/docs/18/sql-select.html)
 - [PostgreSQL 18 — Indexes](https://www.postgresql.org/docs/18/indexes.html)
-- [Material for MkDocs — Admonitions](https://squidfunk.github.io/mkdocs-material/reference/admonitions/)
-- [Material for MkDocs — Content Tabs](https://squidfunk.github.io/mkdocs-material/reference/content-tabs/)
-- [Material for MkDocs — Diagrams](https://squidfunk.github.io/mkdocs-material/reference/diagrams/)
-

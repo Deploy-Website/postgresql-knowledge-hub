@@ -519,30 +519,6 @@ DROP DATABASE event_trigger_lab;
 
     Event Trigger phù hợp để quản trị DDL, không thay thế DML Trigger, phân quyền hoặc audit bên ngoài. Command-end không phải commit. sql_drop nhận diện object mất trực tiếp lẫn gián tiếp. table_rewrite giúp cảnh báo migration nhưng không bao phủ mọi rewrite. Login trigger cần kiểm soát đặc biệt vì nguy cơ lockout.
 
-## 18. Cấu hình Material for MkDocs
-
-Gộp các extension sau vào `mkdocs.yml` hiện tại (không tạo khóa markdown_extensions trùng):
-
-```yaml
-markdown_extensions:
-  - admonition
-  - attr_list
-  - tables
-  - pymdownx.details
-  - pymdownx.highlight
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.tabbed:
-      alternate_style: true
-  - pymdownx.tasklist:
-      custom_checkbox: true
-```
-
-Admonition và content tab phải thụt 4 dấu cách, có dòng trống trước nội dung. Nếu cần nút tải trên website, copy bản Markdown vào `docs/downloads/postgresql-event-triggers.md` hoặc thư mục static được cấu hình và dùng link tương đối phù hợp; lưu ý MkDocs có thể render file .md thành HTML, nên cấu hình static download hoặc dùng file ZIP nếu cần tải nguyên bản.
-
 ## 19. Tài liệu tham khảo
 
 - [PostgreSQL 18 – Event Triggers](https://www.postgresql.org/docs/18/event-triggers.html)
@@ -552,7 +528,6 @@ Admonition và content tab phải thụt 4 dấu cách, có dòng trống trư�
 - [PostgreSQL 16 – Event Trigger Behavior](https://www.postgresql.org/docs/16/event-trigger-definition.html)
 - [AWS – rds_superuser](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Appendix.PostgreSQL.CommonDBATasks.Roles.rds_superuser.html)
 - [AWS – Delegated Extension Support](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora_delegated_ext.html)
-- [Material for MkDocs – Reference](https://squidfunk.github.io/mkdocs-material/reference/)
 
 !!! note "Phạm vi kiểm chứng"
 

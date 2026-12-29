@@ -586,29 +586,6 @@ Retry phải nằm ngoài transaction đã thất bại, dùng transaction mới
 
     Chỉ trong database thử nghiệm, sau khi đóng các transaction lab, có thể chạy `DROP SCHEMA perf_lab CASCADE;` để xóa toàn bộ dữ liệu thực hành. Không chạy trên schema chứa dữ liệu thật.
 
-## 10. Cấu hình Material for MkDocs
-
-Gộp các extension dưới đây vào cấu hình hiện có, tránh khai báo trùng khóa YAML hoặc ghi đè các tùy chọn khác.
-
-```yaml
-markdown_extensions:
-  - admonition
-  - pymdownx.details
-  - pymdownx.highlight
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.tabbed:
-      alternate_style: true
-  - pymdownx.tasklist:
-      custom_checkbox: true
-  - tables
-```
-
-Admonition và tab cần dòng trống sau khai báo, nội dung thụt 4 dấu cách (không dùng tab). Với code fence trong admonition/tab, thụt cả fence và nội dung.
-
 ## 11. Tài liệu tham khảo
 
 - [PostgreSQL 18 — Using EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html)
@@ -622,9 +599,7 @@ Admonition và tab cần dòng trống sau khai báo, nội dung thụt 4 dấu 
 - [PostgreSQL 18 — Client Connection Defaults](https://www.postgresql.org/docs/18/runtime-config-client.html)
 - [PostgreSQL 18 — Resource Consumption](https://www.postgresql.org/docs/18/runtime-config-resource.html)
 - [PostgreSQL 18 — Error Codes](https://www.postgresql.org/docs/18/errcodes-appendix.html)
-- [Material for MkDocs — Reference](https://squidfunk.github.io/mkdocs-material/reference/)
 
 !!! success "Takeaway"
 
     Query nhanh không đồng nghĩa với transaction an toàn. Hãy giảm dữ liệu cần xử lý bằng plan và index phù hợp, bảo vệ invariant bằng atomic statement hoặc locking đúng phạm vi, giữ transaction ngắn và xác minh bằng workload thực tế.
-

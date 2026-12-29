@@ -14,11 +14,16 @@ WHERE oid='pg_class'::regclass;
 
 relpages và reltuples là ước lượng. So kích thước hiện tại với số trang nhân block_size, rồi đọc EXPLAIN để xem planner dự đoán bao nhiêu hàng.
 
-## Bài thực hành liên quan
+## Phân tích báo cáo chậm sau một đợt nạp
 
-- [Built-in Index Access Methods](built-in-index-access-methods.md)
-- [Database Physical Storage](database-physical-storage.md)
-- [Planner Statistics](planner-statistics.md)
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [Database Physical Storage](database-physical-storage.md) | So heap, TOAST và index trước và sau khi thêm dữ liệu, chú ý cột văn bản lớn |
+| [Planner Statistics](planner-statistics.md) | Chạy ANALYZE đúng bảng rồi đối chiếu số hàng ước lượng với số hàng trả thực tế tại nút sai lệch đầu tiên |
+| [Built-in Index Access Methods](built-in-index-access-methods.md) | Thử một index phù hợp với toán tử lọc, đo cả block đọc và thời gian nạp dữ liệu |
+
+### Đọc thêm
+
 - [Transaction Processing](transaction-processing.md)
 
 !!! tip "Bài tập tự kiểm tra"

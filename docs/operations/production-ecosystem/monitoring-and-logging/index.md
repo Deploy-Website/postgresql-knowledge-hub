@@ -14,13 +14,18 @@ WHERE datname=current_database();
 
 Ghi cùng múi giờ giữa dashboard và log. numbackends là mức tại thời điểm đo, deadlocks là số tích lũy cần tính chênh lệch giữa hai mẫu.
 
-## Bài thực hành liên quan
+## Từ khoảng trống trên dashboard đến nguyên nhân
 
-- [Grafana](grafana.md)
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [Grafana](grafana.md) | Kiểm tra múi giờ, khoảng truy vấn và selector sau khi thay biến instance trong panel |
+| [Prometheus](prometheus.md) | Dùng up và absent_over_time để tách mất target khỏi lỗi thu thập đang tiếp diễn |
+| [postgres_exporter](postgres_exporter.md) | Truy cập metrics từ cùng mạng Prometheus, so trạng thái HTTP và kết nối của exporter tới PostgreSQL |
+
+### Đọc thêm
+
 - [pgBadger](pgbadger.md)
 - [pgcenter](pgcenter.md)
-- [postgres_exporter](postgres_exporter.md)
-- [Prometheus](prometheus.md)
 
 !!! tip "Bài tập tự kiểm tra"
 

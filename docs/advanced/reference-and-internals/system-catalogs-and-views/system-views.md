@@ -28,6 +28,23 @@ ORDER BY xact_start;
 
 Nếu idle_for gần bằng age, tìm đoạn code chờ dịch vụ khác trong transaction. Trước khi can thiệp, xác nhận phiên có đang giữ khóa hoặc snapshot gây ảnh hưởng hay không.
 
+## Ghép phiên chờ và phiên giữ khóa
+
+Mở riêng cửa sổ quản trị khi tái hiện một UPDATE đang chờ. Mỗi PID bị chặn có thể liên quan tới nhiều blocker, nên tách mảng PID thành từng hàng trước khi nối.
+
+```sql
+SELECT a.pid AS waiting, x.pid AS blocking, b.state,
+       b.application_name, b.xact_start
+FROM pg_stat_activity a
+CROSS JOIN LATERAL unnest(pg_blocking_pids(a.pid)) x(pid)
+LEFT JOIN pg_stat_activity b ON b.pid=x.pid
+WHERE a.wait_event_type='Lock';
+```
+
+Chọn PID xuất hiện nhiều lần ở cột blocking rồi kiểm tra xem chính nó có nằm trong cột waiting không. Nếu có, lần theo chuỗi tới điểm đầu. LEFT JOIN giữ lại PID chưa tra được, kể cả trường hợp blocker là prepared transaction với PID 0.
+
+Kết quả có thể thay đổi ngay trong lúc quan sát. Lấy thêm mẫu trước khi hành động. Nếu blocker đang idle in transaction, hủy một câu query đã kết thúc không giải phóng transaction đó.
+
 !!! warning "Lưu ý khi áp dụng"
 
     Thông tin của role khác có thể bị ẩn. Lấy mẫu ở các transaction riêng và giới hạn người đọc nội dung query vì có thể chứa dữ liệu khách hàng.

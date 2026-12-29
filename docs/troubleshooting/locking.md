@@ -19,6 +19,7 @@ ORDER BY duration DESC NULLS LAST;
 - Ưu tiên xử lý logic ứng dụng; chỉ hủy query/session khi đã đánh giá tác động.
 
 ## Tái hiện với hai phiên và một cửa sổ quan sát
+
 Trong lab, mở ba phiên psql tới cùng database. Ở A, tạo dữ liệu trong autocommit trước khi mở transaction giữ khóa.
 
 ```sql
@@ -40,5 +41,19 @@ Trong lúc B chờ, chạy truy vấn đầu bài ở C. PID trong blocking_pids
 ## Phân biệt chờ khóa với deadlock
 
 Ở đây chỉ B chờ A. Deadlock cần chu trình phụ thuộc, chẳng hạn A chờ hàng B giữ và B cũng chờ hàng A giữ. Với SQLSTATE 40P01, rollback và thử lại toàn bộ giao dịch khi nghiệp vụ cho phép. Thống nhất thứ tự lấy khóa giữa các luồng để giảm nguy cơ lặp lại.
+
+## Tìm người giữ khóa trong phiên C
+
+```sql
+SELECT a.pid AS waiting_pid, b.pid AS blocker_pid, b.backend_start,
+       b.usename, b.application_name, b.state, b.xact_start,
+       clock_timestamp()-b.state_change AS time_in_state
+FROM pg_stat_activity a
+CROSS JOIN LATERAL unnest(pg_blocking_pids(a.pid)) AS x(pid)
+LEFT JOIN pg_stat_activity b ON b.pid=x.pid
+WHERE a.datname=current_database() AND a.wait_event_type='Lock';
+```
+
+Nếu A đang idle in transaction, ứng dụng phải kết thúc transaction đó bằng COMMIT hoặc ROLLBACK theo kết quả nghiệp vụ. Hủy câu lệnh đã chạy xong không giải phóng khóa. Sau thử nghiệm, chạy `RESET lock_timeout;` ở B và xác nhận truy vấn trên không còn cặp A, B.
 
 Tham khảo: [Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html), [Monitoring](https://www.postgresql.org/docs/current/monitoring-stats.html).

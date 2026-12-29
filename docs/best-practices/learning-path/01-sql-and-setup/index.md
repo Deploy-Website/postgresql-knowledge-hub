@@ -14,12 +14,17 @@ RETURNING *;
 
 Thử nhập lại id 1 và sau đó nhập id 2 với số lượng âm. Trong autocommit, hai lỗi độc lập và hàng hợp lệ ban đầu vẫn còn.
 
-## Bài thực hành liên quan
+## Bài cuối giai đoạn về nhập đơn hàng
+
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [Thực hành lệnh psql](thuc-hanh-lenh-psql.md) | Tạo script psql chạy từ đầu trên database trống, trả mã lỗi nếu một bước thất bại |
+| [Thiết kế bảng và kiểm tra ràng buộc — Best Practices](thiet-ke-bang-va-kiem-tra-rang-buoc.md) | Thử hai đơn trùng mã ngoài, số lượng âm và khách hàng không tồn tại, ghi SQLSTATE từng ca |
+| [Truy vấn với CTE và Window Functions](truy-van-voi-cte-va-window-functions.md) | Lấy đơn mới nhất từng khách với tiêu chí phụ theo id khi hai thời điểm bằng nhau |
+
+### Đọc thêm
 
 - [Cài PostgreSQL trên Linux hoặc Docker](cai-postgresql-tren-linux-hoac-docker.md)
-- [Thiết kế bảng và kiểm tra ràng buộc — Best Practices](thiet-ke-bang-va-kiem-tra-rang-buoc.md)
-- [Thực hành lệnh psql](thuc-hanh-lenh-psql.md)
-- [Truy vấn với CTE và Window Functions](truy-van-voi-cte-va-window-functions.md)
 
 !!! tip "Bài tập tự kiểm tra"
 

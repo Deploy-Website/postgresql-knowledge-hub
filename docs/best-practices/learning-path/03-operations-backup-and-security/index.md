@@ -12,11 +12,13 @@ SELECT current_user, inet_client_addr(), current_setting('port'), pg_is_in_recov
 
 Địa chỉ có thể NULL nếu kết nối qua socket Unix. Ghi lại role, cổng và vai trò node trước khi sửa HBA hoặc thử restore.
 
-## Bài thực hành liên quan
+## Diễn tập khôi phục bảng đã xóa
 
-- [Khôi phục bảng đã xóa bằng PITR](khoi-phuc-bang-da-xoa-bang-pitr.md)
-- [Theo dõi Autovacuum và pg_stat_statements](theo-doi-autovacuum-va-pg_stat_statements.md)
-- [postgresql.conf và pg_hba.conf](tinh-chinh-postgresqlconf-va-pg_hbaconf.md)
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [postgresql.conf và pg_hba.conf](tinh-chinh-postgresqlconf-va-pg_hbaconf.md) | Ghi lại role sẽ restore, địa chỉ máy lab, quyền tối thiểu và nơi lấy bản cấu hình còn tốt |
+| [Theo dõi Autovacuum và pg_stat_statements](theo-doi-autovacuum-va-pg_stat_statements.md) | Chụp tải nền, WAL và truy vấn tiêu biểu trước khi tạo dữ liệu thử, để có mốc so sau restore |
+| [Khôi phục bảng đã xóa bằng PITR](khoi-phuc-bang-da-xoa-bang-pitr.md) | Khôi phục vào cluster riêng, đối chiếu ID đơn và quyền đọc bằng tài khoản ứng dụng trước khi kết luận |
 
 !!! tip "Bài tập tự kiểm tra"
 

@@ -504,31 +504,6 @@ DROP DATABASE hotel_extension_lab;
     - Backup cần package tương thích, không chỉ file dump.
     - Với Aurora, chọn extension được hỗ trợ, pg_tle hoặc migration tùy bài toán.
 
-## 13. Cấu hình Material for MkDocs
-
-Gộp các extension dưới đây vào `mkdocs.yml` hiện tại, không ghi đè toàn bộ cấu hình dự án. Nội dung admonition và tab được indent 4 dấu cách.
-
-```yaml title="mkdocs.yml"
-theme:
-  name: material
-  features:
-    - content.code.copy
-    - content.tabs.link
-markdown_extensions:
-  - admonition
-  - pymdownx.details
-  - pymdownx.highlight
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.tabbed:
-      alternate_style: true
-  - pymdownx.tasklist:
-      custom_checkbox: true
-```
-
 ## 14. Tài liệu chính thức
 
 - [PostgreSQL 18: Packaging Related Objects into an Extension](https://www.postgresql.org/docs/18/extend-extensions.html)
@@ -537,8 +512,5 @@ markdown_extensions:
 - [PostgreSQL 18: CREATE EXTENSION](https://www.postgresql.org/docs/18/sql-createextension.html)
 - [PostgreSQL 18: ALTER EXTENSION](https://www.postgresql.org/docs/18/sql-alterextension.html)
 - [AWS: Trusted Language Extensions](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/PostgreSQL_trusted_language_extension.html)
-- [Material for MkDocs: Admonitions](https://squidfunk.github.io/mkdocs-material/reference/admonitions/)
-- [Material for MkDocs: Content tabs](https://squidfunk.github.io/mkdocs-material/reference/content-tabs/)
-- [Material for MkDocs: Diagrams](https://squidfunk.github.io/mkdocs-material/reference/diagrams/)
 
 *Các kết quả lab là kết quả dự kiến; chưa thực thi trên PostgreSQL/Aurora trong môi trường soạn tài liệu.*

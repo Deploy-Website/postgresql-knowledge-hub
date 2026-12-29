@@ -12,13 +12,18 @@ SELECT inet_server_addr(), pg_is_in_recovery(), current_setting('transaction_rea
 
 Ghi kết quả qua từng proxy và trực tiếp từng node. Trong trạng thái ổn định cần đúng một primary nhận ghi. Xác nhận bằng giao dịch thử có ID duy nhất trong lab.
 
-## Bài thực hành liên quan
+## Kiểm tra endpoint ghi từ trong ra ngoài
+
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [Patroni](patroni.md) | Xác minh leader còn giữ lock trong DCS và đúng một node trả HTTP 200 cho /primary |
+| [HAProxy](haproxy.md) | Kiểm tra cả REST lẫn cổng SQL từ máy proxy rồi mở kết nối mới đến frontend |
+| [Keepalived](keepalived.md) | Khi từng proxy đều tốt nhưng VIP không truy cập được, xác minh nơi giữ IP và đường mạng từ client |
+
+### Đọc thêm
 
 - [Consul](consul.md)
 - [etcd](etcd.md)
-- [HAProxy](haproxy.md)
-- [Keepalived](keepalived.md)
-- [Patroni](patroni.md)
 
 !!! tip "Bài tập tự kiểm tra"
 

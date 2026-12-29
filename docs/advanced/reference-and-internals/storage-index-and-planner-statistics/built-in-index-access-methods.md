@@ -36,6 +36,23 @@ WHERE indrelid='events'::regclass;
 
 Nếu thấy Index Only Scan, đọc Heap Fetches để biết có bao nhiêu lần vẫn phải tra heap. Chạy VACUUM events ngoài transaction ở lab rồi so lại. Không suy luận hiệu quả chỉ từ tên nút.
 
+## Thử BRIN với dữ liệu có thứ tự
+
+Bảng events được tạo theo id tăng dần. Thêm chỉ mục BRIN chia khoảng 8 trang cho lab. Kiểm tra trên bảng chưa có B-tree thứ hai cạnh tranh bằng cách dùng bản sao độc lập.
+
+```sql
+CREATE TEMP TABLE event_history AS SELECT id FROM events ORDER BY id;
+CREATE INDEX history_brin ON event_history USING brin(id)
+WITH (pages_per_range=8);
+ANALYZE event_history;
+EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM event_history
+WHERE id BETWEEN 9000 AND 9010;
+```
+
+BRIN lưu tóm tắt theo dải trang nên có thể trả cả trang chứa hàng không khớp. Nếu thấy Bitmap Heap Scan, đọc Rows Removed by Index Recheck và số block lossy. Với bảng nhỏ planner vẫn có thể chọn Seq Scan.
+
+Tạo lại bản sao theo ORDER BY random() ở một phiên khác và so correlation trong pg_stats. Khi mỗi dải chứa gần đủ min và max, BRIN khó loại block. Đổi pages_per_range trên lab để đo đánh đổi kích thước và độ chọn lọc.
+
 !!! warning "Lưu ý khi áp dụng"
 
     Planner có thể chọn Seq Scan khi đọc phần lớn bảng. Đo cả chi phí ghi và kích thước index trước khi giữ hai index phục vụ cùng một nhóm truy vấn.

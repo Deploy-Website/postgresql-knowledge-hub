@@ -39,6 +39,30 @@ WHERE tgrelid='depot'::regclass AND NOT tgisinternal;
 
 Mã mới là HCM. UPDATE OF code kích hoạt theo danh sách cột trong SET, kể cả khi giá trị gán bằng giá trị cũ. Nếu bước xử lý tốn chi phí, cân nhắc điều kiện WHEN cho trigger UPDATE riêng.
 
+## Ghi nhận thay đổi thật bằng AFTER ROW
+
+Giữ bảng depot và dòng HCM từ ví dụ trước. Trigger thứ hai nhận giá trị sau chuẩn hóa. WHEN giúp loại lần ghi mà giá trị cuối cùng không đổi.
+
+```sql
+CREATE TEMP TABLE code_log(old_code text, new_code text);
+CREATE FUNCTION pg_temp.log_code() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    INSERT INTO code_log VALUES(OLD.code,NEW.code);
+    RETURN NULL;
+END;
+$$;
+CREATE TRIGGER audit_code AFTER UPDATE ON depot FOR EACH ROW
+WHEN (OLD.code IS DISTINCT FROM NEW.code)
+EXECUTE FUNCTION pg_temp.log_code();
+UPDATE depot SET code=' hcm ';
+UPDATE depot SET code=' dn ';
+SELECT * FROM code_log;
+```
+
+Lần đầu BEFORE đưa giá trị trở lại HCM nên không có log. Lần sau ghi đúng một dòng HCM sang DN. Giá trị trả về của AFTER ROW bị bỏ qua. RETURN NULL tại đây không hủy UPDATE.
+
+Dữ liệu trong code_log cùng transaction với UPDATE nên cũng mất khi rollback. Nếu cần audit cả thao tác thất bại, đánh giá log hệ thống riêng với chính sách ẩn thông tin nhạy cảm.
+
 !!! warning "Lưu ý khi áp dụng"
 
     RETURN NULL trong BEFORE ROW bỏ qua hàng. Với DELETE hãy xét OLD. Bổ sung CHECK nếu muốn từ chối chuỗi trống sau btrim.

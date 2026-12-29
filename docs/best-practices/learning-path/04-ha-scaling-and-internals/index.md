@@ -12,11 +12,13 @@ SELECT inet_server_addr(), pg_is_in_recovery(), current_setting('transaction_rea
 
 Chạy qua endpoint đọc và ghi. Trên standby đang replay kỳ vọng true và on. Ghi lại kết quả cả trước và sau khi kết nối lại.
 
-## Bài thực hành liên quan
+## Kiểm tra khả năng phục hồi sau thay đổi
 
-- [Diễn tập failover với Patroni](dien-tap-failover-voi-patroni.md)
-- [Dựng cụm Primary – Standby và kết nối qua PgBouncer](dung-cum-primary-standby-va-ket-noi-qua-pgbouncer.md)
-- [Nâng cấp PostgreSQL bằng pg_upgrade](nang-cap-postgresql-bang-pg_upgrade.md)
+| Bài thực hành | Việc cần kiểm tra |
+| --- | --- |
+| [Dựng cụm Primary – Standby và kết nối qua PgBouncer](dung-cum-primary-standby-va-ket-noi-qua-pgbouncer.md) | Chứng minh kết nối qua pool đi tới primary và một mã vừa commit xuất hiện trên standby |
+| [Diễn tập failover với Patroni](dien-tap-failover-voi-patroni.md) | Chuyển vai trò có kế hoạch, ghi số giây client gián đoạn và đối chiếu danh sách giao dịch xác nhận |
+| [Nâng cấp PostgreSQL bằng pg_upgrade](nang-cap-postgresql-bang-pg_upgrade.md) | Diễn tập nâng cấp trên bản sao riêng, đo cửa sổ dừng và thử phương án quay lại trước khi mở ghi |
 
 !!! tip "Bài tập tự kiểm tra"
 

@@ -493,27 +493,6 @@ Với database lab chuyên dụng, ngắt kết nối đến database đó rồi
 - [ ] Có giới hạn concurrency, thời gian và chi phí.
 - [ ] Có kế hoạch dọn dẹp dữ liệu thử nghiệm.
 
-## 14. Cấu hình Material for MkDocs
-
-Gộp các extension sau vào `mkdocs.yml` hiện tại; không tạo khóa `markdown_extensions` trùng lặp. Admonition và nội dung tab phải thụt 4 dấu cách; code fence bên trong cũng cần thụt tương ứng.
-
-```yaml
-markdown_extensions:
-  - admonition
-  - tables
-  - pymdownx.details
-  - pymdownx.highlight
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.tabbed:
-      alternate_style: true
-  - pymdownx.tasklist:
-      custom_checkbox: true
-```
-
 ## 15. Tài liệu tham khảo
 
 - [PostgreSQL 18 — Set Returning Functions](https://www.postgresql.org/docs/18/functions-srf.html)
@@ -523,11 +502,7 @@ markdown_extensions:
 - [PostgreSQL 18 — Progress Reporting](https://www.postgresql.org/docs/18/progress-reporting.html)
 - [PostgreSQL 18 — Using EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html)
 - [PostgreSQL 18 — CREATE TABLE](https://www.postgresql.org/docs/18/sql-createtable.html)
-- [Material for MkDocs — Admonitions](https://squidfunk.github.io/mkdocs-material/reference/admonitions/)
-- [Material for MkDocs — Content Tabs](https://squidfunk.github.io/mkdocs-material/reference/content-tabs/)
-- [Material for MkDocs — Diagrams](https://squidfunk.github.io/mkdocs-material/reference/diagrams/)
 
 !!! success "Ghi nhớ"
 
     Dữ liệu lớn chỉ là điều kiện cần. Phân phối dữ liệu thực tế, tính tái lập, workload đại diện và phép đo khách quan mới quyết định chất lượng của performance test.
-

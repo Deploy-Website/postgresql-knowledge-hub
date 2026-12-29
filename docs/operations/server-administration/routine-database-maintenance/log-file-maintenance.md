@@ -28,6 +28,20 @@ FROM pg_ls_logdir();
 
 Thời điểm sửa cuối chưa chắc là thời điểm tạo. Phân biệt file đang ghi với file đã đóng và kiểm tra quy tắc retention có bao phủ cả file đổi tên sau rotation.
 
+## Xác minh xoay log không gián đoạn
+
+Khi logging_collector đang bật và đã xác nhận log_filename có thành phần thời gian đủ phân biệt, dùng role được cấp quyền yêu cầu xoay log. Thực hiện trên lab với đích stderr và chạy câu cuối ở phiên mới sau vài giây.
+
+```sql
+SELECT pg_current_logfile('stderr');
+SELECT pg_rotate_logfile();
+SELECT pg_current_logfile('stderr');
+```
+
+Giá trị true cho biết đã gửi tín hiệu. Nếu tên không đổi, xem chu kỳ định dạng tên và log_destination. Gửi một truy vấn có application_name riêng rồi kiểm tra file mới có dòng phù hợp với chính sách ghi hiện tại hay không.
+
+Khi dùng logrotate ngoài PostgreSQL, xác nhận tiến trình đã mở file mới trước khi nén file cũ. Khi dùng journald hoặc container, đặt retention ở lớp đó. Tránh bật log_statement toàn hệ thống chỉ để tạo một dòng kiểm tra.
+
 !!! warning "Lưu ý khi áp dụng"
 
     Xoay file chưa đảm bảo xóa file cũ. Chỉ nén file đã đóng sau khi xác nhận chuyển kho, hạn chế quyền đọc và rà lại cấu hình log tham số nhạy cảm.

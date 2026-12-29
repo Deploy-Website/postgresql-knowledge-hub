@@ -42,4 +42,21 @@ ORDER BY sessions DESC;
 
 Lấy lại mẫu trong autocommit. Với phiên đã idle, query_start là lúc bắt đầu câu lệnh gần nhất. Dùng state_change để tính thời gian ở trạng thái hiện tại.
 
+## Đo thời gian giữ giao dịch
+
+Một phiên chỉ mất vài mili giây cho SELECT cuối nhưng vẫn có thể giữ transaction từ đầu request. So ba mốc dưới đây trên cùng một mẫu để phân biệt câu lệnh đang chạy với thời gian ứng dụng bỏ trống kết nối.
+
+```sql
+SELECT pid, state, clock_timestamp()-xact_start AS tx_age,
+       clock_timestamp()-state_change AS time_in_state,
+       pg_blocking_pids(pid) AS blocked_by
+FROM pg_stat_activity
+WHERE datname=current_database() AND xact_start IS NOT NULL
+  AND pid<>pg_backend_pid() ORDER BY xact_start;
+```
+
+Nếu tx_age là 12 phút và time_in_state là 11 phút ở trạng thái idle in transaction, điều tra lần gọi dịch vụ ngoài nằm giữa BEGIN và COMMIT. Nếu mảng blocked_by rỗng, phiên vẫn có thể là bên chặn người khác.
+
+Mở phiên khác để quan sát trong khi tái hiện một request. Ghi PID kèm backend_start, vì pool có thể trả backend cho request khác. Xác minh sau sửa bằng số phiên cùng trạng thái trong một khoảng tải tương đương.
+
 Tham khảo: [Monitoring database activity](https://www.postgresql.org/docs/current/monitoring-stats.html).

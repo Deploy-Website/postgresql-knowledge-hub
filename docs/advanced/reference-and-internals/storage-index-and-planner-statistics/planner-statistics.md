@@ -37,6 +37,19 @@ WHERE statistics_name='sales_dep';
 
 Vì city xác định zone nên chiều từ city tới zone có hệ số 1. Chiều ngược lại không xác định duy nhất city. Thử bỏ thống kê trên bảng lab và so lại plan để tách ảnh hưởng của ANALYZE.
 
+## Kiểm tra giới hạn của dependencies
+
+Quay lại dữ liệu city và zone. Nếu city là 12, zone bắt buộc là 2. Hãy thử một cặp giá trị không thể đồng thời đúng để hiểu điều gì thống kê phụ thuộc không biểu diễn.
+
+```sql
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM sales WHERE city=12 AND zone=3;
+```
+
+Kết quả thật là 0. Dependencies mô tả mức độ phụ thuộc, nhưng không lưu đầy đủ ánh xạ giá trị để chứng minh cặp điều kiện này mâu thuẫn. Vì vậy ước lượng có thể vẫn lớn hơn 0.
+
+Trong phiên lab, thử thêm thống kê MCV trên cặp cột, ANALYZE và so plan. Tập trung vào thay đổi của join hoặc đường truy cập trên truy vấn đại diện, thay vì chỉ tối ưu sai số ở bảng nhỏ.
+
 !!! warning "Lưu ý khi áp dụng"
 
     Dependencies hữu ích cho các phép so sánh bằng với hằng tương thích. Đừng suy rộng sang mọi phép nối hoặc khoảng. CREATE STATISTICS cần ANALYZE để thu thập mẫu.
