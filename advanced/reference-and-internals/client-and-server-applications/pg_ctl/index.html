@@ -6532,6 +6532,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pg_ctl
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -6548,6 +6566,58 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tren-dong-lenh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành trên dòng lệnh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8136,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8177,47 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tren-dong-lenh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành trên dòng lệnh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8234,23 @@
 
 
 <h1 id="pg_ctl">pg_ctl<a class="headerlink" href="#pg_ctl" title="Permanent link">&para;</a></h1>
+<p>pg_ctl điều khiển tiến trình PostgreSQL tự quản. Dùng đường dẫn tường minh để phân biệt các cluster chạy cùng máy trong lab.</p>
+<h2 id="thuc-hanh-tren-dong-lenh">Thực hành trên dòng lệnh<a class="headerlink" href="#thuc-hanh-tren-dong-lenh" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pg_ctl<span class="w"> </span>-D<span class="w"> </span>./lab-data<span class="w"> </span>-l<span class="w"> </span>./lab.log<span class="w"> </span>-o<span class="w"> </span><span class="s2">"-p 55432 -h 127.0.0.1"</span><span class="w"> </span>-w<span class="w"> </span>start
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>pg_ctl<span class="w"> </span>-D<span class="w"> </span>./lab-data<span class="w"> </span>status
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>psql<span class="w"> </span>-h<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>-p<span class="w"> </span><span class="m">55432</span><span class="w"> </span>-U<span class="w"> </span>labadmin<span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SHOW data_directory"</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Sau bài initdb, đối chiếu thư mục SQL trả về với đường dẫn tuyệt đối của lab-data. Nếu start thất bại, đọc dòng FATAL trong lab.log và kiểm tra cổng đang dùng.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý khi áp dụng</p>
+<p>Khi học xong chạy pg_ctl -D ./lab-data -m fast -w stop để ngắt các phiên và rollback giao dịch dở dang trong lab. Với dịch vụ do systemd hoặc Patroni quản lý hãy dùng cơ chế của nó.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">Client &amp; Server Applications</a></li>
+<li><a href="https://www.postgresql.org/docs/current/app-pg-ctl.html">PostgreSQL Manual · pg_ctl</a></li>
+</ul>
 
 
 

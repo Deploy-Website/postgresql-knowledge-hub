@@ -5164,6 +5164,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WAL-G
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -5180,6 +5198,58 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tren-dong-lenh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành trên dòng lệnh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8136,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8177,47 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tren-dong-lenh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành trên dòng lệnh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8234,22 @@
 
 
 <h1 id="wal-g">WAL-G<a class="headerlink" href="#wal-g" title="Permanent link">&para;</a></h1>
+<p>WAL-G lưu base backup và WAL vào object storage. Dùng prefix riêng cho từng cluster để tránh trộn file cùng tên sau khi dựng lại hệ thống.</p>
+<h2 id="thuc-hanh-tren-dong-lenh">Thực hành trên dòng lệnh<a class="headerlink" href="#thuc-hanh-tren-dong-lenh" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>wal-g<span class="w"> </span>backup-list
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>wal-g<span class="w"> </span>backup-fetch<span class="w"> </span>/lab/restore<span class="w"> </span>LATEST
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Trên máy phục hồi đã cấu hình đúng bucket, khóa giải mã và quyền đọc, chọn thư mục rỗng thuộc user PostgreSQL. Sau fetch, kiểm tra PG_VERSION. Để replay, cấu hình restore_command gọi wal-g wal-fetch "%f" "%p" và tạo recovery.signal.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý khi áp dụng</p>
+<p>LATEST phù hợp thử bản mới nhất. PITR về hôm qua cần bản kết thúc trước mốc đích. Cô lập archive đích và kiểm tra liên kết tablespace trước khởi động.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">Backup Enterprise</a></li>
+<li><a href="https://github.com/wal-g/wal-g/blob/master/docs/PostgreSQL.md">Tài liệu dự án · WAL-G</a></li>
+</ul>
 
 
 

@@ -4889,6 +4889,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Patroni
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -4905,6 +4923,58 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tren-dong-lenh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành trên dòng lệnh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8136,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8177,47 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tren-dong-lenh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành trên dòng lệnh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8234,23 @@
 
 
 <h1 id="patroni">Patroni<a class="headerlink" href="#patroni" title="Permanent link">&para;</a></h1>
+<p>Patroni phối hợp vai trò PostgreSQL qua leader lock trong DCS. Khi proxy báo hết backend ghi, đối chiếu trạng thái cụm với health check từ chính mạng proxy.</p>
+<h2 id="thuc-hanh-tren-dong-lenh">Thực hành trên dòng lệnh<a class="headerlink" href="#thuc-hanh-tren-dong-lenh" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>patronictl<span class="w"> </span>-c<span class="w"> </span>/etc/patroni.yml<span class="w"> </span>list<span class="w"> </span>shop
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{http_code}\n'</span><span class="w"> </span>http://pg1:8008/primary
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{http_code}\n'</span><span class="w"> </span>http://pg2:8008/primary
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Trong cụm ổn định dự kiến một HTTP 200 trên node leader. Nếu không có, phân biệt lỗi kết nối REST với phản hồi 503 rồi xem trạng thái DCS và log vòng lặp Patroni.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý khi áp dụng</p>
+<p>Không ép promote bằng pg_ctl khi controller vẫn quản lý node. Kiểm tra fencing, timeline và độ trễ ứng viên trước khi can thiệp.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">High Availability (HA)</a></li>
+<li><a href="https://patroni.readthedocs.io/en/latest/rest_api.html">Tài liệu dự án · Patroni</a></li>
+</ul>
 
 
 

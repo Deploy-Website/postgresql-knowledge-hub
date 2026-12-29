@@ -8056,7 +8056,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8441,9 +8441,7 @@
 <div class="admonition warning">
 <p class="admonition-title">Nhớ xóa cluster tạm sau khi dump xong để tránh phát sinh chi phí</p>
 </div>
-<p><code>bash
-    aws rds delete-db-instance --db-instance-identifier tmp-dump-instance-1
-    aws rds delete-db-cluster --db-cluster-identifier tmp-dump-cluster --skip-final-snapshot</code></p>
+<p><code>bash aws rds delete-db-instance --db-instance-identifier tmp-dump-instance-1 aws rds delete-db-cluster --db-cluster-identifier tmp-dump-cluster --skip-final-snapshot</code></p>
 <h4 id="buoc-2-dump-tren-ec2-cung-regionvpc">Bước 2: Dump trên EC2 cùng region/VPC<a class="headerlink" href="#buoc-2-dump-tren-ec2-cung-regionvpc" title="Permanent link">&para;</a></h4>
 <p>Dump file backup từ một EC2 instance trong <strong>cùng VPC</strong> với Aurora PostgreSQL để tốc độ được tối ưu.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pg_dump<span class="w"> </span><span class="se">\</span>
@@ -8552,12 +8550,12 @@ Nếu chỉ muốn gom thành 1 file, dùng <code>tar -cvf ten_file.tar ...</cod
 </details>
 <p>````bash # Tổng số file và dung lượng trên S3
 aws s3 ls s3://<bucket>/dump_dir/ --recursive --summarize --human-readable | tail -n 2</p>
-<div class="language-text highlight"><pre><span></span><code># So sánh với local
-find /data/dump_dir -type f | wc -l
-du -sh /data/dump_dir
-```
-EC2 cần có **IAM role** (hoặc credentials) được quyền `s3:PutObject`, `s3:ListBucket` trên bucket.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a># So sánh với local
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>find /data/dump_dir -type f | wc -l
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>du -sh /data/dump_dir
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>```
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>EC2 cần có **IAM role** (hoặc credentials) được quyền `s3:PutObject`, `s3:ListBucket` trên bucket.
+</span></code></pre></div>
 <hr />
 <h3 id="phan-2-restore-file-backup-sau-khi-a-ay-len-s3">Phần 2: Restore file backup sau khi đã đẩy lên S3<a class="headerlink" href="#phan-2-restore-file-backup-sau-khi-a-ay-len-s3" title="Permanent link">&para;</a></h3>
 <h4 id="buoc-1-download-backup-tu-s3-va-giai-nen">Bước 1: Download backup từ S3 và giải nén<a class="headerlink" href="#buoc-1-download-backup-tu-s3-va-giai-nen" title="Permanent link">&para;</a></h4>
@@ -8654,23 +8652,23 @@ EC2 cần có **IAM role** (hoặc credentials) được quyền `s3:PutObject`,
 <summary>Cách khác: dùng <code>ALTER SYSTEM</code> thay vì sửa tay <code>postgresql.conf</code></summary>
 </details>
 <p>Đăng nhập <code>psql -U postgres</code> rồi chạy (giá trị được ghi vào <code>postgresql.auto.conf</code>):</p>
-<div class="language-text highlight"><pre><span></span><code>```sql
-ALTER SYSTEM SET shared_buffers = '2GB';
-ALTER SYSTEM SET maintenance_work_mem = '2GB';
-ALTER SYSTEM SET max_wal_size = '32GB';
-ALTER SYSTEM SET checkpoint_timeout = '30min';
-ALTER SYSTEM SET wal_level = 'minimal';
-ALTER SYSTEM SET max_wal_senders = 0;
-ALTER SYSTEM SET archive_mode = 'off';
-ALTER SYSTEM SET synchronous_commit = 'off';
-ALTER SYSTEM SET fsync = 'off';
-ALTER SYSTEM SET full_page_writes = 'off';
-ALTER SYSTEM SET autovacuum = 'off';
-ALTER SYSTEM SET max_parallel_maintenance_workers = 4;
-```
-
-Tìm vị trí file cấu hình: `SHOW config_file;`
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>```sql
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>ALTER SYSTEM SET shared_buffers = '2GB';
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>ALTER SYSTEM SET maintenance_work_mem = '2GB';
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>ALTER SYSTEM SET max_wal_size = '32GB';
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>ALTER SYSTEM SET checkpoint_timeout = '30min';
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>ALTER SYSTEM SET wal_level = 'minimal';
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>ALTER SYSTEM SET max_wal_senders = 0;
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a>ALTER SYSTEM SET archive_mode = 'off';
+</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a>ALTER SYSTEM SET synchronous_commit = 'off';
+</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a>ALTER SYSTEM SET fsync = 'off';
+</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a>ALTER SYSTEM SET full_page_writes = 'off';
+</span><span id="__span-28-12"><a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a>ALTER SYSTEM SET autovacuum = 'off';
+</span><span id="__span-28-13"><a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a>ALTER SYSTEM SET max_parallel_maintenance_workers = 4;
+</span><span id="__span-28-14"><a id="__codelineno-28-14" name="__codelineno-28-14" href="#__codelineno-28-14"></a>```
+</span><span id="__span-28-15"><a id="__codelineno-28-15" name="__codelineno-28-15" href="#__codelineno-28-15"></a>
+</span><span id="__span-28-16"><a id="__codelineno-28-16" name="__codelineno-28-16" href="#__codelineno-28-16"></a>Tìm vị trí file cấu hình: `SHOW config_file;`
+</span></code></pre></div>
 <p>Restart PostgreSQL:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Linux (systemd)</label><label for="__tabbed_3_2">Windows</label><label for="__tabbed_3_3">Docker</label></div>
 <div class="tabbed-content">
@@ -8704,8 +8702,7 @@ Tìm vị trí file cấu hình: `SHOW config_file;`
 <li>Lần này có <code>-v</code> và <code>tee</code>, nên xem tiến độ được bằng <code>tail -f restore.log</code>.</li>
 </ul>
 <p>!!! note "Lưu ý" - Mỗi bảng chỉ được nạp bởi <strong>1 worker</strong>, nên bảng lớn nhất sẽ quyết định thời gian tối thiểu dù <code>-j</code> cao. - Nếu DB nguồn dùng extension (<code>postgis</code>, <code>pg_trgm</code>, <code>uuid-ossp</code>, ...) thì máy local phải <strong>cài sẵn</strong> extension đó. - <code>pg_restore</code> mặc định gặp lỗi vẫn chạy tiếp và báo <code>errors ignored on restore: N</code> ở cuối. Kiểm tra:
-<code>bash
-      grep -iE "error|warning" restore.log</code>
+<code>bash grep -iE "error|warning" restore.log</code>
 Thêm <code>--exit-on-error</code> nếu muốn dừng ngay khi có lỗi (không dùng được cùng lúc với ý định bỏ qua lỗi role/extension của Aurora).</p>
 <h4 id="sau-khi-restore-xong">Sau khi restore xong<a class="headerlink" href="#sau-khi-restore-xong" title="Permanent link">&para;</a></h4>
 <p>Trả lại cấu hình bình thường trong <code>postgresql.conf</code>.</p>
@@ -8795,14 +8792,7 @@ Nếu có khóa ngoại hoặc sequence, xem cách bên dưới sẽ đầy đ�
 <details class="example">
 <summary>Ví dụ nội dung <code>list_airbnb.txt</code></summary>
 </details>
-<p><code>text
-    245; 1259 16390 TABLE public airbnb_property_listings admin
-    246; 1259 16389 SEQUENCE public airbnb_property_listings_id_seq admin
-    4321; 0 0 SEQUENCE OWNED BY public airbnb_property_listings_id_seq admin
-    4120; 0 16390 TABLE DATA public airbnb_property_listings admin
-    4330; 0 0 SEQUENCE SET public airbnb_property_listings_id_seq admin
-    3980; 2606 16395 CONSTRAINT public airbnb_property_listings airbnb_property_listings_pkey admin
-    3990; 1259 16400 INDEX public idx_airbnb_property_listings_city admin</code></p>
+<p><code>text 245; 1259 16390 TABLE public airbnb_property_listings admin 246; 1259 16389 SEQUENCE public airbnb_property_listings_id_seq admin 4321; 0 0 SEQUENCE OWNED BY public airbnb_property_listings_id_seq admin 4120; 0 16390 TABLE DATA public airbnb_property_listings admin 4330; 0 0 SEQUENCE SET public airbnb_property_listings_id_seq admin 3980; 2606 16395 CONSTRAINT public airbnb_property_listings airbnb_property_listings_pkey admin 3990; 1259 16400 INDEX public idx_airbnb_property_listings_city admin</code></p>
 <p>!!! tip "Mẹo khi làm việc với TOC list" - Nhiều bảng: <code>grep -iE "bang_1|bang_2"</code>. - Bỏ qua một dòng: thêm dấu <code>;</code> ở đầu dòng đó trong file list. - <code>pg_restore -L</code> restore <strong>theo đúng thứ tự trong file</strong>, <code>grep</code> giữ nguyên thứ tự gốc nên an toàn. - <code>grep</code> theo tên bảng có thể <strong>bỏ sót</strong> những object có tên khác (index đặt tên tùy ý, trigger, sequence không theo quy tắc <code>&lt;bang&gt;_&lt;cot&gt;_seq</code>) hoặc <strong>lấy thừa</strong> bảng có tên chứa chuỗi đó (<code>airbnb_property_listings_history</code>). Luôn <code>cat</code> kiểm tra lại. - <code>FK CONSTRAINT</code> tham chiếu tới bảng khác sẽ lỗi nếu bảng kia chưa tồn tại ở DB đích – restore bảng cha trước hoặc bỏ dòng đó.</p>
 <hr />
 <h2 id="iii-lenh-bo-sung-huu-ich">III. Lệnh bổ sung hữu ích<a class="headerlink" href="#iii-lenh-bo-sung-huu-ich" title="Permanent link">&para;</a></h2>

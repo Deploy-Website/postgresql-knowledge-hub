@@ -8056,7 +8056,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8097,6 +8097,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bài thực hành liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8113,6 +8165,29 @@
 
 
 <h1 id="storage-index-internals-planner-statistics">Storage, Index Internals &amp; Planner Statistics<a class="headerlink" href="#storage-index-internals-planner-statistics" title="Permanent link">&para;</a></h1>
+<p>Khi một báo cáo chậm sau đợt nhập dữ liệu, phân biệt số trang phải đọc, đường truy cập khả dụng và độ chính xác của ước lượng.</p>
+<h2 id="thuc-hanh-sql">Thực hành SQL<a class="headerlink" href="#thuc-hanh-sql" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">relname</span><span class="p">,</span><span class="w"> </span><span class="n">relpages</span><span class="p">,</span><span class="w"> </span><span class="n">reltuples</span><span class="p">,</span><span class="w"> </span><span class="n">pg_relation_size</span><span class="p">(</span><span class="n">oid</span><span class="p">)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_class</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">oid</span><span class="o">=</span><span class="s1">'pg_class'</span><span class="p">::</span><span class="n">regclass</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>relpages và reltuples là ước lượng. So kích thước hiện tại với số trang nhân block_size, rồi đọc EXPLAIN để xem planner dự đoán bao nhiêu hàng.</p>
+<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="built-in-index-access-methods/">Built-in Index Access Methods</a></li>
+<li><a href="database-physical-storage/">Database Physical Storage</a></li>
+<li><a href="planner-statistics/">Planner Statistics</a></li>
+<li><a href="transaction-processing/">Transaction Processing</a></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Bài tập tự kiểm tra</p>
+<p>Thử chạy ANALYZE trên bảng lab vừa nạp. Giữ nguyên truy vấn, so rows dự đoán, số block và thời gian thực thi trước khi quyết định tạo index.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/storage.html">PostgreSQL Manual · Storage, Index Internals &amp; Planner Statistics</a></li>
+</ul>
 
 
 

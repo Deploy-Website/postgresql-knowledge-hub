@@ -8056,7 +8056,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8097,6 +8097,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bài thực hành liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8113,6 +8165,30 @@
 
 
 <h1 id="monitoring-database-activity">Monitoring Database Activity<a class="headerlink" href="#monitoring-database-activity" title="Permanent link">&para;</a></h1>
+<p>Khi người dùng báo chậm, bắt đầu từ khoảng thời gian, endpoint và tỷ lệ lỗi. Xác định nhóm session bị ảnh hưởng rồi đối chiếu với tài nguyên hệ điều hành.</p>
+<h2 id="thuc-hanh-sql">Thực hành SQL<a class="headerlink" href="#thuc-hanh-sql" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="n">wait_event_type</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">backend_type</span><span class="o">=</span><span class="s1">'client backend'</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Active chờ Lock cần tra blocker. Idle với ClientRead thường đang đợi lệnh từ client. Active không có wait event cần kiểm tra cả CPU và kế hoạch truy vấn.</p>
+<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="dynamic-tracing/">Dynamic Tracing</a></li>
+<li><a href="standard-unix-tools/">Standard Unix Tools</a></li>
+<li><a href="use-red-golden-signals/">USE, RED &amp; Golden Signals</a></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Bài tập tự kiểm tra</p>
+<p>Lặp lại theo cùng chu kỳ trong và ngoài giờ cao điểm. Chỉ bật tracing chuyên sâu sau khi thu hẹp được PID và khoảng thời gian.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/monitoring-stats.html">PostgreSQL Manual · Monitoring Database Activity</a></li>
+</ul>
 
 
 

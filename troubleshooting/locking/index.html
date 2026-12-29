@@ -8089,6 +8089,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#tai-hien-voi-hai-phien-va-mot-cua-so-quan-sat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tái hiện với hai phiên và một cửa sổ quan sát
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phan-biet-cho-khoa-voi-deadlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân biệt chờ khóa với deadlock
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8112,7 +8134,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8170,6 +8192,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#tai-hien-voi-hai-phien-va-mot-cua-so-quan-sat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tái hiện với hai phiên và một cửa sổ quan sát
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phan-biet-cho-khoa-voi-deadlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân biệt chờ khóa với deadlock
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8203,6 +8247,20 @@
 <li>Kiểm tra transaction đang <code>idle in transaction</code>.</li>
 <li>Ưu tiên xử lý logic ứng dụng; chỉ hủy query/session khi đã đánh giá tác động.</li>
 </ul>
+<h2 id="tai-hien-voi-hai-phien-va-mot-cua-so-quan-sat">Tái hiện với hai phiên và một cửa sổ quan sát<a class="headerlink" href="#tai-hien-voi-hai-phien-va-mot-cua-so-quan-sat" title="Permanent link">&para;</a></h2>
+<p>Trong lab, mở ba phiên psql tới cùng database. Ở A, tạo dữ liệu trong autocommit trước khi mở transaction giữ khóa.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">lock_lab</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">int</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">qty</span><span class="w"> </span><span class="nb">int</span><span class="p">);</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">lock_lab</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">lock_lab</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">qty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">qty</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Ở B, đặt giới hạn chờ để bài thử tự kết thúc nếu quên đóng A.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SET</span><span class="w"> </span><span class="n">lock_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'45s'</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">lock_lab</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">qty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">qty</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trong lúc B chờ, chạy truy vấn đầu bài ở C. PID trong blocking_pids trỏ tới A dù A có thể ở trạng thái idle in transaction. Chạy ROLLBACK tại A trước khi hết 45 giây. Khi B báo UPDATE 1, đọc lại qty từ C sẽ thấy 8. Nếu B đã timeout, qty vẫn là 10 sau khi A rollback.</p>
+<h2 id="phan-biet-cho-khoa-voi-deadlock">Phân biệt chờ khóa với deadlock<a class="headerlink" href="#phan-biet-cho-khoa-voi-deadlock" title="Permanent link">&para;</a></h2>
+<p>Ở đây chỉ B chờ A. Deadlock cần chu trình phụ thuộc, chẳng hạn A chờ hàng B giữ và B cũng chờ hàng A giữ. Với SQLSTATE 40P01, rollback và thử lại toàn bộ giao dịch khi nghiệp vụ cho phép. Thống nhất thứ tự lấy khóa giữa các luồng để giảm nguy cơ lặp lại.</p>
 <p>Tham khảo: <a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a>, <a href="https://www.postgresql.org/docs/current/monitoring-stats.html">Monitoring</a>.</p>
 
 

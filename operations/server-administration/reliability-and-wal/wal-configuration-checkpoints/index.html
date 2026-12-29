@@ -4587,6 +4587,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WAL Configuration & Checkpoints
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -4603,6 +4621,69 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#em-checkpoint-tren-postgresql-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đếm checkpoint trên PostgreSQL 16
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8147,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8188,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#em-checkpoint-tren-postgresql-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đếm checkpoint trên PostgreSQL 16
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8256,31 @@
 
 
 <h1 id="wal-configuration-checkpoints">WAL Configuration &amp; Checkpoints<a class="headerlink" href="#wal-configuration-checkpoints" title="Permanent link">&para;</a></h1>
+<p>Checkpoint tạo mốc phục hồi và phát sinh ghi các dirty page. Khi tải ghi theo đợt, cần phân biệt checkpoint do thời gian với checkpoint do áp lực WAL.</p>
+<h2 id="thuc-hanh-sql">Thực hành SQL<a class="headerlink" href="#thuc-hanh-sql" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">checkpoint_timeout</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">checkpoint_completion_target</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">max_wal_size</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">wal_records</span><span class="p">,</span><span class="w"> </span><span class="n">wal_fpi</span><span class="p">,</span><span class="w"> </span><span class="n">wal_bytes</span><span class="p">,</span><span class="w"> </span><span class="n">stats_reset</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_wal</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Lấy delta wal_bytes chia số giây. Nếu tăng 6 GiB trong 600 giây, tốc độ trung bình là 10,24 MiB/s. Đối chiếu log checkpoint với p95 ghi và số full page image sau từng mốc.</p>
+<h2 id="em-checkpoint-tren-postgresql-16">Đếm checkpoint trên PostgreSQL 16<a class="headerlink" href="#em-checkpoint-tren-postgresql-16" title="Permanent link">&para;</a></h2>
+<p>Lấy hai mẫu của view bên dưới. Trên PostgreSQL 17 trở lên dùng num_timed, num_requested, write_time và sync_time trong pg_stat_checkpointer.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">checkpoints_timed</span><span class="p">,</span><span class="w"> </span><span class="n">checkpoints_req</span><span class="p">,</span><span class="w"> </span><span class="n">checkpoint_write_time</span><span class="p">,</span><span class="w"> </span><span class="n">checkpoint_sync_time</span><span class="p">,</span><span class="w"> </span><span class="n">stats_reset</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_bgwriter</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Ví dụ tăng 2 timed và 8 requested cho thấy 8 trên 10 lần do yêu cầu. Yêu cầu có thể đến từ backup hoặc CHECKPOINT thủ công. Xem log lý do trước khi quy cho max_wal_size.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý khi áp dụng</p>
+<p>max_wal_size là ngưỡng mềm. Slot chậm và lỗi archive có thể giữ WAL lâu hơn. Tăng khoảng cách checkpoint có thể kéo dài crash recovery, cần đo cả thời gian phục hồi.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">Reliability and the Write-Ahead Log</a></li>
+<li><a href="https://www.postgresql.org/docs/current/wal-configuration.html">PostgreSQL Manual · WAL Configuration &amp; Checkpoints</a></li>
+</ul>
 
 
 

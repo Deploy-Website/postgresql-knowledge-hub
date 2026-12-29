@@ -4778,6 +4778,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Odyssey
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -4794,6 +4812,58 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tren-dong-lenh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành trên dòng lệnh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8136,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8177,47 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tren-dong-lenh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành trên dòng lệnh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8234,22 @@
 
 
 <h1 id="odyssey">Odyssey<a class="headerlink" href="#odyssey" title="Permanent link">&para;</a></h1>
+<p>Odyssey định tuyến theo cặp database và user. Khi chỉ một tenant bị chậm, kiểm tra route và giới hạn pool tương ứng trước khi tăng kết nối toàn hệ thống.</p>
+<h2 id="thuc-hanh-tren-dong-lenh">Thực hành trên dòng lệnh<a class="headerlink" href="#thuc-hanh-tren-dong-lenh" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>psql<span class="w"> </span>-h<span class="w"> </span>pool.lab<span class="w"> </span>-p<span class="w"> </span><span class="m">6432</span><span class="w"> </span>-U<span class="w"> </span>pool_admin<span class="w"> </span>-d<span class="w"> </span>console<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SHOW POOLS"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>psql<span class="w"> </span>-h<span class="w"> </span>pool.lab<span class="w"> </span>-p<span class="w"> </span><span class="m">6432</span><span class="w"> </span>-U<span class="w"> </span>app<span class="w"> </span>-d<span class="w"> </span>shop<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT current_database(), current_user, pg_backend_pid()"</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Giả định đã cấu hình route console nội bộ và route shop. Chạy lại trong lúc có tải, đối chiếu client chờ với backend đang dùng trên route. Kiểm tra user phía server nếu route có ánh xạ tài khoản.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý khi áp dụng</p>
+<p>PID giống nhau qua hai lần gọi chưa chứng minh session affinity. Kiểm thử prepared statements và trạng thái phiên theo phiên bản cùng pool mode thực tế.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">Connection Pooling</a></li>
+<li><a href="https://github.com/yandex/odyssey">Tài liệu dự án · Odyssey</a></li>
+</ul>
 
 
 

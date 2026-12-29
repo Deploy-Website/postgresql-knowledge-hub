@@ -6616,6 +6616,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pgbench
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -6632,6 +6650,58 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tren-dong-lenh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành trên dòng lệnh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8136,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8177,47 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tren-dong-lenh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành trên dòng lệnh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8234,24 @@
 
 
 <h1 id="pgbench">pgbench<a class="headerlink" href="#pgbench" title="Permanent link">&para;</a></h1>
+<p>Đo tác động của concurrency bằng workload đọc cố định. Dùng database chuyên dụng vì bước khởi tạo có thể thay thế bảng pgbench trùng tên.</p>
+<h2 id="thuc-hanh-tren-dong-lenh">Thực hành trên dòng lệnh<a class="headerlink" href="#thuc-hanh-tren-dong-lenh" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>createdb<span class="w"> </span>bench_lab
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>pgbench<span class="w"> </span>-i<span class="w"> </span>-s<span class="w"> </span><span class="m">10</span><span class="w"> </span>bench_lab
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>pgbench<span class="w"> </span>-S<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span>-j<span class="w"> </span><span class="m">2</span><span class="w"> </span>-T<span class="w"> </span><span class="m">60</span><span class="w"> </span>-P<span class="w"> </span><span class="m">10</span><span class="w"> </span>bench_lab
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>pgbench<span class="w"> </span>-S<span class="w"> </span>-c<span class="w"> </span><span class="m">16</span><span class="w"> </span>-j<span class="w"> </span><span class="m">2</span><span class="w"> </span>-T<span class="w"> </span><span class="m">60</span><span class="w"> </span>-P<span class="w"> </span><span class="m">10</span><span class="w"> </span>bench_lab
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Scale 10 tạo một triệu tài khoản. Giữ hai worker và tăng client từ 4 lên 16. Ghi TPS, latency trung bình và lỗi từng lần. Chạy làm nóng rồi lặp mỗi mức ba lần, so trung vị cùng mức CPU.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý khi áp dụng</p>
+<p>-S chỉ đo SELECT theo khóa. Nếu TPS đứng yên khi latency tăng, xem cả CPU client, I/O server và hàng đợi pool trước khi tăng connection.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">Client &amp; Server Applications</a></li>
+<li><a href="https://www.postgresql.org/docs/current/pgbench.html">PostgreSQL Manual · pgbench</a></li>
+</ul>
 
 
 

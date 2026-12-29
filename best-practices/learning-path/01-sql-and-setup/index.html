@@ -8056,7 +8056,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8097,6 +8097,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bài thực hành liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8113,6 +8165,29 @@
 
 
 <h1 id="giai-oan-1-nen-tang-sql-va-cai-at">Giai đoạn 1 · Nền tảng SQL và cài đặt<a class="headerlink" href="#giai-oan-1-nen-tang-sql-va-cai-at" title="Permanent link">&para;</a></h1>
+<p>Mục tiêu đầu tiên là tự dựng database học tập, kết nối bằng đúng role và giải thích cách ràng buộc bảo vệ dữ liệu khi ghi.</p>
+<h2 id="thuc-hanh-sql">Thực hành SQL<a class="headerlink" href="#thuc-hanh-sql" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">items</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">int</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">qty</span><span class="w"> </span><span class="nb">int</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="p">(</span><span class="n">qty</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">));</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="k">VALUES</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">RETURNING</span><span class="w"> </span><span class="o">*</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Thử nhập lại id 1 và sau đó nhập id 2 với số lượng âm. Trong autocommit, hai lỗi độc lập và hàng hợp lệ ban đầu vẫn còn.</p>
+<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="cai-postgresql-tren-linux-hoac-docker/">Cài PostgreSQL trên Linux hoặc Docker</a></li>
+<li><a href="thiet-ke-bang-va-kiem-tra-rang-buoc/">Thiết kế bảng và kiểm tra ràng buộc — Best Practices</a></li>
+<li><a href="thuc-hanh-lenh-psql/">Thực hành lệnh psql</a></li>
+<li><a href="truy-van-voi-cte-va-window-functions/">Truy vấn với CTE và Window Functions</a></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Bài tập tự kiểm tra</p>
+<p>Hoàn thành khi có thể dựng lại từ script trên phiên mới, nhận diện unique_violation và check_violation rồi viết truy vấn báo cáo không làm mất hàng.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/tutorial.html">PostgreSQL Manual · Giai đoạn 1 · Nền tảng SQL và cài đặt</a></li>
+</ul>
 
 
 

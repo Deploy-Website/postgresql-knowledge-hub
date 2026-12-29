@@ -3909,6 +3909,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Point-in-Time Recovery (PITR)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3925,6 +3943,69 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hinh-phuc-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cấu hình phục hồi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-truoc-khi-ket-thuc-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra trước khi kết thúc recovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8147,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8188,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cau-hinh-phuc-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cấu hình phục hồi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-truoc-khi-ket-thuc-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra trước khi kết thúc recovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8256,29 @@
 
 
 <h1 id="point-in-time-recovery-pitr">Point-in-Time Recovery (PITR)<a class="headerlink" href="#point-in-time-recovery-pitr" title="Permanent link">&para;</a></h1>
+<p>Giả sử thao tác xóa commit lúc 10 giờ 15 theo UTC+7. Chọn base backup đã kết thúc trước 10 giờ 14 phút 59 giây và tập WAL liên tục tới sau mốc đó. Phục hồi toàn cluster trên máy cách ly.</p>
+<h2 id="cau-hinh-phuc-hoi">Cấu hình phục hồi<a class="headerlink" href="#cau-hinh-phuc-hoi" title="Permanent link">&para;</a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">restore_command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'cp /lab/archive/%f %p'</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">recovery_target_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'2026-01-15 10:14:59+07'</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">recovery_target_action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'pause'</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="na">hot_standby</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">on</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Đây là cấu hình Linux cho kho WAL dạng file thô. Sau khi giải nén backup, bỏ cấu hình standby cũ trên bản sao, tạo recovery.signal trong PGDATA, đặt cổng riêng rồi khởi động. Đọc log để xác nhận đạt target và pause trước khi xuất bảng cần cứu.</p>
+<h2 id="kiem-tra-truoc-khi-ket-thuc-recovery">Kiểm tra trước khi kết thúc recovery<a class="headerlink" href="#kiem-tra-truoc-khi-ket-thuc-recovery" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_is_in_recovery</span><span class="p">(),</span><span class="w"> </span><span class="n">pg_last_xact_replay_timestamp</span><span class="p">(),</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">       </span><span class="n">pg_get_wal_replay_pause_state</span><span class="p">();</span>
+</span></code></pre></div>
+<p>Chờ trạng thái paused và kiểm tra khóa đơn hàng đã biết. Timestamp cuối có thể sớm hơn target khi không có giao dịch ở khoảng giữa. Xuất dữ liệu cần thiết trước khi cho replay tiếp vì thao tác resume ở đích có thể kết thúc recovery.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý khi áp dụng</p>
+<p>Thời điểm đích dựa vào commit. Có thể mất cả giao dịch hợp lệ trong giây cuối. Nếu thiếu WAL hoặc chọn sai timeline, dừng để tìm segment và history phù hợp. Đừng promote chỉ để bỏ qua lỗi.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">Backup and Restore</a></li>
+<li><a href="https://www.postgresql.org/docs/current/continuous-archiving.html">PostgreSQL Manual · Point-in-Time Recovery (PITR)</a></li>
+</ul>
 
 
 

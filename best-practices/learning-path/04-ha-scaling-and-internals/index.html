@@ -8056,7 +8056,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8097,6 +8097,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bài thực hành liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8113,6 +8165,26 @@
 
 
 <h1 id="giai-oan-4-ha-mo-rong-va-kien-truc-loi">Giai đoạn 4 · HA, mở rộng và kiến trúc lõi<a class="headerlink" href="#giai-oan-4-ha-mo-rong-va-kien-truc-loi" title="Permanent link">&para;</a></h1>
+<p>Giai đoạn này cần cụm lab tách biệt, hai máy PostgreSQL cùng major và tầng kết nối. Học từng lớp trước khi phối hợp Patroni, DCS và proxy.</p>
+<h2 id="thuc-hanh-sql">Thực hành SQL<a class="headerlink" href="#thuc-hanh-sql" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">inet_server_addr</span><span class="p">(),</span><span class="w"> </span><span class="n">pg_is_in_recovery</span><span class="p">(),</span><span class="w"> </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'transaction_read_only'</span><span class="p">);</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Chạy qua endpoint đọc và ghi. Trên standby đang replay kỳ vọng true và on. Ghi lại kết quả cả trước và sau khi kết nối lại.</p>
+<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="dien-tap-failover-voi-patroni/">Diễn tập failover với Patroni</a></li>
+<li><a href="dung-cum-primary-standby-va-ket-noi-qua-pgbouncer/">Dựng cụm Primary – Standby và kết nối qua PgBouncer</a></li>
+<li><a href="nang-cap-postgresql-bang-pg_upgrade/">Nâng cấp PostgreSQL bằng pg_upgrade</a></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Bài tập tự kiểm tra</p>
+<p>Thử mất một node, đo số giao dịch đã xác nhận còn tìm thấy và thời gian client phục hồi. Diễn tập nâng cấp riêng để phân biệt lỗi failover với lỗi tương thích phiên bản.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/high-availability.html">PostgreSQL Manual · Giai đoạn 4 · HA, mở rộng và kiến trúc lõi</a></li>
+</ul>
 
 
 

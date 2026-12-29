@@ -3684,6 +3684,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Log File Maintenance
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3700,6 +3718,69 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uoc-luong-luong-file-do-collector-quan-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ước lượng lượng file do collector quản lý
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8147,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8188,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uoc-luong-luong-file-do-collector-quan-ly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ước lượng lượng file do collector quản lý
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8256,32 @@
 
 
 <h1 id="log-file-maintenance">Log File Maintenance<a class="headerlink" href="#log-file-maintenance" title="Permanent link">&para;</a></h1>
+<p>Khi đĩa log tăng mạnh, xác định ai quản lý vòng đời file. PostgreSQL có thể tự xoay qua logging_collector hoặc chuyển stderr cho systemd và nền tảng container.</p>
+<h2 id="thuc-hanh-sql">Thực hành SQL<a class="headerlink" href="#thuc-hanh-sql" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">logging_collector</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">log_destination</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">log_directory</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">log_rotation_age</span><span class="p">;</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">log_rotation_size</span><span class="p">;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_current_logfile</span><span class="p">();</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Nếu collector bật, ghi nhận file hiện tại và tốc độ tăng. Ví dụ 2 GiB mỗi ngày với 14 ngày lưu cần 28 GiB chưa nén cộng dự phòng cho đỉnh. Nếu trả NULL, kiểm tra journal hoặc log driver.</p>
+<h2 id="uoc-luong-luong-file-do-collector-quan-ly">Ước lượng lượng file do collector quản lý<a class="headerlink" href="#uoc-luong-luong-file-do-collector-quan-ly" title="Permanent link">&para;</a></h2>
+<p>Chỉ chạy khi thư mục log_directory tồn tại và role có quyền đọc. Nếu gặp lỗi <code>could not open directory "log"</code>, kiểm tra đường dẫn tương đối với data_directory và trạng thái logging_collector. Cụm mới gửi stderr ra ngoài có thể chưa có thư mục này. Với container gửi stderr ra ngoài, dùng số liệu từ log driver thay cho truy vấn này.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">pg_size_pretty</span><span class="p">(</span><span class="k">sum</span><span class="p">(</span><span class="k">size</span><span class="p">)::</span><span class="nb">bigint</span><span class="p">),</span><span class="w"> </span><span class="k">min</span><span class="p">(</span><span class="n">modification</span><span class="p">),</span><span class="w"> </span><span class="k">max</span><span class="p">(</span><span class="n">modification</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_ls_logdir</span><span class="p">();</span>
+</span></code></pre></div>
+<p>Thời điểm sửa cuối chưa chắc là thời điểm tạo. Phân biệt file đang ghi với file đã đóng và kiểm tra quy tắc retention có bao phủ cả file đổi tên sau rotation.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý khi áp dụng</p>
+<p>Xoay file chưa đảm bảo xóa file cũ. Chỉ nén file đã đóng sau khi xác nhận chuyển kho, hạn chế quyền đọc và rà lại cấu hình log tham số nhạy cảm.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">Routine Database Maintenance Tasks</a></li>
+<li><a href="https://www.postgresql.org/docs/current/logfile-maintenance.html">PostgreSQL Manual · Log File Maintenance</a></li>
+</ul>
 
 
 

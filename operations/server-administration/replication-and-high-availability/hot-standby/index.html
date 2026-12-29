@@ -4106,6 +4106,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hot Standby
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -4122,6 +4140,69 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-chinh-sach-cho-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra chính sách chờ replay
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8147,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8188,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-chinh-sach-cho-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra chính sách chờ replay
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8256,31 @@
 
 
 <h1 id="hot-standby">Hot Standby<a class="headerlink" href="#hot-standby" title="Permanent link">&para;</a></h1>
+<p>Hot standby cho phép truy vấn chỉ đọc trong quá trình replay. Báo cáo dài có thể cần phiên bản hàng mà primary đã dọn, khiến replay phải đợi hoặc hủy truy vấn.</p>
+<h2 id="thuc-hanh-sql">Thực hành SQL<a class="headerlink" href="#thuc-hanh-sql" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_is_in_recovery</span><span class="p">(),</span><span class="w"> </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'transaction_read_only'</span><span class="p">);</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">datname</span><span class="p">,</span><span class="w"> </span><span class="n">confl_snapshot</span><span class="p">,</span><span class="w"> </span><span class="n">confl_lock</span><span class="p">,</span><span class="w"> </span><span class="n">confl_bufferpin</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_database_conflicts</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="o">=</span><span class="n">current_database</span><span class="p">();</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Trên standby đang replay kỳ vọng true và on. Nếu confl_snapshot tăng khi chạy báo cáo, chia nhỏ khoảng dữ liệu hoặc chuyển báo cáo sang replica riêng. Với confl_lock, đối chiếu DDL trên primary.</p>
+<h2 id="kiem-tra-chinh-sach-cho-replay">Kiểm tra chính sách chờ replay<a class="headerlink" href="#kiem-tra-chinh-sach-cho-replay" title="Permanent link">&para;</a></h2>
+<p>Trên standby, đọc các giới hạn theo hai nguồn WAL. Standby có thể chuyển từ archive sang streaming khi bắt kịp nguồn.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">max_standby_archive_delay</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">max_standby_streaming_delay</span><span class="p">;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">hot_standby_feedback</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Nếu standby phục vụ failover, ghi lại lượng WAL chưa replay khi tăng thời gian chờ. Với replica dùng cho báo cáo, đo thêm dung lượng bảng nguồn trước và sau khi bật feedback.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý khi áp dụng</p>
+<p>hot_standby_feedback có thể giảm xung đột snapshot nhưng kéo dài thời gian giữ dead tuple trên primary. max_standby_streaming_delay giới hạn thời gian trì hoãn replay tích lũy.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">High Availability, Replication &amp; Logical Replication</a></li>
+<li><a href="https://www.postgresql.org/docs/current/hot-standby.html">PostgreSQL Manual · Hot Standby</a></li>
+</ul>
 
 
 

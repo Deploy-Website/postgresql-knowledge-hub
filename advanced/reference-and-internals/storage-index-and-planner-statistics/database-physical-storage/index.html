@@ -6916,6 +6916,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Database Physical Storage
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -6932,6 +6950,69 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-anh-huong-cua-cot-lon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đo ảnh hưởng của cột lớn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8147,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8188,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-anh-huong-cua-cot-lon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đo ảnh hưởng của cột lớn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8256,30 @@
 
 
 <h1 id="database-physical-storage">Database Physical Storage<a class="headerlink" href="#database-physical-storage" title="Permanent link">&para;</a></h1>
+<p>Một bảng gồm heap, có thể kèm TOAST lưu giá trị lớn và các index độc lập. Tách từng phần khi điều tra dung lượng tăng sau khi thêm cột JSON.</p>
+<h2 id="thuc-hanh-sql">Thực hành SQL<a class="headerlink" href="#thuc-hanh-sql" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_relation_filepath</span><span class="p">(</span><span class="s1">'pg_class'</span><span class="p">),</span><span class="w"> </span><span class="n">pg_relation_size</span><span class="p">(</span><span class="s1">'pg_class'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">heap</span><span class="p">,</span><span class="w"> </span><span class="n">pg_table_size</span><span class="p">(</span><span class="s1">'pg_class'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">with_aux</span><span class="p">,</span><span class="w"> </span><span class="n">pg_indexes_size</span><span class="p">(</span><span class="s1">'pg_class'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">indexes</span><span class="p">,</span><span class="w"> </span><span class="n">pg_total_relation_size</span><span class="p">(</span><span class="s1">'pg_class'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>total gồm with_aux và indexes. Hiệu giữa with_aux và heap gồm các fork phụ và TOAST nếu có. Thay pg_class bằng tên đầy đủ của bảng đích và chụp hai mẫu quanh lần nạp dữ liệu.</p>
+<h2 id="o-anh-huong-cua-cot-lon">Đo ảnh hưởng của cột lớn<a class="headerlink" href="#o-anh-huong-cua-cot-lon" title="Permanent link">&para;</a></h2>
+<p>Nạp 100 hàng, mỗi hàng ghép 300 giá trị băm thành chuỗi. Dữ liệu này giúp quan sát TOAST rõ hơn một chuỗi lặp cùng ký tự rất dễ nén.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">payloads</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">string_agg</span><span class="p">(</span><span class="n">md5</span><span class="p">(</span><span class="n">j</span><span class="p">::</span><span class="nb">text</span><span class="p">),</span><span class="s1">''</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">body</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">CROSS</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">300</span><span class="p">)</span><span class="w"> </span><span class="n">j</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_relation_size</span><span class="p">(</span><span class="s1">'payloads'</span><span class="p">),</span><span class="w"> </span><span class="n">pg_total_relation_size</span><span class="p">(</span><span class="s1">'payloads'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Nếu tổng lớn hơn heap, kiểm tra thêm reltoastrelid trong pg_class. Khi API chỉ hiển thị danh sách, thử chọn riêng i để tránh truyền cả body qua mạng.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý khi áp dụng</p>
+<p>Đường dẫn có thể đổi sau thao tác ghi lại bảng. Không can thiệp trực tiếp file. Với bảng phân vùng, cộng dung lượng từng leaf từ pg_partition_tree.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">Storage, Index Internals &amp; Planner Statistics</a></li>
+<li><a href="https://www.postgresql.org/docs/current/storage-file-layout.html">PostgreSQL Manual · Database Physical Storage</a></li>
+</ul>
 
 
 

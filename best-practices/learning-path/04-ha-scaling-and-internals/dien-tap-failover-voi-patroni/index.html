@@ -7740,6 +7740,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diễn tập failover với Patroni
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -7756,6 +7774,69 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tren-dong-lenh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành trên dòng lệnh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-mat-du-lieu-va-thoi-gian-gian-oan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đo mất dữ liệu và thời gian gián đoạn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8147,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8188,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-tren-dong-lenh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành trên dòng lệnh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-mat-du-lieu-va-thoi-gian-gian-oan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đo mất dữ liệu và thời gian gián đoạn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8256,30 @@
 
 
 <h1 id="dien-tap-failover-voi-patroni">Diễn tập failover với Patroni<a class="headerlink" href="#dien-tap-failover-voi-patroni" title="Permanent link">&para;</a></h1>
+<p>Diễn tập đổi leader có kế hoạch trước khi mô phỏng mất máy. Chuẩn bị cụm Patroni lab tên shop, hai node pg1 và pg2, DCS đủ quorum, bản sao lưu đã thử restore và endpoint ghi tự cập nhật.</p>
+<h2 id="thuc-hanh-tren-dong-lenh">Thực hành trên dòng lệnh<a class="headerlink" href="#thuc-hanh-tren-dong-lenh" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>patronictl<span class="w"> </span>-c<span class="w"> </span>/etc/patroni.yml<span class="w"> </span>list<span class="w"> </span>shop
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>patronictl<span class="w"> </span>-c<span class="w"> </span>/etc/patroni.yml<span class="w"> </span>switchover<span class="w"> </span>shop<span class="w"> </span>--leader<span class="w"> </span>pg1<span class="w"> </span>--candidate<span class="w"> </span>pg2
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>patronictl<span class="w"> </span>-c<span class="w"> </span>/etc/patroni.yml<span class="w"> </span>list<span class="w"> </span>shop
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Chỉ xác nhận nếu pg1 là leader và pg2 đang streaming, đã bắt kịp mốc ghi thử. Ghi thời điểm giao dịch cuối thành công và lần ghi mới đầu tiên qua endpoint. Xác nhận pg1 trở về replica.</p>
+<h2 id="o-mat-du-lieu-va-thoi-gian-gian-oan">Đo mất dữ liệu và thời gian gián đoạn<a class="headerlink" href="#o-mat-du-lieu-va-thoi-gian-gian-oan" title="Permanent link">&para;</a></h2>
+<p>Tạo bảng trên primary lab trước khi đổi vai trò. Dùng một client ghi tuần tự qua endpoint, mỗi lần thay mã đơn và ghi lại kết quả COMMIT ở file ngoài database.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">failover_probe</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">seen_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">());</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">failover_probe</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">101</span><span class="p">)</span><span class="w"> </span><span class="n">RETURNING</span><span class="w"> </span><span class="o">*</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Sau chuyển đổi, truy vấn từng ID đã nhận xác nhận. Nếu client mất kết nối ngay khi commit, tra ID trước khi gửi lại. Khoảng trống trong dãy ID chưa đủ chứng minh mất dữ liệu. So danh sách đã xác nhận với dữ liệu trên primary mới. Ví dụ lần ghi cuối lúc 09:00:04 và lần thành công kế tiếp lúc 09:00:17 cho khoảng gián đoạn quan sát 13 giây, bao gồm thời gian retry của client.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý khi áp dụng</p>
+<p>Switchover chưa mô phỏng mất leader đột ngột. Trong lab riêng, cô lập nguồn điện máy leader bằng hạ tầng có fencing, giữ quorum DCS, quan sát bầu chọn tự động. Chặn máy cũ nhận ghi cho tới khi đã rejoin an toàn.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">Giai đoạn 4 · HA, mở rộng và kiến trúc lõi</a></li>
+<li><a href="../dung-cum-primary-standby-va-ket-noi-qua-pgbouncer/">Dựng cụm Primary – Standby và kết nối qua PgBouncer</a></li>
+<li><a href="https://patroni.readthedocs.io/en/latest/patronictl.html">Tài liệu dự án · Diễn tập failover với Patroni</a></li>
+</ul>
 
 
 

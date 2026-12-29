@@ -8485,7 +8485,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -9352,31 +9352,31 @@ công thức này.</p>
 isolation, SQL constraint, connection pool và log ứng dụng.</p>
 <h2 id="6-phan-biet-drop-table-truncate-va-delete">6. Phân biệt DROP TABLE, TRUNCATE và DELETE<a class="headerlink" href="#6-phan-biet-drop-table-truncate-va-delete" title="Permanent link">&para;</a></h2>
 <p>=== “DROP TABLE”</p>
-<div class="language-text highlight"><pre><span></span><code>Table và dữ liệu không còn trong production.
-
-- PITR sang cluster phụ.
-- Export schema và data.
-- Kiểm tra dependency.
-- Tạo lại table hoặc restore có kiểm soát.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>Table và dữ liệu không còn trong production.
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>- PITR sang cluster phụ.
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>- Export schema và data.
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>- Kiểm tra dependency.
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>- Tạo lại table hoặc restore có kiểm soát.
+</span></code></pre></div>
 <p>=== “TRUNCATE”</p>
-<div class="language-text highlight"><pre><span></span><code>Table còn nhưng dữ liệu đã bị xóa toàn bộ.
-
-- PITR sang cluster phụ.
-- Trích xuất dữ liệu trước TRUNCATE.
-- Import vào staging.
-- Kiểm tra dữ liệu phát sinh sau sự cố.
-- Merge hoặc thay thế theo quyết định nghiệp vụ.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>Table còn nhưng dữ liệu đã bị xóa toàn bộ.
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>- PITR sang cluster phụ.
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>- Trích xuất dữ liệu trước TRUNCATE.
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>- Import vào staging.
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>- Kiểm tra dữ liệu phát sinh sau sự cố.
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>- Merge hoặc thay thế theo quyết định nghiệp vụ.
+</span></code></pre></div>
 <p>=== “DELETE”</p>
-<div class="language-text highlight"><pre><span></span><code>Một phần hoặc toàn bộ row bị xóa.
-
-- PITR sang cluster phụ.
-- Lấy row tại thời điểm trước DELETE.
-- So sánh với production hiện tại bằng primary key.
-- Chỉ bổ sung row được xác nhận bị mất.
-- Không ghi đè row đã được cập nhật hợp lệ sau sự cố.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>Một phần hoặc toàn bộ row bị xóa.
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>- PITR sang cluster phụ.
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>- Lấy row tại thời điểm trước DELETE.
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>- So sánh với production hiện tại bằng primary key.
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>- Chỉ bổ sung row được xác nhận bị mất.
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>- Không ghi đè row đã được cập nhật hợp lệ sau sự cố.
+</span></code></pre></div>
 <h2 id="7-pitr-tren-postgresql-self-managed">7. PITR trên PostgreSQL self-managed<a class="headerlink" href="#7-pitr-tren-postgresql-self-managed" title="Permanent link">&para;</a></h2>
 <p>Với PostgreSQL tự quản lý, PITR cần base backup hợp lệ và chuỗi WAL
 archive liên tục. <code>pg_dump</code> không thay thế được base backup cho WAL

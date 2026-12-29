@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hệ thống tài liệu PostgreSQL dành cho phát triển, vận hành và tối ưu hiệu năng">
+        <meta name="description" content="Mở rộng SQL, tự động hóa DML và giám sát DDL trong PostgreSQL production.">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>Tổng quan - PostgreSQL Handbook</title>
+        <title>Extending SQL, Triggers & Event Triggers - PostgreSQL Handbook</title>
       
     
     
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Tổng quan
+              Extending SQL, Triggers & Event Triggers
             
           </span>
         </div>
@@ -8056,7 +8056,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8097,6 +8097,385 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-ban-chat-cua-viec-mo-rong-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Bản chất của việc mở rộng SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-chuan-bi-moi-truong-thuc-hanh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Chuẩn bị môi trường thực hành
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-extending-sql-function-va-procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Extending SQL: Function và Procedure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Extending SQL: Function và Procedure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-sql-function-tai-su-dung-phep-tinh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. SQL Function: tái sử dụng phép tính
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-plpgsql-function-cap-nhat-ton-phong-nguyen-tu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. PL/pgSQL Function: cập nhật tồn phòng nguyên tử
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-volatility-va-query-planner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Volatility và query planner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-procedure-va-transaction-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Procedure và transaction boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-extension-custom-type-operator-va-aggregate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Extension, custom type, operator và aggregate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-trigger-co-che-hoat-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Trigger: cơ chế hoạt động
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-use-case-1-tu-ong-cap-nhat-updated_at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Use case 1: tự động cập nhật updated_at
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-use-case-2-audit-log-thay-oi-ton-phong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Use case 2: Audit log thay đổi tồn phòng
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Use case 2: Audit log thay đổi tồn phòng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kiem-tra-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-use-case-3-statement-trigger-voi-transition-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Use case 3: Statement trigger với transition tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-use-case-4-transactional-outbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Use case 4: Transactional Outbox
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-event-trigger-giam-sat-thay-oi-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Event Trigger: giám sát thay đổi schema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Event Trigger: giám sát thay đổi schema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-audit-ddl-thanh-cong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Audit DDL thành công
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-audit-drop-va-cascade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Audit DROP và CASCADE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-ddl-guard-chan-drop-bang-uoc-bao-ve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. DDL guard: chặn DROP bảng được bảo vệ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-security-va-quyen-thuc-thi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Security và quyền thực thi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-monitoring-va-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Monitoring và performance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Monitoring và performance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-kiem-ke-trigger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1. Kiểm kê trigger
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-explain-analyze" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2. EXPLAIN ANALYZE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-function-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3. Function statistics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#114-benchmark-ung-cach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4. Benchmark đúng cách
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-loi-thuong-gap-va-runbook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Lỗi thường gặp và runbook
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Lỗi thường gặp và runbook">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#runbook-khi-event-trigger-gay-gian-oan-ddl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runbook khi event trigger gây gián đoạn DDL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-trien-khai-voi-spring-boot-flyway-va-aurora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Triển khai với Spring Boot, Flyway và Aurora
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-checklist-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Checklist production
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-cleanup-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Cleanup lab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-cau-hinh-material-for-mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Cấu hình Material for MkDocs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-tai-lieu-chinh-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Tài liệu chính thức
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8113,12 +8492,806 @@
 
 
 <h1 id="extending-sql-triggers-event-triggers">Extending SQL, Triggers &amp; Event Triggers<a class="headerlink" href="#extending-sql-triggers-event-triggers" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">Mục tiêu</p>
+<ul>
+<li>Phân biệt Function, Procedure, Extension, Trigger và Event Trigger.</li>
+<li>Biết khi nào nên đưa logic xuống database thay vì Spring Boot.</li>
+<li>Thực hành kiểm soát tồn phòng, audit log, transactional outbox và giám sát DDL.</li>
+<li>Hiểu chi phí thực thi, transaction, bảo mật và triển khai production.</li>
+</ul>
+</div>
+<p>Phạm vi: PostgreSQL 16–18. Các ví dụ chạy trong database thử nghiệm riêng; quyền và tính năng trên Aurora PostgreSQL cần kiểm tra theo phiên bản engine. Kết quả minh họa là dự kiến, chưa benchmark trên database thực tế.</p>
+<h2 id="1-ban-chat-cua-viec-mo-rong-sql">1. Bản chất của việc mở rộng SQL<a class="headerlink" href="#1-ban-chat-cua-viec-mo-rong-sql" title="Permanent link">&para;</a></h2>
+<p>PostgreSQL cho phép bổ sung hành vi mới ngay trong database: kiểu dữ liệu, toán tử, hàm, aggregate, phương thức truy cập index và extension. Trigger là cơ chế gắn hành vi tự động vào sự kiện; Event Trigger tập trung vào sự kiện DDL ở phạm vi database.</p>
+<pre class="mermaid"><code>flowchart TD
+    A[SQL từ ứng dụng] --&gt; B{Loại thao tác}
+    B --&gt;|SELECT hoặc CALL| C[Function / Procedure]
+    B --&gt;|INSERT UPDATE DELETE TRUNCATE| D[Trigger]
+    B --&gt;|DDL được hỗ trợ| E[Event Trigger]
+    C --&gt; F[Database transaction]
+    D --&gt; F
+    E --&gt; F</code></pre>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Cách kích hoạt</th>
+<th>Ứng dụng production</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Function</td>
+<td>Gọi trực tiếp trong SQL</td>
+<td>Tính toán, tái sử dụng truy vấn</td>
+</tr>
+<tr>
+<td>Procedure</td>
+<td><code>CALL</code></td>
+<td>Tác vụ quản trị, xử lý theo lô</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Sự kiện trên bảng hoặc view</td>
+<td>Audit, cập nhật metadata, outbox</td>
+</tr>
+<tr>
+<td>Event Trigger</td>
+<td>Sự kiện DDL được hỗ trợ</td>
+<td>Giám sát schema, kiểm soát migration</td>
+</tr>
+<tr>
+<td>Extension</td>
+<td><code>CREATE EXTENSION</code></td>
+<td>Đóng gói tính năng như pg_trgm, pg_stat_statements</td>
+</tr>
+<tr>
+<td>Constraint</td>
+<td>Database kiểm tra tự động</td>
+<td>Bảo vệ toàn vẹn dữ liệu</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Nguyên tắc thiết kế</p>
+<p>Ưu tiên constraint cho invariant đơn giản, SQL trực tiếp cho thao tác nguyên tử, service cho workflow nghiệp vụ và trigger cho invariant hoặc side effect thực sự phải áp dụng cho mọi đường ghi dữ liệu.</p>
+</div>
+<h2 id="2-chuan-bi-moi-truong-thuc-hanh">2. Chuẩn bị môi trường thực hành<a class="headerlink" href="#2-chuan-bi-moi-truong-thuc-hanh" title="Permanent link">&para;</a></h2>
+<p>Chạy từng phần theo thứ tự trên database disposable. Không chạy script cleanup trên schema đang sử dụng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">room_inventory</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">property_id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">room_type_id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">stay_date</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">available</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">available</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">updated_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">(),</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">property_id</span><span class="p">,</span><span class="w"> </span><span class="n">room_type_id</span><span class="p">,</span><span class="w"> </span><span class="n">stay_date</span><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">);</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="p">(</span><span class="n">property_id</span><span class="p">,</span><span class="w"> </span><span class="n">room_type_id</span><span class="p">,</span><span class="w"> </span><span class="n">stay_date</span><span class="p">,</span><span class="w"> </span><span class="n">available</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">),</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">       </span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-02'</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">);</span>
+</span></code></pre></div>
+<h2 id="3-extending-sql-function-va-procedure">3. Extending SQL: Function và Procedure<a class="headerlink" href="#3-extending-sql-function-va-procedure" title="Permanent link">&para;</a></h2>
+<h3 id="31-sql-function-tai-su-dung-phep-tinh">3.1. SQL Function: tái sử dụng phép tính<a class="headerlink" href="#31-sql-function-tai-su-dung-phep-tinh" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">booking_total</span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">p_nightly_rate</span><span class="w"> </span><span class="nb">numeric</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">p_nights</span><span class="w"> </span><span class="nb">integer</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">RETURNS</span><span class="w"> </span><span class="nb">numeric</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">LANGUAGE</span><span class="w"> </span><span class="k">sql</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">IMMUTABLE</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">STRICT</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">AS</span><span class="w"> </span><span class="err">$$</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">p_nightly_rate</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_nights</span><span class="p">;</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="err">$$</span><span class="p">;</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">booking_total</span><span class="p">(</span><span class="mi">12000</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span><span class="w"> </span><span class="c1">-- 36000</span>
+</span></code></pre></div>
+<p><code>STRICT</code> trả NULL nếu bất kỳ đối số nào NULL. Kiểm tra số đêm dương và đơn giá hợp lệ bằng constraint hoặc validation phù hợp; phép nhân trên không tự đảm bảo các quy tắc đó.</p>
+<h3 id="32-plpgsql-function-cap-nhat-ton-phong-nguyen-tu">3.2. PL/pgSQL Function: cập nhật tồn phòng nguyên tử<a class="headerlink" href="#32-plpgsql-function-cap-nhat-ton-phong-nguyen-tu" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">reserve_inventory</span><span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">p_property_id</span><span class="w"> </span><span class="nb">bigint</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">p_room_type_id</span><span class="w"> </span><span class="nb">bigint</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">p_stay_date</span><span class="w"> </span><span class="nb">date</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="n">p_quantity</span><span class="w"> </span><span class="nb">integer</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">)</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">RETURNS</span><span class="w"> </span><span class="nb">integer</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">VOLATILE</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">AS</span><span class="w"> </span><span class="err">$$</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">DECLARE</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="n">v_remaining</span><span class="w"> </span><span class="nb">integer</span><span class="p">;</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="k">BEGIN</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="n">p_quantity</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">p_quantity</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">THEN</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">        </span><span class="n">RAISE</span><span class="w"> </span><span class="k">EXCEPTION</span><span class="w"> </span><span class="s1">'quantity must be positive'</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">            </span><span class="k">USING</span><span class="w"> </span><span class="n">ERRCODE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'22023'</span><span class="p">;</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p_quantity</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_property_id</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">      </span><span class="k">AND</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_room_type_id</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">      </span><span class="k">AND</span><span class="w"> </span><span class="n">stay_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_stay_date</span>
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">      </span><span class="k">AND</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">p_quantity</span>
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="w">    </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">v_remaining</span><span class="p">;</span>
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">FOUND</span><span class="w"> </span><span class="k">THEN</span>
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="w">        </span><span class="n">RAISE</span><span class="w"> </span><span class="k">EXCEPTION</span><span class="w"> </span><span class="s1">'Inventory missing or insufficient'</span><span class="p">;</span>
+</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="n">v_remaining</span><span class="p">;</span>
+</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="k">END</span><span class="p">;</span>
+</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="err">$$</span><span class="p">;</span>
+</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>
+</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">reserve_inventory</span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+</span><span id="__span-2-36"><a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Ở isolation <code>READ COMMITTED</code>, UPDATE cạnh tranh trên cùng dòng sẽ chờ lock và đánh giá lại điều kiện khi cần. Cách này tránh race condition của quy trình SELECT rồi UPDATE bằng giá trị cũ. Ở isolation cao hơn có thể gặp serialization failure và cần retry toàn transaction. Nếu chỉ có một service sử dụng thao tác này, SQL UPDATE trực tiếp cũng là lựa chọn tốt, không nhất thiết tạo function.</p>
+<h3 id="33-volatility-va-query-planner">3.3. Volatility và query planner<a class="headerlink" href="#33-volatility-va-query-planner" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Thuộc tính</th>
+<th>Cam kết với planner</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IMMUTABLE</code></td>
+<td>Cùng input luôn cùng output</td>
+<td>Phép tính thuần túy</td>
+</tr>
+<tr>
+<td><code>STABLE</code></td>
+<td>Kết quả ổn định trong một statement</td>
+<td>Đọc dữ liệu theo snapshot, <code>now()</code></td>
+</tr>
+<tr>
+<td><code>VOLATILE</code></td>
+<td>Có thể thay đổi giữa các lần gọi</td>
+<td>UPDATE, <code>clock_timestamp()</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Không khai báo IMMUTABLE để ép tăng hiệu năng</p>
+<p>Hàm đọc bảng cấu hình, phụ thuộc timezone hoặc thời gian hiện tại có thể không immutable. Khai báo sai có thể dẫn đến kết quả cũ hoặc index biểu thức không chính xác.</p>
+</div>
+<h3 id="34-procedure-va-transaction-boundary">3.4. Procedure và transaction boundary<a class="headerlink" href="#34-procedure-va-transaction-boundary" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">PROCEDURE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">reset_inventory</span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">p_property_id</span><span class="w"> </span><span class="nb">bigint</span><span class="p">,</span><span class="w"> </span><span class="n">p_available</span><span class="w"> </span><span class="nb">integer</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">AS</span><span class="w"> </span><span class="err">$$</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">BEGIN</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_available</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_property_id</span><span class="p">;</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">END</span><span class="p">;</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="err">$$</span><span class="p">;</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="k">CALL</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">reset_inventory</span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Function</label><label for="__tabbed_1_2">Procedure</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">booking_total</span><span class="p">(</span><span class="mi">12000</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Có thể trả scalar, composite hoặc tập bản ghi; không tự COMMIT/ROLLBACK.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">CALL</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">reset_inventory</span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Có thể kiểm soát transaction trong điều kiện CALL phù hợp (ví dụ top-level CALL không nằm trong transaction block); procedure SECURITY DEFINER hoặc có SET clause không được thực hiện transaction control.</p>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Spring Boot</p>
+<p>Khi Spring quản lý transaction, thông thường không đưa COMMIT vào procedure. Để service quản lý ranh giới transaction và rollback nhất quán.</p>
+</div>
+<h3 id="35-extension-custom-type-operator-va-aggregate">3.5. Extension, custom type, operator và aggregate<a class="headerlink" href="#35-extension-custom-type-operator-va-aggregate" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">default_version</span><span class="p">,</span><span class="w"> </span><span class="n">installed_version</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_available_extensions</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'pg_trgm'</span><span class="p">,</span><span class="w"> </span><span class="s1">'pg_stat_statements'</span><span class="p">,</span><span class="w"> </span><span class="s1">'btree_gin'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Extension đóng gói các đối tượng và dependency. Kiểm tra danh sách được hỗ trợ, quyền cài đặt và phiên bản trước khi <code>CREATE EXTENSION</code>. Không tự viết C extension nếu SQL/PLpgSQL hoặc extension đã được hỗ trợ đáp ứng yêu cầu.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">DOMAIN</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">nonnegative_amount</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="nb">numeric</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">VALUE</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TYPE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">sync_status</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ENUM</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="p">(</span><span class="s1">'PENDING'</span><span class="p">,</span><span class="w"> </span><span class="s1">'RUNNING'</span><span class="p">,</span><span class="w"> </span><span class="s1">'SUCCESS'</span><span class="p">,</span><span class="w"> </span><span class="s1">'FAILED'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Domain cho phép chia sẻ quy tắc kiểu dữ liệu, enum phù hợp danh sách tương đối ổn định. Custom operator và aggregate có thể mở rộng cú pháp truy vấn nhưng tăng chi phí bảo trì, đặc biệt khi cần operator class để hỗ trợ index. Không tạo operator chỉ để thay thế một function dễ đọc.</p>
+<h2 id="4-trigger-co-che-hoat-ong">4. Trigger: cơ chế hoạt động<a class="headerlink" href="#4-trigger-co-che-hoat-ong" title="Permanent link">&para;</a></h2>
+<p>Trigger function được khai báo không có đối số SQL thông thường và trả <code>trigger</code>. Trigger có thể truyền tham số qua <code>TG_ARGV</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Timing</th>
+<th>Level</th>
+<th>Sự kiện thường dùng</th>
+<th>Mục đích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BEFORE</td>
+<td>ROW</td>
+<td>INSERT, UPDATE, DELETE</td>
+<td>Sửa NEW hoặc bỏ qua row</td>
+</tr>
+<tr>
+<td>AFTER</td>
+<td>ROW</td>
+<td>INSERT, UPDATE, DELETE</td>
+<td>Audit, outbox, side effect nội bộ</td>
+</tr>
+<tr>
+<td>BEFORE / AFTER</td>
+<td>STATEMENT</td>
+<td>INSERT, UPDATE, DELETE, TRUNCATE</td>
+<td>Xử lý theo câu lệnh</td>
+</tr>
+<tr>
+<td>INSTEAD OF</td>
+<td>ROW trên view</td>
+<td>INSERT, UPDATE, DELETE</td>
+<td>Ánh xạ thao tác ghi trên view</td>
+</tr>
+</tbody>
+</table>
+<p><code>TRUNCATE</code> chỉ hỗ trợ statement-level trigger. Constraint trigger là AFTER ROW trên bảng thường và có thể được trì hoãn theo cấu hình constraint.</p>
+<table>
+<thead>
+<tr>
+<th>Biến</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NEW</code></td>
+<td>Dòng mới của INSERT/UPDATE</td>
+</tr>
+<tr>
+<td><code>OLD</code></td>
+<td>Dòng cũ của UPDATE/DELETE</td>
+</tr>
+<tr>
+<td><code>TG_OP</code></td>
+<td>Loại thao tác</td>
+</tr>
+<tr>
+<td><code>TG_TABLE_SCHEMA</code>, <code>TG_TABLE_NAME</code></td>
+<td>Bảng kích hoạt</td>
+</tr>
+<tr>
+<td><code>TG_WHEN</code>, <code>TG_LEVEL</code></td>
+<td>Timing và level</td>
+</tr>
+<tr>
+<td><code>TG_ARGV</code></td>
+<td>Tham số cấu hình trigger, bắt đầu từ 0</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as Spring / psql
+    participant D as PostgreSQL
+    participant T as Trigger function
+    S-&gt;&gt;D: UPDATE inventory
+    D-&gt;&gt;T: BEFORE ROW
+    T--&gt;&gt;D: NEW
+    D-&gt;&gt;D: Update row
+    D-&gt;&gt;T: AFTER ROW
+    T--&gt;&gt;D: Audit / outbox
+    S-&gt;&gt;D: COMMIT
+    D--&gt;&gt;S: Success</code></pre>
+<p>BEFORE ROW trả NEW (INSERT/UPDATE), OLD (DELETE), hoặc NULL để bỏ qua row. Giá trị trả về của AFTER trigger và statement trigger bị bỏ qua. Trigger chạy trong transaction của thao tác gốc, không phải background job.</p>
+<h2 id="5-use-case-1-tu-ong-cap-nhat-updated_at">5. Use case 1: tự động cập nhật updated_at<a class="headerlink" href="#5-use-case-1-tu-ong-cap-nhat-updated_at" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">touch_updated_at</span><span class="p">()</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">RETURNS</span><span class="w"> </span><span class="k">trigger</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">AS</span><span class="w"> </span><span class="err">$$</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="k">BEGIN</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="k">NEW</span><span class="p">.</span><span class="n">updated_at</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">();</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="k">NEW</span><span class="p">;</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="k">END</span><span class="p">;</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="err">$$</span><span class="p">;</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="n">trg_inventory_touch</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="k">BEFORE</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="k">FOR</span><span class="w"> </span><span class="k">EACH</span><span class="w"> </span><span class="k">ROW</span>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="k">WHEN</span><span class="w"> </span><span class="p">(</span><span class="k">OLD</span><span class="p">.</span><span class="n">available</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">NEW</span><span class="p">.</span><span class="n">available</span><span class="p">)</span>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="k">EXECUTE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">touch_updated_at</span><span class="p">();</span>
+</span></code></pre></div>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">room_type_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">stay_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">RETURNING</span><span class="w"> </span><span class="o">*</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>IS DISTINCT FROM</code> xử lý NULL an toàn. Trigger này chỉ cập nhật timestamp khi available thực sự thay đổi; nếu bảng có thêm trường nghiệp vụ cần mở rộng điều kiện. <code>now()</code> cố định theo transaction, <code>statement_timestamp()</code> theo statement, còn <code>clock_timestamp()</code> là thời gian thực lúc gọi.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tránh UPDATE lại chính bảng trong trigger</p>
+<p>Trong BEFORE ROW, sửa trực tiếp NEW thay vì phát sinh UPDATE thứ hai. Điều này tránh ghi thừa và nguy cơ đệ quy.</p>
+</div>
+<h2 id="6-use-case-2-audit-log-thay-oi-ton-phong">6. Use case 2: Audit log thay đổi tồn phòng<a class="headerlink" href="#6-use-case-2-audit-log-thay-oi-ton-phong" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">inventory_audit</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">audit_id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">changed_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">(),</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="k">operation</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="n">db_session_user</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="n">app_actor</span><span class="w"> </span><span class="nb">text</span><span class="p">,</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span><span class="n">old_data</span><span class="w"> </span><span class="n">jsonb</span><span class="p">,</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="n">new_data</span><span class="w"> </span><span class="n">jsonb</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="p">);</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">audit_inventory</span><span class="p">()</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="k">RETURNS</span><span class="w"> </span><span class="k">trigger</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="k">AS</span><span class="w"> </span><span class="err">$$</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="k">BEGIN</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="n">TG_OP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'UPDATE'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">OLD</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">NEW</span><span class="w"> </span><span class="k">THEN</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">        </span><span class="k">RETURN</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="w">    </span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">inventory_audit</span>
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="w">        </span><span class="p">(</span><span class="k">operation</span><span class="p">,</span><span class="w"> </span><span class="n">db_session_user</span><span class="p">,</span><span class="w"> </span><span class="n">app_actor</span><span class="p">,</span><span class="w"> </span><span class="n">old_data</span><span class="p">,</span><span class="w"> </span><span class="n">new_data</span><span class="p">)</span>
+</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="w">    </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="w">        </span><span class="n">TG_OP</span><span class="p">,</span><span class="w"> </span><span class="k">session_user</span><span class="p">,</span>
+</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a><span class="w">        </span><span class="k">nullif</span><span class="p">(</span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'app.actor'</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">),</span><span class="w"> </span><span class="s1">''</span><span class="p">),</span>
+</span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a><span class="w">        </span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">TG_OP</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'UPDATE'</span><span class="p">,</span><span class="w"> </span><span class="s1">'DELETE'</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="n">to_jsonb</span><span class="p">(</span><span class="k">OLD</span><span class="p">)</span><span class="w"> </span><span class="k">END</span><span class="p">,</span>
+</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a><span class="w">        </span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">TG_OP</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'UPDATE'</span><span class="p">,</span><span class="w"> </span><span class="s1">'INSERT'</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="n">to_jsonb</span><span class="p">(</span><span class="k">NEW</span><span class="p">)</span><span class="w"> </span><span class="k">END</span>
+</span><span id="__span-10-27"><a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a><span class="w">    </span><span class="p">);</span>
+</span><span id="__span-10-28"><a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a><span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</span><span id="__span-10-29"><a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a><span class="k">END</span><span class="p">;</span>
+</span><span id="__span-10-30"><a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a><span class="err">$$</span><span class="p">;</span>
+</span><span id="__span-10-31"><a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a>
+</span><span id="__span-10-32"><a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="n">trg_inventory_audit</span>
+</span><span id="__span-10-33"><a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a><span class="k">AFTER</span><span class="w"> </span><span class="k">INSERT</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-10-34"><a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a><span class="k">FOR</span><span class="w"> </span><span class="k">EACH</span><span class="w"> </span><span class="k">ROW</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">audit_inventory</span><span class="p">();</span>
+</span></code></pre></div>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">set_config</span><span class="p">(</span><span class="s1">'app.actor'</span><span class="p">,</span><span class="w"> </span><span class="s1">'batch-inventory-sync'</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">reserve_inventory</span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nb">DATE</span><span class="w"> </span><span class="s1">'2027-01-01'</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">inventory_audit</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">audit_id</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<details class="info">
+<summary>session_user và app.actor khác nhau thế nào?</summary>
+<p><code>session_user</code> là danh tính phiên database, thường là tài khoản kết nối pool. <code>app.actor</code> do ứng dụng cung cấp và không phải bằng chứng danh tính chống giả mạo. Dùng transaction-local setting trên chính connection thực thi nghiệp vụ để tránh rò rỉ context giữa các request trong pool.</p>
+</details>
+<div class="admonition warning">
+<p class="admonition-title">Audit log không đồng nghĩa audit bất biến</p>
+<p>Audit cùng transaction sẽ rollback nếu nghiệp vụ rollback. Không ghi dữ liệu nhạy cảm hoặc toàn bộ payload nếu không cần. Role có quyền sửa audit hoặc tắt trigger có thể làm suy yếu audit. Với yêu cầu compliance, sử dụng phân quyền, lưu trữ độc lập, database logging hoặc pgAudit phù hợp.</p>
+</div>
+<h3 id="kiem-tra-rollback">Kiểm tra rollback<a class="headerlink" href="#kiem-tra-rollback" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">room_inventory</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">inventory_audit</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">audit_id</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Các audit row mới không còn tồn tại sau rollback. Sequence identity có thể xuất hiện khoảng trống; đây không phải dấu hiệu mất audit row.</p>
+<h2 id="7-use-case-3-statement-trigger-voi-transition-tables">7. Use case 3: Statement trigger với transition tables<a class="headerlink" href="#7-use-case-3-statement-trigger-voi-transition-tables" title="Permanent link">&para;</a></h2>
+<p>Row trigger được gọi N lần khi thay đổi N dòng. Statement trigger chỉ được gọi một lần cho mỗi statement tương ứng, kể cả khi không có row thay đổi; transition table cho phép xử lý tập hợp các dòng bị tác động.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">inventory_batch_audit</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="n">changed_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">(),</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="n">affected_rows</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="p">);</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">audit_inventory_batch</span><span class="p">()</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="k">RETURNS</span><span class="w"> </span><span class="k">trigger</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="k">AS</span><span class="w"> </span><span class="err">$$</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="k">BEGIN</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="w">    </span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">inventory_batch_audit</span><span class="w"> </span><span class="p">(</span><span class="n">affected_rows</span><span class="p">)</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">new_rows</span><span class="w"> </span><span class="k">HAVING</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="k">END</span><span class="p">;</span>
+</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="err">$$</span><span class="p">;</span>
+</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>
+</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="n">trg_inventory_batch_audit</span>
+</span><span id="__span-13-19"><a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a><span class="k">AFTER</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-13-20"><a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a><span class="k">REFERENCING</span><span class="w"> </span><span class="k">NEW</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">new_rows</span>
+</span><span id="__span-13-21"><a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a><span class="k">FOR</span><span class="w"> </span><span class="k">EACH</span><span class="w"> </span><span class="k">STATEMENT</span>
+</span><span id="__span-13-22"><a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a><span class="k">EXECUTE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">audit_inventory_batch</span><span class="p">();</span>
+</span><span id="__span-13-23"><a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>
+</span><span id="__span-13-24"><a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">room_inventory</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-13-25"><a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">inventory_batch_audit</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Transition tables dùng với AFTER trigger trên bảng thường, không phải constraint trigger; khi sử dụng transition relations không kết hợp nhiều event trong cùng trigger và UPDATE không được có danh sách cột. <code>count(*)</code> ở đây đếm dòng bị UPDATE kể cả giá trị không đổi. Nếu cần đối chiếu OLD/NEW, khai báo cả hai bảng và ghép bằng khóa ổn định.</p>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Số lần gọi trigger</th>
+<th>Chi phí chính</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row-level</td>
+<td>N</td>
+<td>N lần gọi, audit insert theo dòng</td>
+</tr>
+<tr>
+<td>Statement-level</td>
+<td>1</td>
+<td>Quét tập N dòng, có thể dùng bộ nhớ/đĩa tạm</td>
+</tr>
+</tbody>
+</table>
+<p>Cả hai vẫn có thể có tổng công việc O(N); statement-level giảm overhead gọi hàm và thuận lợi cho SQL set-based, không biến toàn bộ công việc thành O(1).</p>
+<h2 id="8-use-case-4-transactional-outbox">8. Use case 4: Transactional Outbox<a class="headerlink" href="#8-use-case-4-transactional-outbox" title="Permanent link">&para;</a></h2>
+<p>Không gọi HTTP tới PMS, OTA hoặc AWS EventBridge trực tiếp từ trigger. Giao dịch database và hệ thống bên ngoài không có cùng rollback boundary. Thay vào đó ghi event vào outbox cùng transaction, worker xử lý sau commit.</p>
+<pre class="mermaid"><code>flowchart LR
+    A[Inventory update] --&gt; B[AFTER trigger]
+    B --&gt; C[(Outbox)]
+    C --&gt; D[Commit]
+    D --&gt; E[Worker / CDC]
+    E --&gt; F[EventBridge / PMS / OTA]</code></pre>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">outbox</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="n">event_id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="n">event_type</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="n">payload</span><span class="w"> </span><span class="n">jsonb</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="n">created_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">(),</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="n">published_at</span><span class="w"> </span><span class="n">timestamptz</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="p">);</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_outbox_pending</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">outbox</span><span class="w"> </span><span class="p">(</span><span class="n">event_id</span><span class="p">)</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">published_at</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">enqueue_inventory_change</span><span class="p">()</span>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="k">RETURNS</span><span class="w"> </span><span class="k">trigger</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="k">AS</span><span class="w"> </span><span class="err">$$</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="k">BEGIN</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="w">    </span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">outbox</span><span class="w"> </span><span class="p">(</span><span class="n">event_type</span><span class="p">,</span><span class="w"> </span><span class="n">payload</span><span class="p">)</span>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="w">    </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'InventoryChanged'</span><span class="p">,</span><span class="w"> </span><span class="n">jsonb_build_object</span><span class="p">(</span>
+</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="w">        </span><span class="s1">'property_id'</span><span class="p">,</span><span class="w"> </span><span class="k">NEW</span><span class="p">.</span><span class="n">property_id</span><span class="p">,</span>
+</span><span id="__span-14-20"><a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a><span class="w">        </span><span class="s1">'room_type_id'</span><span class="p">,</span><span class="w"> </span><span class="k">NEW</span><span class="p">.</span><span class="n">room_type_id</span><span class="p">,</span>
+</span><span id="__span-14-21"><a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a><span class="w">        </span><span class="s1">'stay_date'</span><span class="p">,</span><span class="w"> </span><span class="k">NEW</span><span class="p">.</span><span class="n">stay_date</span><span class="p">,</span>
+</span><span id="__span-14-22"><a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a><span class="w">        </span><span class="s1">'available'</span><span class="p">,</span><span class="w"> </span><span class="k">NEW</span><span class="p">.</span><span class="n">available</span>
+</span><span id="__span-14-23"><a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a><span class="w">    </span><span class="p">));</span>
+</span><span id="__span-14-24"><a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a><span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</span><span id="__span-14-25"><a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a><span class="k">END</span><span class="p">;</span>
+</span><span id="__span-14-26"><a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a><span class="err">$$</span><span class="p">;</span>
+</span><span id="__span-14-27"><a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a>
+</span><span id="__span-14-28"><a id="__codelineno-14-28" name="__codelineno-14-28" href="#__codelineno-14-28"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="n">trg_inventory_outbox</span>
+</span><span id="__span-14-29"><a id="__codelineno-14-29" name="__codelineno-14-29" href="#__codelineno-14-29"></a><span class="k">AFTER</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-14-30"><a id="__codelineno-14-30" name="__codelineno-14-30" href="#__codelineno-14-30"></a><span class="k">FOR</span><span class="w"> </span><span class="k">EACH</span><span class="w"> </span><span class="k">ROW</span>
+</span><span id="__span-14-31"><a id="__codelineno-14-31" name="__codelineno-14-31" href="#__codelineno-14-31"></a><span class="k">WHEN</span><span class="w"> </span><span class="p">(</span><span class="k">OLD</span><span class="p">.</span><span class="n">available</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">NEW</span><span class="p">.</span><span class="n">available</span><span class="p">)</span>
+</span><span id="__span-14-32"><a id="__codelineno-14-32" name="__codelineno-14-32" href="#__codelineno-14-32"></a><span class="k">EXECUTE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">enqueue_inventory_change</span><span class="p">();</span>
+</span></code></pre></div>
+<p>Worker có thể dùng <code>FOR UPDATE SKIP LOCKED</code> để claim theo lô, kết hợp trạng thái/lease, retry và dead-letter handling. Không giữ transaction mở trong thời gian gọi HTTP nếu có thể tránh. Thiết kế at-least-once, consumer idempotent theo event_id trong phạm vi nguồn, và cơ chế version/order nếu OTA yêu cầu thứ tự cập nhật. Outbox identity không đảm bảo thứ tự commit toàn cục. Ví dụ trên chỉ tạo event UPDATE, không bao phủ INSERT/DELETE.</p>
+<h2 id="9-event-trigger-giam-sat-thay-oi-schema">9. Event Trigger: giám sát thay đổi schema<a class="headerlink" href="#9-event-trigger-giam-sat-thay-oi-schema" title="Permanent link">&para;</a></h2>
+<p>Event Trigger gắn với database hiện tại, không phải toàn cluster, và không phải mọi DDL đều được hỗ trợ. Đặc biệt, thay đổi shared objects như database, role, tablespace và các lệnh trên chính event trigger không được giám sát như DDL thông thường.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Thời điểm</th>
+<th>Ứng dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ddl_command_start</code></td>
+<td>Trước DDL</td>
+<td>Kiểm soát command tag</td>
+</tr>
+<tr>
+<td><code>ddl_command_end</code></td>
+<td>Sau DDL thành công, trước commit</td>
+<td>Audit đối tượng bị thay đổi</td>
+</tr>
+<tr>
+<td><code>sql_drop</code></td>
+<td>Sau khi đối tượng bị xóa khỏi catalog, trước ddl_command_end</td>
+<td>Audit DROP và cascade</td>
+</tr>
+<tr>
+<td><code>table_rewrite</code></td>
+<td>Trước một số thao tác rewrite bảng</td>
+<td>Nhận diện migration tốn tài nguyên</td>
+</tr>
+<tr>
+<td><code>login</code></td>
+<td>Khi đăng nhập</td>
+<td>Có từ PostgreSQL 17; rủi ro ảnh hưởng kết nối</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Quyền và phạm vi ảnh hưởng</p>
+<p>PostgreSQL tiêu chuẩn yêu cầu superuser để CREATE EVENT TRIGGER. Trên Aurora/RDS, kiểm tra quyền quản trị và hỗ trợ của engine; không giả định rds_superuser tương đương superuser thật. Chỉ thực hành trong database riêng, dùng quyền được cấp hợp lệ. Event trigger lỗi có thể làm DDL thất bại trên toàn database.</p>
+</div>
+<h3 id="91-audit-ddl-thanh-cong">9.1. Audit DDL thành công<a class="headerlink" href="#91-audit-ddl-thanh-cong" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">ddl_audit</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="n">occurred_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">(),</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="n">event_name</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="n">command_tag</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">    </span><span class="n">object_type</span><span class="w"> </span><span class="nb">text</span><span class="p">,</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">    </span><span class="k">schema_name</span><span class="w"> </span><span class="nb">text</span><span class="p">,</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">    </span><span class="n">object_identity</span><span class="w"> </span><span class="nb">text</span><span class="p">,</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">    </span><span class="n">actor</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="p">);</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">audit_ddl</span><span class="p">()</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="k">RETURNS</span><span class="w"> </span><span class="n">event_trigger</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="k">AS</span><span class="w"> </span><span class="err">$$</span>
+</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="k">BEGIN</span>
+</span><span id="__span-15-17"><a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a><span class="w">    </span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">ddl_audit</span>
+</span><span id="__span-15-18"><a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="w">        </span><span class="p">(</span><span class="n">event_name</span><span class="p">,</span><span class="w"> </span><span class="n">command_tag</span><span class="p">,</span><span class="w"> </span><span class="n">object_type</span><span class="p">,</span>
+</span><span id="__span-15-19"><a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a><span class="w">         </span><span class="k">schema_name</span><span class="p">,</span><span class="w"> </span><span class="n">object_identity</span><span class="p">,</span><span class="w"> </span><span class="n">actor</span><span class="p">)</span>
+</span><span id="__span-15-20"><a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">TG_EVENT</span><span class="p">,</span><span class="w"> </span><span class="n">command_tag</span><span class="p">,</span><span class="w"> </span><span class="n">object_type</span><span class="p">,</span>
+</span><span id="__span-15-21"><a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a><span class="w">           </span><span class="k">schema_name</span><span class="p">,</span><span class="w"> </span><span class="n">object_identity</span><span class="p">,</span><span class="w"> </span><span class="k">session_user</span>
+</span><span id="__span-15-22"><a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_event_trigger_ddl_commands</span><span class="p">()</span>
+</span><span id="__span-15-23"><a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="k">schema_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'trigger_lab'</span><span class="p">;</span>
+</span><span id="__span-15-24"><a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a><span class="k">END</span><span class="p">;</span>
+</span><span id="__span-15-25"><a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a><span class="err">$$</span><span class="p">;</span>
+</span><span id="__span-15-26"><a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a>
+</span><span id="__span-15-27"><a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">EVENT</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="n">trigger_lab_ddl_audit</span>
+</span><span id="__span-15-28"><a id="__codelineno-15-28" name="__codelineno-15-28" href="#__codelineno-15-28"></a><span class="k">ON</span><span class="w"> </span><span class="n">ddl_command_end</span>
+</span><span id="__span-15-29"><a id="__codelineno-15-29" name="__codelineno-15-29" href="#__codelineno-15-29"></a><span class="k">EXECUTE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">audit_ddl</span><span class="p">();</span>
+</span></code></pre></div>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">ddl_demo</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">);</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">ddl_demo</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="nb">text</span><span class="p">;</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">ddl_audit</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Một câu DDL có thể tạo nhiều entry. Hàm <code>pg_event_trigger_ddl_commands()</code> chỉ được gọi trong ngữ cảnh ddl_command_end. Audit này cố ý giới hạn schema lab; các đối tượng không có schema_name bị bỏ qua. Audit cùng transaction không lưu DDL thất bại hoặc rollback.</p>
+<h3 id="92-audit-drop-va-cascade">9.2. Audit DROP và CASCADE<a class="headerlink" href="#92-audit-drop-va-cascade" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">audit_drop</span><span class="p">()</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">RETURNS</span><span class="w"> </span><span class="n">event_trigger</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="k">AS</span><span class="w"> </span><span class="err">$$</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="k">BEGIN</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">    </span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">ddl_audit</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w">        </span><span class="p">(</span><span class="n">event_name</span><span class="p">,</span><span class="w"> </span><span class="n">command_tag</span><span class="p">,</span><span class="w"> </span><span class="n">object_type</span><span class="p">,</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="w">         </span><span class="k">schema_name</span><span class="p">,</span><span class="w"> </span><span class="n">object_identity</span><span class="p">,</span><span class="w"> </span><span class="n">actor</span><span class="p">)</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">TG_EVENT</span><span class="p">,</span><span class="w"> </span><span class="n">TG_TAG</span><span class="p">,</span><span class="w"> </span><span class="n">object_type</span><span class="p">,</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="w">           </span><span class="k">schema_name</span><span class="p">,</span><span class="w"> </span><span class="n">object_identity</span><span class="p">,</span><span class="w"> </span><span class="k">session_user</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_event_trigger_dropped_objects</span><span class="p">()</span>
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="k">schema_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'trigger_lab'</span><span class="p">;</span>
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="k">END</span><span class="p">;</span>
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="err">$$</span><span class="p">;</span>
+</span><span id="__span-17-15"><a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>
+</span><span id="__span-17-16"><a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">EVENT</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="n">trigger_lab_drop_audit</span>
+</span><span id="__span-17-17"><a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a><span class="k">ON</span><span class="w"> </span><span class="n">sql_drop</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">audit_drop</span><span class="p">();</span>
+</span><span id="__span-17-18"><a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>
+</span><span id="__span-17-19"><a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">ddl_demo</span><span class="p">;</span>
+</span><span id="__span-17-20"><a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">ddl_audit</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Không truy vấn catalog để tìm object đã bị xóa; dùng helper function chuyên dụng. Không giới hạn DROP bằng TAG duy nhất nếu muốn quan sát cả đối tượng bị xóa do ALTER/CASCADE.</p>
+<h3 id="93-ddl-guard-chan-drop-bang-uoc-bao-ve">9.3. DDL guard: chặn DROP bảng được bảo vệ<a class="headerlink" href="#93-ddl-guard-chan-drop-bang-uoc-bao-ve" title="Permanent link">&para;</a></h3>
+<p>Ví dụ chỉ bảo vệ đúng bảng tồn phòng trong lab; không chặn mọi DROP trên database.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">guard_inventory_drop</span><span class="p">()</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">RETURNS</span><span class="w"> </span><span class="n">event_trigger</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="k">AS</span><span class="w"> </span><span class="err">$$</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="k">BEGIN</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">        </span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_event_trigger_dropped_objects</span><span class="p">()</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="w">        </span><span class="k">WHERE</span><span class="w"> </span><span class="k">schema_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'trigger_lab'</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="w">          </span><span class="k">AND</span><span class="w"> </span><span class="n">object_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'room_inventory'</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="w">          </span><span class="k">AND</span><span class="w"> </span><span class="n">object_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'table'</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a><span class="w">        </span><span class="n">RAISE</span><span class="w"> </span><span class="k">EXCEPTION</span><span class="w"> </span><span class="s1">'Protected inventory table cannot be dropped'</span><span class="p">;</span>
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a><span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a><span class="k">END</span><span class="p">;</span>
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a><span class="err">$$</span><span class="p">;</span>
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>
+</span><span id="__span-18-17"><a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">EVENT</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="n">trigger_lab_guard_drop</span>
+</span><span id="__span-18-18"><a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a><span class="k">ON</span><span class="w"> </span><span class="n">sql_drop</span><span class="w"> </span><span class="k">EXECUTE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">guard_inventory_drop</span><span class="p">();</span>
+</span></code></pre></div>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1">-- Lab: dự kiến báo lỗi, DROP bị rollback.</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">room_inventory</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Dùng sql_drop để nhận diện object cụ thể kể cả DROP CASCADE. Đây chỉ là guard bổ sung, không thay thế phân quyền DDL, backup/PITR hoặc quy trình migration. Không bảo vệ khỏi TRUNCATE hay DELETE.</p>
+<details class="warning">
+<summary>table_rewrite và login event</summary>
+<p>Với table_rewrite, có thể lấy OID bảng bằng <code>pg_event_trigger_table_rewrite_oid()</code> và nguyên nhân bằng <code>pg_event_trigger_table_rewrite_reason()</code>. Không phải mọi rewrite đều được event này bao phủ. Login event từ PostgreSQL 17 có phạm vi nhạy cảm; không triển khai trong lab này để tránh ảnh hưởng kết nối.</p>
+</details>
+<h2 id="10-security-va-quyen-thuc-thi">10. Security và quyền thực thi<a class="headerlink" href="#10-security-va-quyen-thuc-thi" title="Permanent link">&para;</a></h2>
+<p>Function mặc định chạy với quyền invoker. <code>SECURITY DEFINER</code> chạy với quyền chủ sở hữu function, hữu ích khi app chỉ được ghi audit qua trigger, nhưng phải kiểm soát search_path và privilege.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1">-- Mẫu hardening cho audit function đã tạo; thực hiện bởi owner/DBA.</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">audit_inventory</span><span class="p">()</span><span class="w"> </span><span class="k">SECURITY</span><span class="w"> </span><span class="k">DEFINER</span><span class="p">;</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">audit_inventory</span><span class="p">()</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">search_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pg_catalog</span><span class="p">,</span><span class="w"> </span><span class="n">pg_temp</span><span class="p">;</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="k">REVOKE</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">audit_inventory</span><span class="p">()</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">PUBLIC</span><span class="p">;</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Audit function đã dùng tên bảng đầy đủ schema. Owner nên là role riêng có quyền tối thiểu, schema không được cho role không tin cậy CREATE object. Cấp quyền EXECUTE/TRIGGER cần thiết cho role triển khai khi tạo trigger. Tách role ứng dụng khỏi owner bảng; không cho app ALTER bảng hoặc sửa audit log. Với event audit, triển khai tương tự bằng role phù hợp nếu các role migration không có quyền ghi bảng audit; nếu không, DDL có thể lỗi permission denied.</p>
+<div class="admonition danger">
+<p class="admonition-title">Dynamic SQL</p>
+<p>Không nối input của người dùng trực tiếp vào câu SQL. Dùng <code>format('%I', identifier)</code> cho identifier đã được kiểm soát và <code>EXECUTE ... USING</code> cho giá trị trong dynamic SQL hỗ trợ parameter. Kiểm tra tenant/schema theo allowlist.</p>
+</div>
+<h2 id="11-monitoring-va-performance">11. Monitoring và performance<a class="headerlink" href="#11-monitoring-va-performance" title="Permanent link">&para;</a></h2>
+<h3 id="111-kiem-ke-trigger">11.1. Kiểm kê trigger<a class="headerlink" href="#111-kiem-ke-trigger" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">nspname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">schema_name</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">table_name</span><span class="p">,</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">       </span><span class="n">t</span><span class="p">.</span><span class="n">tgname</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">tgenabled</span><span class="p">,</span><span class="w"> </span><span class="n">pg_get_triggerdef</span><span class="p">(</span><span class="n">t</span><span class="p">.</span><span class="n">oid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">definition</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_trigger</span><span class="w"> </span><span class="n">t</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_class</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">tgrelid</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_namespace</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relnamespace</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">tgisinternal</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">nspname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'trigger_lab'</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relname</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">tgname</span><span class="p">;</span>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">evtname</span><span class="p">,</span><span class="w"> </span><span class="n">evtevent</span><span class="p">,</span><span class="w"> </span><span class="n">evtenabled</span><span class="p">,</span><span class="w"> </span><span class="n">evttags</span><span class="p">,</span>
+</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w">       </span><span class="n">evtfoid</span><span class="p">::</span><span class="n">regprocedure</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">function_name</span>
+</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_event_trigger</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="112-explain-analyze">11.2. EXPLAIN ANALYZE<a class="headerlink" href="#112-explain-analyze" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">,</span><span class="w"> </span><span class="n">WAL</span><span class="p">)</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">trigger_lab</span><span class="p">.</span><span class="n">room_inventory</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="k">SET</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">property_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span><span class="p">;</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Đọc các dòng <code>Trigger ... time=... calls=...</code> khi xuất hiện, thời gian tổng, buffer và WAL. Deferred constraint triggers không được tính nếu chỉ chạy cuối transaction. Rollback vẫn không loại bỏ toàn bộ chi phí, WAL hoặc sequence side effects; dùng database test. Không chạy EXPLAIN ANALYZE cho DML production chỉ để xem plan.</p>
+<h3 id="113-function-statistics">11.3. Function statistics<a class="headerlink" href="#113-function-statistics" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">track_functions</span><span class="p">;</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">schemaname</span><span class="p">,</span><span class="w"> </span><span class="n">funcname</span><span class="p">,</span><span class="w"> </span><span class="n">calls</span><span class="p">,</span><span class="w"> </span><span class="n">total_time</span><span class="p">,</span><span class="w"> </span><span class="n">self_time</span><span class="p">,</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">       </span><span class="n">round</span><span class="p">((</span><span class="n">total_time</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">nullif</span><span class="p">(</span><span class="n">calls</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">))::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">avg_ms</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_user_functions</span>
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">schemaname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'trigger_lab'</span>
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">total_time</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>track_functions = pl</code> theo dõi PL functions; <code>all</code> thêm SQL/C functions có thể theo dõi, nhưng SQL function bị inline không xuất hiện. Cần quyền cấu hình phù hợp, và Aurora có thể yêu cầu parameter group. Statistics tích lũy, không phải latency percentile; dùng delta giữa hai thời điểm.</p>
+<h3 id="114-benchmark-ung-cach">11.4. Benchmark đúng cách<a class="headerlink" href="#114-benchmark-ung-cach" title="Permanent link">&para;</a></h3>
+<p>Tạo dữ liệu riêng quy mô 10 nghìn, 100 nghìn và 1 triệu row; so sánh cùng DML với baseline không trigger, row audit và statement audit. Giữ nguyên index, dữ liệu, số connection, cache warmup và concurrency. Đo p95/p99 latency, TPS, WAL, CPU, lock waits và dung lượng audit/outbox. Không suy luận tỷ lệ nhanh chậm cố định nếu chưa đo.</p>
+<h2 id="12-loi-thuong-gap-va-runbook">12. Lỗi thường gặp và runbook<a class="headerlink" href="#12-loi-thuong-gap-va-runbook" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Hiện tượng</th>
+<th>Nguyên nhân có thể</th>
+<th>Xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UPDATE chậm đột ngột</td>
+<td>Row trigger thực thi N lần</td>
+<td>EXPLAIN, chuyển sang set-based nếu phù hợp</td>
+</tr>
+<tr>
+<td>Stack depth exceeded</td>
+<td>Trigger đệ quy</td>
+<td>Loại bỏ vòng ghi, sửa NEW trực tiếp</td>
+</tr>
+<tr>
+<td>Deadlock</td>
+<td>Trigger khóa thêm bảng theo thứ tự khác</td>
+<td>Thống nhất lock ordering, retry toàn transaction</td>
+</tr>
+<tr>
+<td>Audit không ghi</td>
+<td>Trigger disabled hoặc transaction rollback</td>
+<td>Kiểm tra catalog và transaction</td>
+</tr>
+<tr>
+<td>DDL permission denied</td>
+<td>Event trigger không có quyền ghi audit</td>
+<td>Kiểm tra invoker/definer và quyền schema</td>
+</tr>
+<tr>
+<td>DDL bị chặn</td>
+<td>Guard hoặc event function lỗi</td>
+<td>Xác định event trigger, disable có kiểm soát</td>
+</tr>
+</tbody>
+</table>
+<p>Trigger cùng loại trên cùng sự kiện được gọi theo thứ tự tên; không phụ thuộc vào thứ tự tạo. Tránh thiết kế nhiều trigger ngầm phụ thuộc lẫn nhau. Với logical replication, trigger thông thường có thể không chạy ở replica apply; kiểm tra <code>session_replication_role</code> và chế độ ENABLE REPLICA/ALWAYS. Không đổi session_replication_role để tăng tốc ghi một cách tùy tiện vì có thể bỏ qua kiểm tra foreign key.</p>
+<h3 id="runbook-khi-event-trigger-gay-gian-oan-ddl">Runbook khi event trigger gây gián đoạn DDL<a class="headerlink" href="#runbook-khi-event-trigger-gay-gian-oan-ddl" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">evtname</span><span class="p">,</span><span class="w"> </span><span class="n">evtevent</span><span class="p">,</span><span class="w"> </span><span class="n">evtenabled</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_event_trigger</span><span class="p">;</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="c1">-- Chỉ thực hiện sau khi được phê duyệt:</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="k">ALTER</span><span class="w"> </span><span class="n">EVENT</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="n">trigger_lab_guard_drop</span><span class="w"> </span><span class="n">DISABLE</span><span class="p">;</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="c1">-- Sau khi sửa và kiểm thử:</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="k">ALTER</span><span class="w"> </span><span class="n">EVENT</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="n">trigger_lab_guard_drop</span><span class="w"> </span><span class="n">ENABLE</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Nếu lỗi ngăn cả thao tác khắc phục, PostgreSQL 17+ có cơ chế <code>event_triggers = false</code> theo quyền phù hợp; PostgreSQL tự quản lý còn có single-user mode. Trên managed database cần xác minh phương án recovery với nhà cung cấp trước triển khai, không giả định có quyền truy cập host.</p>
+<h2 id="13-trien-khai-voi-spring-boot-flyway-va-aurora">13. Triển khai với Spring Boot, Flyway và Aurora<a class="headerlink" href="#13-trien-khai-voi-spring-boot-flyway-va-aurora" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Đưa function/trigger vào migration versioned, schema-qualified; review dependency và quyền.</li>
+<li>Dùng <code>CREATE OR REPLACE FUNCTION</code> cho thay đổi tương thích chữ ký; thay đổi return type/chữ ký cần kế hoạch riêng.</li>
+<li>CREATE TRIGGER lấy lock trên bảng (SHARE ROW EXCLUSIVE); có thể chặn concurrent writer. Đặt lock_timeout thích hợp cho migration và chọn khung tải thấp.</li>
+<li>Không triển khai event trigger đồng thời với migration chưa kiểm thử; xác định chính sách với DDL của Flyway và extension.</li>
+<li>JPA entity có thể giữ giá trị cũ sau trigger; dùng RETURNING hoặc refresh khi cần.</li>
+<li>Aurora: kiểm tra engine version, extension allowlist, quyền rds_superuser và parameter group; thử trên staging trước.</li>
+<li>Với multi-tenant schema, kiểm kê trigger từng schema và đảm bảo migration nhất quán; không tin tưởng tenant identifier do client cung cấp.</li>
+</ul>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">lock_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'3s'</span><span class="p">;</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">statement_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'30s'</span><span class="p">;</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="c1">-- Migration đã review đặt tại đây.</span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Giá trị timeout chỉ minh họa, cần hiệu chỉnh theo workload. Với migration không chạy được trong transaction block, áp dụng cấu hình và rollback plan riêng.</p>
+<h2 id="14-checklist-production">14. Checklist production<a class="headerlink" href="#14-checklist-production" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Constraint không đủ để giải quyết yêu cầu, hoặc trigger có lý do rõ ràng.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm thử INSERT/UPDATE/DELETE, NULL, no-op, rollback và bulk DML.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm thử concurrent writers, deadlock và retry.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra quyền app, owner, search_path và dữ liệu nhạy cảm.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Đo latency, WAL, storage và tác động đến replica.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Có retention/partitioning phù hợp cho audit và outbox.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Có migration rollback và quy trình disable/re-enable được phê duyệt.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra khả năng recovery event trigger trên Aurora.</li>
+</ul>
+<h2 id="15-cleanup-lab">15. Cleanup lab<a class="headerlink" href="#15-cleanup-lab" title="Permanent link">&para;</a></h2>
+<div class="admonition danger">
+<p class="admonition-title">Chỉ chạy trên database thử nghiệm</p>
+<p>Xóa event trigger trước schema vì event trigger có phạm vi database và phụ thuộc function trong schema. Lệnh CASCADE xóa mọi đối tượng phụ thuộc; kiểm tra kỹ trước khi chạy.</p>
+</div>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">DROP</span><span class="w"> </span><span class="n">EVENT</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">trigger_lab_guard_drop</span><span class="p">;</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="k">DROP</span><span class="w"> </span><span class="n">EVENT</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">trigger_lab_drop_audit</span><span class="p">;</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="k">DROP</span><span class="w"> </span><span class="n">EVENT</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">trigger_lab_ddl_audit</span><span class="p">;</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="k">DROP</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">trigger_lab</span><span class="w"> </span><span class="k">CASCADE</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="16-cau-hinh-material-for-mkdocs">16. Cấu hình Material for MkDocs<a class="headerlink" href="#16-cau-hinh-material-for-mkdocs" title="Permanent link">&para;</a></h2>
+<p>Gộp các extension dưới đây vào cấu hình hiện tại; không tạo hai khóa <code>markdown_extensions</code>.</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="nt">theme</span><span class="p">:</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">material</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="nt">markdown_extensions</span><span class="p">:</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admonition</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.details</span>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.highlight</span>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.superfences</span><span class="p">:</span>
+</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="w">      </span><span class="nt">custom_fences</span><span class="p">:</span>
+</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
+</span><span id="__span-27-10"><a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="w">          </span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
+</span><span id="__span-27-11"><a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="w">          </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="kt">!!python/name:pymdownx.superfences.fence_code_format</span>
+</span><span id="__span-27-12"><a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tabbed</span><span class="p">:</span>
+</span><span id="__span-27-13"><a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a><span class="w">      </span><span class="nt">alternate_style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-27-14"><a id="__codelineno-27-14" name="__codelineno-27-14" href="#__codelineno-27-14"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tasklist</span><span class="p">:</span>
+</span><span id="__span-27-15"><a id="__codelineno-27-15" name="__codelineno-27-15" href="#__codelineno-27-15"></a><span class="w">      </span><span class="nt">custom_checkbox</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-27-16"><a id="__codelineno-27-16" name="__codelineno-27-16" href="#__codelineno-27-16"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tables</span>
+</span></code></pre></div>
+<div class="admonition success">
+<p class="admonition-title">Ghi nhớ</p>
+<p>Function mở rộng khả năng biểu đạt SQL; Trigger tự động hóa hành vi DML; Event Trigger quản trị sự kiện DDL. Cả ba đều cần transaction design, kiểm soát quyền và đo hiệu năng. Không chuyển toàn bộ nghiệp vụ ứng dụng vào trigger chỉ vì có thể.</p>
+</div>
+<h2 id="17-tai-lieu-chinh-thuc">17. Tài liệu chính thức<a class="headerlink" href="#17-tai-lieu-chinh-thuc" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/18/extend.html">PostgreSQL 18 — Extending SQL</a></li>
+<li><a href="https://www.postgresql.org/docs/18/sql-createfunction.html">CREATE FUNCTION</a></li>
+<li><a href="https://www.postgresql.org/docs/18/sql-createprocedure.html">CREATE PROCEDURE</a></li>
+<li><a href="https://www.postgresql.org/docs/18/plpgsql-transactions.html">PL/pgSQL transaction management</a></li>
+<li><a href="https://www.postgresql.org/docs/18/trigger-definition.html">Trigger behavior</a></li>
+<li><a href="https://www.postgresql.org/docs/18/sql-createtrigger.html">CREATE TRIGGER</a></li>
+<li><a href="https://www.postgresql.org/docs/18/plpgsql-trigger.html">PL/pgSQL trigger functions</a></li>
+<li><a href="https://www.postgresql.org/docs/18/event-trigger-definition.html">Event trigger behavior</a></li>
+<li><a href="https://www.postgresql.org/docs/18/event-trigger-matrix.html">Event trigger firing matrix</a></li>
+<li><a href="https://www.postgresql.org/docs/18/sql-createeventtrigger.html">CREATE EVENT TRIGGER</a></li>
+<li><a href="https://www.postgresql.org/docs/18/functions-event-triggers.html">Event trigger helper functions</a></li>
+<li><a href="https://www.postgresql.org/docs/18/monitoring-stats.html">Monitoring statistics</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/reference/">Material for MkDocs — Reference</a></li>
+</ul>
 
 
 
 
 
 
+
+  
+  
 
 
 

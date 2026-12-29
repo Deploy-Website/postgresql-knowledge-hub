@@ -4190,6 +4190,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logical Replication Conflicts
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -4206,6 +4224,69 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-tac-ong-len-publisher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra tác động lên publisher
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8147,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8188,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-tac-ong-len-publisher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra tác động lên publisher
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8256,31 @@
 
 
 <h1 id="logical-replication-conflicts">Logical Replication Conflicts<a class="headerlink" href="#logical-replication-conflicts" title="Permanent link">&para;</a></h1>
+<p>Lỗi duplicate key có thể dừng apply khi subscriber đã có bản ghi cùng khóa do ghi cục bộ. Mỗi lần thử lại có thể gặp cùng giao dịch nguồn.</p>
+<h2 id="thuc-hanh-sql">Thực hành SQL<a class="headerlink" href="#thuc-hanh-sql" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">subname</span><span class="p">,</span><span class="w"> </span><span class="n">apply_error_count</span><span class="p">,</span><span class="w"> </span><span class="n">sync_error_count</span><span class="p">,</span><span class="w"> </span><span class="n">stats_reset</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_subscription_stats</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">subname</span><span class="p">,</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">received_lsn</span><span class="p">,</span><span class="w"> </span><span class="n">latest_end_lsn</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_subscription</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Trên subscriber PostgreSQL 15 trở lên, phân biệt lỗi sao chép ban đầu với lỗi apply. Dùng log để lấy relation, constraint và khóa. So hai bản ghi, lưu bản xung đột, xác định nguồn đúng rồi sửa dữ liệu theo quy trình đối soát.</p>
+<h2 id="kiem-tra-tac-ong-len-publisher">Kiểm tra tác động lên publisher<a class="headerlink" href="#kiem-tra-tac-ong-len-publisher" title="Permanent link">&para;</a></h2>
+<p>Trong khi subscriber gặp xung đột, theo dõi WAL phải giữ trên máy phát để dự báo rủi ro dung lượng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">slot_name</span><span class="p">,</span><span class="w"> </span><span class="n">active</span><span class="p">,</span><span class="w"> </span><span class="n">confirmed_flush_lsn</span><span class="p">,</span><span class="w"> </span><span class="n">pg_wal_lsn_diff</span><span class="p">(</span><span class="n">pg_current_wal_lsn</span><span class="p">(),</span><span class="w"> </span><span class="n">restart_lsn</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">retained_bytes</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_replication_slots</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">slot_type</span><span class="o">=</span><span class="s1">'logical'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>So các mẫu sau khi sửa xung đột. confirmed_flush_lsn tiến cho thấy consumer xác nhận thêm dữ liệu. restart_lsn có thể tiến muộn hơn. Không cộng retained_bytes của các slot vì chúng có thể cùng giữ một dải WAL.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý khi áp dụng</p>
+<p>Bỏ qua một transaction có thể loại cả thay đổi hợp lệ ở bảng khác. Sau sửa, xác nhận worker tiến tiếp và WAL giữ bởi slot trên publisher giảm.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">High Availability, Replication &amp; Logical Replication</a></li>
+<li><a href="https://www.postgresql.org/docs/current/logical-replication-conflicts.html">PostgreSQL Manual · Logical Replication Conflicts</a></li>
+</ul>
 
 
 

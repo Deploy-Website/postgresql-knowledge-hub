@@ -5803,6 +5803,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Schema
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -5819,6 +5837,69 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-quyen-o-hai-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra quyền ở hai cấp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8147,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8188,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-quyen-o-hai-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra quyền ở hai cấp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8256,28 @@
 
 
 <h1 id="the-schema">The Schema<a class="headerlink" href="#the-schema" title="Permanent link">&para;</a></h1>
+<p>Information schema là tập view theo chuẩn SQL trong từng database. Công cụ kiểm tra migration có thể dùng cùng một truy vấn trên các môi trường có tên database khác nhau.</p>
+<h2 id="thuc-hanh-sql">Thực hành SQL<a class="headerlink" href="#thuc-hanh-sql" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">catalog_name</span><span class="p">,</span><span class="w"> </span><span class="k">schema_name</span><span class="p">,</span><span class="w"> </span><span class="n">schema_owner</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">schemata</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">schema_name</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>catalog_name cho biết database đang khảo sát. So sánh schema_owner với role triển khai dự kiến. Nếu thiếu schema, đối chiếu current_database() và current_user trước khi tạo lại.</p>
+<h2 id="kiem-tra-quyen-o-hai-cap">Kiểm tra quyền ở hai cấp<a class="headerlink" href="#kiem-tra-quyen-o-hai-cap" title="Permanent link">&para;</a></h2>
+<p>Một ứng dụng có thể tìm thấy schema nhưng đọc bảng bị từ chối. Thử bằng cùng role của ứng dụng và thay hai đối tượng mẫu bằng tên đầy đủ thực tế.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">has_schema_privilege</span><span class="p">(</span><span class="k">current_user</span><span class="p">,</span><span class="s1">'pg_catalog'</span><span class="p">,</span><span class="s1">'USAGE'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">can_resolve</span><span class="p">,</span><span class="w"> </span><span class="n">has_table_privilege</span><span class="p">(</span><span class="k">current_user</span><span class="p">,</span><span class="s1">'pg_catalog.pg_class'</span><span class="p">,</span><span class="s1">'SELECT'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">can_read</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Nếu cả hai đều true mà dữ liệu vẫn thiếu, kiểm tra điều kiện view và row-level security. Quyền SELECT trên bảng chưa cho biết chính sách lọc hàng đang áp dụng.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý khi áp dụng</p>
+<p>Quyền truy cập ảnh hưởng kết quả. Có USAGE trên schema chưa đảm bảo SELECT trên bảng. Dùng tên đầy đủ schema.table khi search_path giữa các môi trường khác nhau.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">The Information Schema</a></li>
+<li><a href="https://www.postgresql.org/docs/current/information-schema.html">PostgreSQL Manual · The Schema</a></li>
+</ul>
 
 
 

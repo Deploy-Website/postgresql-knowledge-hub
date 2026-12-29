@@ -8054,7 +8054,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8095,6 +8095,25 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thu-hep-pham-vi-trong-lan-kiem-tra-au" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thu hẹp phạm vi trong lần kiểm tra đầu
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8116,6 +8135,39 @@
 <li><a href="connections/">Không thể kết nối PostgreSQL</a></li>
 <li><a href="locking/">Query bị block / lock</a></li>
 </ul>
+<h2 id="thu-hep-pham-vi-trong-lan-kiem-tra-au">Thu hẹp phạm vi trong lần kiểm tra đầu<a class="headerlink" href="#thu-hep-pham-vi-trong-lan-kiem-tra-au" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra</th>
+<th>Quyết định tiếp theo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection refused</td>
+<td>Host, cổng và trạng thái listener</td>
+<td>Thử từ cùng môi trường mạng với ứng dụng</td>
+</tr>
+<tr>
+<td>Đã đăng nhập nhưng request treo</td>
+<td>PID, wait_event_type và transaction</td>
+<td>Tra blocker nếu đang chờ Lock</td>
+</tr>
+<tr>
+<td>SELECT trả dữ liệu cũ</td>
+<td>Địa chỉ backend và trạng thái recovery</td>
+<td>So replay với mốc ghi trên <a href="../operations/server-administration/replication-and-high-availability/streaming-replication/">primary</a></td>
+</tr>
+<tr>
+<td>Dung lượng giảm liên tục</td>
+<td>Dung lượng từng volume, WAL, index và log</td>
+<td>Xem <a href="../operations/server-administration/routine-database-maintenance/">bảo trì định kỳ</a></td>
+</tr>
+</tbody>
+</table>
+<p>Ghi thời điểm kèm múi giờ, phiên bản ứng dụng, database, mã lỗi SQLSTATE nếu có và thao tác cuối thành công. Sau xử lý, thử lại từ cùng client và đối chiếu tỷ lệ lỗi trong khoảng tải tương đương. Xóa tham số nhạy cảm trước khi chia sẻ log.</p>
 
 
 

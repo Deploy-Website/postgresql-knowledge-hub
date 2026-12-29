@@ -8054,7 +8054,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8112,6 +8112,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#bai-tap-au-tien-trong-psql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bài tập đầu tiên trong psql
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8140,6 +8151,17 @@
 <li><a href="performance/explain/">Đọc EXPLAIN ANALYZE</a></li>
 <li><a href="performance/indexes/">Thiết kế index</a></li>
 </ul>
+<h2 id="bai-tap-au-tien-trong-psql">Bài tập đầu tiên trong psql<a class="headerlink" href="#bai-tap-au-tien-trong-psql" title="Permanent link">&para;</a></h2>
+<p>Mở một phiên trên database học tập. Dùng bảng tạm để thử luồng nhận đơn, lấy mã vừa tạo và xem kế hoạch đọc dữ liệu.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">orders_lab</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">amount</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">amount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">);</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">orders_lab</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">120</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">)</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders_lab</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Hai đơn có mã 1 và 2. Với hai hàng, Seq Scan vẫn có thể hợp lý. Chạy lại sau khi nạp thêm dữ liệu và ANALYZE để xem lựa chọn của planner. Đóng phiên sẽ xóa bảng thử.</p>
+<p>Nếu chưa có server, bắt đầu từ <a href="getting-started/">Getting Started</a>. Khi đã đọc được plan, chuyển sang <a href="../best-practices/">lộ trình thực hành</a>.</p>
 
 
 

@@ -8054,7 +8054,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8123,6 +8123,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#lo-trinh-theo-ket-qua-can-at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lộ trình theo kết quả cần đạt
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8156,6 +8167,39 @@
 <ul>
 <li><a href="pagination/">Pagination với keyset</a></li>
 </ul>
+<h2 id="lo-trinh-theo-ket-qua-can-at">Lộ trình theo kết quả cần đạt<a class="headerlink" href="#lo-trinh-theo-ket-qua-can-at" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Giai đoạn</th>
+<th>Sản phẩm thực hành</th>
+<th>Tiêu chí tự kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="learning-path/01-sql-and-setup/">SQL và cài đặt</a></td>
+<td>Script dựng database lab</td>
+<td>Tái tạo được cả ca ghi thành công và vi phạm constraint</td>
+</tr>
+<tr>
+<td><a href="learning-path/02-query-tuning-and-concurrency/">Tối ưu và đồng thời</a></td>
+<td>Hai plan và nhật ký hai phiên</td>
+<td>Giải thích chênh lệch estimated rows và actual rows, nhận diện blocker</td>
+</tr>
+<tr>
+<td><a href="learning-path/03-operations-backup-and-security/">Vận hành và backup</a></td>
+<td>Biên bản restore</td>
+<td>Đọc được đơn thử bằng role ứng dụng tại mốc yêu cầu</td>
+</tr>
+<tr>
+<td><a href="learning-path/04-ha-scaling-and-internals/">HA và kiến trúc</a></td>
+<td>Nhật ký đổi leader</td>
+<td>Đo thời gian gián đoạn và đối chiếu ID giao dịch</td>
+</tr>
+</tbody>
+</table>
+<p>Khi so sánh hai phương án, giữ nguyên phiên bản, tập dữ liệu và mức đồng thời. Ghi cả lượt làm nóng và các lần chạy sau. Ví dụ nếu lần đầu đọc file từ đĩa còn lần sau chủ yếu đọc cache, chưa thể quy toàn bộ chênh lệch cho index mới.</p>
 
 
 

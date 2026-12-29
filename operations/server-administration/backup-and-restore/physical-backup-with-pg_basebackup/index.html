@@ -3853,6 +3853,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physical Backup with pg_basebackup
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3869,6 +3887,80 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tao-va-kiem-tra-ban-sao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tạo và kiểm tra bản sao
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theo-doi-slot-trong-luc-truyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theo dõi slot trong lúc truyền
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8158,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8199,69 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tao-va-kiem-tra-ban-sao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tạo và kiểm tra bản sao
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theo-doi-slot-trong-luc-truyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theo dõi slot trong lúc truyền
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,6 +8278,39 @@
 
 
 <h1 id="physical-backup-with-pg_basebackup">Physical Backup with pg_basebackup<a class="headerlink" href="#physical-backup-with-pg_basebackup" title="Permanent link">&para;</a></h1>
+<p>Đánh giá điều kiện trước khi sao lưu vật lý qua mạng. Với -X stream, một kết nối truyền file nền và một kết nối truyền WAL trong thời gian copy.</p>
+<h2 id="thuc-hanh-sql">Thực hành SQL<a class="headerlink" href="#thuc-hanh-sql" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">max_wal_senders</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">wal_level</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">application_name</span><span class="p">,</span><span class="w"> </span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="n">sent_lsn</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_replication</span><span class="p">;</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">phase</span><span class="p">,</span><span class="w"> </span><span class="n">backup_total</span><span class="p">,</span><span class="w"> </span><span class="n">backup_streamed</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_progress_basebackup</span><span class="p">;</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Chạy truy vấn cuối ở phiên thứ hai khi lệnh bên dưới hoạt động. So backup_streamed với backup_total khi đã có ước lượng, ghi thời gian qua từng phase. Không có dòng khi không có backup đang truyền.</p>
+<h2 id="tao-va-kiem-tra-ban-sao">Tạo và kiểm tra bản sao<a class="headerlink" href="#tao-va-kiem-tra-ban-sao" title="Permanent link">&para;</a></h2>
+<p>Trên máy backup có kết nối replication tới pg1, dùng đường dẫn mới, không có tablespace ngoài và client cùng major với server.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pg_basebackup<span class="w"> </span>-h<span class="w"> </span>pg1<span class="w"> </span>-U<span class="w"> </span>repl<span class="w"> </span>-D<span class="w"> </span>./base-test<span class="w"> </span>-Fp<span class="w"> </span>-X<span class="w"> </span>stream<span class="w"> </span>-P
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>pg_verifybackup<span class="w"> </span>./base-test
+</span></code></pre></div>
+<p>Chỉ kiểm tra manifest khi lệnh đầu thành công. Dùng bản sao riêng để thử startup, vì startup thay đổi file trong thư mục dữ liệu.</p>
+<h2 id="theo-doi-slot-trong-luc-truyen">Theo dõi slot trong lúc truyền<a class="headerlink" href="#theo-doi-slot-trong-luc-truyen" title="Permanent link">&para;</a></h2>
+<p>Xem slot trên primary khi backup đang chạy. Lệnh dưới đây cần thực hiện trong phiên độc lập với tiến trình sao lưu.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">slot_name</span><span class="p">,</span><span class="w"> </span><span class="n">active</span><span class="p">,</span><span class="w"> </span><span class="k">temporary</span><span class="p">,</span><span class="w"> </span><span class="n">pg_wal_lsn_diff</span><span class="p">(</span><span class="n">pg_current_wal_lsn</span><span class="p">(),</span><span class="w"> </span><span class="n">restart_lsn</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">retained_bytes</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_replication_slots</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">slot_type</span><span class="o">=</span><span class="s1">'physical'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Với stream và không chỉ định slot cố định, phiên bản hỗ trợ có thể dùng slot tạm. Slot tạm biến mất sau phiên. Nếu dùng slot lâu dài cho standby, phải theo dõi tới khi standby bắt đầu nhận WAL.</p>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý khi áp dụng</p>
+<p>Dự trù dung lượng cho WAL giữ lại nếu client chậm. Với backup từ standby, kiểm tra giới hạn của phiên bản và tránh promote giữa chừng.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">Backup and Restore</a></li>
+<li><a href="https://www.postgresql.org/docs/current/app-pgbasebackup.html">PostgreSQL Manual · Physical Backup with pg_basebackup</a></li>
+</ul>
 
 
 

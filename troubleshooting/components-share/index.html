@@ -25,7 +25,7 @@
     
     
       
-        <title>Các component khi tạo file - PostgreSQL Handbook</title>
+        <title>Viết bài xử lý sự cố - PostgreSQL Handbook</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#cac-component-khi-tao-file" class="md-skip">
+        <a href="#viet-bai-xu-ly-su-co-bang-material-for-mkdocs" class="md-skip">
           Bỏ qua
         </a>
       
@@ -114,7 +114,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Các component khi tạo file
+              Viết bài xử lý sự cố
             
           </span>
         </div>
@@ -8054,6 +8054,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viết bài xử lý sự cố
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -8061,7 +8079,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8070,6 +8088,69 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#hien-thi-lenh-theo-moi-truong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hiển thị lệnh theo môi trường
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gan-bang-chung-voi-hanh-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gắn bằng chứng với hành động
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-truoc-khi-ang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra trước khi đăng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8103,6 +8184,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#hien-thi-lenh-theo-moi-truong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hiển thị lệnh theo môi trường
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gan-bang-chung-voi-hanh-ong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gắn bằng chứng với hành động
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-truoc-khi-ang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra trước khi đăng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8118,17 +8251,73 @@
 
 
 
-<h1 id="cac-component-khi-tao-file">Các component khi tạo file<a class="headerlink" href="#cac-component-khi-tao-file" title="Permanent link">&para;</a></h1>
-<!-- Viết nội dung bài viết tại đây -->
+<h1 id="viet-bai-xu-ly-su-co-bang-material-for-mkdocs">Viết bài xử lý sự cố bằng Material for MkDocs<a class="headerlink" href="#viet-bai-xu-ly-su-co-bang-material-for-mkdocs" title="Permanent link">&para;</a></h1>
+<p>Một bài xử lý sự cố cần giúp người trực phân biệt triệu chứng, bằng chứng và bước can thiệp. Dùng ví dụ truy vấn bị chặn để thực hành cách trình bày.</p>
+<h2 id="hien-thi-lenh-theo-moi-truong">Hiển thị lệnh theo môi trường<a class="headerlink" href="#hien-thi-lenh-theo-moi-truong" title="Permanent link">&para;</a></h2>
+<p>Dùng tab khi cùng một phép kiểm tra có hai cách chạy. Thụt nội dung mỗi tab bốn khoảng trắng và đặt một dòng trống trước khối mã.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">SQL trong phiên hiện tại</label><label for="__tabbed_1_2">Shell với psql</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">pg_blocking_pids</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blockers</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">wait_event_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Lock'</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">();</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>psql<span class="w"> </span>-X<span class="w"> </span>-d<span class="w"> </span>appdb<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT pid, pg_blocking_pids(pid) AS blockers FROM pg_stat_activity WHERE wait_event_type='Lock' AND datname=current_database()"</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="gan-bang-chung-voi-hanh-ong">Gắn bằng chứng với hành động<a class="headerlink" href="#gan-bang-chung-voi-hanh-ong" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Quan sát</th>
+<th>Bước tiếp theo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không có dòng</td>
+<td>Kiểm tra đúng database và lấy mẫu lại trong lúc lỗi xảy ra</td>
+</tr>
+<tr>
+<td>Một PID trong blockers</td>
+<td>Tra transaction của PID đó bằng pg_stat_activity</td>
+</tr>
+<tr>
+<td>Cùng PID xuất hiện ở nhiều dòng</td>
+<td>Tìm phiên gốc trước khi xử lý từng truy vấn chờ</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Trước khi ngắt phiên</p>
+<p>Kiểm tra chủ sở hữu, thời điểm bắt đầu giao dịch và tác động rollback. PID có thể đã được cấp lại kể từ lần lấy mẫu.</p>
+</div>
+<details class="example">
+<summary>Cú pháp tạo cảnh báo</summary>
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>!!! warning "Trước khi ngắt phiên"
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    Đối chiếu PID và backend_start với mẫu ban đầu.
+</span></code></pre></div>
+</details>
+<h2 id="kiem-tra-truoc-khi-ang">Kiểm tra trước khi đăng<a class="headerlink" href="#kiem-tra-truoc-khi-ang" title="Permanent link">&para;</a></h2>
+<p>Mở trang đã build, chuyển cả hai tab và thử sao chép lệnh. Không đưa mật khẩu, địa chỉ nội bộ hay dữ liệu khách hàng thật vào ví dụ.</p>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../locking/">Truy vấn chờ lock</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/reference/content-tabs/">Material for MkDocs · Content tabs</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/reference/admonitions/">Material for MkDocs · Admonitions</a></li>
+</ul>
 
 
 
 
 
 
-
-  
-  
 
 
 

@@ -8072,6 +8072,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#oc-thong-bao-loi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc thông báo lỗi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-sau-khi-sua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra sau khi sửa
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8123,7 +8145,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8192,6 +8214,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#oc-thong-bao-loi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc thông báo lỗi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-sau-khi-sua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra sau khi sửa
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8226,6 +8270,52 @@
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>docker<span class="w"> </span>logs<span class="w"> </span>--tail<span class="w"> </span><span class="m">100</span><span class="w"> </span>pgdocs-db
 </span></code></pre></div>
 <p>Nếu client Windows kết nối Docker trong WSL, kiểm tra IP/port mapping trên cả Windows và WSL; <code>localhost</code> có thể hoạt động khác nhau theo WSL networking mode.</p>
+<h2 id="oc-thong-bao-loi">Đọc thông báo lỗi<a class="headerlink" href="#oc-thong-bao-loi" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Thông báo</th>
+<th>Bằng chứng</th>
+<th>Kiểm tra kế tiếp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>connection timed out</td>
+<td>Không hoàn thành kết nối trong thời hạn</td>
+<td>Kiểm tra DNS, route, firewall từ máy client</td>
+</tr>
+<tr>
+<td>connection refused</td>
+<td>Kết nối TCP bị từ chối</td>
+<td>Đối chiếu port mapping và listen_addresses</td>
+</tr>
+<tr>
+<td>no pg_hba.conf entry</td>
+<td>Server đã nhận yêu cầu</td>
+<td>So địa chỉ nguồn mà server thấy, database, user và SSL với thứ tự HBA</td>
+</tr>
+<tr>
+<td>password authentication failed</td>
+<td>Đã tới bước xác thực</td>
+<td>Kiểm tra role, secret được ứng dụng nạp và log phía server</td>
+</tr>
+<tr>
+<td>database does not exist</td>
+<td>Database được yêu cầu không có trên instance đó</td>
+<td>Khai báo rõ -d và xác nhận đúng cluster</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kiem-tra-sau-khi-sua">Kiểm tra sau khi sửa<a class="headerlink" href="#kiem-tra-sau-khi-sua" title="Permanent link">&para;</a></h2>
+<p>Dùng lại đường kết nối của ứng dụng với thời hạn cụ thể. Ví dụ này dành cho shell Linux và máy lab local.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">PGCONNECT_TIMEOUT</span><span class="o">=</span><span class="m">5</span><span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-h<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span><span class="w"> </span>-U<span class="w"> </span>app<span class="w"> </span>-d<span class="w"> </span>appdb
+</span></code></pre></div>
+<p>Trong phiên vừa mở, kiểm tra danh tính và trạng thái TLS.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">current_database</span><span class="p">(),</span><span class="w"> </span><span class="k">current_user</span><span class="p">,</span><span class="w"> </span><span class="n">inet_server_addr</span><span class="p">(),</span><span class="w"> </span><span class="n">inet_server_port</span><span class="p">();</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">ssl</span><span class="p">,</span><span class="w"> </span><span class="k">version</span><span class="p">,</span><span class="w"> </span><span class="n">cipher</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_ssl</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">();</span>
+</span></code></pre></div>
+<p>Nếu đi qua proxy, kết quả pg_stat_ssl mô tả đoạn từ proxy tới PostgreSQL. Kiểm tra riêng chứng thư ở phía client. Dùng <a href="../../operations/server-administration/client-authentication-and-database-roles/">hướng dẫn xác thực</a> khi cần sửa HBA.</p>
 <p>Tham khảo: <a href="https://www.postgresql.org/docs/current/client-authentication.html">Client Authentication</a>.</p>
 
 

@@ -8056,7 +8056,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8097,6 +8097,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thuc-hanh-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thực hành SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oc-ket-qua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bài thực hành liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8113,6 +8165,28 @@
 
 
 <h1 id="high-availability-ha">High Availability (HA)<a class="headerlink" href="#high-availability-ha" title="Permanent link">&para;</a></h1>
+<p>Một hệ HA cần bầu leader, ngăn node cũ tiếp tục ghi và chuyển client tới node mới. Patroni có thể dùng etcd hoặc Consul làm DCS, HAProxy kiểm tra vai trò, Keepalived quản lý VIP nếu hạ tầng hỗ trợ.</p>
+<h2 id="thuc-hanh-sql">Thực hành SQL<a class="headerlink" href="#thuc-hanh-sql" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">inet_server_addr</span><span class="p">(),</span><span class="w"> </span><span class="n">pg_is_in_recovery</span><span class="p">(),</span><span class="w"> </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'transaction_read_only'</span><span class="p">);</span>
+</span></code></pre></div>
+<h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
+<p>Ghi kết quả qua từng proxy và trực tiếp từng node. Trong trạng thái ổn định cần đúng một primary nhận ghi. Xác nhận bằng giao dịch thử có ID duy nhất trong lab.</p>
+<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="consul/">Consul</a></li>
+<li><a href="etcd/">etcd</a></li>
+<li><a href="haproxy/">HAProxy</a></li>
+<li><a href="keepalived/">Keepalived</a></li>
+<li><a href="patroni/">Patroni</a></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Bài tập tự kiểm tra</p>
+<p>Khi DCS mất quorum, ưu tiên loại nguy cơ hai primary. Đừng đồng nhất truy cập được VIP với có quyền ghi an toàn.</p>
+</div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/high-availability.html">PostgreSQL Manual · High Availability (HA)</a></li>
+</ul>
 
 
 

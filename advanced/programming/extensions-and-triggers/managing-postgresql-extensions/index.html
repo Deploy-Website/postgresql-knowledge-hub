@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hệ thống tài liệu PostgreSQL dành cho phát triển, vận hành và tối ưu hiệu năng">
+        <meta name="description" content="Quản lý vòng đời PostgreSQL Extension an toàn trên production, Linux, Docker và Aurora PostgreSQL.">
       
       
       
@@ -6024,6 +6024,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managing PostgreSQL Extensions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -6040,6 +6058,385 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-ban-chat-van-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Bản chất vấn đề
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cac-extension-thuong-dung-tren-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Các extension thường dùng trên production
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-inventory-va-kiem-tra-phien-ban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Inventory và kiểm tra phiên bản
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Inventory và kiểm tra phiên bản">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-extension-a-cai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Extension đã cài
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-extension-co-san-va-version-drift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Extension có sẵn và version drift
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-metadata-cua-tung-phien-ban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Metadata của từng phiên bản
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-inventory-nhieu-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Inventory nhiều database
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cai-at-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cài đặt extension
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Cài đặt extension">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-lab-cai-pg_trgm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Lab: cài pg_trgm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-kiem-soat-quyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Kiểm soát quyền
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-quan-ly-dependency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Quản lý dependency
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Quản lý dependency">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-danh-sach-object-thuoc-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Danh sách object thuộc extension
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-extension-phu-thuoc-extension-khac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Extension phụ thuộc extension khác
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-object-ben-ngoai-phu-thuoc-truc-tiep-vao-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Object bên ngoài phụ thuộc trực tiếp vào member
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-adddrop-membership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. ADD/DROP membership
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-nang-cap-extension-an-toan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Nâng cấp extension an toàn
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Nâng cấp extension an toàn">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-kiem-tra-uong-nang-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Kiểm tra đường nâng cấp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-nang-cap-co-kiem-soat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Nâng cấp có kiểm soát
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-kiem-tra-lock-trong-luc-nang-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Kiểm tra lock trong lúc nâng cấp
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-schema-relocation-va-search_path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Schema relocation và search_path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-go-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Gỡ extension
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-backup-restore-va-disaster-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Backup, restore và disaster recovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-pg_stat_statements-quan-ly-extension-co-preload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. pg_stat_statements: quản lý extension có preload
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-aurora-postgresql-production-runbook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Aurora PostgreSQL production runbook
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Aurora PostgreSQL production runbook">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theo-doi-sau-trien-khai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theo dõi sau triển khai
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-quan-ly-bang-flyway-va-cicd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Quản lý bằng Flyway và CI/CD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-production-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Production checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-tai-lieu-chinh-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Tài liệu chính thức
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phu-luc-cau-hinh-material-for-mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phụ lục: Cấu hình Material for MkDocs
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -8066,7 +8463,7 @@
   <span class="md-ellipsis">
     
   
-    Component khi tạo file 1
+    Viết bài xử lý sự cố
   
 
     
@@ -8107,6 +8504,374 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-ban-chat-van-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Bản chất vấn đề
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cac-extension-thuong-dung-tren-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Các extension thường dùng trên production
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-inventory-va-kiem-tra-phien-ban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Inventory và kiểm tra phiên bản
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Inventory và kiểm tra phiên bản">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-extension-a-cai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Extension đã cài
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-extension-co-san-va-version-drift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Extension có sẵn và version drift
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-metadata-cua-tung-phien-ban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Metadata của từng phiên bản
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-inventory-nhieu-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Inventory nhiều database
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cai-at-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cài đặt extension
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Cài đặt extension">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-lab-cai-pg_trgm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Lab: cài pg_trgm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-kiem-soat-quyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Kiểm soát quyền
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-quan-ly-dependency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Quản lý dependency
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Quản lý dependency">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-danh-sach-object-thuoc-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Danh sách object thuộc extension
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-extension-phu-thuoc-extension-khac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Extension phụ thuộc extension khác
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-object-ben-ngoai-phu-thuoc-truc-tiep-vao-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Object bên ngoài phụ thuộc trực tiếp vào member
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-adddrop-membership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. ADD/DROP membership
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-nang-cap-extension-an-toan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Nâng cấp extension an toàn
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Nâng cấp extension an toàn">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-kiem-tra-uong-nang-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Kiểm tra đường nâng cấp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-nang-cap-co-kiem-soat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Nâng cấp có kiểm soát
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-kiem-tra-lock-trong-luc-nang-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Kiểm tra lock trong lúc nâng cấp
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-schema-relocation-va-search_path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Schema relocation và search_path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-go-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Gỡ extension
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-backup-restore-va-disaster-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Backup, restore và disaster recovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-pg_stat_statements-quan-ly-extension-co-preload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. pg_stat_statements: quản lý extension có preload
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-aurora-postgresql-production-runbook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Aurora PostgreSQL production runbook
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Aurora PostgreSQL production runbook">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theo-doi-sau-trien-khai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theo dõi sau triển khai
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-quan-ly-bang-flyway-va-cicd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Quản lý bằng Flyway và CI/CD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-production-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Production checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-tai-lieu-chinh-thuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Tài liệu chính thức
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phu-luc-cau-hinh-material-for-mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phụ lục: Cấu hình Material for MkDocs
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -8123,12 +8888,624 @@
 
 
 <h1 id="managing-postgresql-extensions">Managing PostgreSQL Extensions<a class="headerlink" href="#managing-postgresql-extensions" title="Permanent link">&para;</a></h1>
+<h2 id="1-ban-chat-van-e">1. Bản chất vấn đề<a class="headerlink" href="#1-ban-chat-van-e" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Mục tiêu</p>
+<p>Quản lý extension không chỉ là chạy <code>CREATE EXTENSION</code>. DBA cần kiểm soát phiên bản phần mềm trên server, phiên bản SQL object trong từng database, quyền truy cập, dependency, cấu hình runtime và khả năng khôi phục.</p>
+</div>
+<p>Extension là một tập hợp database object được PostgreSQL quản lý như một đơn vị có tên và phiên bản. Ví dụ <code>pg_trgm</code> cung cấp toán tử và operator class phục vụ tìm kiếm gần đúng; <code>pg_stat_statements</code> cung cấp thống kê truy vấn.</p>
+<p>Có ba lớp trạng thái cần phân biệt:</p>
+<table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>Ví dụ</th>
+<th>Cách kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phần mềm có sẵn trên server</td>
+<td>Control file, SQL script, shared library</td>
+<td><code>pg_available_extensions</code></td>
+</tr>
+<tr>
+<td>Extension đã đăng ký trong database</td>
+<td><code>pg_trgm</code> phiên bản 1.x</td>
+<td><code>pg_extension</code></td>
+</tr>
+<tr>
+<td>Cấu hình runtime</td>
+<td><code>shared_preload_libraries</code></td>
+<td><code>pg_settings</code></td>
+</tr>
+</tbody>
+</table>
+<p>Một extension có thể có sẵn nhưng chưa được cài trong database; cũng có thể đã được cài nhưng thiếu cấu hình runtime hoặc thư viện tương thích.</p>
+<pre class="mermaid"><code>flowchart TD
+    A[Server package or managed engine] --&gt; B[Available extension versions]
+    B --&gt; C[CREATE EXTENSION in database]
+    C --&gt; D[Functions types operators views]
+    E[Runtime configuration] --&gt; D
+    B --&gt; F[ALTER EXTENSION UPDATE]
+    C --&gt; F</code></pre>
+<div class="admonition info">
+<p class="admonition-title">Phạm vi</p>
+<p>Các ví dụ hướng tới PostgreSQL 16–18. Phiên bản extension, quyền và yêu cầu restart phụ thuộc engine và môi trường. Extension được đăng ký theo từng database, không phải toàn bộ cluster; một số cấu hình preload lại có phạm vi server hoặc instance.</p>
+</div>
+<h2 id="2-cac-extension-thuong-dung-tren-production">2. Các extension thường dùng trên production<a class="headerlink" href="#2-cac-extension-thuong-dung-tren-production" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Nghiệp vụ</th>
+<th>Lưu ý vận hành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pg_stat_statements</code></td>
+<td>Phân tích query latency và I/O</td>
+<td>Cần preload và restart khi thêm vào cấu hình</td>
+</tr>
+<tr>
+<td><code>pg_trgm</code></td>
+<td>Tìm kiếm tên khách sạn, tên khách</td>
+<td>GIN/GiST làm tăng chi phí ghi và dung lượng</td>
+</tr>
+<tr>
+<td><code>btree_gist</code></td>
+<td>Exclusion constraint cho lịch đặt phòng</td>
+<td>Kiểm tra xung đột dữ liệu trước khi thêm constraint</td>
+</tr>
+<tr>
+<td><code>pgcrypto</code></td>
+<td>Hàm mật mã, digest</td>
+<td>Không thay thế quản lý secret hoặc mã hóa toàn hệ thống</td>
+</tr>
+<tr>
+<td><code>postgres_fdw</code></td>
+<td>Truy vấn PostgreSQL từ xa</td>
+<td>Kiểm soát user mapping, network và timeout</td>
+</tr>
+<tr>
+<td><code>pg_partman</code></td>
+<td>Quản lý vòng đời partition</td>
+<td>Cần tổ chức job bảo trì và kiểm tra phiên bản</td>
+</tr>
+<tr>
+<td><code>pgaudit</code></td>
+<td>Audit database</td>
+<td>Có thể tăng đáng kể log volume</td>
+</tr>
+<tr>
+<td><code>pg_repack</code></td>
+<td>Tái tổ chức bảng/index</td>
+<td>Cần client tương thích, dung lượng và kế hoạch lock</td>
+</tr>
+<tr>
+<td><code>postgis</code></td>
+<td>Dữ liệu địa lý</td>
+<td>Kiểm tra dependency và hướng dẫn nâng cấp riêng</td>
+</tr>
+<tr>
+<td><code>vector</code></td>
+<td>Vector similarity search</td>
+<td>Kiểm tra index, RAM và phiên bản hỗ trợ</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Nguyên tắc lựa chọn</p>
+<p>Chỉ cài extension giải quyết nhu cầu đã xác định. Mỗi extension bổ sung một bề mặt bảo mật, dependency và trách nhiệm nâng cấp. Không cài toàn bộ extension chỉ vì chúng có sẵn.</p>
+</div>
+<h2 id="3-inventory-va-kiem-tra-phien-ban">3. Inventory và kiểm tra phiên bản<a class="headerlink" href="#3-inventory-va-kiem-tra-phien-ban" title="Permanent link">&para;</a></h2>
+<h3 id="31-extension-a-cai">3.1. Extension đã cài<a class="headerlink" href="#31-extension-a-cai" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">extension_name</span><span class="p">,</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">       </span><span class="n">e</span><span class="p">.</span><span class="n">extversion</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">installed_version</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">       </span><span class="n">n</span><span class="p">.</span><span class="n">nspname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">target_schema</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">       </span><span class="n">pg_get_userbyid</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">extowner</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">owner</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">       </span><span class="n">e</span><span class="p">.</span><span class="n">extrelocatable</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">relocatable</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_extension</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">e</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_namespace</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extnamespace</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extname</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trong psql có thể dùng <code>\dx</code> và <code>\dx+ pg_trgm</code>. Schema trong <code>extnamespace</code> là schema đích của extension, không nhất thiết là nơi chứa mọi object của extension không relocatable.</p>
+<h3 id="32-extension-co-san-va-version-drift">3.2. Extension có sẵn và version drift<a class="headerlink" href="#32-extension-co-san-va-version-drift" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">default_version</span><span class="p">,</span><span class="w"> </span><span class="n">installed_version</span><span class="p">,</span><span class="w"> </span><span class="k">comment</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_available_extensions</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extname</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extversion</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">installed_version</span><span class="p">,</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">       </span><span class="n">a</span><span class="p">.</span><span class="n">default_version</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">       </span><span class="k">CASE</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">           </span><span class="k">WHEN</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'NOT_AVAILABLE'</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">           </span><span class="k">WHEN</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extversion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">default_version</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'MATCH'</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">           </span><span class="k">ELSE</span><span class="w"> </span><span class="s1">'REVIEW_REQUIRED'</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">       </span><span class="k">END</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">status</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_extension</span><span class="w"> </span><span class="n">e</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_available_extensions</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extname</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extname</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Default không đồng nghĩa với mới nhất</p>
+<p>Version là chuỗi do tác giả extension định nghĩa. Không dùng so sánh chuỗi hoặc <code>MAX(version)</code> để xác định phiên bản mới nhất. Khác default version không tự động có nghĩa là cần nâng cấp.</p>
+</div>
+<h3 id="33-metadata-cua-tung-phien-ban">3.3. Metadata của từng phiên bản<a class="headerlink" href="#33-metadata-cua-tung-phien-ban" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">version</span><span class="p">,</span><span class="w"> </span><span class="n">installed</span><span class="p">,</span><span class="w"> </span><span class="n">superuser</span><span class="p">,</span><span class="w"> </span><span class="k">trusted</span><span class="p">,</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">       </span><span class="n">relocatable</span><span class="p">,</span><span class="w"> </span><span class="k">schema</span><span class="p">,</span><span class="w"> </span><span class="n">requires</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_available_extension_versions</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'pg_trgm'</span><span class="p">,</span><span class="w"> </span><span class="s1">'pg_stat_statements'</span><span class="p">,</span><span class="w"> </span><span class="s1">'btree_gist'</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">version</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>requires</code> mô tả các extension tiên quyết của phiên bản được cung cấp; nó không thay thế việc kiểm tra dependency thực tế trong catalog.</p>
+<h3 id="34-inventory-nhieu-database">3.4. Inventory nhiều database<a class="headerlink" href="#34-inventory-nhieu-database" title="Permanent link">&para;</a></h3>
+<p>Chạy từ máy quản trị có <code>psql</code> và thông tin kết nối qua <code>PGHOST</code>, <code>PGPORT</code>, <code>PGUSER</code>, <code>.pgpass</code> hoặc cơ chế xác thực phù hợp. Không lưu password trực tiếp trong script.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="ch">#!/usr/bin/env bash</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>psql<span class="w"> </span>-X<span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span>-At<span class="w"> </span>-v<span class="w"> </span><span class="nv">ON_ERROR_STOP</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="s2">"SELECT datname FROM pg_database</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="s2">   WHERE datallowconn AND NOT datistemplate</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="s2">     AND has_database_privilege(datname, 'CONNECT')</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="s2">   ORDER BY datname"</span><span class="w"> </span><span class="p">|</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">while</span><span class="w"> </span><span class="nv">IFS</span><span class="o">=</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>db<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'\n=== %s ===\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$db</span><span class="s2">"</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">  </span><span class="nv">PGDATABASE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$db</span><span class="s2">"</span><span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-v<span class="w"> </span><span class="nv">ON_ERROR_STOP</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="s1">'SELECT extname, extversion FROM pg_extension ORDER BY extname;'</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="k">done</span>
+</span></code></pre></div>
+<p>Script giả định tên database thông thường không chứa newline. Chạy inventory bằng tài khoản chỉ có quyền đọc phù hợp; nếu database không truy cập được, ghi nhận đó là thiếu phạm vi kiểm tra.</p>
+<h2 id="4-cai-at-extension">4. Cài đặt extension<a class="headerlink" href="#4-cai-at-extension" title="Permanent link">&para;</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux / Self-managed</label><label for="__tabbed_1_2">Docker</label><label for="__tabbed_1_3">Aurora PostgreSQL</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Cài package tương ứng với major version PostgreSQL từ repository tin cậy. Tên package khác nhau theo distribution và extension. Kiểm tra binary và thư mục share bằng <code>pg_config</code> đúng phiên bản:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pg_config<span class="w"> </span>--version
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>pg_config<span class="w"> </span>--sharedir
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>pg_config<span class="w"> </span>--pkglibdir
+</span></code></pre></div>
+<p>Sau đó kết nối database đích và chạy <code>CREATE EXTENSION</code>. Với hệ thống HA, bảo đảm các node có package/library tương thích trước khi failover.</p>
+</div>
+<div class="tabbed-block">
+<p>Dùng image đã chứa extension hoặc build image riêng từ Dockerfile. Pin image version/digest theo quy trình release. Không cài package thủ công vào container đang chạy vì thay đổi có thể mất khi recreate.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>postgres<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-d<span class="w"> </span>hotel_db
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Không truy cập filesystem server để cài package tùy ý. Kiểm tra extension được AWS hỗ trợ trên engine version hiện tại, sau đó chạy SQL trên writer endpoint. Custom extension có thể cần <code>pg_tle</code> nếu phù hợp với giới hạn của dịch vụ.</p>
+</div>
+</div>
+</div>
+<h3 id="41-lab-cai-pg_trgm">4.1. Lab: cài pg_trgm<a class="headerlink" href="#41-lab-cai-pg_trgm" title="Permanent link">&para;</a></h3>
+<div class="admonition danger">
+<p class="admonition-title">Chỉ thực hành trên database thử nghiệm</p>
+<p>Các lệnh tạo và xóa schema, table, extension trong bài lab không được chạy nguyên trạng trên production. Cần database mới và <code>pg_trgm</code> chưa được cài.</p>
+</div>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">ext</span><span class="p">;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">hotel</span><span class="p">;</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">REVOKE</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">ext</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">PUBLIC</span><span class="p">;</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">pg_trgm</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">ext</span><span class="p">;</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">hotel</span><span class="p">.</span><span class="n">property</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="p">);</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">hotel</span><span class="p">.</span><span class="n">property</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'Tokyo Garden Hotel'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'Tokyo Grand Hotel'</span><span class="p">),</span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">       </span><span class="p">(</span><span class="s1">'Osaka Riverside Inn'</span><span class="p">);</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">property_name_trgm_idx</span>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="k">ON</span><span class="w"> </span><span class="n">hotel</span><span class="p">.</span><span class="n">property</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">gin</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="n">ext</span><span class="p">.</span><span class="n">gin_trgm_ops</span><span class="p">);</span>
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">ext</span><span class="p">.</span><span class="n">similarity</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="s1">'Tokyo Garden'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">score</span>
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="k">FROM</span><span class="w"> </span><span class="n">hotel</span><span class="p">.</span><span class="n">property</span>
+</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">OPERATOR</span><span class="p">(</span><span class="n">ext</span><span class="p">.</span><span class="o">%</span><span class="p">)</span><span class="w"> </span><span class="s1">'Tokyo Garden'</span>
+</span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Dữ liệu nhỏ chỉ để kiểm tra chức năng, không chứng minh index nhanh hơn sequential scan. Để benchmark cần dữ liệu và phân bố tương tự production.</p>
+<h3 id="42-kiem-soat-quyen">4.2. Kiểm soát quyền<a class="headerlink" href="#42-kiem-soat-quyen" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1">-- Giả định role hotel_app đã tồn tại.</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">USAGE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">ext</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">hotel_app</span><span class="p">;</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">USAGE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">hotel</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">hotel_app</span><span class="p">;</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">hotel</span><span class="p">.</span><span class="n">property</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">hotel_app</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Quyền USAGE schema không tự cấp EXECUTE function hoặc quyền bảng. Kiểm tra ACL từng object và chỉ cấp quyền cần thiết. Các function thường có EXECUTE cho PUBLIC theo mặc định, nhưng extension có thể thiết lập khác.</p>
+<div class="admonition warning">
+<p class="admonition-title">Trusted không đồng nghĩa an toàn tuyệt đối</p>
+<p>Trusted extension cho phép người có CREATE trên database cài extension trong điều kiện PostgreSQL quy định. Vẫn cần kiểm soát nguồn package, quyền CREATE schema và review release notes. Không cấp superuser cho application role.</p>
+</div>
+<p><code>CREATE EXTENSION IF NOT EXISTS</code> chỉ bỏ qua lỗi khi tên extension đã tồn tại; không xác nhận version, schema hay tính tương thích. <code>CASCADE</code> có thể tự cài dependency với default version, vì vậy nên kiểm tra và cài dependency rõ ràng nếu cần pin version.</p>
+<h2 id="5-quan-ly-dependency">5. Quản lý dependency<a class="headerlink" href="#5-quan-ly-dependency" title="Permanent link">&para;</a></h2>
+<h3 id="51-danh-sach-object-thuoc-extension">5.1. Danh sách object thuộc extension<a class="headerlink" href="#51-danh-sach-object-thuoc-extension" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extname</span><span class="p">,</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">       </span><span class="n">pg_describe_object</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="n">classid</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">objid</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">objsubid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">member</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_depend</span><span class="w"> </span><span class="n">d</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_extension</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">refobjid</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">refclassid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pg_extension'</span><span class="p">::</span><span class="n">regclass</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">deptype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'e'</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pg_trgm'</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">member</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="52-extension-phu-thuoc-extension-khac">5.2. Extension phụ thuộc extension khác<a class="headerlink" href="#52-extension-phu-thuoc-extension-khac" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">child</span><span class="p">.</span><span class="n">extname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">dependent_extension</span><span class="p">,</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">       </span><span class="n">parent</span><span class="p">.</span><span class="n">extname</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">required_extension</span><span class="p">,</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">       </span><span class="n">d</span><span class="p">.</span><span class="n">deptype</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_depend</span><span class="w"> </span><span class="n">d</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_extension</span><span class="w"> </span><span class="n">child</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">child</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">objid</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_extension</span><span class="w"> </span><span class="n">parent</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">parent</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">refobjid</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">classid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pg_extension'</span><span class="p">::</span><span class="n">regclass</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">refclassid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pg_extension'</span><span class="p">::</span><span class="n">regclass</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="53-object-ben-ngoai-phu-thuoc-truc-tiep-vao-member">5.3. Object bên ngoài phụ thuộc trực tiếp vào member<a class="headerlink" href="#53-object-ben-ngoai-phu-thuoc-truc-tiep-vao-member" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">WITH</span><span class="w"> </span><span class="n">members</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">classid</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">objid</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">objsubid</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_depend</span><span class="w"> </span><span class="n">d</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_extension</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">refobjid</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">refclassid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pg_extension'</span><span class="p">::</span><span class="n">regclass</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">      </span><span class="k">AND</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">deptype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'e'</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">      </span><span class="k">AND</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pg_trgm'</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="p">)</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">DISTINCT</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">       </span><span class="n">pg_describe_object</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="n">classid</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">objid</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">objsubid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">dependent</span><span class="p">,</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">       </span><span class="n">pg_describe_object</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="n">refclassid</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">refobjid</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">refobjsubid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">referenced</span><span class="p">,</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">       </span><span class="n">d</span><span class="p">.</span><span class="n">deptype</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_depend</span><span class="w"> </span><span class="n">d</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">members</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">classid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">refclassid</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="w">              </span><span class="k">AND</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">objid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">refobjid</span>
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="w">              </span><span class="k">AND</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">objsubid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">refobjsubid</span>
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">members</span><span class="w"> </span><span class="n">x</span>
+</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">classid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">classid</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">objid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">objid</span>
+</span><span id="__span-11-20"><a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="p">)</span>
+</span><span id="__span-11-21"><a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Đây là inventory dependency trực tiếp, không phải danh sách đầy đủ mọi tác động. Catalog không phát hiện mọi lời gọi qua dynamic SQL, mã Java, job scheduler hay query bên ngoài database. Kiểm tra repository ứng dụng và dependency bắc cầu trước khi thay đổi.</p>
+<h3 id="54-adddrop-membership">5.4. ADD/DROP membership<a class="headerlink" href="#54-adddrop-membership" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1">-- Ví dụ cú pháp cho extension do đội dự án tự quản lý.</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">ALTER</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">hotel_utils</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">hotel_ext</span><span class="p">.</span><span class="n">normalize_name</span><span class="p">(</span><span class="nb">text</span><span class="p">);</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">ALTER</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">hotel_utils</span><span class="w"> </span><span class="k">DROP</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">hotel_ext</span><span class="p">.</span><span class="n">normalize_name</span><span class="p">(</span><span class="nb">text</span><span class="p">);</span>
+</span></code></pre></div>
+<p><code>DROP FUNCTION</code> trong câu <code>ALTER EXTENSION ... DROP</code> chỉ bỏ membership, không xóa function. Không dùng để sửa tùy tiện extension bên thứ ba. Nếu thêm object thủ công mà installation script không tái tạo nó, backup/restore có thể mất object đó.</p>
+<h2 id="6-nang-cap-extension-an-toan">6. Nâng cấp extension an toàn<a class="headerlink" href="#6-nang-cap-extension-an-toan" title="Permanent link">&para;</a></h2>
+<p>Nâng cấp package hoặc engine không đồng nghĩa nâng cấp SQL object của extension. <code>ALTER EXTENSION UPDATE</code> cần đường nâng cấp do extension cung cấp.</p>
+<pre class="mermaid"><code>flowchart TD
+    A[Inventory current versions] --&gt; B[Review release notes and compatibility]
+    B --&gt; C[Backup and test restore]
+    C --&gt; D[Deploy compatible package or engine]
+    D --&gt; E{Update path exists?}
+    E --&gt;|No| F[Stop and follow vendor instructions]
+    E --&gt;|Yes| G[Upgrade on staging]
+    G --&gt; H[Functional and load tests]
+    H --&gt; I[Production maintenance]
+    I --&gt; J[Verify versions and application]</code></pre>
+<h3 id="61-kiem-tra-uong-nang-cap">6.1. Kiểm tra đường nâng cấp<a class="headerlink" href="#61-kiem-tra-uong-nang-cap" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="k">source</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">path</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_extension</span><span class="w"> </span><span class="n">e</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">CROSS</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="k">LATERAL</span><span class="w"> </span><span class="n">pg_extension_update_paths</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">extname</span><span class="p">::</span><span class="nb">text</span><span class="p">)</span><span class="w"> </span><span class="n">p</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pg_trgm'</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="k">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extversion</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">target</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>path IS NULL</code> nghĩa là không có đường nâng cấp tương ứng. Không tự sửa <code>pg_extension.extversion</code> để vượt qua lỗi.</p>
+<h3 id="62-nang-cap-co-kiem-soat">6.2. Nâng cấp có kiểm soát<a class="headerlink" href="#62-nang-cap-co-kiem-soat" title="Permanent link">&para;</a></h3>
+<p>Ví dụ psql với <code>target_version</code> là version được DBA phê duyệt từ kết quả kiểm tra, không phải giá trị mặc định tùy ý:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1">-- psql: nhập version thực tế đã được phê duyệt.</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="err">\</span><span class="n">prompt</span><span class="w"> </span><span class="s1">'Approved pg_trgm target version: '</span><span class="w"> </span><span class="n">target_version</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="err">\</span><span class="k">set</span><span class="w"> </span><span class="n">ON_ERROR_STOP</span><span class="w"> </span><span class="k">on</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">lock_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'5s'</span><span class="p">;</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">statement_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'5min'</span><span class="p">;</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="k">ALTER</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">pg_trgm</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="p">:</span><span class="s1">'target_version'</span><span class="p">;</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Các timeout chỉ là ví dụ cho lab, cần điều chỉnh theo kích thước dữ liệu và SLO. Nếu lỗi trong transaction, rollback trước khi tiếp tục. Tuân thủ quy trình riêng của extension nếu yêu cầu thao tác ngoài transaction hoặc restart.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">extname</span><span class="p">,</span><span class="w"> </span><span class="n">extversion</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_extension</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">extname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pg_trgm'</span><span class="p">;</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Không có rollback version mặc định</p>
+<p>PostgreSQL chỉ có thể chuyển về version cũ nếu tác giả cung cấp đường downgrade phù hợp. Sau commit, rollback thông thường không thể đảo ngược upgrade. Cần kế hoạch restore/PITR hoặc forward fix, đồng thời cân nhắc dữ liệu phát sinh sau backup.</p>
+</div>
+<h3 id="63-kiem-tra-lock-trong-luc-nang-cap">6.3. Kiểm tra lock trong lúc nâng cấp<a class="headerlink" href="#63-kiem-tra-lock-trong-luc-nang-cap" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">application_name</span><span class="p">,</span><span class="w"> </span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="n">wait_event_type</span><span class="p">,</span><span class="w"> </span><span class="n">wait_event</span><span class="p">,</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">       </span><span class="n">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">query_start</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">query_age</span><span class="p">,</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">       </span><span class="n">pg_blocking_pids</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blockers</span><span class="p">,</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">       </span><span class="k">left</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">query</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">()</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">()</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="p">(</span><span class="n">wait_event_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Lock'</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">ILIKE</span><span class="w"> </span><span class="s1">'%ALTER EXTENSION%'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Chạy từ phiên quản trị thứ hai. Cần quyền thích hợp để thấy query của session khác. Không tự động terminate blocker khi chưa đánh giá transaction nghiệp vụ.</p>
+<h2 id="7-schema-relocation-va-search_path">7. Schema relocation và search_path<a class="headerlink" href="#7-schema-relocation-va-search_path" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">extname</span><span class="p">,</span><span class="w"> </span><span class="n">extrelocatable</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_extension</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">extname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pg_trgm'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Nếu extension cho phép relocation và dependency tương thích:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1">-- Chỉ dùng trong môi trường thử nghiệm, sau khi review.</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">ext_v2</span><span class="p">;</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="k">REVOKE</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">ext_v2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">PUBLIC</span><span class="p">;</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="k">ALTER</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">pg_trgm</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">ext_v2</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Relocation có thể ảnh hưởng SQL gọi function/operator theo schema cũ. Kiểm tra application SQL, search_path, quyền USAGE và migration. Nếu đã chạy ví dụ này, dùng <code>ext_v2</code> thay <code>ext</code> trong các truy vấn lab tiếp theo.</p>
+<div class="admonition tip">
+<p class="admonition-title">Bảo mật search_path</p>
+<p>Không cho untrusted role quyền CREATE trong schema có mặt trong search_path của privileged session. Ưu tiên schema-qualified name cho các object quan trọng. Với SECURITY DEFINER, cần search_path an toàn, gồm schema tin cậy và pg_temp ở cuối nếu dùng.</p>
+</div>
+<h2 id="8-go-extension">8. Gỡ extension<a class="headerlink" href="#8-go-extension" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">DROP</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">pg_trgm</span><span class="w"> </span><span class="k">RESTRICT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trong lab, lệnh có thể báo lỗi vì index <code>property_name_trgm_idx</code> phụ thuộc operator class. Đây là cơ chế bảo vệ cần giữ trên production.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Gỡ dependency có chủ đích</label><label for="__tabbed_2_2">CASCADE — không khuyến nghị mặc định</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">hotel</span><span class="p">.</span><span class="n">property_name_trgm_idx</span><span class="p">;</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="k">DROP</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">pg_trgm</span><span class="w"> </span><span class="k">RESTRICT</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trên production, nếu index lớn và phù hợp điều kiện, cân nhắc <code>DROP INDEX CONCURRENTLY</code> trong câu lệnh riêng ngoài transaction block. Đánh giá tác động latency trước khi xóa.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1">-- Minh họa cú pháp; không thực thi tùy tiện.</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="k">DROP</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">pg_trgm</span><span class="w"> </span><span class="k">CASCADE</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Có thể xóa object nghiệp vụ phụ thuộc extension, ví dụ index, view, hoặc cột dùng custom data type. Không chỉ xóa code extension.</p>
+</div>
+</div>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Không gỡ package trước extension</p>
+<p>Gỡ package/library khỏi server khi database vẫn tham chiếu extension có thể làm query, backup/restore hoặc failover thất bại. Kiểm tra tất cả database và các node trước khi gỡ package.</p>
+</div>
+<h2 id="9-backup-restore-va-disaster-recovery">9. Backup, restore và disaster recovery<a class="headerlink" href="#9-backup-restore-va-disaster-recovery" title="Permanent link">&para;</a></h2>
+<p><code>pg_dump</code> thường ghi nhận extension bằng lệnh CREATE EXTENSION thay vì dump riêng từng member object. Configuration tables được extension đăng ký bằng <code>pg_extension_config_dump</code> có cơ chế dump dữ liệu riêng.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>pg_dump<span class="w"> </span>-Fc<span class="w"> </span>-f<span class="w"> </span>hotel_db.dump<span class="w"> </span>hotel_db
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>pg_restore<span class="w"> </span>--list<span class="w"> </span>hotel_db.dump<span class="w"> </span>&gt;<span class="w"> </span>hotel_db.toc
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>pg_restore<span class="w"> </span>--schema-only<span class="w"> </span>--file<span class="o">=</span>hotel_schema.sql<span class="w"> </span>hotel_db.dump
+</span></code></pre></div>
+<p>Lưu manifest version cùng backup:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>psql<span class="w"> </span>-X<span class="w"> </span>-d<span class="w"> </span>hotel_db<span class="w"> </span>-v<span class="w"> </span><span class="nv">ON_ERROR_STOP</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="s2">"COPY (SELECT extname, extversion FROM pg_extension ORDER BY extname) TO STDOUT WITH CSV HEADER"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">  </span>&gt;<span class="w"> </span>hotel_db.extensions.csv
+</span></code></pre></div>
+<p>Trước restore, kiểm tra extension/package có sẵn và version tương thích tại đích. Không giả định dump luôn pin chính xác extension version nguồn; kiểm tra SQL được sinh ra, chuẩn bị version đích phù hợp và thử restore đầy đủ.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1"># Chỉ chạy trên database khôi phục mới.</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>createdb<span class="w"> </span>hotel_db_restore
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>pg_restore<span class="w"> </span>--exit-on-error<span class="w"> </span>-d<span class="w"> </span>hotel_db_restore<span class="w"> </span>hotel_db.dump
+</span></code></pre></div>
+<p>Nếu cần version chính xác, chuẩn bị trước extension theo quy trình restore đã kiểm thử và đối chiếu schema, owner, ACL, configuration data; không bỏ qua lỗi restore một cách tùy tiện.</p>
+<div class="admonition warning">
+<p class="admonition-title">Backup không bao gồm mọi thứ</p>
+<p>Logical backup không đóng gói shared library, package hệ điều hành, cấu hình preload hoặc service bên ngoài. Cần lưu image/package manifest, parameter group, cấu hình scheduler và bí mật theo quy trình riêng.</p>
+</div>
+<h2 id="10-pg_stat_statements-quan-ly-extension-co-preload">10. pg_stat_statements: quản lý extension có preload<a class="headerlink" href="#10-pg_stat_statements-quan-ly-extension-co-preload" title="Permanent link">&para;</a></h2>
+<p>Đây là trường hợp điển hình cần quản lý cả runtime configuration và database object.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">pending_restart</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_settings</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'shared_preload_libraries'</span><span class="p">,</span><span class="w"> </span><span class="s1">'compute_query_id'</span><span class="p">);</span>
+</span></code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Self-managed</label><label for="__tabbed_3_2">Aurora PostgreSQL</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Thêm <code>pg_stat_statements</code> vào danh sách <code>shared_preload_libraries</code> trong cấu hình server, giữ nguyên các module hiện có. Restart có kiểm soát nếu thay đổi danh sách preload.</p>
+</div>
+<div class="tabbed-block">
+<p>Kiểm tra DB cluster parameter group và DB parameter group theo phạm vi tham số được engine hỗ trợ. Nếu cần thay đổi static parameter, lập kế hoạch reboot theo hướng dẫn AWS và xác nhận <code>pending_restart</code> sau thay đổi.</p>
+</div>
+</div>
+</div>
+<p>Sau khi preload có hiệu lực:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">pg_stat_statements</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Giả định extension nằm trong schema <code>public</code>:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">queryid</span><span class="p">,</span><span class="w"> </span><span class="n">calls</span><span class="p">,</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="n">total_exec_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_ms</span><span class="p">,</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="n">mean_exec_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">mean_ms</span><span class="p">,</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">       </span><span class="n">shared_blks_read</span><span class="p">,</span><span class="w"> </span><span class="n">temp_blks_written</span><span class="p">,</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">       </span><span class="k">left</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="mi">160</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">query</span>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">pg_stat_statements</span>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">dbid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">oid</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_database</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_database</span><span class="p">())</span>
+</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">total_exec_time</span><span class="w"> </span><span class="k">DESC</span>
+</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Đây là thống kê tích lũy, không phải latency của riêng khoảng thời gian hiện tại. Dùng snapshot delta và theo dõi thời điểm reset; tránh reset thống kê chung chỉ để benchmark. Query text của user khác cần quyền phù hợp như <code>pg_read_all_stats</code>.</p>
+<h2 id="11-aurora-postgresql-production-runbook">11. Aurora PostgreSQL production runbook<a class="headerlink" href="#11-aurora-postgresql-production-runbook" title="Permanent link">&para;</a></h2>
+<p>AWS quản lý package extension và công bố compatibility theo engine version. Kiểm tra <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/AuroraPostgreSQL.Extensions.html">ma trận extension</a> trước khi chọn target engine.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">version</span><span class="p">();</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="n">pending_restart</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_settings</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'rds.extensions'</span><span class="p">,</span><span class="w"> </span><span class="s1">'rds.allowed_extensions'</span><span class="p">,</span><span class="w"> </span><span class="s1">'shared_preload_libraries'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Nếu parameter không xuất hiện, kiểm tra engine version, quyền và tài liệu AWS. <code>rds.allowed_extensions</code> kiểm soát việc cài extension nếu được hỗ trợ; không mặc định vô hiệu hóa mọi extension đã cài khi thay đổi allowlist.</p>
+<table>
+<thead>
+<tr>
+<th>Giai đoạn</th>
+<th>Công việc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trước engine upgrade</td>
+<td>Inventory mọi database, kiểm tra precheck và compatibility của target</td>
+</tr>
+<tr>
+<td>Staging</td>
+<td>Restore hoặc clone thử nghiệm; làm theo trình tự upgrade riêng của từng extension</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>Snapshot/PITR, maintenance window, nâng cấp engine và extension theo kế hoạch</td>
+</tr>
+<tr>
+<td>Sau upgrade</td>
+<td>Kiểm tra version, preload, ACL, functional tests, latency và log</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition important">
+<p class="admonition-title">Engine upgrade và extension upgrade là hai vòng đời khác nhau</p>
+<p>Aurora không tự nâng cấp tất cả SQL extension khi nâng cấp engine. Một số extension cần xử lý trước engine upgrade, một số sau; AWS có quy trình riêng cho <code>pg_repack</code> và các extension đặc thù. Không áp dụng một câu ALTER EXTENSION cho mọi trường hợp.</p>
+</div>
+<h3 id="theo-doi-sau-trien-khai">Theo dõi sau triển khai<a class="headerlink" href="#theo-doi-sau-trien-khai" title="Permanent link">&para;</a></h3>
+<ul>
+<li>CloudWatch: DatabaseConnections, CPUUtilization, FreeableMemory, lỗi và log database.</li>
+<li>Query latency, lock waits, deadlock, error rate và throughput của Spring Boot.</li>
+<li>Kiểm tra worker đồng bộ PMS/OTA, job định kỳ và chức năng tìm kiếm.</li>
+<li>Với extension audit, kiểm tra log volume và chi phí ingest/retention.</li>
+</ul>
+<h2 id="12-quan-ly-bang-flyway-va-cicd">12. Quản lý bằng Flyway và CI/CD<a class="headerlink" href="#12-quan-ly-bang-flyway-va-cicd" title="Permanent link">&para;</a></h2>
+<p>Tách hai lớp triển khai: infrastructure cung cấp package/engine/preload; database migration kích hoạt SQL extension theo version được phê duyệt. Không cấp quyền quản lý extension cho runtime application role.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>infra/
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>  postgres-image/
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>  parameter-groups/
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>  extension-compatibility.md
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>db/migration/
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>  V100__create_pg_trgm.sql
+</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a>  V101__create_property_search_index.sql
+</span><span id="__span-29-8"><a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a>  V102__upgrade_pg_trgm.sql
+</span></code></pre></div>
+<p>Ví dụ migration kiểm tra drift, dùng <code>1.6</code> chỉ như version minh họa cần xác nhận có sẵn trước khi sử dụng:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">ext</span><span class="p">;</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">pg_trgm</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">ext</span><span class="w"> </span><span class="k">VERSION</span><span class="w"> </span><span class="s1">'1.6'</span><span class="p">;</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="k">DO</span><span class="w"> </span><span class="err">$$</span>
+</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="k">BEGIN</span>
+</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="w">        </span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_extension</span><span class="w"> </span><span class="n">e</span>
+</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a><span class="w">        </span><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_namespace</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extnamespace</span>
+</span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a><span class="w">        </span><span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pg_trgm'</span>
+</span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="w">          </span><span class="k">AND</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">extversion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'1.6'</span>
+</span><span id="__span-30-11"><a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a><span class="w">          </span><span class="k">AND</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">nspname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ext'</span>
+</span><span id="__span-30-12"><a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+</span><span id="__span-30-13"><a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a><span class="w">        </span><span class="n">RAISE</span><span class="w"> </span><span class="k">EXCEPTION</span><span class="w"> </span><span class="s1">'pg_trgm version/schema drift'</span><span class="p">;</span>
+</span><span id="__span-30-14"><a id="__codelineno-30-14" name="__codelineno-30-14" href="#__codelineno-30-14"></a><span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+</span><span id="__span-30-15"><a id="__codelineno-30-15" name="__codelineno-30-15" href="#__codelineno-30-15"></a><span class="k">END</span><span class="p">;</span>
+</span><span id="__span-30-16"><a id="__codelineno-30-16" name="__codelineno-30-16" href="#__codelineno-30-16"></a><span class="err">$$</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Bảo đảm schema <code>ext</code> thuộc owner tin cậy và không cho untrusted role CREATE trước migration. Không sửa migration đã áp dụng; tạo migration mới cho upgrade. Nếu Flyway chạy bằng role ứng dụng không đủ quyền, tách provisioning DBA và migration kiểm tra version.</p>
+<h2 id="13-troubleshooting">13. Troubleshooting<a class="headerlink" href="#13-troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân có thể</th>
+<th>Hướng kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>extension is not available</td>
+<td>Thiếu control file hoặc engine không hỗ trợ</td>
+<td><code>pg_available_extensions</code> và package/engine</td>
+</tr>
+<tr>
+<td>permission denied</td>
+<td>Thiếu quyền hoặc allowlist</td>
+<td>Owner, trusted flag, role và AWS parameters</td>
+</tr>
+<tr>
+<td>no update path</td>
+<td>Thiếu script hoặc version không tương thích</td>
+<td><code>pg_extension_update_paths()</code></td>
+</tr>
+<tr>
+<td>could not access file</td>
+<td>Thiếu shared library</td>
+<td>Package, major version, node consistency</td>
+</tr>
+<tr>
+<td>must be loaded via shared_preload_libraries</td>
+<td>Thiếu preload</td>
+<td><code>pg_settings</code>, restart</td>
+</tr>
+<tr>
+<td>function does not exist</td>
+<td>Sai schema, signature hoặc version</td>
+<td><code>\dx+</code>, <code>\df</code>, search_path</td>
+</tr>
+<tr>
+<td>cannot drop extension because other objects depend on it</td>
+<td>Có dependency</td>
+<td>Catalog và source code; giữ RESTRICT</td>
+</tr>
+<tr>
+<td>lock timeout</td>
+<td>DDL tranh chấp lock</td>
+<td><code>pg_stat_activity</code>, <code>pg_blocking_pids()</code></td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Extension đã cài nhưng không thấy trong pg_available_extensions?</summary>
+<p>Kiểm tra đúng server, đúng database và package/control file. Catalog SQL vẫn có thể ghi nhận extension dù package không còn sẵn. Không sửa trực tiếp system catalog; khôi phục package tương thích hoặc thực hiện quy trình vendor hỗ trợ.</p>
+</details>
+<h2 id="14-production-checklist">14. Production checklist<a class="headerlink" href="#14-production-checklist" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Inventory extension và version trong tất cả database liên quan.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Xác nhận package, engine và target version được hỗ trợ.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Review release notes, dependency, ACL và search_path.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kiểm tra upgrade path, yêu cầu restart và thứ tự thao tác.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Backup, lưu manifest và thử restore.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Test staging với workload đại diện và kiểm tra downtime.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Chuẩn bị maintenance window, timeout, phương án rollback/forward fix.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Chạy migration trên writer với role quản trị phù hợp.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Smoke test và kiểm tra hiệu năng, log, locks.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lưu lại version thực tế và cập nhật tài liệu vận hành.</li>
+</ul>
+<div class="admonition success">
+<p class="admonition-title">Takeaway</p>
+<p>Quản lý extension an toàn là quản lý đồng thời package, database catalog, runtime configuration và application compatibility. Ưu tiên version được phê duyệt, dependency rõ ràng, backup có kiểm thử và không dùng CASCADE như biện pháp xử lý lỗi mặc định.</p>
+</div>
+<h2 id="15-tai-lieu-chinh-thuc">15. Tài liệu chính thức<a class="headerlink" href="#15-tai-lieu-chinh-thuc" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/18/sql-createextension.html">PostgreSQL 18 — CREATE EXTENSION</a></li>
+<li><a href="https://www.postgresql.org/docs/18/sql-alterextension.html">PostgreSQL 18 — ALTER EXTENSION</a></li>
+<li><a href="https://www.postgresql.org/docs/18/sql-dropextension.html">PostgreSQL 18 — DROP EXTENSION</a></li>
+<li><a href="https://www.postgresql.org/docs/18/extend-extensions.html">PostgreSQL 18 — Packaging Related Objects into an Extension</a></li>
+<li><a href="https://www.postgresql.org/docs/18/view-pg-available-extension-versions.html">PostgreSQL 18 — pg_available_extension_versions</a></li>
+<li><a href="https://www.postgresql.org/docs/18/catalog-pg-depend.html">PostgreSQL 18 — pg_depend</a></li>
+<li><a href="https://www.postgresql.org/docs/18/pgstatstatements.html">PostgreSQL 18 — pg_stat_statements</a></li>
+<li><a href="https://www.postgresql.org/docs/18/app-pgdump.html">PostgreSQL 18 — pg_dump</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_UpgradeDBInstance.Upgrading.ExtensionUpgrades.html">AWS — Upgrading PostgreSQL extensions</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Appendix.PostgreSQL.CommonDBATasks.html">AWS — Working with extensions</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/reference/">Material for MkDocs — Reference</a></li>
+</ul>
+<h2 id="phu-luc-cau-hinh-material-for-mkdocs">Phụ lục: Cấu hình Material for MkDocs<a class="headerlink" href="#phu-luc-cau-hinh-material-for-mkdocs" title="Permanent link">&para;</a></h2>
+<p>Gộp các extension sau vào <code>mkdocs.yml</code> hiện có, không ghi đè cấu hình dự án:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="nt">markdown_extensions</span><span class="p">:</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admonition</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">attr_list</span>
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.details</span>
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.highlight</span>
+</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.superfences</span><span class="p">:</span>
+</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="w">      </span><span class="nt">custom_fences</span><span class="p">:</span>
+</span><span id="__span-31-8"><a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
+</span><span id="__span-31-9"><a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a><span class="w">          </span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
+</span><span id="__span-31-10"><a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a><span class="w">          </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="kt">!!python/name:pymdownx.superfences.fence_code_format</span>
+</span><span id="__span-31-11"><a id="__codelineno-31-11" name="__codelineno-31-11" href="#__codelineno-31-11"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tabbed</span><span class="p">:</span>
+</span><span id="__span-31-12"><a id="__codelineno-31-12" name="__codelineno-31-12" href="#__codelineno-31-12"></a><span class="w">      </span><span class="nt">alternate_style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-31-13"><a id="__codelineno-31-13" name="__codelineno-31-13" href="#__codelineno-31-13"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tasklist</span><span class="p">:</span>
+</span><span id="__span-31-14"><a id="__codelineno-31-14" name="__codelineno-31-14" href="#__codelineno-31-14"></a><span class="w">      </span><span class="nt">custom_checkbox</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span></code></pre></div>
+<p>Các khối admonition và content tab dùng indentation 4 dấu cách. Nếu muốn nút tải ngay trên website, đặt một bản sao của file này trong <code>docs/assets/downloads/</code> và điều chỉnh URL theo vị trí trang, ví dụ:</p>
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>[<span class="nt">Tải tài liệu Markdown</span>](<span class="na">../assets/downloads/postgresql-managing-extensions.md</span>){ .md-button .md-button--primary download="postgresql-managing-extensions.md" }
+</span></code></pre></div>
+<p>URL minh họa giả định trang nguồn nằm trong <code>docs/postgresql/</code>; cần xác nhận link sau khi build. Không dùng sandbox URL trong website triển khai.</p>
+<p><em>Các ví dụ chưa được chạy trên PostgreSQL/Aurora thực tế; không có số liệu benchmark giả lập được trình bày như kết quả đo.</em></p>
 
 
 
 
 
 
+
+  
+  
 
 
 
