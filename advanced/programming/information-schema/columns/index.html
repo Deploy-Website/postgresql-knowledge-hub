@@ -5915,6 +5915,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#so-sanh-schema-truoc-va-sau-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh schema trước và sau migration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#so-sanh-schema-truoc-va-sau-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So sánh schema trước và sau migration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8272,6 +8294,21 @@
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">table_schema</span><span class="o">=</span><span class="s1">'public'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">table_name</span><span class="o">=</span><span class="s1">'orders'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">is_nullable</span><span class="o">=</span><span class="s1">'NO'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">column_default</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">is_identity</span><span class="o">=</span><span class="s1">'NO'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">is_generated</span><span class="o">=</span><span class="s1">'NEVER'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">column_name</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'id'</span><span class="p">,</span><span class="s1">'amount'</span><span class="p">);</span>
 </span></code></pre></div>
 <p>Nếu thấy currency, cần kế hoạch điền giá trị cho client cũ hoặc triển khai ứng dụng trước khi bắt buộc cột. Kiểm tra thêm trigger BEFORE INSERT vì metadata cột chưa mô tả logic trigger.</p>
+<h2 id="so-sanh-schema-truoc-va-sau-migration">So sánh schema trước và sau migration<a class="headerlink" href="#so-sanh-schema-truoc-va-sau-migration" title="Permanent link">&para;</a></h2>
+<p>Một migration thêm cột có thể chạy thành công nhưng phá luồng ghi từ phiên bản ứng dụng cũ. Tạo bảng tạm dưới để thử ba trường hợp thường bị nhầm lẫn khi sinh câu INSERT.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">api_order</span><span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">amount</span><span class="w"> </span><span class="nb">numeric</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">currency</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">'VND'</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">);</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">column_name</span><span class="p">,</span><span class="w"> </span><span class="n">numeric_precision</span><span class="p">,</span><span class="w"> </span><span class="n">numeric_scale</span><span class="p">,</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">       </span><span class="n">is_nullable</span><span class="p">,</span><span class="w"> </span><span class="n">is_identity</span><span class="p">,</span><span class="w"> </span><span class="n">column_default</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">columns</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">table_schema</span><span class="o">=</span><span class="n">pg_my_temp_schema</span><span class="p">()::</span><span class="n">regnamespace</span><span class="p">::</span><span class="nb">text</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="k">table_name</span><span class="o">=</span><span class="s1">'api_order'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">ordinal_position</span><span class="p">;</span>
+</span></code></pre></div>
+<p>amount phải do client cung cấp. currency nhận VND khi bị bỏ qua hoặc truyền DEFAULT, nhưng truyền NULL tường minh sẽ vi phạm NOT NULL. id được sinh tự động dù column_default có thể trống.</p>
+<p>Chạy <code>INSERT INTO api_order(amount) VALUES(120) RETURNING *;</code> rồi đối chiếu với metadata. Với ứng dụng dùng ORM, kiểm tra câu SQL được sinh ra có bỏ hẳn cột dùng default hay vẫn gửi NULL.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>ordinal_position có thể khuyết sau DROP COLUMN. Không dùng vị trí làm định danh lâu dài. Với identity hãy đọc is_identity thay vì suy luận từ default.</p>

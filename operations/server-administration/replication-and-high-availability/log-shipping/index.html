@@ -4134,6 +4134,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#thiet-lap-standby-chi-oc-wal-tu-kho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thiết lập standby chỉ đọc WAL từ kho
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#thiet-lap-standby-chi-oc-wal-tu-kho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thiết lập standby chỉ đọc WAL từ kho
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8272,6 +8294,14 @@
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_wal_receiver</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Nếu receive LSN đứng yên nhưng replay LSN tiến, standby có thể đang đọc WAL đã lưu. Kiểm tra log restored log file để xác nhận nguồn archive.</p>
+<h2 id="thiet-lap-standby-chi-oc-wal-tu-kho">Thiết lập standby chỉ đọc WAL từ kho<a class="headerlink" href="#thiet-lap-standby-chi-oc-wal-tu-kho" title="Permanent link">&para;</a></h2>
+<p>Trên máy standby riêng, chuẩn bị base backup hợp lệ, cấu hình cùng major và mount archive chỉ đọc. Ví dụ áp dụng cho WAL thô trong thư mục chia sẻ. Không đặt primary_conninfo nếu muốn kiểm tra riêng cơ chế log shipping.</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">restore_command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'cp /mnt/shop-archive/%f %p'</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">hot_standby</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">on</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="na">recovery_min_apply_delay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0</span>
+</span></code></pre></div>
+<p>Tạo file trống standby.signal trong PGDATA của bản sao trước khi start. Phân biệt với recovery.signal dùng để phục hồi tới mốc rồi kết thúc. Theo dõi log cho tới khi có thể truy vấn và pg_is_in_recovery() trả true.</p>
+<p>Ghi một hàng lên primary, commit, chuyển segment bằng pg_switch_wal() với role đủ quyền rồi xác nhận WAL xuất hiện trong kho. Nếu standby cứ đòi cùng tên file, thử quyền đọc bằng user dịch vụ. Không dùng archive_cleanup_command tùy tiện trên kho còn phục vụ PITR và các standby khác.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Thời gian từ giao dịch cuối có thể dài khi nguồn nhàn rỗi. archive_timeout ngắn có thể làm tăng dung lượng lưu. Duy trì archive đủ lâu cho thời gian gián đoạn dự kiến.</p>

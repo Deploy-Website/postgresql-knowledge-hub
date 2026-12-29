@@ -7998,17 +7998,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#13-goi-y-vi-tri-trong-mkdocs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. Gợi ý vị trí trong MkDocs
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -8903,17 +8892,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#13-goi-y-vi-tri-trong-mkdocs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. Gợi ý vị trí trong MkDocs
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -9352,30 +9330,30 @@ công thức này.</p>
 isolation, SQL constraint, connection pool và log ứng dụng.</p>
 <h2 id="6-phan-biet-drop-table-truncate-va-delete">6. Phân biệt DROP TABLE, TRUNCATE và DELETE<a class="headerlink" href="#6-phan-biet-drop-table-truncate-va-delete" title="Permanent link">&para;</a></h2>
 <p>=== “DROP TABLE”</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>Table và dữ liệu không còn trong production.
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>- PITR sang cluster phụ.
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>- Export schema và data.
-</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>- Kiểm tra dependency.
-</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>- Tạo lại table hoặc restore có kiểm soát.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>Table và dữ liệu không còn trong production.
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>- PITR sang cluster phụ.
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>- Export schema và data.
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>- Kiểm tra dependency.
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>- Tạo lại table hoặc restore có kiểm soát.
 </span></code></pre></div>
 <p>=== “TRUNCATE”</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>Table còn nhưng dữ liệu đã bị xóa toàn bộ.
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>- PITR sang cluster phụ.
-</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>- Trích xuất dữ liệu trước TRUNCATE.
-</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>- Import vào staging.
-</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>- Kiểm tra dữ liệu phát sinh sau sự cố.
-</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>- Merge hoặc thay thế theo quyết định nghiệp vụ.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>Table còn nhưng dữ liệu đã bị xóa toàn bộ.
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>- PITR sang cluster phụ.
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>- Trích xuất dữ liệu trước TRUNCATE.
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>- Import vào staging.
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>- Kiểm tra dữ liệu phát sinh sau sự cố.
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>- Merge hoặc thay thế theo quyết định nghiệp vụ.
 </span></code></pre></div>
 <p>=== “DELETE”</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>Một phần hoặc toàn bộ row bị xóa.
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>
-</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>- PITR sang cluster phụ.
-</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>- Lấy row tại thời điểm trước DELETE.
-</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>- So sánh với production hiện tại bằng primary key.
-</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>- Chỉ bổ sung row được xác nhận bị mất.
-</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>- Không ghi đè row đã được cập nhật hợp lệ sau sự cố.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>Một phần hoặc toàn bộ row bị xóa.
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>- PITR sang cluster phụ.
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>- Lấy row tại thời điểm trước DELETE.
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>- So sánh với production hiện tại bằng primary key.
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>- Chỉ bổ sung row được xác nhận bị mất.
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>- Không ghi đè row đã được cập nhật hợp lệ sau sự cố.
 </span></code></pre></div>
 <h2 id="7-pitr-tren-postgresql-self-managed">7. PITR trên PostgreSQL self-managed<a class="headerlink" href="#7-pitr-tren-postgresql-self-managed" title="Permanent link">&para;</a></h2>
 <p>Với PostgreSQL tự quản lý, PITR cần base backup hợp lệ và chuỗi WAL
@@ -9582,18 +9560,7 @@ dữ liệu cần thiết, rồi import có kiểm soát. Đây là cách giảm
   create-db-instance</a></li>
 <li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html">AWS – Aurora Backup and
   Restore</a></li>
-<li><a href="https://squidfunk.github.io/mkdocs-material/reference/">Material for MkDocs –
-  Reference</a></li>
 </ul>
-<h2 id="13-goi-y-vi-tri-trong-mkdocs">13. Gợi ý vị trí trong MkDocs<a class="headerlink" href="#13-goi-y-vi-tri-trong-mkdocs" title="Permanent link">&para;</a></h2>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nt">nav</span><span class="p">:</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Database</span><span class="p">:</span>
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">PostgreSQL</span><span class="p">:</span>
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">SQL Dump</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database/postgresql/postgresql-sql-dump.md</span>
-</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pg_upgrade</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database/postgresql/postgresql-pg-upgrade.md</span>
-</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">postgresql.conf &amp; pg_hba.conf</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database/postgresql/postgresql-conf-pg-hba-conf.md</span>
-</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Khôi phục bảng bằng PITR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database/postgresql/postgresql-pitr-table-recovery.md</span>
-</span></code></pre></div>
 <p>Các ví dụ AWS sử dụng Region Tokyo (<code>ap-northeast-1</code>) và Aurora
 PostgreSQL. Cần điều chỉnh identifier, engine version, instance class,
 network và quyền IAM theo môi trường thực tế.</p>

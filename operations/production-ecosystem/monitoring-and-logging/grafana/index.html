@@ -5404,6 +5404,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#thiet-ke-dashboard-e-truc-ca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thiết kế dashboard để trực ca
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#thiet-ke-dashboard-e-truc-ca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thiết kế dashboard để trực ca
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8240,6 +8262,12 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Mỗi series giữ nhãn instance. Giá trị 0 cho biết có scrape thất bại trong năm phút. Đặt legend theo instance và thêm annotation lúc deploy để so với thời điểm lỗi.</p>
+<h2 id="thiet-ke-dashboard-e-truc-ca">Thiết kế dashboard để trực ca<a class="headerlink" href="#thiet-ke-dashboard-e-truc-ca" title="Permanent link">&para;</a></h2>
+<p>Tạo biến instance từ nhãn của metric up và thêm ba panel dùng cùng khoảng thời gian, timezone và bộ lọc. Dùng truy vấn bên dưới cho panel tình trạng database khi exporter có pg_up. Biến được cấu hình chọn một instance.</p>
+<div class="language-promql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">pg_up</span><span class="p">{</span><span class="nl">job</span><span class="o">=</span><span class="p">"</span><span class="s">postgres</span><span class="p">",</span><span class="nl">instance</span><span class="o">=</span><span class="p">"</span><span class="s">$instance</span><span class="p">"}</span>
+</span></code></pre></div>
+<p>Panel đầu hiển thị up, panel thứ hai là pg_up, panel cuối dùng tốc độ commit từ bài Prometheus. Nếu up bằng 1 nhưng pg_up bằng 0, ưu tiên kiểm tra xác thực database. Nếu hai giá trị đều 1 nhưng commit giảm, mở biểu đồ lỗi và latency ở ứng dụng.</p>
+<p>Đặt đơn vị cho tốc độ là transaction mỗi giây. Giữ khoảng trống khi thiếu mẫu và hiển thị No data riêng. Kiểm tra bộ lọc bằng cách chọn một instance khác. Nếu biểu đồ không đổi, mở Query inspector và xem selector sau khi thay biến.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>No data khác 0. Kiểm tra khoảng thời gian, biến dashboard và service discovery. Thêm panel pg_up nếu exporter cung cấp để tách lỗi truy cập database khỏi lỗi scrape.</p>

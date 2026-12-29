@@ -4823,6 +4823,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kiem-tra-tinh-nhat-quan-sau-khi-ghi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra tính nhất quán sau khi ghi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kiem-tra-tinh-nhat-quan-sau-khi-ghi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra tính nhất quán sau khi ghi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8241,6 +8263,13 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>So role, status, select_cnt và replication_delay trước và sau chuỗi đọc bằng các phiên mới. Một số hàm ảnh hưởng quyết định routing, hãy xác minh bằng log câu lệnh thực tế trên backend.</p>
+<h2 id="kiem-tra-tinh-nhat-quan-sau-khi-ghi">Kiểm tra tính nhất quán sau khi ghi<a class="headerlink" href="#kiem-tra-tinh-nhat-quan-sau-khi-ghi" title="Permanent link">&para;</a></h2>
+<p>Chuẩn bị bảng public.route_probe(id bigint PRIMARY KEY) trên primary lab và chờ standby nhận DDL. Dùng tài khoản có INSERT, SELECT. Trong cùng phiên qua Pgpool-II chạy từng câu ở autocommit với một ID mới.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">route_probe</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">91001</span><span class="p">)</span><span class="w"> </span><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">route_probe</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="o">=</span><span class="mi">91001</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Lặp riêng SELECT ở phiên mới ngay sau khi ghi. Nếu thiếu hàng, đọc trực tiếp primary và từng standby. Đối chiếu log routing cùng thời gian và cấu hình disable_load_balance_on_write. Chính sách áp dụng trong transaction có thể không bao phủ request sau dùng kết nối khác.</p>
+<p>Nếu nghiệp vụ yêu cầu đọc ngay sau ghi, trả dữ liệu bằng RETURNING hoặc đi đường ghi có kiểm soát. Sau thử nghiệm, xóa đúng mã thử ở primary và xác nhận thao tác xóa cũng đến replica.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Đường đọc cần thấy ngay dữ liệu vừa ghi nên đi primary hoặc có cơ chế chờ replay phù hợp. Health check kết nối thành công chưa xác nhận dữ liệu đủ mới.</p>

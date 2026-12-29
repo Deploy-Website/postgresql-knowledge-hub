@@ -5655,6 +5655,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kiem-tra-uong-ghi-tu-phia-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra đường ghi từ phía ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kiem-tra-uong-ghi-tu-phia-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra đường ghi từ phía ứng dụng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8242,6 +8264,14 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>So sánh spec.instances với số instance sẵn sàng trong status. Đối chiếu currentPrimary với targetRef của endpoint ready. Nếu Pod mới chưa ready, đọc Events và trạng thái PVC trước khi đổi cấu hình.</p>
+<h2 id="kiem-tra-uong-ghi-tu-phia-ung-dung">Kiểm tra đường ghi từ phía ứng dụng<a class="headerlink" href="#kiem-tra-uong-ghi-tu-phia-ung-dung" title="Permanent link">&para;</a></h2>
+<p>Dùng Pod kiểm thử trong namespace lab có sẵn psql và biến kết nối qua Secret. Chọn tài khoản chỉ đọc khi kiểm tra định tuyến. Câu lệnh sử dụng Service DNS nên không cần ghi mật khẩu vào terminal.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>lab<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>shop-rw<span class="w"> </span>shop-ro
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>lab<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>deploy/db-probe<span class="w"> </span>--<span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-h<span class="w"> </span>shop-rw<span class="w"> </span>-d<span class="w"> </span>shop<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT inet_server_addr(), pg_is_in_recovery()"</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>lab<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>deploy/db-probe<span class="w"> </span>--<span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-h<span class="w"> </span>shop-ro<span class="w"> </span>-d<span class="w"> </span>shop<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT inet_server_addr(), pg_is_in_recovery()"</span>
+</span></code></pre></div>
+<p>Với cụm có replica sẵn sàng và Service mặc định, rw phải trả false, ro trả true. Nếu ro không có endpoint, so số replica với spec.instances. Nếu cả hai timeout, kiểm tra DNS và NetworkPolicy từ namespace thực tế của ứng dụng.</p>
+<p>Sau switchover có kế hoạch, chạy lại bằng kết nối mới và kiểm tra log reconnect của pool. Giữ nguyên dữ liệu PVC khi điều tra. Pod mới ở trạng thái Running chưa đủ chứng minh backend đã nhận ghi.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Service cập nhật chỉ ảnh hưởng kết nối mới. Hãy kiểm tra pool loại kết nối cũ sau chuyển vai trò và ứng dụng xử lý giao dịch mất phản hồi commit.</p>

@@ -4851,6 +4851,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#o-o-cho-theo-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đo độ chờ theo route
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#o-o-cho-theo-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đo độ chờ theo route
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8241,6 +8263,13 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Giả định đã cấu hình route console nội bộ và route shop. Chạy lại trong lúc có tải, đối chiếu client chờ với backend đang dùng trên route. Kiểm tra user phía server nếu route có ánh xạ tài khoản.</p>
+<h2 id="o-o-cho-theo-route">Đo độ chờ theo route<a class="headerlink" href="#o-o-cho-theo-route" title="Permanent link">&para;</a></h2>
+<p>Trong lab tách biệt, chọn route có transaction pooling và giới hạn một backend. Phiên A và B phải dùng cùng database, user và cổng. Tại A, mở giao dịch rồi dừng trước COMMIT.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">(),</span><span class="w"> </span><span class="n">current_database</span><span class="p">(),</span><span class="w"> </span><span class="k">current_user</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Tại B, bật <code>\timing on</code> trong psql rồi chạy <code>SELECT 1;</code>. Trong khi B đợi, xem console của Odyssey bằng phiên quản trị riêng. COMMIT tại A sau khoảng năm giây. B phải hoàn tất và thời gian đo gồm phần chờ cấp backend.</p>
+<p>Nếu B chạy ngay, kiểm tra lại ánh xạ route, giới hạn pool thực tế và pool mode. Với session pooling phải đóng A mới trả backend. Nếu B tiếp tục chờ sau khi A nhả, kiểm tra kết nối upstream và thông báo xác thực của pool.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>PID giống nhau qua hai lần gọi chưa chứng minh session affinity. Kiểm thử prepared statements và trạng thái phiên theo phiên bản cùng pool mode thực tế.</p>

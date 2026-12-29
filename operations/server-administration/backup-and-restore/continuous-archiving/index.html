@@ -3965,6 +3965,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bat-archive-trong-lab-va-kiem-tra-uong-truyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bật archive trong lab và kiểm tra đường truyền
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bat-archive-trong-lab-va-kiem-tra-uong-truyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bật archive trong lab và kiểm tra đường truyền
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8271,6 +8293,13 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_wal</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Nếu WAL tăng 600 MiB mỗi phút và đĩa còn 18 GiB, khoảng thời gian lý thuyết là 30,72 phút khi không giải phóng được WAL. Trừ dự phòng cho tăng tải và dữ liệu khác trên cùng volume. Không xóa segment thủ công.</p>
+<h2 id="bat-archive-trong-lab-va-kiem-tra-uong-truyen">Bật archive trong lab và kiểm tra đường truyền<a class="headerlink" href="#bat-archive-trong-lab-va-kiem-tra-uong-truyen" title="Permanent link">&para;</a></h2>
+<p>Dùng Linux với thư mục /lab/archive trên volume độc lập, thuộc user dịch vụ và chỉ dành cho cluster thử. Đây là mẫu tối giản để quan sát segment mới. Đặt cấu hình sau trong postgresql.conf khi wal_level là replica hoặc logical.</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">archive_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">on</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">archive_command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'test ! -f /lab/archive/%f &amp;&amp; cp %p /lab/archive/%f'</span>
+</span></code></pre></div>
+<p>Khởi động lại instance thử để nhận archive_mode. Sau một lần ghi lên bảng thường, dùng role được phép chạy <code>SELECT pg_walfile_name(pg_current_wal_insert_lsn());</code> rồi <code>SELECT pg_switch_wal();</code>. Chờ file đã ghi nhận xuất hiện ở kho và đối chiếu pg_stat_archiver. Khi không có hoạt động WAL mới, pg_switch_wal có thể không tạo segment mới.</p>
+<p>Mẫu cp từ chối mọi file đã tồn tại, kể cả trường hợp gửi lại cùng nội dung và có thể để lại bản sao dở khi gián đoạn. Trên production dùng cơ chế archive có kiểm tra nội dung, ghi bền vững và retry an toàn. Diễn tập đọc lại từ một máy khác bằng chính quyền của tiến trình restore.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Lệnh archive chỉ được báo thành công khi file đã lưu bền vững. Phải xử lý lần gửi lại cùng nội dung và từ chối ghi đè file khác nội dung. Archive kẹt có thể làm đầy pg_wal.</p>

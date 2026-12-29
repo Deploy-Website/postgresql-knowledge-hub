@@ -4021,6 +4021,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#cham-ket-qua-bang-rpo-va-rto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chấm kết quả bằng RPO và RTO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#cham-ket-qua-bang-rpo-va-rto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chấm kết quả bằng RPO và RTO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8276,6 +8298,14 @@
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">ROLLBACK</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Chọn khóa chưa tồn tại và kiểm tra trigger không phát sự kiện ra ngoài trước khi chạy. Thao tác thử giúp phát hiện thiếu quyền ghi. Để kiểm tra độ bền sau commit cần ca riêng có dữ liệu được phép giữ.</p>
+<h2 id="cham-ket-qua-bang-rpo-va-rto">Chấm kết quả bằng RPO và RTO<a class="headerlink" href="#cham-ket-qua-bang-rpo-va-rto" title="Permanent link">&para;</a></h2>
+<p>Trước buổi diễn tập, lưu danh sách mã giao dịch đã xác nhận cùng thời điểm ở hệ thống độc lập. Câu sau minh họa cách đối chiếu khi đã trích được danh sách mã trong bản phục hồi. Đổi hai CTE thành bảng staging thực tế trong buổi diễn tập.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">WITH</span><span class="w"> </span><span class="n">acknowledged</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">101</span><span class="p">),(</span><span class="mi">102</span><span class="p">),(</span><span class="mi">103</span><span class="p">)),</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">     </span><span class="n">restored</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">101</span><span class="p">),(</span><span class="mi">103</span><span class="p">))</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">acknowledged</span><span class="w"> </span><span class="k">EXCEPT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">restored</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả thiếu 102 dù MAX(id) vẫn là 103. Không dùng mã lớn nhất để kết luận không mất dữ liệu. Với sự cố lúc 10 giờ và mốc liên tục khôi phục được tới 09 giờ 56, cửa sổ mất dữ liệu là 4 phút. Nếu có lỗ hổng trước mốc này, phải đối soát lại.</p>
+<p>Nếu mục tiêu RTO 30 phút và thực tế mất 8 phút cấp máy, 12 phút tải, 7 phút replay, 6 phút kiểm tra thì tổng là 33 phút. Ghi rõ phần vượt 3 phút, người xử lý và ngày diễn tập lại. Không bỏ bước xác minh để đạt chỉ tiêu.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Constraint NOT VALID có thể tồn tại sẵn. Kết quả rỗng không chứng minh dữ liệu đúng. Kiểm tra thêm sequence, extension, quyền và job nền đã được cách ly.</p>

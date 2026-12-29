@@ -8124,13 +8124,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#lan-theo-mot-loi-ghi-on-hang" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Lần theo một lỗi ghi đơn hàng
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Lần theo một lỗi ghi đơn hàng">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc thêm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -8170,7 +8187,30 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Dùng cùng truy vấn với role triển khai và role ứng dụng. Nếu kết quả khác, kiểm tra tên schema đầy đủ trước khi so execution plan.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
+<h2 id="lan-theo-mot-loi-ghi-on-hang">Lần theo một lỗi ghi đơn hàng<a class="headerlink" href="#lan-theo-mot-loi-ghi-on-hang" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="programming/information-schema/columns/">Columns</a></td>
+<td>Khi INSERT thiếu cột bắt buộc, kiểm tra default và identity theo role ứng dụng</td>
+</tr>
+<tr>
+<td><a href="programming/plpgsql/trigger-functions/">Trigger Functions</a></td>
+<td>Khi giá trị sau INSERT khác payload, liệt kê trigger và thử với RETURNING</td>
+</tr>
+<tr>
+<td><a href="reference-and-internals/system-catalogs-and-views/system-catalogs/">System Catalogs</a></td>
+<td>Khi lỗi UNIQUE nhắc tên lạ, tra constraint và index theo OID</td>
+</tr>
+</tbody>
+</table>
+<h3 id="oc-them">Đọc thêm<a class="headerlink" href="#oc-them" title="Permanent link">&para;</a></h3>
 <ul>
 <li><a href="programming/extensions-and-triggers/">Extending SQL, Triggers &amp; Event Triggers</a></li>
 <li><a href="programming/information-schema/">The Information Schema</a></li>

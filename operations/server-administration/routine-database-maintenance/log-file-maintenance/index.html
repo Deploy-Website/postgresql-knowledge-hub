@@ -3768,6 +3768,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#xac-minh-xoay-log-khong-gian-oan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xác minh xoay log không gián đoạn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#xac-minh-xoay-log-khong-gian-oan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xác minh xoay log không gián đoạn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8273,6 +8295,14 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_ls_logdir</span><span class="p">();</span>
 </span></code></pre></div>
 <p>Thời điểm sửa cuối chưa chắc là thời điểm tạo. Phân biệt file đang ghi với file đã đóng và kiểm tra quy tắc retention có bao phủ cả file đổi tên sau rotation.</p>
+<h2 id="xac-minh-xoay-log-khong-gian-oan">Xác minh xoay log không gián đoạn<a class="headerlink" href="#xac-minh-xoay-log-khong-gian-oan" title="Permanent link">&para;</a></h2>
+<p>Khi logging_collector đang bật và đã xác nhận log_filename có thành phần thời gian đủ phân biệt, dùng role được cấp quyền yêu cầu xoay log. Thực hiện trên lab với đích stderr và chạy câu cuối ở phiên mới sau vài giây.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_current_logfile</span><span class="p">(</span><span class="s1">'stderr'</span><span class="p">);</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_rotate_logfile</span><span class="p">();</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_current_logfile</span><span class="p">(</span><span class="s1">'stderr'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Giá trị true cho biết đã gửi tín hiệu. Nếu tên không đổi, xem chu kỳ định dạng tên và log_destination. Gửi một truy vấn có application_name riêng rồi kiểm tra file mới có dòng phù hợp với chính sách ghi hiện tại hay không.</p>
+<p>Khi dùng logrotate ngoài PostgreSQL, xác nhận tiến trình đã mở file mới trước khi nén file cũ. Khi dùng journald hoặc container, đặt retention ở lớp đó. Tránh bật log_statement toàn hệ thống chỉ để tạo một dòng kiểm tra.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Xoay file chưa đảm bảo xóa file cũ. Chỉ nén file đã đóng sau khi xác nhận chuyển kho, hạn chế quyền đọc và rà lại cấu hình log tham số nhạy cảm.</p>

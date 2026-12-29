@@ -6605,6 +6605,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#khi-nao-reload-co-hieu-luc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào reload có hiệu lực
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#khi-nao-reload-co-hieu-luc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi nào reload có hiệu lực
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8242,6 +8264,14 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Sau bài initdb, đối chiếu thư mục SQL trả về với đường dẫn tuyệt đối của lab-data. Nếu start thất bại, đọc dòng FATAL trong lab.log và kiểm tra cổng đang dùng.</p>
+<h2 id="khi-nao-reload-co-hieu-luc">Khi nào reload có hiệu lực<a class="headerlink" href="#khi-nao-reload-co-hieu-luc" title="Permanent link">&para;</a></h2>
+<p>Để thử quy trình đổi cấu hình, ghi lại giá trị hiện tại rồi sửa log_min_duration_statement trong file cấu hình lab thành 500ms. Dùng tài khoản quản trị kết nối đúng cổng 55432. Trước khi reload, truy vấn pg_file_settings để phát hiện lỗi cú pháp.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">sourcefile</span><span class="p">,</span><span class="w"> </span><span class="n">sourceline</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="n">error</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_file_settings</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'log_min_duration_statement'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Nếu có error, sửa file trước. Sau đó chạy <code>pg_ctl -D ./lab-data reload</code> trong shell và mở phiên psql mới. Kiểm tra <code>SHOW log_min_duration_statement;</code> và đối chiếu pg_settings.sourcefile nếu không nhận giá trị mong đợi. Khôi phục giá trị ban đầu và reload lại.</p>
+<p>Đối với port hoặc shared_buffers, xem context và pending_restart trong pg_settings. Reload chỉ gửi yêu cầu đọc lại file. Trạng thái lệnh thành công không chứng minh tham số mới đã có hiệu lực.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Khi học xong chạy pg_ctl -D ./lab-data -m fast -w stop để ngắt các phiên và rollback giao dịch dở dang trong lab. Với dịch vụ do systemd hoặc Patroni quản lý hãy dùng cơ chế của nó.</p>

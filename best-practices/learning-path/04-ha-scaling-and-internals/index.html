@@ -8126,10 +8126,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#kiem-tra-kha-nang-phuc-hoi-sau-thay-oi" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Kiểm tra khả năng phục hồi sau thay đổi
       
     </span>
   </a>
@@ -8171,12 +8171,29 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Chạy qua endpoint đọc và ghi. Trên standby đang replay kỳ vọng true và on. Ghi lại kết quả cả trước và sau khi kết nối lại.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="dien-tap-failover-voi-patroni/">Diễn tập failover với Patroni</a></li>
-<li><a href="dung-cum-primary-standby-va-ket-noi-qua-pgbouncer/">Dựng cụm Primary – Standby và kết nối qua PgBouncer</a></li>
-<li><a href="nang-cap-postgresql-bang-pg_upgrade/">Nâng cấp PostgreSQL bằng pg_upgrade</a></li>
-</ul>
+<h2 id="kiem-tra-kha-nang-phuc-hoi-sau-thay-oi">Kiểm tra khả năng phục hồi sau thay đổi<a class="headerlink" href="#kiem-tra-kha-nang-phuc-hoi-sau-thay-oi" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="dung-cum-primary-standby-va-ket-noi-qua-pgbouncer/">Dựng cụm Primary – Standby và kết nối qua PgBouncer</a></td>
+<td>Chứng minh kết nối qua pool đi tới primary và một mã vừa commit xuất hiện trên standby</td>
+</tr>
+<tr>
+<td><a href="dien-tap-failover-voi-patroni/">Diễn tập failover với Patroni</a></td>
+<td>Chuyển vai trò có kế hoạch, ghi số giây client gián đoạn và đối chiếu danh sách giao dịch xác nhận</td>
+</tr>
+<tr>
+<td><a href="nang-cap-postgresql-bang-pg_upgrade/">Nâng cấp PostgreSQL bằng pg_upgrade</a></td>
+<td>Diễn tập nâng cấp trên bản sao riêng, đo cửa sổ dừng và thử phương án quay lại trước khi mở ghi</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition tip">
 <p class="admonition-title">Bài tập tự kiểm tra</p>
 <p>Thử mất một node, đo số giao dịch đã xác nhận còn tìm thấy và thời gian client phục hồi. Diễn tập nâng cấp riêng để phân biệt lỗi failover với lỗi tương thích phiên bản.</p>

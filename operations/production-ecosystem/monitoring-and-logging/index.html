@@ -8126,13 +8126,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#tu-khoang-trong-tren-dashboard-en-nguyen-nhan" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Từ khoảng trống trên dashboard đến nguyên nhân
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Từ khoảng trống trên dashboard đến nguyên nhân">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc thêm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -8173,13 +8190,33 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Ghi cùng múi giờ giữa dashboard và log. numbackends là mức tại thời điểm đo, deadlocks là số tích lũy cần tính chênh lệch giữa hai mẫu.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
+<h2 id="tu-khoang-trong-tren-dashboard-en-nguyen-nhan">Từ khoảng trống trên dashboard đến nguyên nhân<a class="headerlink" href="#tu-khoang-trong-tren-dashboard-en-nguyen-nhan" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="grafana/">Grafana</a></td>
+<td>Kiểm tra múi giờ, khoảng truy vấn và selector sau khi thay biến instance trong panel</td>
+</tr>
+<tr>
+<td><a href="prometheus/">Prometheus</a></td>
+<td>Dùng up và absent_over_time để tách mất target khỏi lỗi thu thập đang tiếp diễn</td>
+</tr>
+<tr>
+<td><a href="postgres_exporter/">postgres_exporter</a></td>
+<td>Truy cập metrics từ cùng mạng Prometheus, so trạng thái HTTP và kết nối của exporter tới PostgreSQL</td>
+</tr>
+</tbody>
+</table>
+<h3 id="oc-them">Đọc thêm<a class="headerlink" href="#oc-them" title="Permanent link">&para;</a></h3>
 <ul>
-<li><a href="grafana/">Grafana</a></li>
 <li><a href="pgbadger/">pgBadger</a></li>
 <li><a href="pgcenter/">pgcenter</a></li>
-<li><a href="postgres_exporter/">postgres_exporter</a></li>
-<li><a href="prometheus/">Prometheus</a></li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Bài tập tự kiểm tra</p>

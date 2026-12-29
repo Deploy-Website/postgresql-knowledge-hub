@@ -4795,6 +4795,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tai-hien-hang-oi-khi-pool-ay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tái hiện hàng đợi khi pool đầy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tai-hien-hang-oi-khi-pool-ay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tái hiện hàng đợi khi pool đầy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8241,6 +8263,13 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Theo dõi cl_waiting, sv_active và sv_idle theo từng cặp database/user. Nếu cl_waiting tăng trong khi không có server rảnh, tìm transaction giữ backend lâu. So avg_wait_time giữa hai giai đoạn tải tương đương.</p>
+<h2 id="tai-hien-hang-oi-khi-pool-ay">Tái hiện hàng đợi khi pool đầy<a class="headerlink" href="#tai-hien-hang-oi-khi-pool-ay" title="Permanent link">&para;</a></h2>
+<p>Tạo alias riêng trong phần databases của pgbouncer.ini lab. Giả định role app đã xác thực được với database shop và không có reserve pool. Nạp lại cấu hình rồi mở hai cửa sổ psql vào cùng alias với cùng user.</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[databases]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">queue_lab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">host=pg1 port=5432 dbname=shop pool_size=1 pool_mode=transaction</span>
+</span></code></pre></div>
+<p>Phiên A chạy <code>BEGIN; SELECT pg_backend_pid();</code> và giữ giao dịch. Phiên B chạy <code>SELECT 1;</code>. Từ console quản trị, SHOW POOLS sẽ cho thấy một client chờ trên queue_lab. COMMIT ở A phải giải phóng backend để B nhận kết quả. Nếu B không chờ, kiểm tra database alias và user.</p>
+<p>So với trường hợp B đã được cấp backend nhưng đang chờ khóa trong pg_stat_activity. Trường hợp đầu xử lý thời gian giữ backend và ngân sách pool. Trường hợp sau tìm blocker. Kết thúc cả hai phiên rồi gỡ alias thử khỏi cấu hình.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Trong transaction mode, đặt SET LOCAL bên trong BEGIN và tránh phụ thuộc temp table qua nhiều transaction. LISTEN cần phiên ổn định. Kiểm tra hỗ trợ prepared statements của driver và pool.</p>

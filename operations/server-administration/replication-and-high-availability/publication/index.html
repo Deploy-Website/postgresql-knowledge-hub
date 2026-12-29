@@ -4207,6 +4207,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#cap-quyen-va-kiem-tra-replica-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cấp quyền và kiểm tra replica identity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#kiem-tra-thay-oi-sau-initial-copy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8217,6 +8228,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#cap-quyen-va-kiem-tra-replica-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cấp quyền và kiểm tra replica identity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#kiem-tra-thay-oi-sau-initial-copy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8269,11 +8291,20 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Kỳ vọng một bảng thuộc schema public. Ghi lại cấu trúc để tạo trước ở subscriber. Cấp cho role replication quyền kết nối, USAGE schema và SELECT trên bảng để sao chép lần đầu.</p>
+<h2 id="cap-quyen-va-kiem-tra-replica-identity">Cấp quyền và kiểm tra replica identity<a class="headerlink" href="#cap-quyen-va-kiem-tra-replica-identity" title="Permanent link">&para;</a></h2>
+<p>Trước khi tạo subscription, chuẩn bị role repl có LOGIN và REPLICATION ở publisher. Trong lab giả định quyền CONNECT vào shop đã có. Chạy GRANT USAGE bằng chủ schema hoặc quản trị viên. Dùng chủ bảng để cấp SELECT cho lần copy ban đầu.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">USAGE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">repl</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">lab_orders</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">repl</span><span class="p">;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">relreplident</span><span class="p">,</span><span class="w"> </span><span class="n">relpersistence</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_class</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">oid</span><span class="o">=</span><span class="s1">'public.lab_orders'</span><span class="p">::</span><span class="n">regclass</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Với bảng vừa tạo, d là replica identity mặc định và dùng primary key hiện có. Nếu không có khóa thích hợp, UPDATE hoặc DELETE có thể lỗi ở publisher khi bảng thuộc publication phát loại thay đổi đó. Ưu tiên khóa ổn định để định danh hàng.</p>
+<p>Logical replication kết nối đến database cụ thể. Quy tắc HBA dùng database shop và IP subscriber. Từ khóa replication trong trường database của HBA dành cho physical replication. Khi thêm bảng, cấp quyền cho bảng mới và refresh publication ở subscriber.</p>
 <h2 id="kiem-tra-thay-oi-sau-initial-copy">Kiểm tra thay đổi sau initial copy<a class="headerlink" href="#kiem-tra-thay-oi-sau-initial-copy" title="Permanent link">&para;</a></h2>
 <p>Chỉ chạy đoạn này khi subscriber đã có đơn đầu tiên và bảng đã đạt trạng thái ready. Cập nhật một hàng có khóa xác định để dễ đối chiếu.</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">lab_orders</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">amount</span><span class="o">=</span><span class="mi">175</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="o">=</span><span class="mi">1</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">lab_orders</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">amount</span><span class="o">=</span><span class="mi">175</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="o">=</span><span class="mi">1</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">RETURNING</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Trên subscriber, đọc lại id 1 tới khi thấy 175. Nếu không thay đổi, kiểm tra publication có phát UPDATE và worker có đang báo lỗi trên subscriber.</p>
 <div class="admonition warning">

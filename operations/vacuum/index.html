@@ -3655,6 +3655,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#phan-biet-thieu-thong-ke-voi-thieu-dung-luong-tai-su-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân biệt thiếu thống kê với thiếu dung lượng tái sử dụng
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8216,6 +8227,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#phan-biet-thieu-thong-ke-voi-thieu-dung-luong-tai-su-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân biệt thiếu thống kê với thiếu dung lượng tái sử dụng
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8251,6 +8273,14 @@
 </span></code></pre></div>
 <p>Còn 10000 hàng. Các hàng bị xóa nằm xen kẽ nên phần cuối file có thể vẫn chứa hàng sống. VACUUM thường giải phóng chỗ bên trong trang để ghi mới dù file trên đĩa chưa giảm. Đọc VERBOSE để xem bao nhiêu tuple đã dọn.</p>
 <p>Bảng tạm do chính phiên sở hữu bảo trì. Với bảng ứng dụng, xem <a href="../server-administration/routine-database-maintenance/autovacuum/">autovacuum</a> và kiểm tra snapshot lâu trước khi tăng tần suất dọn.</p>
+<h2 id="phan-biet-thieu-thong-ke-voi-thieu-dung-luong-tai-su-dung">Phân biệt thiếu thống kê với thiếu dung lượng tái sử dụng<a class="headerlink" href="#phan-biet-thieu-thong-ke-voi-thieu-dung-luong-tai-su-dung" title="Permanent link">&para;</a></h2>
+<p>Sau batch, xem biến động trên từng bảng thường. Dùng thời gian của cả thao tác tự động và thủ công. Các bộ đếm là ước lượng, có thể cập nhật chậm sau khi transaction kết thúc.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">relname</span><span class="p">,</span><span class="w"> </span><span class="n">n_dead_tup</span><span class="p">,</span><span class="w"> </span><span class="n">n_mod_since_analyze</span><span class="p">,</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">       </span><span class="n">last_vacuum</span><span class="p">,</span><span class="w"> </span><span class="n">last_autovacuum</span><span class="p">,</span><span class="w"> </span><span class="n">last_analyze</span><span class="p">,</span><span class="w"> </span><span class="n">last_autoanalyze</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_user_tables</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">n_mod_since_analyze</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Nếu plan ước lượng sai sau khi nhập dữ liệu nhưng ít phiên bản chết, chạy ANALYZE trên đúng bảng lab và so plan. Nếu n_dead_tup cao sau UPDATE, kiểm tra vacuum đang chạy và snapshot cũ. Với bảng partition, xem cả parent khi thống kê ở cấp parent đã lỗi thời.</p>
+<p>Không chạy VACUUM FULL theo lịch chỉ vì file chưa giảm. Đo nhu cầu thu hồi dung lượng thật, khoảng khóa độc quyền và chỗ trống cho bản ghi lại. Với bảng cập nhật liên tục, tái sử dụng chỗ cũ có thể phù hợp hơn.</p>
 <p>Tham khảo: <a href="https://www.postgresql.org/docs/current/routine-vacuuming.html">Routine VACUUM</a>, <a href="https://www.postgresql.org/docs/current/sql-vacuum.html">VACUUM</a>.</p>
 
 

@@ -4428,6 +4428,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tim-probe-truoc-khi-thu-su-kien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tìm probe trước khi thu sự kiện
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tim-probe-truoc-khi-thu-su-kien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tìm probe trước khi thu sự kiện
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8245,6 +8267,13 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Giữ nguyên phiên SQL. Trên máy server kiểm tra tùy chọn --enable-dtrace và danh sách probe do bản build cung cấp. Đối chiếu PID theo namespace container. Ghép sự kiện bắt đầu và kết thúc cùng PID để tính thời lượng.</p>
+<h2 id="tim-probe-truoc-khi-thu-su-kien">Tìm probe trước khi thu sự kiện<a class="headerlink" href="#tim-probe-truoc-khi-thu-su-kien" title="Permanent link">&para;</a></h2>
+<p>Trên Linux lab có bpftrace và binary PostgreSQL có USDT, thay đường dẫn bằng file postgres đang chạy. Liệt kê trước khi chọn probe. Ví dụ chỉ đếm lần bắt đầu truy vấn trong 15 giây trên PID lab, không in câu SQL.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>bpftrace<span class="w"> </span>-l<span class="w"> </span><span class="s1">'usdt:/usr/lib/postgresql/16/bin/postgres:*'</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>timeout<span class="w"> </span>15s<span class="w"> </span>bpftrace<span class="w"> </span>-p<span class="w"> </span><span class="m">12345</span><span class="w"> </span>-e<span class="w"> </span><span class="s1">'usdt:/usr/lib/postgresql/16/bin/postgres:postgresql:query__start { @calls = count(); }'</span>
+</span></code></pre></div>
+<p>Chỉ chạy dòng thứ hai khi danh sách có đúng provider và tên đó, thay PID 12345 bằng PID đã đo. Một số build hiển thị query-start thay vì query__start. Trong phiên được theo dõi, gửi ba lệnh SELECT đơn giản qua simple query protocol rồi kiểm tra bộ đếm.</p>
+<p>Nếu không có probe phù hợp, kiểm tra file binary, namespace và quyền tracing. Không nâng quyền ứng dụng hoặc thay binary production trong lúc điều tra. Dùng pg_stat_activity và log duration khi hệ thống không có USDT.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Công cụ và tên probe phụ thuộc hệ điều hành. Giới hạn thời gian thu, đo overhead với cùng workload trước và sau. Không thu tham số SQL nhạy cảm.</p>

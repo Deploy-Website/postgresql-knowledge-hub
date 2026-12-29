@@ -8126,13 +8126,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#kiem-tra-endpoint-ghi-tu-trong-ra-ngoai" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Kiểm tra endpoint ghi từ trong ra ngoài
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Kiểm tra endpoint ghi từ trong ra ngoài">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc thêm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -8171,13 +8188,33 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Ghi kết quả qua từng proxy và trực tiếp từng node. Trong trạng thái ổn định cần đúng một primary nhận ghi. Xác nhận bằng giao dịch thử có ID duy nhất trong lab.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
+<h2 id="kiem-tra-endpoint-ghi-tu-trong-ra-ngoai">Kiểm tra endpoint ghi từ trong ra ngoài<a class="headerlink" href="#kiem-tra-endpoint-ghi-tu-trong-ra-ngoai" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="patroni/">Patroni</a></td>
+<td>Xác minh leader còn giữ lock trong DCS và đúng một node trả HTTP 200 cho /primary</td>
+</tr>
+<tr>
+<td><a href="haproxy/">HAProxy</a></td>
+<td>Kiểm tra cả REST lẫn cổng SQL từ máy proxy rồi mở kết nối mới đến frontend</td>
+</tr>
+<tr>
+<td><a href="keepalived/">Keepalived</a></td>
+<td>Khi từng proxy đều tốt nhưng VIP không truy cập được, xác minh nơi giữ IP và đường mạng từ client</td>
+</tr>
+</tbody>
+</table>
+<h3 id="oc-them">Đọc thêm<a class="headerlink" href="#oc-them" title="Permanent link">&para;</a></h3>
 <ul>
 <li><a href="consul/">Consul</a></li>
 <li><a href="etcd/">etcd</a></li>
-<li><a href="haproxy/">HAProxy</a></li>
-<li><a href="keepalived/">Keepalived</a></li>
-<li><a href="patroni/">Patroni</a></li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Bài tập tự kiểm tra</p>

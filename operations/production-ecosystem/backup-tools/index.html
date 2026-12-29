@@ -8126,10 +8126,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#so-sanh-ba-cach-to-chuc-mot-buoi-restore" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        So sánh ba cách tổ chức một buổi restore
       
     </span>
   </a>
@@ -8172,12 +8172,29 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Chạy bằng role có quyền đo mọi database. Tổng trên chỉ để ước lượng dữ liệu nguồn. Đo thêm WAL, tốc độ tải và thời gian replay bằng restore thật.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="barman/">Barman</a></li>
-<li><a href="pgbackrest/">pgBackRest</a></li>
-<li><a href="wal-g/">WAL-G</a></li>
-</ul>
+<h2 id="so-sanh-ba-cach-to-chuc-mot-buoi-restore">So sánh ba cách tổ chức một buổi restore<a class="headerlink" href="#so-sanh-ba-cach-to-chuc-mot-buoi-restore" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="barman/">Barman</a></td>
+<td>Nếu quản lý nhiều máy chủ tập trung, thử chọn server và backup ID ở máy Barman rồi đo thời gian chuyển dữ liệu</td>
+</tr>
+<tr>
+<td><a href="pgbackrest/">pgBackRest</a></td>
+<td>Nếu cần kiểm soát chuỗi full, differential và incremental, thử khôi phục đúng nhãn cũ trong một stanza riêng</td>
+</tr>
+<tr>
+<td><a href="wal-g/">WAL-G</a></td>
+<td>Nếu lưu trên object storage, thử lấy một segment từ môi trường của tài khoản chạy dịch vụ với đúng khóa giải mã</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition tip">
 <p class="admonition-title">Bài tập tự kiểm tra</p>
 <p>Nếu phải tải 300 GiB ở 100 MiB/s thì riêng truyền mất khoảng 51 phút 12 giây. RTO một giờ chỉ còn 8 phút 48 giây cho các bước khác. Đo lại với dữ liệu nén thực tế.</p>

@@ -6403,17 +6403,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#13-cau-hinh-material-for-mkdocs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. Cấu hình Material for MkDocs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#14-tai-lieu-chinh-thuc" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8885,17 +8874,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#13-cau-hinh-material-for-mkdocs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. Cấu hình Material for MkDocs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#14-tai-lieu-chinh-thuc" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -9466,27 +9444,6 @@
 <li>Với Aurora, chọn extension được hỗ trợ, pg_tle hoặc migration tùy bài toán.</li>
 </ul>
 </div>
-<h2 id="13-cau-hinh-material-for-mkdocs">13. Cấu hình Material for MkDocs<a class="headerlink" href="#13-cau-hinh-material-for-mkdocs" title="Permanent link">&para;</a></h2>
-<p>Gộp các extension dưới đây vào <code>mkdocs.yml</code> hiện tại, không ghi đè toàn bộ cấu hình dự án. Nội dung admonition và tab được indent 4 dấu cách.</p>
-<div class="language-yaml highlight"><span class="filename">mkdocs.yml</span><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nt">theme</span><span class="p">:</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">material</span>
-</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">  </span><span class="nt">features</span><span class="p">:</span>
-</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">content.code.copy</span>
-</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">content.tabs.link</span>
-</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="nt">markdown_extensions</span><span class="p">:</span>
-</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admonition</span>
-</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.details</span>
-</span><span id="__span-25-9"><a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.highlight</span>
-</span><span id="__span-25-10"><a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.superfences</span><span class="p">:</span>
-</span><span id="__span-25-11"><a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="w">      </span><span class="nt">custom_fences</span><span class="p">:</span>
-</span><span id="__span-25-12"><a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
-</span><span id="__span-25-13"><a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a><span class="w">          </span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
-</span><span id="__span-25-14"><a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="w">          </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="kt">!!python/name:pymdownx.superfences.fence_code_format</span>
-</span><span id="__span-25-15"><a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tabbed</span><span class="p">:</span>
-</span><span id="__span-25-16"><a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a><span class="w">      </span><span class="nt">alternate_style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-25-17"><a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tasklist</span><span class="p">:</span>
-</span><span id="__span-25-18"><a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a><span class="w">      </span><span class="nt">custom_checkbox</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span></code></pre></div>
 <h2 id="14-tai-lieu-chinh-thuc">14. Tài liệu chính thức<a class="headerlink" href="#14-tai-lieu-chinh-thuc" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://www.postgresql.org/docs/18/extend-extensions.html">PostgreSQL 18: Packaging Related Objects into an Extension</a></li>
@@ -9495,9 +9452,6 @@
 <li><a href="https://www.postgresql.org/docs/18/sql-createextension.html">PostgreSQL 18: CREATE EXTENSION</a></li>
 <li><a href="https://www.postgresql.org/docs/18/sql-alterextension.html">PostgreSQL 18: ALTER EXTENSION</a></li>
 <li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/PostgreSQL_trusted_language_extension.html">AWS: Trusted Language Extensions</a></li>
-<li><a href="https://squidfunk.github.io/mkdocs-material/reference/admonitions/">Material for MkDocs: Admonitions</a></li>
-<li><a href="https://squidfunk.github.io/mkdocs-material/reference/content-tabs/">Material for MkDocs: Content tabs</a></li>
-<li><a href="https://squidfunk.github.io/mkdocs-material/reference/diagrams/">Material for MkDocs: Diagrams</a></li>
 </ul>
 <p><em>Các kết quả lab là kết quả dự kiến; chưa thực thi trên PostgreSQL/Aurora trong môi trường soạn tài liệu.</em></p>
 

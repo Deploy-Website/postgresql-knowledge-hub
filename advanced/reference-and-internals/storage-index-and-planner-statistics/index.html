@@ -8126,13 +8126,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#phan-tich-bao-cao-cham-sau-mot-ot-nap" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Phân tích báo cáo chậm sau một đợt nạp
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Phân tích báo cáo chậm sau một đợt nạp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc thêm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -8173,11 +8190,31 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>relpages và reltuples là ước lượng. So kích thước hiện tại với số trang nhân block_size, rồi đọc EXPLAIN để xem planner dự đoán bao nhiêu hàng.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
+<h2 id="phan-tich-bao-cao-cham-sau-mot-ot-nap">Phân tích báo cáo chậm sau một đợt nạp<a class="headerlink" href="#phan-tich-bao-cao-cham-sau-mot-ot-nap" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="database-physical-storage/">Database Physical Storage</a></td>
+<td>So heap, TOAST và index trước và sau khi thêm dữ liệu, chú ý cột văn bản lớn</td>
+</tr>
+<tr>
+<td><a href="planner-statistics/">Planner Statistics</a></td>
+<td>Chạy ANALYZE đúng bảng rồi đối chiếu số hàng ước lượng với số hàng trả thực tế tại nút sai lệch đầu tiên</td>
+</tr>
+<tr>
+<td><a href="built-in-index-access-methods/">Built-in Index Access Methods</a></td>
+<td>Thử một index phù hợp với toán tử lọc, đo cả block đọc và thời gian nạp dữ liệu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="oc-them">Đọc thêm<a class="headerlink" href="#oc-them" title="Permanent link">&para;</a></h3>
 <ul>
-<li><a href="built-in-index-access-methods/">Built-in Index Access Methods</a></li>
-<li><a href="database-physical-storage/">Database Physical Storage</a></li>
-<li><a href="planner-statistics/">Planner Statistics</a></li>
 <li><a href="transaction-processing/">Transaction Processing</a></li>
 </ul>
 <div class="admonition tip">

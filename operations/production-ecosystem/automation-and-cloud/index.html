@@ -8126,13 +8126,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#quyet-inh-lop-nao-chiu-trach-nhiem-thay-oi" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Quyết định lớp nào chịu trách nhiệm thay đổi
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Quyết định lớp nào chịu trách nhiệm thay đổi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc thêm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -8173,12 +8190,32 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Sau triển khai, đối chiếu giá trị thực với cấu hình mong muốn và nguồn áp dụng. pending_restart cho biết cần lên lịch restart để nhận thay đổi file.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
+<h2 id="quyet-inh-lop-nao-chiu-trach-nhiem-thay-oi">Quyết định lớp nào chịu trách nhiệm thay đổi<a class="headerlink" href="#quyet-inh-lop-nao-chiu-trach-nhiem-thay-oi" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="terraform/">Terraform</a></td>
+<td>Khi thay storage hoặc network, xem plan có thay thế tài nguyên và làm mất đường kết nối hiện tại hay không</td>
+</tr>
+<tr>
+<td><a href="ansible/">Ansible</a></td>
+<td>Trên máy ảo, kiểm tra diff của file cấu hình và thử reload lần lượt từng máy trong inventory lab</td>
+</tr>
+<tr>
+<td><a href="kubernetes-operators/">Kubernetes Operators</a></td>
+<td>Với cụm Kubernetes, sửa custom resource và theo dõi controller tới khi trạng thái thực khớp cấu hình</td>
+</tr>
+</tbody>
+</table>
+<h3 id="oc-them">Đọc thêm<a class="headerlink" href="#oc-them" title="Permanent link">&para;</a></h3>
 <ul>
-<li><a href="ansible/">Ansible</a></li>
 <li><a href="cloudnativepg/">CloudNativePG</a></li>
-<li><a href="kubernetes-operators/">Kubernetes Operators</a></li>
-<li><a href="terraform/">Terraform</a></li>
 <li><a href="zalando-postgres-operator/">Zalando Postgres Operator</a></li>
 </ul>
 <div class="admonition tip">

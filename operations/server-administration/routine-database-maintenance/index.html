@@ -8126,13 +8126,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#lich-kiem-tra-cho-bang-cap-nhat-thuong-xuyen" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Lịch kiểm tra cho bảng cập nhật thường xuyên
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Lịch kiểm tra cho bảng cập nhật thường xuyên">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc thêm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -8173,12 +8190,32 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Ghi số liệu cùng giờ trong một tuần. Dung lượng tăng cùng số dòng thật khác với tăng sau mỗi đợt UPDATE dù tổng số dòng giữ nguyên. Điều tra từng bảng trước khi xây lại index.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
+<h2 id="lich-kiem-tra-cho-bang-cap-nhat-thuong-xuyen">Lịch kiểm tra cho bảng cập nhật thường xuyên<a class="headerlink" href="#lich-kiem-tra-cho-bang-cap-nhat-thuong-xuyen" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="autovacuum/">Autovacuum</a></td>
+<td>Sau giờ nạp, đo n_dead_tup, thời điểm dọn và thời lượng transaction giữ snapshot</td>
+</tr>
+<tr>
+<td><a href="transaction-id-wraparound/">Transaction ID Wraparound</a></td>
+<td>Khi tuổi database tăng qua nhiều ngày, tìm bảng già nhất và mốc xmin giữ lại từ prepared transaction hoặc slot</td>
+</tr>
+<tr>
+<td><a href="routine-reindexing/">Routine Reindexing</a></td>
+<td>Trước bảo trì, đối chiếu kích thước index với tăng trưởng dữ liệu và dự trù dung lượng bản mới cùng WAL</td>
+</tr>
+</tbody>
+</table>
+<h3 id="oc-them">Đọc thêm<a class="headerlink" href="#oc-them" title="Permanent link">&para;</a></h3>
 <ul>
-<li><a href="autovacuum/">Autovacuum</a></li>
 <li><a href="log-file-maintenance/">Log File Maintenance</a></li>
-<li><a href="routine-reindexing/">Routine Reindexing</a></li>
-<li><a href="transaction-id-wraparound/">Transaction ID Wraparound</a></li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Bài tập tự kiểm tra</p>

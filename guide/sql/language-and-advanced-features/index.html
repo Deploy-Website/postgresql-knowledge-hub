@@ -8126,10 +8126,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#tu-mo-hinh-on-hang-toi-bao-cao" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Từ mô hình đơn hàng tới báo cáo
       
     </span>
   </a>
@@ -8173,12 +8173,29 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Ba hàng vẫn xuất hiện. Hai dòng của An đều có total bằng 50. GROUP BY theo khách sẽ chỉ còn hai dòng.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="foreign-keys/">Foreign Keys trong PostgreSQL</a></li>
-<li><a href="views/">Views trong PostgreSQL</a></li>
-<li><a href="window-functions/">Window Functions trong PostgreSQL</a></li>
-</ul>
+<h2 id="tu-mo-hinh-on-hang-toi-bao-cao">Từ mô hình đơn hàng tới báo cáo<a class="headerlink" href="#tu-mo-hinh-on-hang-toi-bao-cao" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="foreign-keys/">Foreign Keys trong PostgreSQL</a></td>
+<td>Chặn dòng hàng tham chiếu đơn không tồn tại và chọn hành vi khi xóa đơn cha</td>
+</tr>
+<tr>
+<td><a href="views/">Views trong PostgreSQL</a></td>
+<td>Đóng gói phép nối thành view, xác nhận một đơn có ba dòng hàng không bị tính tiền ba lần</td>
+</tr>
+<tr>
+<td><a href="window-functions/">Window Functions trong PostgreSQL</a></td>
+<td>Tính lũy kế theo khách với thứ tự gồm ngày và mã đơn để tránh kết quả không xác định khi trùng ngày</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition tip">
 <p class="admonition-title">Bài tập tự kiểm tra</p>
 <p>Tạo bảng khách hàng với khóa chính, tham chiếu bằng customer_id và đưa truy vấn vào view. Kiểm tra hai người trùng tên vẫn có tổng riêng.</p>

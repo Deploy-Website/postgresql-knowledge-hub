@@ -8126,10 +8126,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#ieu-tra-phien-chay-bao-cao" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Điều tra phiên chạy báo cáo
       
     </span>
   </a>
@@ -8173,12 +8173,29 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Phiên đang chạy câu kiểm tra thường active. Dùng phiên thứ hai để quan sát khi phiên đầu chạy SELECT pg_sleep(5) và tìm wait event PgSleep.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="query-path/">Query Path</a></li>
-<li><a href="system-catalogs/">System Catalogs</a></li>
-<li><a href="system-views/">System Views</a></li>
-</ul>
+<h2 id="ieu-tra-phien-chay-bao-cao">Điều tra phiên chạy báo cáo<a class="headerlink" href="#ieu-tra-phien-chay-bao-cao" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="system-views/">System Views</a></td>
+<td>Chụp PID, database, trạng thái chờ cùng mốc backend_start để tránh ghép nhầm phiên</td>
+</tr>
+<tr>
+<td><a href="system-catalogs/">System Catalogs</a></td>
+<td>Tra OID bảng, schema và những ràng buộc liên quan thay vì tìm theo tên ngắn</td>
+</tr>
+<tr>
+<td><a href="query-path/">Query Path</a></td>
+<td>Trên dữ liệu thử có cùng phân bố, đọc plan từ nút lá và nhân actual rows với loops</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition tip">
 <p class="admonition-title">Bài tập tự kiểm tra</p>
 <p>Ghi lại PID và thời điểm lấy mẫu. Nếu không còn wait event sau khi truy vấn kết thúc, cần log hoặc hệ thống lấy mẫu lịch sử để kết luận.</p>

@@ -4162,6 +4162,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#uoc-luong-thoi-gian-bat-kip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ước lượng thời gian bắt kịp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#uoc-luong-thoi-gian-bat-kip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ước lượng thời gian bắt kịp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8269,6 +8291,15 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_wal_receiver</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Nếu view rỗng, kiểm tra node có đang recovery và dùng archive hay không. Nếu last_msg_receipt_time cũ, xem log kết nối trước khi kết luận replay chậm.</p>
+<h2 id="uoc-luong-thoi-gian-bat-kip">Ước lượng thời gian bắt kịp<a class="headerlink" href="#uoc-luong-thoi-gian-bat-kip" title="Permanent link">&para;</a></h2>
+<p>Tính tốc độ phát sinh WAL và tốc độ replay giữa hai mẫu trong cùng khoảng. Ví dụ backlog ban đầu là 600 MiB, primary phát 5 MiB/s và standby áp dụng 8 MiB/s.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">WITH</span><span class="w"> </span><span class="n">sample</span><span class="p">(</span><span class="n">backlog_mib</span><span class="p">,</span><span class="w"> </span><span class="n">produced</span><span class="p">,</span><span class="w"> </span><span class="n">applied</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">600</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">8</span><span class="p">))</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">applied</span><span class="o">&gt;</span><span class="n">produced</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">            </span><span class="k">THEN</span><span class="w"> </span><span class="n">backlog_mib</span><span class="p">::</span><span class="nb">numeric</span><span class="o">/</span><span class="p">(</span><span class="n">applied</span><span class="o">-</span><span class="n">produced</span><span class="p">)</span><span class="w"> </span><span class="k">END</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">seconds</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">sample</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Standby giảm backlog 3 MiB mỗi giây, cần khoảng 200 giây nếu tốc độ giữ nguyên. Khi tốc độ áp dụng thấp hơn hoặc bằng tốc độ phát sinh, kết quả NULL vì không có thời gian hội tụ hữu hạn theo giả định đó.</p>
+<p>Đo lại sau khi batch kết thúc hoặc thay đổi tải đọc ở standby. Không chia backlog cho riêng tốc độ replay nếu nguồn vẫn tiếp tục ghi. Khi connection đặt lại hoặc timeline thay đổi, bắt đầu cửa sổ đo mới.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Đơn vị là byte. Bản ghi phản hồi có độ trễ, NULL có thể là chưa nhận trạng thái. View chỉ thể hiện các kết nối trực tiếp nên cần kiểm tra riêng từng tầng cascading.</p>

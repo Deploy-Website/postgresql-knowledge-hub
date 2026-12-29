@@ -5971,6 +5971,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#oi-chieu-quyen-ghi-thuc-te" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đối chiếu quyền ghi thực tế
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#oi-chieu-quyen-ghi-thuc-te" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đối chiếu quyền ghi thực tế
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8277,6 +8299,16 @@
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">FROM</span><span class="w"> </span><span class="n">tickets</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Thử riêng UPDATE open_tickets SET state='closed' WHERE id=1 trong autocommit. PostgreSQL từ chối thay đổi qua view. Lệnh tương đương trên bảng gốc vẫn chịu các quyền và constraint của bảng gốc.</p>
+<h2 id="oi-chieu-quyen-ghi-thuc-te">Đối chiếu quyền ghi thực tế<a class="headerlink" href="#oi-chieu-quyen-ghi-thuc-te" title="Permanent link">&para;</a></h2>
+<p>Giữ phiên đã tạo open_tickets. Truy vấn sau tách khả năng cập nhật của định nghĩa view khỏi quyền UPDATE được cấp cho tài khoản hiện tại.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">check_option</span><span class="p">,</span><span class="w"> </span><span class="n">is_updatable</span><span class="p">,</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">       </span><span class="n">has_table_privilege</span><span class="p">(</span><span class="s1">'open_tickets'</span><span class="p">,</span><span class="s1">'UPDATE'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">may_update</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">views</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">table_schema</span><span class="o">=</span><span class="n">pg_my_temp_schema</span><span class="p">()::</span><span class="n">regnamespace</span><span class="p">::</span><span class="nb">text</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="k">table_name</span><span class="o">=</span><span class="s1">'open_tickets'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trong phiên chủ sở hữu, kỳ vọng LOCAL, YES và true. Điều kiện CHECK OPTION vẫn có thể từ chối bản ghi sau cập nhật. Để kiểm tra quyền ứng dụng, cần view thường trong schema lab vì bảng tạm chỉ dùng được trong một phiên.</p>
+<p>Nếu view lồng nhau, phân biệt LOCAL với CASCADED. LOCAL chỉ kiểm tra điều kiện của chính view và các điều kiện đã được yêu cầu ở tầng dưới. CASCADED mở rộng kiểm tra qua các view nền có thể cập nhật.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Định nghĩa có thể là NULL khi role không sở hữu view. Phần preview bị cắt, dùng pg_get_viewdef để xem đầy đủ. Materialized view nằm trong pg_matviews.</p>

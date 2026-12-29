@@ -5887,6 +5887,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tai-hien-hai-bang-cung-ten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tái hiện hai bảng cùng tên
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tai-hien-hai-bang-cung-ten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tái hiện hai bảng cùng tên
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8269,6 +8291,19 @@
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">has_schema_privilege</span><span class="p">(</span><span class="k">current_user</span><span class="p">,</span><span class="s1">'pg_catalog'</span><span class="p">,</span><span class="s1">'USAGE'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">can_resolve</span><span class="p">,</span><span class="w"> </span><span class="n">has_table_privilege</span><span class="p">(</span><span class="k">current_user</span><span class="p">,</span><span class="s1">'pg_catalog.pg_class'</span><span class="p">,</span><span class="s1">'SELECT'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">can_read</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Nếu cả hai đều true mà dữ liệu vẫn thiếu, kiểm tra điều kiện view và row-level security. Quyền SELECT trên bảng chưa cho biết chính sách lọc hàng đang áp dụng.</p>
+<h2 id="tai-hien-hai-bang-cung-ten">Tái hiện hai bảng cùng tên<a class="headerlink" href="#tai-hien-hai-bang-cung-ten" title="Permanent link">&para;</a></h2>
+<p>Trong database thử có quyền CREATE, tạo hai schema chưa tồn tại. Dùng SET LOCAL để giới hạn thay đổi search_path trong giao dịch và ROLLBACK để bỏ toàn bộ cấu trúc thử.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">demo_a</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">demo_b</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">demo_a</span><span class="p">.</span><span class="n">items</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">int</span><span class="p">);</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">demo_b</span><span class="p">.</span><span class="n">items</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">int</span><span class="p">);</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">SET</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">search_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">demo_b</span><span class="p">,</span><span class="w"> </span><span class="n">demo_a</span><span class="p">;</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">current_schema</span><span class="p">(),</span><span class="w"> </span><span class="n">to_regclass</span><span class="p">(</span><span class="s1">'items'</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'demo_b.items'</span><span class="p">::</span><span class="n">regclass</span><span class="p">;</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả demo_b và true. Đổi thứ tự hai schema rồi chạy lại từ đầu để thấy tên không đầy đủ có thể trỏ sang bảng khác. Với migration nhiều tenant, ghi schema cụ thể vào DDL và xác nhận owner trước thao tác.</p>
+<p>Không đặt schema do người dùng không tin cậy có quyền CREATE ở vị trí ưu tiên trong search_path của tác vụ đặc quyền. Rà cả cấu hình role và database khi các môi trường cho kết quả khác nhau.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Quyền truy cập ảnh hưởng kết quả. Có USAGE trên schema chưa đảm bảo SELECT trên bảng. Dùng tên đầy đủ schema.table khi search_path giữa các môi trường khác nhau.</p>

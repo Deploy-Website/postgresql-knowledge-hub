@@ -7742,17 +7742,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#10-cau-hinh-material-for-mkdocs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Cấu hình Material for MkDocs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#11-tai-lieu-tham-khao" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8671,17 +8660,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#10-cau-hinh-material-for-mkdocs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Cấu hình Material for MkDocs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#11-tai-lieu-tham-khao" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -9298,24 +9276,6 @@
 <p class="admonition-title">Ghi nhớ</p>
 <p>Lock là bình thường; blocking kéo dài là dấu hiệu cần phân tích; deadlock là vòng chờ mà PostgreSQL phải phá bằng cách hủy một transaction. Ưu tiên transaction ngắn, thứ tự lock nhất quán và quan sát bằng pg_blocking_pids thay vì chỉ nhìn CPU.</p>
 </div>
-<h2 id="10-cau-hinh-material-for-mkdocs">10. Cấu hình Material for MkDocs<a class="headerlink" href="#10-cau-hinh-material-for-mkdocs" title="Permanent link">&para;</a></h2>
-<p>Hợp nhất các mục dưới đây vào <code>mkdocs.yml</code> hiện có, không tạo hai khóa <code>markdown_extensions</code> hoặc ghi đè cấu hình đang dùng.</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="nt">markdown_extensions</span><span class="p">:</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admonition</span>
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.details</span>
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.highlight</span>
-</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.superfences</span><span class="p">:</span>
-</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="w">      </span><span class="nt">custom_fences</span><span class="p">:</span>
-</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
-</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a><span class="w">          </span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
-</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="w">          </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="kt">!!python/name:pymdownx.superfences.fence_code_format</span>
-</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tabbed</span><span class="p">:</span>
-</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a><span class="w">      </span><span class="nt">alternate_style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-28-12"><a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tasklist</span><span class="p">:</span>
-</span><span id="__span-28-13"><a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a><span class="w">      </span><span class="nt">custom_checkbox</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-28-14"><a id="__codelineno-28-14" name="__codelineno-28-14" href="#__codelineno-28-14"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tables</span>
-</span></code></pre></div>
-<p>Các block admonition, details và content tabs có dòng trống sau tiêu đề và nội dung thụt 4 dấu cách. Không dùng tab ký tự để indent. Kiểm tra bằng <code>mkdocs serve</code> hoặc <code>mkdocs build --strict</code>.</p>
 <h2 id="11-tai-lieu-tham-khao">11. Tài liệu tham khảo<a class="headerlink" href="#11-tai-lieu-tham-khao" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://www.postgresql.org/docs/18/explicit-locking.html">PostgreSQL 18 — Explicit Locking</a></li>
@@ -9327,9 +9287,8 @@
 <li><a href="https://www.postgresql.org/docs/18/runtime-config-locks.html">Lock Management</a></li>
 <li><a href="https://www.postgresql.org/docs/18/errcodes-appendix.html">Error Codes</a></li>
 <li><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/programmatic.html">Spring — Programmatic Transaction Management</a></li>
-<li><a href="https://squidfunk.github.io/mkdocs-material/reference/">Material for MkDocs — Reference</a></li>
 </ul>
-<p><em>Phạm vi kiểm chứng: ví dụ và kết quả dự kiến được xây dựng theo cơ chế PostgreSQL; chưa chạy trực tiếp trên database hoặc build MkDocs trong môi trường này.</em></p>
+<p><em>Phạm vi kiểm chứng: ví dụ và kết quả dự kiến được xây dựng theo cơ chế PostgreSQL; chưa chạy trực tiếp trên database trong buổi diễn tập này.</em></p>
 
 
 

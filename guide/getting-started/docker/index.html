@@ -2924,10 +2924,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#ket-noi-vao-container" class="md-nav__link">
+  <a href="#ket-noi-khi-dung-docker-cli" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Kết nối vào container
+        Kết nối khi dùng Docker CLI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thu-giu-du-lieu-khi-khoi-ong-lai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thử giữ dữ liệu khi khởi động lại
       
     </span>
   </a>
@@ -8162,10 +8173,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#ket-noi-vao-container" class="md-nav__link">
+  <a href="#ket-noi-khi-dung-docker-cli" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Kết nối vào container
+        Kết nối khi dùng Docker CLI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thu-giu-du-lieu-khi-khoi-ong-lai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thử giữ dữ liệu khi khởi động lại
       
     </span>
   </a>
@@ -8223,9 +8245,18 @@
 </div>
 </div>
 </div>
-<h2 id="ket-noi-vao-container">Kết nối vào container<a class="headerlink" href="#ket-noi-vao-container" title="Permanent link">&para;</a></h2>
+<h2 id="ket-noi-khi-dung-docker-cli">Kết nối khi dùng Docker CLI<a class="headerlink" href="#ket-noi-khi-dung-docker-cli" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>pgdocs-db<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>app<span class="w"> </span>-d<span class="w"> </span>appdb
 </span></code></pre></div>
+<h2 id="thu-giu-du-lieu-khi-khoi-ong-lai">Thử giữ dữ liệu khi khởi động lại<a class="headerlink" href="#thu-giu-du-lieu-khi-khoi-ong-lai" title="Permanent link">&para;</a></h2>
+<p>Chọn một cách triển khai vì hai ví dụ cùng publish cổng 5432. Với Compose, lưu YAML thành compose.yaml và chạy trong thư mục chứa file. Lệnh bên dưới dùng tên service thay cho tên container do Compose sinh ra.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>ps
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>postgres<span class="w"> </span>pg_isready<span class="w"> </span>-U<span class="w"> </span>app<span class="w"> </span>-d<span class="w"> </span>appdb
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>postgres<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>app<span class="w"> </span>-d<span class="w"> </span>appdb
+</span></code></pre></div>
+<p>Trong psql chạy <code>CREATE TABLE public.volume_probe(id int PRIMARY KEY);</code> và <code>INSERT INTO public.volume_probe VALUES(1);</code> rồi thoát bằng <code>\q</code>. Chạy <code>docker compose restart postgres</code>, chờ pg_isready thành công và kiểm tra lại <code>SELECT * FROM public.volume_probe;</code>. Với Docker CLI dùng <code>docker restart pgdocs-db</code> và lệnh exec ở trên.</p>
+<p>Biến POSTGRES_USER, POSTGRES_DB và mật khẩu khởi tạo chỉ tác động khi thư mục dữ liệu chưa được khởi tạo. Nếu đổi project name của Compose, kiểm tra volume thực tế bằng docker volume ls. Không xóa volume để xử lý lỗi đăng nhập. Role app của ví dụ là superuser khởi tạo, hãy tạo role hạn chế riêng cho ứng dụng.</p>
 <div class="admonition warning">
 <p class="admonition-title">Chỉ dành cho môi trường phát triển</p>
 <p>Mật khẩu trong ví dụ không an toàn cho production. Trong dự án thật, quản lý secrets riêng và kiểm soát việc mở cổng kết nối.</p>

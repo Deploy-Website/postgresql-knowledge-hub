@@ -7680,17 +7680,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#14-cau-hinh-material-for-mkdocs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14. Cấu hình Material for MkDocs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#15-tai-lieu-tham-khao" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8715,17 +8704,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#14-cau-hinh-material-for-mkdocs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14. Cấu hình Material for MkDocs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#15-tai-lieu-tham-khao" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -9306,23 +9284,6 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Có giới hạn concurrency, thời gian và chi phí.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Có kế hoạch dọn dẹp dữ liệu thử nghiệm.</li>
 </ul>
-<h2 id="14-cau-hinh-material-for-mkdocs">14. Cấu hình Material for MkDocs<a class="headerlink" href="#14-cau-hinh-material-for-mkdocs" title="Permanent link">&para;</a></h2>
-<p>Gộp các extension sau vào <code>mkdocs.yml</code> hiện tại; không tạo khóa <code>markdown_extensions</code> trùng lặp. Admonition và nội dung tab phải thụt 4 dấu cách; code fence bên trong cũng cần thụt tương ứng.</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="nt">markdown_extensions</span><span class="p">:</span>
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admonition</span>
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tables</span>
-</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.details</span>
-</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.highlight</span>
-</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.superfences</span><span class="p">:</span>
-</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">      </span><span class="nt">custom_fences</span><span class="p">:</span>
-</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
-</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="w">          </span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
-</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="w">          </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="kt">!!python/name:pymdownx.superfences.fence_code_format</span>
-</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tabbed</span><span class="p">:</span>
-</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="w">      </span><span class="nt">alternate_style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tasklist</span><span class="p">:</span>
-</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a><span class="w">      </span><span class="nt">custom_checkbox</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span></code></pre></div>
 <h2 id="15-tai-lieu-tham-khao">15. Tài liệu tham khảo<a class="headerlink" href="#15-tai-lieu-tham-khao" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://www.postgresql.org/docs/18/functions-srf.html">PostgreSQL 18 — Set Returning Functions</a></li>
@@ -9332,9 +9293,6 @@
 <li><a href="https://www.postgresql.org/docs/18/progress-reporting.html">PostgreSQL 18 — Progress Reporting</a></li>
 <li><a href="https://www.postgresql.org/docs/18/using-explain.html">PostgreSQL 18 — Using EXPLAIN</a></li>
 <li><a href="https://www.postgresql.org/docs/18/sql-createtable.html">PostgreSQL 18 — CREATE TABLE</a></li>
-<li><a href="https://squidfunk.github.io/mkdocs-material/reference/admonitions/">Material for MkDocs — Admonitions</a></li>
-<li><a href="https://squidfunk.github.io/mkdocs-material/reference/content-tabs/">Material for MkDocs — Content Tabs</a></li>
-<li><a href="https://squidfunk.github.io/mkdocs-material/reference/diagrams/">Material for MkDocs — Diagrams</a></li>
 </ul>
 <div class="admonition success">
 <p class="admonition-title">Ghi nhớ</p>

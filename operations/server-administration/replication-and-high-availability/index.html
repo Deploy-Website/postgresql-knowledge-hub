@@ -8126,13 +8126,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#chon-kien-truc-tu-yeu-cau-nghiep-vu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Chọn kiến trúc từ yêu cầu nghiệp vụ
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Chọn kiến trúc từ yêu cầu nghiệp vụ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc thêm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -8173,13 +8190,33 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>wal_level logical cho phép giải mã logic. Slot inactive có thể tiếp tục giữ WAL. Kiểm tra consumer và thời gian gián đoạn trước khi quyết định xử lý.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
+<h2 id="chon-kien-truc-tu-yeu-cau-nghiep-vu">Chọn kiến trúc từ yêu cầu nghiệp vụ<a class="headerlink" href="#chon-kien-truc-tu-yeu-cau-nghiep-vu" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="streaming-replication/">Streaming Replication</a></td>
+<td>Cần chuyển cả cluster sang máy dự phòng, theo dõi lần lượt gửi, ghi, flush và replay WAL</td>
+</tr>
+<tr>
+<td><a href="hot-standby/">Hot Standby</a></td>
+<td>Cần tách báo cáo đọc, xác định ngưỡng dữ liệu cũ cho phép và cách xử lý xung đột recovery</td>
+</tr>
+<tr>
+<td><a href="publication/">Publication</a></td>
+<td>Cần cấp dữ liệu một nhóm bảng sang hệ thống khác, chuẩn bị replica identity, schema và quyền cho initial copy</td>
+</tr>
+</tbody>
+</table>
+<h3 id="oc-them">Đọc thêm<a class="headerlink" href="#oc-them" title="Permanent link">&para;</a></h3>
 <ul>
-<li><a href="hot-standby/">Hot Standby</a></li>
 <li><a href="log-shipping/">Log Shipping</a></li>
 <li><a href="logical-replication-conflicts/">Logical Replication Conflicts</a></li>
-<li><a href="publication/">Publication</a></li>
-<li><a href="streaming-replication/">Streaming Replication</a></li>
 <li><a href="subscription/">Subscription</a></li>
 </ul>
 <div class="admonition tip">

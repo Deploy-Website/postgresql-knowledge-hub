@@ -4612,6 +4612,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8203,6 +8214,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#lien-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liên quan
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8223,13 +8245,13 @@
 <h1 id="write-ahead-log-wal">Write-Ahead Log (WAL)<a class="headerlink" href="#write-ahead-log-wal" title="Permanent link">&para;</a></h1>
 <div class="admonition abstract">
 <p class="admonition-title">Nguyên lý cốt lõi</p>
-<p>Mọi thay đổi dữ liệu đều phải được ghi tuần tự vào nhật ký <strong>WAL</strong> (<code>pg_wal</code>) trên ổ cứng <strong>trước khi</strong> các trang dữ liệu thực tế trong RAM (<code>shared_buffers</code>) được ghi đè xuống bảng. Cơ chế này biến Random I/O thành Sequential I/O và đảm bảo tính <strong>Durability</strong>.</p>
+<p>Đối với trang dữ liệu được bảo vệ bằng WAL, bản ghi WAL mô tả thay đổi phải được flush bền vững trước khi PostgreSQL ghi trang đã sửa ra đĩa. Nhờ đó, khi commit đồng bộ, server có thể xác nhận giao dịch sau khi flush WAL mà chưa cần ghi ngay mọi trang dữ liệu. Bảng tạm và phần dữ liệu của bảng UNLOGGED có quy tắc khác.</p>
 </div>
 <h2 id="1-luong-xu-ly-crash-recovery">1. Luồng xử lý &amp; Crash Recovery<a class="headerlink" href="#1-luong-xu-ly-crash-recovery" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>WAL Buffer -&gt; <code>pg_wal</code>:</strong> Giao dịch ghi thay đổi vào WAL Buffer, sau đó tiến trình <strong>WAL Writer</strong> (hoặc backend khi <code>COMMIT</code>) xả tuần tự xuống các segment 16MB trong <code>pg_wal</code>.</li>
+<li><strong>WAL Buffer -&gt; <code>pg_wal</code>:</strong> Giao dịch ghi thay đổi vào WAL Buffer, sau đó tiến trình <strong>WAL Writer</strong> (hoặc backend khi <code>COMMIT</code>) xả tuần tự xuống các segment mặc định 16 MiB (xem <code>SHOW wal_segment_size;</code>) trong <code>pg_wal</code>.</li>
 <li><strong>Checkpoint:</strong> Tiến trình <strong>Checkpointer</strong> định kỳ xả các <em>Dirty Pages</em> từ <code>shared_buffers</code> xuống file bảng trên đĩa và ghi dấu mốc Checkpoint vào WAL.</li>
-<li><strong>Crash Recovery:</strong> Khi khởi động lại sau sự cố mất điện, PostgreSQL đọc từ mốc <strong>Checkpoint gần nhất</strong> và chạy lại (<em>replay</em>) toàn bộ bản ghi WAL để khôi phục dữ liệu đã <code>COMMIT</code>.</li>
+<li><strong>Crash Recovery:</strong> Khi khởi động lại sau sự cố mất điện, PostgreSQL bắt đầu redo từ vị trí được chỉ ra bởi checkpoint hợp lệ gần nhất. Replay có thể gồm thay đổi vật lý của giao dịch chưa commit. MVCC quyết định phiên bản nào thấy được sau phục hồi.</li>
 </ol>
 <pre class="mermaid"><code>flowchart LR
     Client(["Ứng dụng COMMIT"]) --&gt; WALBuf["WAL Buffer - RAM"]
@@ -8254,7 +8276,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>synchronous_commit</code></strong></td>
-<td style="text-align: left;">Giữ <code>on</code> cho hệ thống Tài chính/Thanh toán. Có thể đặt <code>off</code> cho Logging/Tracking để tăng tốc ghi (chấp nhận mất vài ms dữ liệu cuối nếu sập nguồn).</td>
+<td style="text-align: left;">Giữ <code>on</code> với ghi cần xác nhận bền vững. Khi đặt <code>off</code>, có thể mất giao dịch vừa báo thành công nếu server gặp sự cố trước khi WAL được flush.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>wal_level</code></strong></td>
@@ -8262,7 +8284,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>max_wal_size</code> &amp; <code>checkpoint_timeout</code></strong></td>
-<td style="text-align: left;">Tăng dung lượng WAL tối đa (4GB–16GB) và <code>checkpoint_completion_target = 0.9</code> để tránh nghẽn cổ chai I/O (<em>Checkpoint spikes</em>).</td>
+<td style="text-align: left;">Đo WAL sinh ra trong giờ cao điểm, tần suất checkpoint và dung lượng đĩa. <code>max_wal_size</code> là ngưỡng mềm, không giới hạn cứng pg_wal.</td>
 </tr>
 </tbody>
 </table>
@@ -8270,8 +8292,8 @@
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ul>
-<li><strong>PITR (Point-in-Time Recovery):</strong> Kết hợp Physical Backup (<code>pg_basebackup</code>, <code>pgBackRest</code>, <code>WAL-G</code>) với WAL Archiving để khôi phục DB về chính xác từng giây trước sự cố.</li>
-<li><strong>Replication:</strong> Streaming Replication và Logical Replication đều hoạt động dựa trên việc truyền tải luồng bản ghi WAL từ Primary sang Standby.</li>
+<li><strong>PITR (Point-in-Time Recovery):</strong> Kết hợp Physical Backup (<code>pg_basebackup</code>, <code>pgBackRest</code>, <code>WAL-G</code>) với WAL Archiving để khôi phục DB tới mốc giao dịch được chọn nếu có đủ WAL.</li>
+<li><strong>Replication:</strong> Physical streaming truyền WAL vật lý. Logical replication giải mã thay đổi từ WAL và gửi các thay đổi logic thuộc publication.</li>
 </ul>
 </div>
 <div class="tabbed-block">
@@ -8287,8 +8309,14 @@
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Sự cố đầy ổ cứng do <code>pg_wal</code></p>
-<p>Nếu <code>archive_command</code> bị lỗi hoặc một <strong>Replication Slot</strong> bị ngắt kết nối lâu ngày, PostgreSQL không thể xóa các file WAL cũ, dẫn đến tràn ổ đĩa và sập DB. Luôn thiết lập <code>max_slot_wal_keep_size</code> để giới hạn ngưỡng giữ WAL an toàn.</p>
+<p>Nếu <code>archive_command</code> bị lỗi hoặc một <strong>Replication Slot</strong> bị ngắt kết nối lâu ngày, PostgreSQL không thể xóa các file WAL cũ, dẫn đến tràn ổ đĩa và sập DB. Nếu giới hạn bằng <code>max_slot_wal_keep_size</code>, một slot chậm có thể mất WAL cần thiết sau checkpoint và phải khởi tạo lại consumer. Theo dõi khoảng cách LSN, lưu lượng phát sinh và dung lượng trước khi chọn mức giới hạn.</p>
 </div>
+<h2 id="lien-quan">Liên quan<a class="headerlink" href="#lien-quan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../server-administration/reliability-and-wal/wal-configuration-checkpoints/">Đo checkpoint</a></li>
+<li><a href="https://www.postgresql.org/docs/current/wal-intro.html">Nguyên lý WAL</a></li>
+<li><a href="https://www.postgresql.org/docs/current/wal-async-commit.html">Độ bền khi commit bất đồng bộ</a></li>
+</ul>
 
 
 

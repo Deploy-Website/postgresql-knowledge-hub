@@ -8126,10 +8126,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#triage-khi-api-tang-thoi-gian-phan-hoi" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Triage khi API tăng thời gian phản hồi
       
     </span>
   </a>
@@ -8175,12 +8175,29 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Active chờ Lock cần tra blocker. Idle với ClientRead thường đang đợi lệnh từ client. Active không có wait event cần kiểm tra cả CPU và kế hoạch truy vấn.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="dynamic-tracing/">Dynamic Tracing</a></li>
-<li><a href="standard-unix-tools/">Standard Unix Tools</a></li>
-<li><a href="use-red-golden-signals/">USE, RED &amp; Golden Signals</a></li>
-</ul>
+<h2 id="triage-khi-api-tang-thoi-gian-phan-hoi">Triage khi API tăng thời gian phản hồi<a class="headerlink" href="#triage-khi-api-tang-thoi-gian-phan-hoi" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="use-red-golden-signals/">USE, RED &amp; Golden Signals</a></td>
+<td>Chọn một endpoint, ghi tốc độ, lỗi, p95 và độ dài hàng đợi cùng một cửa sổ</td>
+</tr>
+<tr>
+<td><a href="standard-unix-tools/">Standard Unix Tools</a></td>
+<td>Tìm PID và thiết bị thực, đối chiếu CPU, I/O với wait event để đặt giả thuyết có thể kiểm tra</td>
+</tr>
+<tr>
+<td><a href="dynamic-tracing/">Dynamic Tracing</a></td>
+<td>Chỉ thu probe của PID lab khi mẫu định kỳ không giải thích được sự kiện ngắn, giới hạn thời lượng và chi phí</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition tip">
 <p class="admonition-title">Bài tập tự kiểm tra</p>
 <p>Lặp lại theo cùng chu kỳ trong và ngoài giờ cao điểm. Chỉ bật tracing chuyên sâu sau khi thu hẹp được PID và khoảng thời gian.</p>

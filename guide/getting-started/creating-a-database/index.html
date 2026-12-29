@@ -710,6 +710,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#chuan-bi-role-va-gioi-han-quyen-ghi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuẩn bị role và giới hạn quyền ghi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#thuc-hanh-tren-dong-lenh" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -725,6 +736,17 @@
     <span class="md-ellipsis">
       
         Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-bang-tai-khoan-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra bằng tài khoản ứng dụng
       
     </span>
   </a>
@@ -8184,6 +8206,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#chuan-bi-role-va-gioi-han-quyen-ghi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chuẩn bị role và giới hạn quyền ghi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#thuc-hanh-tren-dong-lenh" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8199,6 +8232,17 @@
     <span class="md-ellipsis">
       
         Đọc kết quả
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-bang-tai-khoan-ung-dung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra bằng tài khoản ứng dụng
       
     </span>
   </a>
@@ -8234,13 +8278,35 @@
 
 
 <h1 id="creating-a-database">Creating a Database<a class="headerlink" href="#creating-a-database" title="Permanent link">&para;</a></h1>
-<p>Tách dữ liệu ứng dụng khỏi database quản trị postgres. Chuẩn bị role app_owner đã tồn tại và tài khoản có CREATEDB cùng khả năng SET ROLE sang chủ sở hữu.</p>
+<p>Tách dữ liệu ứng dụng khỏi database quản trị postgres. Dùng tài khoản có CREATEDB cùng khả năng SET ROLE sang chủ sở hữu.</p>
+<h2 id="chuan-bi-role-va-gioi-han-quyen-ghi">Chuẩn bị role và giới hạn quyền ghi<a class="headerlink" href="#chuan-bi-role-va-gioi-han-quyen-ghi" title="Permanent link">&para;</a></h2>
+<p>Trên cluster lab mới, chạy các lệnh tạo role dưới đây một lần bằng quản trị viên trước bước CREATE DATABASE. Chủ sở hữu dùng cho DDL. Tài khoản đăng nhập chỉ nhận quyền thao tác dữ liệu theo nhu cầu.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">app_owner</span><span class="w"> </span><span class="n">NOLOGIN</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">app_user</span><span class="w"> </span><span class="n">LOGIN</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trong psql, đặt mật khẩu bằng <code>\password app_user</code> để tránh lưu mật khẩu rõ trong lịch sử SQL.</p>
 <h2 id="thuc-hanh-tren-dong-lenh">Thực hành trên dòng lệnh<a class="headerlink" href="#thuc-hanh-tren-dong-lenh" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>psql<span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span>-c<span class="w"> </span><span class="s2">"CREATE DATABASE appdb OWNER app_owner TEMPLATE template0"</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>psql<span class="w"> </span>-d<span class="w"> </span>appdb<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT current_database(), current_user, pg_encoding_to_char(encoding), datcollate FROM pg_database WHERE datname=current_database()"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>psql<span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span>-c<span class="w"> </span><span class="s2">"CREATE DATABASE appdb OWNER app_owner TEMPLATE template0"</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>psql<span class="w"> </span>-d<span class="w"> </span>appdb<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT current_database(), current_user, pg_encoding_to_char(encoding), datcollate FROM pg_database WHERE datname=current_database()"</span>
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>template0 cung cấp nền sạch khi template1 đã được tùy biến. Dòng sau mở kết nối mới, xác nhận database và collation. current_user vẫn là role kết nối, xem owner bằng lệnh meta \l+ appdb trong psql.</p>
+<h2 id="kiem-tra-bang-tai-khoan-ung-dung">Kiểm tra bằng tài khoản ứng dụng<a class="headerlink" href="#kiem-tra-bang-tai-khoan-ung-dung" title="Permanent link">&para;</a></h2>
+<p>Trong phiên quản trị kết nối vào appdb, tạo schema và cấp quyền cho đúng bảng. Role quản trị phải được phép SET ROLE sang app_owner.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">CONNECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">appdb</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">app_user</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SET</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">app_owner</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">shop</span><span class="w"> </span><span class="k">AUTHORIZATION</span><span class="w"> </span><span class="n">app_owner</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">shop</span><span class="p">.</span><span class="n">orders</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="p">(</span><span class="n">amount</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">));</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">USAGE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">shop</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">app_user</span><span class="p">;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="p">,</span><span class="w"> </span><span class="k">INSERT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">shop</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">app_user</span><span class="p">;</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">RESET</span><span class="w"> </span><span class="k">ROLE</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Mở kết nối mới bằng <code>psql -h 127.0.0.1 -U app_user -d appdb</code> rồi chạy từng câu.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">shop</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">120</span><span class="p">)</span><span class="w"> </span><span class="n">RETURNING</span><span class="w"> </span><span class="o">*</span><span class="p">;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">has_schema_privilege</span><span class="p">(</span><span class="k">current_user</span><span class="p">,</span><span class="s1">'shop'</span><span class="p">,</span><span class="s1">'CREATE'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">can_create</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">       </span><span class="n">has_table_privilege</span><span class="p">(</span><span class="k">current_user</span><span class="p">,</span><span class="s1">'shop.orders'</span><span class="p">,</span><span class="s1">'DELETE'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">can_delete</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kỳ vọng nhận đơn 1 và hai cờ false. Nếu có cờ true, kiểm tra role kế thừa và quyền PUBLIC. GRANT trên một bảng chưa áp dụng cho bảng tạo sau này. Xác định role chạy migration trước khi đặt ALTER DEFAULT PRIVILEGES.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>CREATE DATABASE chạy ngoài transaction. Tách role chạy ứng dụng khỏi owner, cấp CONNECT, USAGE trên schema và quyền cần thiết trên bảng theo chức năng.</p>

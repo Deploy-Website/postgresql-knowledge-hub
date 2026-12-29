@@ -4190,6 +4190,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#phan-biet-du-lieu-cu-va-snapshot-cu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân biệt dữ liệu cũ và snapshot cũ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#phan-biet-du-lieu-cu-va-snapshot-cu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân biệt dữ liệu cũ và snapshot cũ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8272,6 +8294,13 @@
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">hot_standby_feedback</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Nếu standby phục vụ failover, ghi lại lượng WAL chưa replay khi tăng thời gian chờ. Với replica dùng cho báo cáo, đo thêm dung lượng bảng nguồn trước và sau khi bật feedback.</p>
+<h2 id="phan-biet-du-lieu-cu-va-snapshot-cu">Phân biệt dữ liệu cũ và snapshot cũ<a class="headerlink" href="#phan-biet-du-lieu-cu-va-snapshot-cu" title="Permanent link">&para;</a></h2>
+<p>Trên primary đã commit đơn thử, ghi lại LSN bằng pg_current_wal_flush_lsn() khi synchronous_commit đang bật. Truy vấn sau trên standby dùng LSN minh họa. Thay nó bằng giá trị vừa lấy từ đúng primary trên cùng timeline.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_is_in_recovery</span><span class="p">(),</span><span class="w"> </span><span class="n">pg_last_wal_replay_lsn</span><span class="p">()</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">replayed</span><span class="p">,</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">       </span><span class="n">pg_last_wal_replay_lsn</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">'0/3000040'</span><span class="p">::</span><span class="n">pg_lsn</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">caught_up</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Nếu chưa đạt mốc, đợi có giới hạn hoặc đọc qua primary. Nếu đã đạt, mở transaction mới rồi đọc theo khóa đơn. Với Repeatable Read, transaction mở trước đó vẫn có thể giữ snapshot cũ dù replay đã vượt mốc.</p>
+<p>Cần kiểm tra thêm database, schema, role và chính sách RLS khi bản ghi chưa xuất hiện. Sau failover, xác minh lịch sử timeline trước khi dùng phép so LSN. Giá trị lớn hơn ở một nhánh khác chưa đảm bảo chứa cùng giao dịch.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>hot_standby_feedback có thể giảm xung đột snapshot nhưng kéo dài thời gian giữ dead tuple trên primary. max_standby_streaming_delay giới hạn thời gian trì hoãn replay tích lũy.</p>

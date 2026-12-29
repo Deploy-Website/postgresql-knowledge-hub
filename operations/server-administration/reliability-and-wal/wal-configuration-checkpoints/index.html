@@ -4671,6 +4671,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tach-thoi-gian-ghi-va-ong-bo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tách thời gian ghi và đồng bộ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tach-thoi-gian-ghi-va-ong-bo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tách thời gian ghi và đồng bộ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8272,6 +8294,14 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_bgwriter</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Ví dụ tăng 2 timed và 8 requested cho thấy 8 trên 10 lần do yêu cầu. Yêu cầu có thể đến từ backup hoặc CHECKPOINT thủ công. Xem log lý do trước khi quy cho max_wal_size.</p>
+<h2 id="tach-thoi-gian-ghi-va-ong-bo">Tách thời gian ghi và đồng bộ<a class="headerlink" href="#tach-thoi-gian-ghi-va-ong-bo" title="Permanent link">&para;</a></h2>
+<p>Trên PostgreSQL 17 trở lên, truy vấn view mới bên dưới. Chụp hai mẫu trước và sau cùng một đợt batch. Trên bản 16, dùng câu tương ứng ở phần trước.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">num_timed</span><span class="p">,</span><span class="w"> </span><span class="n">num_requested</span><span class="p">,</span><span class="w"> </span><span class="n">write_time</span><span class="p">,</span><span class="w"> </span><span class="n">sync_time</span><span class="p">,</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">       </span><span class="n">buffers_written</span><span class="p">,</span><span class="w"> </span><span class="n">stats_reset</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_checkpointer</span><span class="p">;</span>
+</span></code></pre></div>
+<p>write_time có thể gồm thời gian chủ động giãn ghi theo checkpoint_completion_target. Nếu write_time cao nhưng độ trễ ứng dụng không đổi, xem thêm sync_time và số checkpoint. Đỉnh sync_time trùng đỉnh await đáng để kiểm tra độ trễ flush của storage.</p>
+<p>Trước khi tăng max_wal_size, ước lượng dung lượng WAL trong khoảng backup và khi slot chậm. Thử tải lại và ghi nhận cả thời gian phục hồi trên bản sao vì giảm tần suất checkpoint có thể tăng lượng WAL cần replay.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>max_wal_size là ngưỡng mềm. Slot chậm và lỗi archive có thể giữ WAL lâu hơn. Tăng khoảng cách checkpoint có thể kéo dài crash recovery, cần đo cả thời gian phục hồi.</p>

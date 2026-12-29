@@ -8126,13 +8126,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#dien-tap-chuyen-mot-database-sang-may-moi" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Diễn tập chuyển một database sang máy mới
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Diễn tập chuyển một database sang máy mới">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc thêm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -8173,16 +8190,36 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Hai lệnh đầu đọc binary trên PATH. Lệnh cuối hỏi server qua kết nối mặc định. Nếu phiên bản khác nhau, xác định chính xác đường dẫn binary trước khi backup hoặc nâng cấp.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
+<h2 id="dien-tap-chuyen-mot-database-sang-may-moi">Diễn tập chuyển một database sang máy mới<a class="headerlink" href="#dien-tap-chuyen-mot-database-sang-may-moi" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="pg_dump/">pg_dump</a></td>
+<td>Chụp bản dump và mục lục, ghi thời gian bắt đầu, phiên bản, mã thoát và dung lượng</td>
+</tr>
+<tr>
+<td><a href="pg_restore/">pg_restore</a></td>
+<td>Nạp bản sao vào database trống, dừng ở lỗi đầu và kiểm tra lại quyền cần cấp</td>
+</tr>
+<tr>
+<td><a href="psql/">psql</a></td>
+<td>Dùng cùng script kiểm tra trên hai máy, lưu kết quả số hàng và mã nghiệp vụ đã chốt</td>
+</tr>
+</tbody>
+</table>
+<h3 id="oc-them">Đọc thêm<a class="headerlink" href="#oc-them" title="Permanent link">&para;</a></h3>
 <ul>
 <li><a href="initdb/">initdb</a></li>
 <li><a href="pg_basebackup/">pg_basebackup</a></li>
 <li><a href="pg_ctl/">pg_ctl</a></li>
-<li><a href="pg_dump/">pg_dump</a></li>
-<li><a href="pg_restore/">pg_restore</a></li>
 <li><a href="pg_upgrade/">pg_upgrade</a></li>
 <li><a href="pgbench/">pgbench</a></li>
-<li><a href="psql/">psql</a></li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Bài tập tự kiểm tra</p>

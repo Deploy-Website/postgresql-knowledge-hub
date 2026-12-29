@@ -3740,6 +3740,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kiem-tra-sau-khi-dung-lai-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra sau khi dựng lại index
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kiem-tra-sau-khi-dung-lai-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra sau khi dựng lại index
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8271,6 +8293,14 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_progress_create_index</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Trong pha chờ, tra current_locker_pid ở pg_stat_activity. Không dùng tỷ lệ blocks_done trên blocks_total làm phần trăm của toàn bộ thao tác vì có thể còn pha chờ transaction cũ.</p>
+<h2 id="kiem-tra-sau-khi-dung-lai-index">Kiểm tra sau khi dựng lại index<a class="headerlink" href="#kiem-tra-sau-khi-dung-lai-index" title="Permanent link">&para;</a></h2>
+<p>Trước và sau bảo trì, lưu kích thước và trạng thái index theo tên. Thay public.orders_idx bằng index thực. Dùng to_regclass để nhận kết quả rỗng thay vì lỗi khi tên không tồn tại.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">indexrelid</span><span class="p">::</span><span class="n">regclass</span><span class="p">,</span><span class="w"> </span><span class="n">indisvalid</span><span class="p">,</span><span class="w"> </span><span class="n">indisready</span><span class="p">,</span><span class="w"> </span><span class="n">indisunique</span><span class="p">,</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">       </span><span class="n">pg_relation_size</span><span class="p">(</span><span class="n">indexrelid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">bytes</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_index</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">indexrelid</span><span class="o">=</span><span class="n">to_regclass</span><span class="p">(</span><span class="s1">'public.orders_idx'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>indisvalid thể hiện index có thể dùng cho truy vấn, indisready thể hiện index đã nhận thay đổi khi ghi. Kiểm tra cả hai và chạy EXPLAIN với điều kiện truy vấn thật. Nếu kích thước giảm nhưng latency không đổi, ghi nhận lợi ích chính là dung lượng.</p>
+<p>Nếu gặp index có hậu tố ccnew hoặc ccold sau lần chạy lỗi, kiểm tra pg_constraint.conindid và trạng thái tiến trình trước khi dọn. Không quyết định xóa chỉ theo tên vì index có thể đang phục vụ ràng buộc.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>CONCURRENTLY vẫn cần khóa ngắn và có thể chờ snapshot cũ. Theo dõi pg_stat_progress_create_index, dung lượng và index invalid sau lỗi. idx_scan thấp không đủ lý do bỏ index UNIQUE.</p>

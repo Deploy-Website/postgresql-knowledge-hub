@@ -6521,6 +6521,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chon-inh-dang-cho-cua-so-di-chuyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn định dạng cho cửa sổ di chuyển
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chon-inh-dang-cho-cua-so-di-chuyen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn định dạng cho cửa sổ di chuyển
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8241,6 +8263,14 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Chỉ đọc mục lục khi lệnh dump trả mã 0. Tìm TABLE DATA, SEQUENCE SET và CONSTRAINT của bảng cần thử. Muốn dump song song, chuyển sang -Fd -j 2 với thư mục đích mới.</p>
+<h2 id="chon-inh-dang-cho-cua-so-di-chuyen">Chọn định dạng cho cửa sổ di chuyển<a class="headerlink" href="#chon-inh-dang-cho-cua-so-di-chuyen" title="Permanent link">&para;</a></h2>
+<p>Nếu nhiều bảng có kích thước tương đương, thử directory format để đánh giá dump song song. Dùng thư mục đích chưa tồn tại, tài khoản có quyền đọc và chạy trước trên bản sao có tải đại diện.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pg_dump<span class="w"> </span>-d<span class="w"> </span>appdb<span class="w"> </span>-Fd<span class="w"> </span>-j<span class="w"> </span><span class="m">2</span><span class="w"> </span>-f<span class="w"> </span>./app-dir<span class="w"> </span>--verbose
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>pg_restore<span class="w"> </span>--list<span class="w"> </span>./app-dir<span class="w"> </span>&gt;<span class="w"> </span>app.toc
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>head<span class="w"> </span>-n<span class="w"> </span><span class="m">25</span><span class="w"> </span>app.toc
+</span></code></pre></div>
+<p>Hai worker dùng thêm một kết nối điều phối. Ghi thời gian, mức đọc đĩa, CPU và độ trễ truy vấn ứng dụng ở lượt một và hai worker. Nếu một bảng chiếm phần lớn dữ liệu, thêm worker có thể không rút ngắn thời gian của bảng đó.</p>
+<p>Đối chiếu số liệu theo cùng snapshot hoặc tạm dừng ghi ở lab. Một phép đếm sau khi dump xong có thể gồm hàng mới ngoài snapshot. Thử restore theo bài kế tiếp trước khi coi archive là dùng được.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Một dump không chứa role toàn cụm. Lập kế hoạch riêng cho globals và extension đích. Tránh DDL cùng lúc vì dump giữ AccessShareLock và có thể chờ khóa.</p>

@@ -6359,6 +6359,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#quan-sat-vong-oi-cursor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quan sát vòng đời cursor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#quan-sat-vong-oi-cursor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quan sát vòng đời cursor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8288,6 +8310,19 @@
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Kết quả là 3 và 4. Nếu thứ tự dựa vào created_at có giá trị trùng nhau, dùng cặp (created_at,id) trong cả điều kiện và ORDER BY. Mỗi request mới có thể thấy snapshot khác.</p>
+<h2 id="quan-sat-vong-oi-cursor">Quan sát vòng đời cursor<a class="headerlink" href="#quan-sat-vong-oi-cursor" title="Permanent link">&para;</a></h2>
+<p>Ví dụ SQL dưới minh họa cách nhìn thấy portal của chính phiên. Chạy trong cùng psql, tách biệt khỏi giao dịch đã kết thúc ở ví dụ đầu.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">DECLARE</span><span class="w"> </span><span class="n">page_lab</span><span class="w"> </span><span class="k">NO</span><span class="w"> </span><span class="k">SCROLL</span><span class="w"> </span><span class="k">CURSOR</span><span class="w"> </span><span class="k">FOR</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">FETCH</span><span class="w"> </span><span class="k">FORWARD</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">page_lab</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">is_holdable</span><span class="p">,</span><span class="w"> </span><span class="n">is_scrollable</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_cursors</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'page_lab'</span><span class="p">;</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">COMMIT</span><span class="p">;</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_cursors</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s1">'page_lab'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trong giao dịch, pg_cursors trả một dòng với cả hai cờ false. Sau COMMIT, số portal cùng tên là 0. Nếu ứng dụng báo cursor does not exist, tìm COMMIT sớm hoặc lần đổi backend do pool.</p>
+<p>WITH HOLD có thể giữ kết quả sau commit trong cùng session nhưng phải lưu kết quả còn cần vào bộ nhớ hoặc file tạm. Đừng chọn cách này nếu request tiếp theo có thể nhận backend khác.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Cursor thường phụ thuộc transaction. Client chậm có thể giữ snapshot lâu và cản VACUUM. Với API phân trang qua nhiều request, cân nhắc keyset trên khóa có thứ tự duy nhất.</p>

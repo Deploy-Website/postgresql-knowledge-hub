@@ -6972,6 +6972,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#thu-brin-voi-du-lieu-co-thu-tu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thử BRIN với dữ liệu có thứ tự
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#thu-brin-voi-du-lieu-co-thu-tu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thử BRIN với dữ liệu có thứ tự
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8281,6 +8303,17 @@
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">indrelid</span><span class="o">=</span><span class="s1">'events'</span><span class="p">::</span><span class="n">regclass</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Nếu thấy Index Only Scan, đọc Heap Fetches để biết có bao nhiêu lần vẫn phải tra heap. Chạy VACUUM events ngoài transaction ở lab rồi so lại. Không suy luận hiệu quả chỉ từ tên nút.</p>
+<h2 id="thu-brin-voi-du-lieu-co-thu-tu">Thử BRIN với dữ liệu có thứ tự<a class="headerlink" href="#thu-brin-voi-du-lieu-co-thu-tu" title="Permanent link">&para;</a></h2>
+<p>Bảng events được tạo theo id tăng dần. Thêm chỉ mục BRIN chia khoảng 8 trang cho lab. Kiểm tra trên bảng chưa có B-tree thứ hai cạnh tranh bằng cách dùng bản sao độc lập.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">event_history</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">events</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">history_brin</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">event_history</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">brin</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">WITH</span><span class="w"> </span><span class="p">(</span><span class="n">pages_per_range</span><span class="o">=</span><span class="mi">8</span><span class="p">);</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">event_history</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">)</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">event_history</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">9000</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mi">9010</span><span class="p">;</span>
+</span></code></pre></div>
+<p>BRIN lưu tóm tắt theo dải trang nên có thể trả cả trang chứa hàng không khớp. Nếu thấy Bitmap Heap Scan, đọc Rows Removed by Index Recheck và số block lossy. Với bảng nhỏ planner vẫn có thể chọn Seq Scan.</p>
+<p>Tạo lại bản sao theo ORDER BY random() ở một phiên khác và so correlation trong pg_stats. Khi mỗi dải chứa gần đủ min và max, BRIN khó loại block. Đổi pages_per_range trên lab để đo đánh đổi kích thước và độ chọn lọc.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Planner có thể chọn Seq Scan khi đọc phần lớn bảng. Đo cả chi phí ghi và kích thước index trước khi giữ hai index phục vụ cùng một nhóm truy vấn.</p>

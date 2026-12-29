@@ -8126,13 +8126,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#chon-huong-ieu-tra-khi-ghi-cham" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Chọn hướng điều tra khi ghi chậm
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Chọn hướng điều tra khi ghi chậm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oc-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc thêm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -8171,12 +8188,32 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Ba mốc có thể trùng khi hệ thống nhàn rỗi. Lấy lại trong lúc tải ghi và dùng pg_wal_lsn_diff để đo khoảng cách byte. Đây là số liệu toàn cluster.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
+<h2 id="chon-huong-ieu-tra-khi-ghi-cham">Chọn hướng điều tra khi ghi chậm<a class="headerlink" href="#chon-huong-ieu-tra-khi-ghi-cham" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="reliability/">Reliability</a></td>
+<td>Xác nhận chính sách durability và đường storage trước khi đo để hai môi trường có cùng cam kết</td>
+</tr>
+<tr>
+<td><a href="wal-configuration-checkpoints/">WAL Configuration &amp; Checkpoints</a></td>
+<td>Nếu độ trễ tăng theo chu kỳ, ghép log checkpoint với WAL phát sinh và thời gian sync</td>
+</tr>
+<tr>
+<td><a href="background-writer/">Background Writer</a></td>
+<td>Nếu client backend phải ghi trang trong giờ tải cao, so tiến độ background writer với nhu cầu buffer mới</td>
+</tr>
+</tbody>
+</table>
+<h3 id="oc-them">Đọc thêm<a class="headerlink" href="#oc-them" title="Permanent link">&para;</a></h3>
 <ul>
 <li><a href="asynchronous-commit/">Asynchronous Commit</a></li>
-<li><a href="background-writer/">Background Writer</a></li>
-<li><a href="reliability/">Reliability</a></li>
-<li><a href="wal-configuration-checkpoints/">WAL Configuration &amp; Checkpoints</a></li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Bài tập tự kiểm tra</p>

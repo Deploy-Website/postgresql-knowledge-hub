@@ -7028,6 +7028,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#thu-xung-ot-cap-nhat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thử xung đột cập nhật
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#thu-xung-ot-cap-nhat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thử xung đột cập nhật
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8271,6 +8293,15 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">isolation_lab</span><span class="w"> </span><span class="k">VALUES</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">100</span><span class="p">);</span>
 </span></code></pre></div>
 <p>Trong A chạy BEGIN ISOLATION LEVEL REPEATABLE READ rồi SELECT balance FROM public.isolation_lab. B chạy UPDATE public.isolation_lab SET balance=80 WHERE id=1 ở autocommit. A vẫn đọc 100 cho tới khi kết thúc transaction. Bắt đầu transaction mới sẽ thấy 80.</p>
+<h2 id="thu-xung-ot-cap-nhat">Thử xung đột cập nhật<a class="headerlink" href="#thu-xung-ot-cap-nhat" title="Permanent link">&para;</a></h2>
+<p>Sau phần đọc snapshot, mở lại hai phiên. Trong A chạy hai câu đầu, chờ B thực hiện <code>UPDATE public.isolation_lab SET balance=75 WHERE id=1;</code> ở autocommit. Sau đó chạy hai câu cuối ở A, từng câu một.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">BEGIN</span><span class="w"> </span><span class="k">ISOLATION</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">REPEATABLE</span><span class="w"> </span><span class="k">READ</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">isolation_lab</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">UPDATE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">isolation_lab</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">balance</span><span class="o">=</span><span class="n">balance</span><span class="o">-</span><span class="mi">5</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">ROLLBACK</span><span class="p">;</span>
+</span></code></pre></div>
+<p>A đã đọc snapshot trước khi B commit nên lần cập nhật cạnh tranh sẽ gặp SQLSTATE 40001. ROLLBACK đưa phiên về trạng thái dùng được. Khi chạy liền cả khối mà không có B xen giữa, UPDATE sẽ thành công rồi bị rollback.</p>
+<p>Chạy lại toàn bộ bước đọc, kiểm tra số dư và ghi trong một transaction mới, có giới hạn số lần thử. Giữ mã yêu cầu ổn định giữa các lần thử để không gửi trùng thông báo hoặc yêu cầu thanh toán.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Snapshot không chặn mọi ghi. Nếu A cố cập nhật hàng B đã đổi, có thể gặp SQLSTATE 40001. Thử lại toàn bộ transaction và kiểm soát tác dụng phụ ngoài database.</p>

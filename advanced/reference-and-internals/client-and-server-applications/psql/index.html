@@ -6493,6 +6493,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dung-bien-an-toan-trong-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dùng biến an toàn trong script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dung-bien-an-toan-trong-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dùng biến an toàn trong script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8240,6 +8262,17 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Thêm dấu chấm phẩy cuối SQL. -X bỏ qua psqlrc, -f cho biết số dòng lỗi. Thử thêm SELECT 1/0 vào cuối file và kiểm tra exit code 3 của lỗi script khi kết nối vẫn hoạt động.</p>
+<h2 id="dung-bien-an-toan-trong-script">Dùng biến an toàn trong script<a class="headerlink" href="#dung-bien-an-toan-trong-script" title="Permanent link">&para;</a></h2>
+<p>Tạo file inspect.sql với nội dung dưới. Đây là cú pháp của psql, bao gồm meta-command và biến, nên cần chạy qua psql. Đặt tên bảng và giá trị lọc ở hai biến riêng để kiểm tra cách quote.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>\conninfo
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>\timing on
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>SELECT schemaname, tablename
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>FROM pg_catalog.:"view_name"
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>WHERE schemaname = :'schema_name'
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>ORDER BY tablename LIMIT 5;
+</span></code></pre></div>
+<p>Trong shell chạy <code>psql -X -d appdb -v ON_ERROR_STOP=1 -v view_name=pg_tables -v schema_name=pg_catalog -f inspect.sql</code>. Kỳ vọng tối đa năm dòng từ pg_catalog. Cú pháp dấu nháy kép tạo identifier, dấu nháy đơn tạo literal. Không truyền nguyên biểu thức SQL từ người dùng vào biến trần.</p>
+<p>Khi script lỗi, xem số dòng trước khi chạy lại. Mã 2 chỉ tình huống mất kết nối ở chế độ không tương tác. Nếu mất kết nối đúng lúc COMMIT, tra bảng lịch sử migration trước khi quyết định retry.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Không dùng --single-transaction với CREATE DATABASE hoặc CREATE INDEX CONCURRENTLY. Tránh tự COMMIT trong file khi dựa vào tính nguyên tử của tùy chọn này.</p>

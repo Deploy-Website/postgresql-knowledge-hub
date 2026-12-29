@@ -3948,6 +3948,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chon-muc-ich-truoc-khi-khoi-ong-ban-sao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn mục đích trước khi khởi động bản sao
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8250,6 +8261,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chon-muc-ich-truoc-khi-khoi-ong-ban-sao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chọn mục đích trước khi khởi động bản sao
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8302,6 +8324,34 @@
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">slot_type</span><span class="o">=</span><span class="s1">'physical'</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Với stream và không chỉ định slot cố định, phiên bản hỗ trợ có thể dùng slot tạm. Slot tạm biến mất sau phiên. Nếu dùng slot lâu dài cho standby, phải theo dõi tới khi standby bắt đầu nhận WAL.</p>
+<h2 id="chon-muc-ich-truoc-khi-khoi-ong-ban-sao">Chọn mục đích trước khi khởi động bản sao<a class="headerlink" href="#chon-muc-ich-truoc-khi-khoi-ong-ban-sao" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mục đích</th>
+<th>Việc kiểm tra trước start</th>
+<th>Kết quả cần xác nhận</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thử restore độc lập</td>
+<td>Cách ly mạng, job nền, archive và tablespace khỏi nguồn</td>
+<td>Đọc được mốc đã commit và recovery đã kết thúc</td>
+</tr>
+<tr>
+<td>Dựng standby</td>
+<td>Dùng -R khi lấy bản sao, chuẩn bị passfile, HBA và kế hoạch giữ WAL</td>
+<td>Standby vẫn ở recovery và replay tiến sau khi nguồn ghi</td>
+</tr>
+<tr>
+<td>Khôi phục theo thời gian</td>
+<td>Dùng bản sao kết thúc trước mốc, cấu hình recovery.signal và nguồn WAL</td>
+<td>Log cho biết đạt target, dữ liệu sau mốc chưa xuất hiện</td>
+</tr>
+</tbody>
+</table>
+<p>Đọc tiếp <a href="../../../../advanced/reference-and-internals/client-and-server-applications/pg_basebackup/">diễn tập khởi động bản sao</a> và <a href="../point-in-time-recovery-pitr/">cấu hình PITR</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Dự trù dung lượng cho WAL giữ lại nếu client chậm. Với backup từ standby, kiểm tra giới hạn của phiên bản và tránh promote giữa chừng.</p>

@@ -5074,6 +5074,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#thu-loi-proxy-khi-may-van-con-song" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thử lỗi proxy khi máy vẫn còn sống
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#thu-loi-proxy-khi-may-van-con-song" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thử lỗi proxy khi máy vẫn còn sống
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8242,6 +8264,14 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Chạy trên cả hai proxy cùng thời điểm. Xác nhận chỉ một máy có VIP và trạng thái MASTER khớp log. Kiểm tra từ máy ứng dụng qua VIP rồi so với kết nối trực tiếp từng proxy.</p>
+<h2 id="thu-loi-proxy-khi-may-van-con-song">Thử lỗi proxy khi máy vẫn còn sống<a class="headerlink" href="#thu-loi-proxy-khi-may-van-con-song" title="Permanent link">&para;</a></h2>
+<p>Một máy giữ VIP có thể vẫn gửi VRRP dù HAProxy đã dừng. Trên mạng lab hỗ trợ VRRP, kiểm tra từ một client khác máy để kiểm tra cả đường đi của gói tin. Thay địa chỉ bằng VIP dành riêng cho thử nghiệm.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">10</span>.20.0.50
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>pg_isready<span class="w"> </span>-h<span class="w"> </span><span class="m">10</span>.20.0.50<span class="w"> </span>-p<span class="w"> </span><span class="m">5000</span><span class="w"> </span>-t<span class="w"> </span><span class="m">3</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>psql<span class="w"> </span>-h<span class="w"> </span><span class="m">10</span>.20.0.50<span class="w"> </span>-p<span class="w"> </span><span class="m">5000</span><span class="w"> </span>-U<span class="w"> </span>app<span class="w"> </span>-d<span class="w"> </span>shop<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT pg_is_in_recovery()"</span>
+</span></code></pre></div>
+<p>Trong cửa sổ diễn tập, dừng riêng dịch vụ proxy ở node giữ VIP rồi quan sát hai máy. Nếu VIP vẫn ở đó, xem track_script, số lần fall và mức giảm priority. Script phải đánh giá khả năng phục vụ của proxy trên chính máy đó để tránh hai node cùng mất ưu tiên khi database lỗi.</p>
+<p>Khởi động lại proxy lab sau thử nghiệm, theo dõi preemption và thời gian client kết nối lại. Ghi cả số lần chuyển VIP. Nếu trạng thái dao động, kiểm tra ngưỡng rise, fall và khoảng kiểm tra trước khi thay đổi priority.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Nếu hai máy cùng giữ VIP, kiểm tra VRID, interface, firewall cho VRRP và unicast peer. Mạng cloud có thể không hỗ trợ VIP trôi, cần cơ chế định tuyến của nhà cung cấp.</p>

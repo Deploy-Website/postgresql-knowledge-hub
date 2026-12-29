@@ -7885,6 +7885,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#o-chi-phi-o-cung-mot-vi-tri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đo chi phí ở cùng một vị trí
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8214,6 +8225,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#o-chi-phi-o-cung-mot-vi-tri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đo chi phí ở cùng một vị trí
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8265,6 +8287,22 @@
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Trang sau trả id 3 và 2. Nếu chỉ so sánh created_at, đơn 3 biến mất. Khi truyền cursor qua API, giữ nguyên độ chính xác timestamp và bộ lọc khách hàng. Nếu cột sắp xếp có thể đổi, một đơn vẫn có thể di chuyển giữa hai trang. Báo cáo cần ảnh chụp nhất quán nên cân nhắc transaction với snapshot ổn định và giới hạn thời gian đọc.</p>
+<h2 id="o-chi-phi-o-cung-mot-vi-tri">Đo chi phí ở cùng một vị trí<a class="headerlink" href="#o-chi-phi-o-cung-mot-vi-tri" title="Permanent link">&para;</a></h2>
+<p>Trong phiên lab mới, tạo 30000 dòng có thứ tự xác định. Hai câu dưới cùng lấy trang sau 20000 dòng. So số hàng mà nút dưới Limit phải duyệt.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">page_lab</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">int</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">timestamp</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">);</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">page_lab</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="k">timestamp</span><span class="w"> </span><span class="s1">'2026-01-01'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">'1 second'</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">30000</span><span class="p">)</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">page_lab</span><span class="p">(</span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="p">);</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">ANALYZE</span><span class="w"> </span><span class="n">page_lab</span><span class="p">;</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="n">BUFFERS</span><span class="p">)</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">page_lab</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="k">OFFSET</span><span class="w"> </span><span class="mi">20000</span><span class="p">;</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="n">BUFFERS</span><span class="p">)</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">page_lab</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">WHERE</span><span class="w"> </span><span class="p">(</span><span class="n">created_at</span><span class="p">,</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="k">timestamp</span><span class="w"> </span><span class="s1">'2026-01-01'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">10001</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">'1 second'</span><span class="p">,</span><span class="mi">10001</span><span class="p">)</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Hai tập kết quả bắt đầu ở id 10000 và kết thúc ở 9951. Nếu planner chọn quét index theo thứ tự, nhánh OFFSET phải đưa lên 20050 hàng. Nhánh keyset có thể bắt đầu tại khóa được truyền. Với chức năng nhảy tới trang tùy ý, cần tính chi phí tìm khóa đầu trang nếu client chưa có cursor.</p>
 <p>Tham khảo: <a href="https://www.postgresql.org/docs/current/queries-limit.html">LIMIT and OFFSET</a>, <a href="https://www.postgresql.org/docs/current/indexes-ordering.html">Indexes and ORDER BY</a>.</p>
 
 

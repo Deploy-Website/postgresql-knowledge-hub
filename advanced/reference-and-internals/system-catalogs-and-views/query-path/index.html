@@ -6807,6 +6807,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kiem-tra-mot-plan-co-nhieu-vong-lap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra một plan có nhiều vòng lặp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kiem-tra-mot-plan-co-nhieu-vong-lap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra một plan có nhiều vòng lặp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8275,6 +8297,14 @@
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Kết quả là 92, 94, 96, 98 và 100. Nếu thấy Rows Removed by Filter bằng 95 ở Function Scan, số đó phản ánh cả điều kiện của view lẫn điều kiện bên ngoài. Với loops lớn hơn 1 cần đọc số trung bình mỗi vòng.</p>
+<h2 id="kiem-tra-mot-plan-co-nhieu-vong-lap">Kiểm tra một plan có nhiều vòng lặp<a class="headerlink" href="#kiem-tra-mot-plan-co-nhieu-vong-lap" title="Permanent link">&para;</a></h2>
+<p>Với LATERAL, truy vấn bên trong có thể được gọi một lần cho mỗi hàng bên ngoài. Ví dụ sinh số lượng hàng khác nhau theo từng n để đọc chính xác thông số loops.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="k">VERBOSE</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="n">k</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">CROSS</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="k">LATERAL</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">b</span><span class="p">(</span><span class="n">k</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Kết quả có 1 + 2 + 3 = 6 hàng. Ở plan Nested Loop thường thấy inner Function Scan có loops=3 và actual rows=2. Đây là số hàng trung bình mỗi vòng trong định dạng hiển thị này.</p>
+<p>Trên hệ thống thật, inner scan rẻ nhưng lặp hàng trăm nghìn lần vẫn tốn chi phí. Đọc số vòng trước khi thêm index và tránh cộng thời gian của nút cha với thời gian các nút con đã nằm trong nó.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>EXPLAIN ANALYZE thực thi truy vấn. Với lệnh ghi hãy dùng EXPLAIN thường khi chỉ muốn xem dự đoán. ROLLBACK không hoàn tác mọi tác dụng ngoài transaction.</p>

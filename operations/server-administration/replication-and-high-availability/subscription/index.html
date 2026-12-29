@@ -4235,6 +4235,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tach-loi-ket-noi-khoi-loi-ong-bo-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tách lỗi kết nối khỏi lỗi đồng bộ bảng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tach-loi-ket-noi-khoi-loi-ong-bo-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tách lỗi kết nối khỏi lỗi đồng bộ bảng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8248,6 +8270,16 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Chạy từng lệnh ở autocommit với CA tin cậy. Chờ trạng thái r rồi kiểm tra đơn id 1. Sửa amount ở publisher, đọc lại bên nhận và ghi thời gian hội tụ. Kiểm tra log cả hai đầu nếu không thấy worker.</p>
+<h2 id="tach-loi-ket-noi-khoi-loi-ong-bo-bang">Tách lỗi kết nối khỏi lỗi đồng bộ bảng<a class="headerlink" href="#tach-loi-ket-noi-khoi-loi-ong-bo-bang" title="Permanent link">&para;</a></h2>
+<p>Trên subscriber, kiểm tra tình trạng từng bảng rồi đối chiếu worker. Truy vấn chỉ đọc metadata và không hiển thị chuỗi kết nối chứa thông tin nhạy cảm.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">subname</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">srrelid</span><span class="p">::</span><span class="n">regclass</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">relation</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">srsubstate</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_subscription</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_subscription_rel</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">srsubid</span><span class="o">=</span><span class="n">s</span><span class="p">.</span><span class="n">oid</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">subname</span><span class="o">=</span><span class="s1">'shop_sub'</span><span class="p">;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">relid</span><span class="p">::</span><span class="n">regclass</span><span class="p">,</span><span class="w"> </span><span class="n">received_lsn</span><span class="p">,</span><span class="w"> </span><span class="n">latest_end_lsn</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_subscription</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">subname</span><span class="o">=</span><span class="s1">'shop_sub'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trạng thái d biểu thị đang copy, r cho biết bảng sẵn sàng cho replication bình thường. Nếu bảng kẹt ở giai đoạn copy, kiểm tra SELECT trên publisher, dữ liệu trùng ở đích và dung lượng. Nếu thiếu PID, xem log xác thực, chứng thư và giới hạn worker.</p>
+<p>Khi publication có thêm bảng, dựng schema tương thích ở đích trước rồi chạy <code>ALTER SUBSCRIPTION shop_sub REFRESH PUBLICATION;</code> ngoài transaction. Chờ bảng mới sẵn sàng. Mặc định refresh có thể copy dữ liệu ban đầu nên kiểm tra dữ liệu có sẵn ở đích.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Mặc định tạo slot giữ WAL trên nguồn. Khi kết thúc lab, DROP SUBSCRIPTION shop_sub lúc nguồn còn kết nối được và xác minh slot được dọn. Dừng subscriber kéo dài có thể làm đầy đĩa nguồn.</p>

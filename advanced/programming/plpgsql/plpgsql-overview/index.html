@@ -6275,6 +6275,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#oc-thuoc-tinh-ham-trong-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc thuộc tính hàm trong catalog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#oc-thuoc-tinh-ham-trong-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc thuộc tính hàm trong catalog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8281,6 +8303,14 @@
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">expected</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Không có dòng nghĩa là năm ca khớp. Đổi ngưỡng của hàm sang phép lớn hơn nghiêm ngặt và chạy lại để thấy ca 500000 phát hiện sai lệch.</p>
+<h2 id="oc-thuoc-tinh-ham-trong-catalog">Đọc thuộc tính hàm trong catalog<a class="headerlink" href="#oc-thuoc-tinh-ham-trong-catalog" title="Permanent link">&para;</a></h2>
+<p>Khi ứng dụng có nhiều overload, tên hàm đơn lẻ chưa đủ xác định đối tượng được triển khai. Dùng chữ ký gồm kiểu đối số và kiểm tra những thuộc tính ảnh hưởng cách gọi.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">oid</span><span class="p">::</span><span class="n">regprocedure</span><span class="p">,</span><span class="w"> </span><span class="n">proisstrict</span><span class="p">,</span><span class="w"> </span><span class="n">provolatile</span><span class="p">,</span><span class="w"> </span><span class="n">prosecdef</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_proc</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">oid</span><span class="o">=</span><span class="s1">'pg_temp.shipping(bigint)'</span><span class="p">::</span><span class="n">regprocedure</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Với hàm đã tạo, proisstrict là true, provolatile là i và prosecdef là false. Hàm chạy theo quyền người gọi. Nếu đổi sang bảng phí theo khách, kiểm tra lại quyền đọc và tính ổn định của kết quả trong câu lệnh.</p>
+<p>Thay kiểu tham số trong CREATE OR REPLACE có thể tạo overload mới và để lại hàm cũ. Kiểm tra các chữ ký tồn tại trong pg_proc và chạy thử cả câu gọi của client cũ trước khi gỡ overload.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>IMMUTABLE phù hợp với công thức cố định. Khi đọc bảng chính sách phí, đánh giá lại volatility. Hàm pg_temp chỉ tồn tại trong phiên thử.</p>

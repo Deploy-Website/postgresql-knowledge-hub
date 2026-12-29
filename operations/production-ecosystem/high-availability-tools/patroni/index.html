@@ -4962,6 +4962,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#oc-ba-loai-health-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc ba loại health check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#oc-ba-loai-health-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đọc ba loại health check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8242,6 +8264,14 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Trong cụm ổn định dự kiến một HTTP 200 trên node leader. Nếu không có, phân biệt lỗi kết nối REST với phản hồi 503 rồi xem trạng thái DCS và log vòng lặp Patroni.</p>
+<h2 id="oc-ba-loai-health-check">Đọc ba loại health check<a class="headerlink" href="#oc-ba-loai-health-check" title="Permanent link">&para;</a></h2>
+<p>Trong lúc replica đang bootstrap, một HTTP endpoint có thể phản hồi dù database chưa sẵn sàng cho truy vấn. Kiểm tra trực tiếp từ máy proxy. Các URL dưới giả định REST HTTP chỉ mở trong mạng thử.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>curl<span class="w"> </span>-sS<span class="w"> </span>-i<span class="w"> </span>http://pg1:8008/health
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>curl<span class="w"> </span>-sS<span class="w"> </span>-i<span class="w"> </span>http://pg1:8008/primary
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>curl<span class="w"> </span>-sS<span class="w"> </span>-i<span class="w"> </span><span class="s1">'http://pg1:8008/replica?lag=16MB'</span>
+</span></code></pre></div>
+<p>health kiểm tra PostgreSQL đang chạy. primary cần vai trò primary có leader lock. replica với lag giới hạn yêu cầu node phù hợp để đọc và độ trễ theo byte nằm trong ngưỡng. Một replica khỏe có thể trả 200 cho health nhưng 503 cho primary, là kết quả đúng.</p>
+<p>16 MB chỉ là ngưỡng thử, không tương ứng với số giây cố định. Thu số byte WAL sinh ra trong giờ cao điểm và đối chiếu yêu cầu độ mới phía ứng dụng. Kiểm tra lại đường ghi bằng một phiên mới qua proxy sau mỗi lần đổi leader.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Không ép promote bằng pg_ctl khi controller vẫn quản lý node. Kiểm tra fencing, timeline và độ trễ ứng viên trước khi can thiệp.</p>

@@ -8123,6 +8123,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#tu-kiem-tra-sau-bai-au" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tự kiểm tra sau bài đầu
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8162,6 +8173,9 @@
 </span></code></pre></div>
 <p>Hai đơn có mã 1 và 2. Với hai hàng, Seq Scan vẫn có thể hợp lý. Chạy lại sau khi nạp thêm dữ liệu và ANALYZE để xem lựa chọn của planner. Đóng phiên sẽ xóa bảng thử.</p>
 <p>Nếu chưa có server, bắt đầu từ <a href="getting-started/">Getting Started</a>. Khi đã đọc được plan, chuyển sang <a href="../best-practices/">lộ trình thực hành</a>.</p>
+<h2 id="tu-kiem-tra-sau-bai-au">Tự kiểm tra sau bài đầu<a class="headerlink" href="#tu-kiem-tra-sau-bai-au" title="Permanent link">&para;</a></h2>
+<p>Thử thêm một đơn âm bằng <code>INSERT INTO orders_lab(amount) VALUES (-1);</code> ở chế độ autocommit. Ghi lại SQLSTATE bằng <code>\errverbose</code> trong psql. Mã 23514 cho biết CHECK đã từ chối hàng. Chạy <code>SELECT count(*), sum(amount) FROM orders_lab;</code> để xác nhận còn hai đơn, tổng 200.</p>
+<p>Thử thêm một đơn hợp lệ rồi quan sát mã mới. Identity có thể bỏ qua một giá trị vì lần ghi lỗi đã gọi sequence. Đọc <a href="sql/data-definition/identity-columns/">Identity Columns</a> trước khi dùng mã tự tăng làm căn cứ xác định mất đơn.</p>
 
 
 

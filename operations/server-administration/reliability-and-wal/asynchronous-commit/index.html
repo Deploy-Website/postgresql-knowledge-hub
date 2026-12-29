@@ -4643,6 +4643,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#anh-gia-tinh-huong-tra-thanh-cong-truoc-khi-mat-ien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đánh giá tình huống trả thành công trước khi mất điện
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#anh-gia-tinh-huong-tra-thanh-cong-truoc-khi-mat-ien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đánh giá tình huống trả thành công trước khi mất điện
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8277,6 +8299,14 @@
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">COMMIT</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Chỉ tạo bảng một lần. Lặp lại phần từ BEGIN, thu thời gian COMMIT qua các lượt và so trung vị cùng p95. Một lệnh nạp 10000 hàng rồi commit chỉ đo một lần chờ xác nhận.</p>
+<h2 id="anh-gia-tinh-huong-tra-thanh-cong-truoc-khi-mat-ien">Đánh giá tình huống trả thành công trước khi mất điện<a class="headerlink" href="#anh-gia-tinh-huong-tra-thanh-cong-truoc-khi-mat-ien" title="Permanent link">&para;</a></h2>
+<p>Giả sử hệ thống ghi nhật ký truy cập và giao dịch thanh toán trên cùng instance. Kiểm tra cấu hình phiên và vai trò đồng bộ trước khi cho phép giảm độ bền riêng cho dòng nhật ký.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">setting</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="k">source</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_settings</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">IN</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">(</span><span class="s1">'synchronous_commit'</span><span class="p">,</span><span class="s1">'wal_writer_delay'</span><span class="p">,</span><span class="s1">'fsync'</span><span class="p">,</span><span class="s1">'synchronous_standby_names'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Khi synchronous_commit là off, PostgreSQL mô tả độ trễ flush tối đa thông thường bằng ba lần wal_writer_delay. Với 200 ms, khoảng này có thể tới 600 ms. Không dùng con số đó làm cam kết RPO của toàn hệ thống. Một giao dịch đồng bộ khác có thể flush WAL sớm hơn.</p>
+<p>Nếu ứng dụng dùng connection pool, đặt SET LOCAL trong chính transaction ghi log và kiểm tra giá trị trong transaction thanh toán tiếp theo. Tách việc phát thông báo bên ngoài khỏi giao dịch có nguy cơ mất sau khi báo thành công.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Sau sự cố có thể mất giao dịch vừa được xác nhận. Tránh dùng cho thanh toán hoặc phát sự kiện không thể thu hồi. Giữ fsync bật để bảo vệ tính nhất quán.</p>

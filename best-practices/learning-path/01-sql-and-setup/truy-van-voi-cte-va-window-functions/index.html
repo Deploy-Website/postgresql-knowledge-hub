@@ -7615,17 +7615,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#10-cau-hinh-material-for-mkdocs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Cấu hình Material for MkDocs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#11-tong-ket" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8870,17 +8859,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#10-cau-hinh-material-for-mkdocs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Cấu hình Material for MkDocs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#11-tong-ket" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -9660,28 +9638,6 @@
 </span></code></pre></div>
 <p>Kết quả: 101 có 1 lần, 102 có 0 lần; không tính lần đầu tiên.</p>
 </details>
-<h2 id="10-cau-hinh-material-for-mkdocs">10. Cấu hình Material for MkDocs<a class="headerlink" href="#10-cau-hinh-material-for-mkdocs" title="Permanent link">&para;</a></h2>
-<p>Bổ sung các extension còn thiếu vào cấu hình hiện tại (không thay thế toàn bộ <code>mkdocs.yml</code>).</p>
-<div class="language-yaml highlight"><span class="filename">mkdocs.yml</span><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="nt">markdown_extensions</span><span class="p">:</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admonition</span>
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tables</span>
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.details</span>
-</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.highlight</span>
-</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.inlinehilite</span>
-</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.superfences</span><span class="p">:</span>
-</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a><span class="w">      </span><span class="nt">custom_fences</span><span class="p">:</span>
-</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
-</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a><span class="w">          </span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
-</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a><span class="w">          </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="kt">!!python/name:pymdownx.superfences.fence_code_format</span>
-</span><span id="__span-28-12"><a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tabbed</span><span class="p">:</span>
-</span><span id="__span-28-13"><a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a><span class="w">      </span><span class="nt">alternate_style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-28-14"><a id="__codelineno-28-14" name="__codelineno-28-14" href="#__codelineno-28-14"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tasklist</span><span class="p">:</span>
-</span><span id="__span-28-15"><a id="__codelineno-28-15" name="__codelineno-28-15" href="#__codelineno-28-15"></a><span class="w">      </span><span class="nt">custom_checkbox</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span></code></pre></div>
-<div class="admonition tip">
-<p class="admonition-title">Quy tắc indentation</p>
-<p>Nội dung bên trong admonition, collapsible block và content tab phải thụt ít nhất 4 dấu cách so với dòng khai báo. Chừa dòng trống trước nội dung. Không bọc toàn bộ bài trong code fence.</p>
-</div>
 <h2 id="11-tong-ket">11. Tổng kết<a class="headerlink" href="#11-tong-ket" title="Permanent link">&para;</a></h2>
 <p>CTE giúp chia nhỏ logic nghiệp vụ; Window Functions giúp phân tích dữ liệu mà giữ được chi tiết từng dòng. Kết hợp hai kỹ thuật để xây dựng truy vấn latest snapshot, top N, audit thay đổi và báo cáo tích lũy. Hiệu năng phụ thuộc execution plan, số dòng và tài nguyên chứ không phụ thuộc đơn thuần việc có dùng WITH hay OVER.</p>
 <h2 id="12-tai-lieu-tham-khao">12. Tài liệu tham khảo<a class="headerlink" href="#12-tai-lieu-tham-khao" title="Permanent link">&para;</a></h2>
@@ -9692,9 +9648,6 @@
 <li><a href="https://www.postgresql.org/docs/18/sql-explain.html">PostgreSQL 18 — EXPLAIN</a></li>
 <li><a href="https://www.postgresql.org/docs/18/sql-select.html">PostgreSQL 18 — SELECT</a></li>
 <li><a href="https://www.postgresql.org/docs/18/indexes.html">PostgreSQL 18 — Indexes</a></li>
-<li><a href="https://squidfunk.github.io/mkdocs-material/reference/admonitions/">Material for MkDocs — Admonitions</a></li>
-<li><a href="https://squidfunk.github.io/mkdocs-material/reference/content-tabs/">Material for MkDocs — Content Tabs</a></li>
-<li><a href="https://squidfunk.github.io/mkdocs-material/reference/diagrams/">Material for MkDocs — Diagrams</a></li>
 </ul>
 
 

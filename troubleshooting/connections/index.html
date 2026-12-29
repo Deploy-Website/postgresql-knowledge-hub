@@ -8094,6 +8094,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#khi-a-ang-nhap-nhung-truy-van-bi-tu-choi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi đã đăng nhập nhưng truy vấn bị từ chối
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8236,6 +8247,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#khi-a-ang-nhap-nhung-truy-van-bi-tu-choi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Khi đã đăng nhập nhưng truy vấn bị từ chối
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8316,6 +8338,12 @@
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">ssl</span><span class="p">,</span><span class="w"> </span><span class="k">version</span><span class="p">,</span><span class="w"> </span><span class="n">cipher</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_ssl</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">();</span>
 </span></code></pre></div>
 <p>Nếu đi qua proxy, kết quả pg_stat_ssl mô tả đoạn từ proxy tới PostgreSQL. Kiểm tra riêng chứng thư ở phía client. Dùng <a href="../../operations/server-administration/client-authentication-and-database-roles/">hướng dẫn xác thực</a> khi cần sửa HBA.</p>
+<h2 id="khi-a-ang-nhap-nhung-truy-van-bi-tu-choi">Khi đã đăng nhập nhưng truy vấn bị từ chối<a class="headerlink" href="#khi-a-ang-nhap-nhung-truy-van-bi-tu-choi" title="Permanent link">&para;</a></h2>
+<p>Chạy bằng chính role ứng dụng. Ví dụ dùng bảng shop.orders của <a href="../../guide/getting-started/creating-a-database/">bài tạo database</a>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">current_database</span><span class="p">(),</span><span class="w"> </span><span class="k">session_user</span><span class="p">,</span><span class="w"> </span><span class="k">current_user</span><span class="p">,</span><span class="w"> </span><span class="n">current_schemas</span><span class="p">(</span><span class="k">true</span><span class="p">);</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">has_schema_privilege</span><span class="p">(</span><span class="k">current_user</span><span class="p">,</span><span class="s1">'shop'</span><span class="p">,</span><span class="s1">'USAGE'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">schema_usage</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Nếu schema tồn tại và USAGE là true, chạy tiếp <code>SELECT has_table_privilege(current_user,'shop.orders','SELECT');</code>. Khi câu lệnh báo relation does not exist, kiểm tra tên có phân biệt hoa thường, database và thời điểm migration hoàn tất. Nếu quyền đầy đủ mà dữ liệu rỗng, kiểm tra RLS và điều kiện lọc trong view. Không dùng tài khoản quản trị làm tài khoản dịch vụ để vượt qua lỗi này.</p>
 <p>Tham khảo: <a href="https://www.postgresql.org/docs/current/client-authentication.html">Client Authentication</a>.</p>
 
 

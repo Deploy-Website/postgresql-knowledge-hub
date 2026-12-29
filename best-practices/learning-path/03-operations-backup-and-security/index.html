@@ -8126,10 +8126,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#dien-tap-khoi-phuc-bang-a-xoa" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Diễn tập khôi phục bảng đã xóa
       
     </span>
   </a>
@@ -8171,12 +8171,29 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Địa chỉ có thể NULL nếu kết nối qua socket Unix. Ghi lại role, cổng và vai trò node trước khi sửa HBA hoặc thử restore.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="khoi-phuc-bang-da-xoa-bang-pitr/">Khôi phục bảng đã xóa bằng PITR</a></li>
-<li><a href="theo-doi-autovacuum-va-pg_stat_statements/">Theo dõi Autovacuum và pg_stat_statements</a></li>
-<li><a href="tinh-chinh-postgresqlconf-va-pg_hbaconf/">postgresql.conf và pg_hba.conf</a></li>
-</ul>
+<h2 id="dien-tap-khoi-phuc-bang-a-xoa">Diễn tập khôi phục bảng đã xóa<a class="headerlink" href="#dien-tap-khoi-phuc-bang-a-xoa" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="tinh-chinh-postgresqlconf-va-pg_hbaconf/">postgresql.conf và pg_hba.conf</a></td>
+<td>Ghi lại role sẽ restore, địa chỉ máy lab, quyền tối thiểu và nơi lấy bản cấu hình còn tốt</td>
+</tr>
+<tr>
+<td><a href="theo-doi-autovacuum-va-pg_stat_statements/">Theo dõi Autovacuum và pg_stat_statements</a></td>
+<td>Chụp tải nền, WAL và truy vấn tiêu biểu trước khi tạo dữ liệu thử, để có mốc so sau restore</td>
+</tr>
+<tr>
+<td><a href="khoi-phuc-bang-da-xoa-bang-pitr/">Khôi phục bảng đã xóa bằng PITR</a></td>
+<td>Khôi phục vào cluster riêng, đối chiếu ID đơn và quyền đọc bằng tài khoản ứng dụng trước khi kết luận</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition tip">
 <p class="admonition-title">Bài tập tự kiểm tra</p>
 <p>Bàn giao một biên bản có thời gian phát hiện lỗi, bản backup sử dụng, mốc dữ liệu cuối và thời gian truy vấn ứng dụng hoạt động lại.</p>

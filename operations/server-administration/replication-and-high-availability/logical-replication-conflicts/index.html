@@ -4274,6 +4274,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#phan-loai-loi-truoc-khi-sua-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân loại lỗi trước khi sửa dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#phan-loai-loi-truoc-khi-sua-du-lieu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phân loại lỗi trước khi sửa dữ liệu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8272,6 +8294,13 @@
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">slot_type</span><span class="o">=</span><span class="s1">'logical'</span><span class="p">;</span>
 </span></code></pre></div>
 <p>So các mẫu sau khi sửa xung đột. confirmed_flush_lsn tiến cho thấy consumer xác nhận thêm dữ liệu. restart_lsn có thể tiến muộn hơn. Không cộng retained_bytes của các slot vì chúng có thể cùng giữ một dải WAL.</p>
+<h2 id="phan-loai-loi-truoc-khi-sua-du-lieu">Phân loại lỗi trước khi sửa dữ liệu<a class="headerlink" href="#phan-loai-loi-truoc-khi-sua-du-lieu" title="Permanent link">&para;</a></h2>
+<p>Giả sử log báo duplicate key trên lab_orders_pkey với id 1. Tạm ngừng luồng ghi cục bộ vào bảng subscriber và chạy cùng phép đọc ở hai đầu. Lưu bản ghi xung đột vào nơi bảo mật cùng thời điểm và mã sự cố.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">current_database</span><span class="p">(),</span><span class="w"> </span><span class="n">inet_server_addr</span><span class="p">(),</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">lab_orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Nếu subscriber có dữ liệu nghiệp vụ riêng, không xóa hàng chỉ để worker chạy tiếp. Thống nhất nguồn đúng, kiểm tra FK, trigger và các bảng khác thuộc cùng giao dịch. Khi đã sửa theo quy trình, theo dõi worker thử lại và kiểm tra kết quả cuối ở hai đầu.</p>
+<p>Bộ đếm lỗi tích lũy sẽ không tự về 0 khi hết lỗi. Theo dõi delta, trạng thái worker, LSN và WAL giữ lại. Xác minh nguyên nhân ghi chéo đã được loại bỏ trước khi đóng sự cố.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Bỏ qua một transaction có thể loại cả thay đổi hợp lệ ở bảng khác. Sau sửa, xác nhận worker tiến tiếp và WAL giữ bởi slot trên publisher giảm.</p>

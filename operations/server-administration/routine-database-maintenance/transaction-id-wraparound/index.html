@@ -3712,6 +3712,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kiem-tra-cac-moc-xmin-ngoai-session-thong-thuong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra các mốc xmin ngoài session thông thường
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kiem-tra-cac-moc-xmin-ngoai-session-thong-thuong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra các mốc xmin ngoài session thông thường
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8277,6 +8299,15 @@
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="o">=</span><span class="n">current_database</span><span class="p">();</span>
 </span></code></pre></div>
 <p>So hai mẫu để phân biệt quét chậm với chuyển sang dọn index. Khi vacuum kết thúc, kiểm tra lại age(relfrozenxid) và các giao dịch giữ xmin. Tuổi database chỉ giảm khi quan hệ già nhất được xử lý.</p>
+<h2 id="kiem-tra-cac-moc-xmin-ngoai-session-thong-thuong">Kiểm tra các mốc xmin ngoài session thông thường<a class="headerlink" href="#kiem-tra-cac-moc-xmin-ngoai-session-thong-thuong" title="Permanent link">&para;</a></h2>
+<p>Một prepared transaction vẫn tồn tại sau khi phiên ban đầu ngắt kết nối. Replication slot cũng có thể giữ xmin. Kiểm tra cả hai khi tuổi XID tiếp tục tăng dù đã xử lý transaction của ứng dụng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">gid</span><span class="p">,</span><span class="w"> </span><span class="n">prepared</span><span class="p">,</span><span class="w"> </span><span class="k">owner</span><span class="p">,</span><span class="w"> </span><span class="k">database</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">(</span><span class="k">transaction</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">xid_age</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_prepared_xacts</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">prepared</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">slot_name</span><span class="p">,</span><span class="w"> </span><span class="n">active</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">(</span><span class="n">xmin</span><span class="p">),</span><span class="w"> </span><span class="n">age</span><span class="p">(</span><span class="n">catalog_xmin</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_replication_slots</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">xmin</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">catalog_xmin</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Với prepared transaction, tra hệ thống điều phối hai pha để biết quyết định commit hay rollback. Với slot, xác định consumer và thời điểm đồng bộ cuối. Việc chấm dứt session không giải quyết được prepared transaction đã ghi bền vững.</p>
+<p>Không tự ý xóa slot hoặc quyết định rollback thay cho transaction coordinator. Đưa cả tuổi MultiXact vào giám sát bằng mxid_age(datminmxid) khi có tải khóa hàng lớn. Đánh giá hai bộ đếm độc lập.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Ngưỡng kích hoạt khác giới hạn từ chối ghi. Không hủy worker chống wraparound tùy tiện. Tìm transaction lâu, prepared transaction và xmin của slot trước khi lên kế hoạch VACUUM có giám sát.</p>

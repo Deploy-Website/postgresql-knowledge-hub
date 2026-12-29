@@ -3909,6 +3909,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#quy-trinh-cold-backup-co-the-kiem-tra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quy trình cold backup có thể kiểm tra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#quy-trinh-cold-backup-co-the-kiem-tra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quy trình cold backup có thể kiểm tra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8272,6 +8294,14 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_control_system</span><span class="p">();</span>
 </span></code></pre></div>
 <p>Bản sao vật lý có cùng system identifier. Giá trị khớp giúp phát hiện nhầm nguồn nhưng không phân biệt hai standby cùng cluster. Ghi thêm thời điểm snapshot và ID volume.</p>
+<h2 id="quy-trinh-cold-backup-co-the-kiem-tra">Quy trình cold backup có thể kiểm tra<a class="headerlink" href="#quy-trinh-cold-backup-co-the-kiem-tra" title="Permanent link">&para;</a></h2>
+<p>Chỉ áp dụng cho cluster Linux tự quản trong lab đã có cửa sổ ngừng dịch vụ. Ví dụ giả định không có tablespace ngoài, không có symlink WAL và toàn bộ cấu hình nằm trong data directory. Kiểm tra những điều kiện đó trước khi dừng.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pg_ctl<span class="w"> </span>-D<span class="w"> </span>/lab/data<span class="w"> </span>-m<span class="w"> </span>fast<span class="w"> </span>-w<span class="w"> </span>stop
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>pg_controldata<span class="w"> </span>/lab/data
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>rsync<span class="w"> </span>-aH<span class="w"> </span>--numeric-ids<span class="w"> </span>/lab/data/<span class="w"> </span>/backup/shop-01/
+</span></code></pre></div>
+<p>Chạy từng dòng bằng tài khoản có quyền phù hợp. Chỉ copy khi trạng thái là shut down, đích mới và không nằm dưới nguồn. Dấu gạch cuối data/ giúp chép nội dung thay vì lồng thêm thư mục. Kiểm tra mã thoát rsync và bật lại nguồn bằng đúng quy trình ban đầu.</p>
+<p>Giữ bản backup nguyên trạng. Thử khôi phục sang thư mục thứ ba trên máy cách ly cùng major và kiểm tra quyền sở hữu trước start. Nếu có tablespace ngoài, rsync kiểu này chỉ bảo toàn liên kết. Cần sao chép cả đích liên kết trong thời gian dịch vụ dừng và ánh xạ lại khi restore.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Snapshot khi đang chạy cần nhất quán đồng thời trên tất cả volume liên quan và chứa WAL cần cho crash recovery. Nếu storage không đảm bảo điều này, dùng pg_basebackup.</p>

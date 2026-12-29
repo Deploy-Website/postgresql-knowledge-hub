@@ -4990,6 +4990,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#xac-inh-thanh-vien-bi-cham" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xác định thành viên bị chậm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#xac-inh-thanh-vien-bi-cham" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xác định thành viên bị chậm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8241,6 +8263,15 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Cấu hình ETCDCTL_ENDPOINTS và chứng thư TLS cho cụm trước khi chạy. So leader, term và khoảng cách giữa RAFT INDEX với RAFT APPLIED INDEX qua các mẫu. Kiểm tra latency fsync và RTT nếu khoảng cách tăng.</p>
+<h2 id="xac-inh-thanh-vien-bi-cham">Xác định thành viên bị chậm<a class="headerlink" href="#xac-inh-thanh-vien-bi-cham" title="Permanent link">&para;</a></h2>
+<p>Khi endpoint health trả kết quả không đồng nhất, dùng đúng bộ chứng thư của client và chụp bảng trạng thái ở hai thời điểm. Chạy trong shell đã khai báo ETCDCTL_ENDPOINTS.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>etcdctl<span class="w"> </span>member<span class="w"> </span>list<span class="w"> </span>-w<span class="w"> </span>table
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>etcdctl<span class="w"> </span>endpoint<span class="w"> </span>status<span class="w"> </span>--cluster<span class="w"> </span>-w<span class="w"> </span>table
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>sleep<span class="w"> </span><span class="m">10</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>etcdctl<span class="w"> </span>endpoint<span class="w"> </span>status<span class="w"> </span>--cluster<span class="w"> </span>-w<span class="w"> </span>table
+</span></code></pre></div>
+<p>Ghép member ID với URL để tránh so nhầm node. Nếu term ổn định nhưng chỉ một member có applied index tụt dần, đối chiếu I/O và mạng của member ấy. Nếu term đổi liên tiếp trên cả cụm, xem thời điểm bầu leader và độ trễ mạng giữa các voter.</p>
+<p>Learner chưa tham gia bỏ phiếu. Khi tính quorum chỉ đếm voter. Trong cụm ba voter đã mất một, không restart đồng thời hai máy còn lại. Sau khi sửa, cần thấy health thành công và khoảng cách applied giảm qua nhiều mẫu.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Năm voter cần ba phiếu. Mất hai máy đã dùng hết khả năng chịu lỗi, hoãn bảo trì tiếp theo. Kiểm tra địa chỉ advertise nếu endpoint cục bộ tốt nhưng --cluster lỗi.</p>

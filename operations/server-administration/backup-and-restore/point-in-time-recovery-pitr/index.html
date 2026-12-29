@@ -3993,6 +3993,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tao-moc-khoi-phuc-khong-phu-thuoc-ong-ho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tạo mốc khôi phục không phụ thuộc đồng hồ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tao-moc-khoi-phuc-khong-phu-thuoc-ong-ho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tạo mốc khôi phục không phụ thuộc đồng hồ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8270,6 +8292,16 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">       </span><span class="n">pg_get_wal_replay_pause_state</span><span class="p">();</span>
 </span></code></pre></div>
 <p>Chờ trạng thái paused và kiểm tra khóa đơn hàng đã biết. Timestamp cuối có thể sớm hơn target khi không có giao dịch ở khoảng giữa. Xuất dữ liệu cần thiết trước khi cho replay tiếp vì thao tác resume ở đích có thể kết thúc recovery.</p>
+<h2 id="tao-moc-khoi-phuc-khong-phu-thuoc-ong-ho">Tạo mốc khôi phục không phụ thuộc đồng hồ<a class="headerlink" href="#tao-moc-khoi-phuc-khong-phu-thuoc-ong-ho" title="Permanent link">&para;</a></h2>
+<p>Trong lab đã có base backup hoàn thành và archive đang hoạt động, dùng restore point có tên duy nhất để đánh dấu ngay trước thao tác sai. Chạy từng lệnh dưới bằng tài khoản được phép, bật autocommit và chỉ dùng bảng thử mới.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">pitr_marker</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">int</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">);</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">pitr_marker</span><span class="w"> </span><span class="k">VALUES</span><span class="p">(</span><span class="mi">101</span><span class="p">);</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_create_restore_point</span><span class="p">(</span><span class="s1">'before_delete_lab_01'</span><span class="p">);</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">pitr_marker</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="o">=</span><span class="mi">101</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_switch_wal</span><span class="p">();</span>
+</span></code></pre></div>
+<p>Xác nhận đoạn WAL chứa mốc đã vào kho. Trên bản sao, thay dòng recovery_target_time bằng <code>recovery_target_name = 'before_delete_lab_01'</code>. Chỉ đặt một loại target. Giữ recovery_target_action ở pause rồi khởi động như hướng dẫn trên. Khi đã pause, SELECT trên bảng phải còn id 101, trong khi nguồn lab không còn hàng đó.</p>
+<p>Nếu bảng chưa tồn tại, kiểm tra timeline, database và log replay trước khi tiếp tục. Restore point chỉ hữu ích khi đã tạo trước sự cố. Với sự cố thật không có mốc tên, sử dụng timestamp có múi giờ hoặc LSN đã xác minh từ nhật ký.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Thời điểm đích dựa vào commit. Có thể mất cả giao dịch hợp lệ trong giây cuối. Nếu thiếu WAL hoặc chọn sai timeline, dừng để tìm segment và history phù hợp. Đừng promote chỉ để bỏ qua lỗi.</p>

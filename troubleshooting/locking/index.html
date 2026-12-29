@@ -8111,6 +8111,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#tim-nguoi-giu-khoa-trong-phien-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tìm người giữ khóa trong phiên C
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8214,6 +8225,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#tim-nguoi-giu-khoa-trong-phien-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tìm người giữ khóa trong phiên C
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8261,6 +8283,16 @@
 <p>Trong lúc B chờ, chạy truy vấn đầu bài ở C. PID trong blocking_pids trỏ tới A dù A có thể ở trạng thái idle in transaction. Chạy ROLLBACK tại A trước khi hết 45 giây. Khi B báo UPDATE 1, đọc lại qty từ C sẽ thấy 8. Nếu B đã timeout, qty vẫn là 10 sau khi A rollback.</p>
 <h2 id="phan-biet-cho-khoa-voi-deadlock">Phân biệt chờ khóa với deadlock<a class="headerlink" href="#phan-biet-cho-khoa-voi-deadlock" title="Permanent link">&para;</a></h2>
 <p>Ở đây chỉ B chờ A. Deadlock cần chu trình phụ thuộc, chẳng hạn A chờ hàng B giữ và B cũng chờ hàng A giữ. Với SQLSTATE 40P01, rollback và thử lại toàn bộ giao dịch khi nghiệp vụ cho phép. Thống nhất thứ tự lấy khóa giữa các luồng để giảm nguy cơ lặp lại.</p>
+<h2 id="tim-nguoi-giu-khoa-trong-phien-c">Tìm người giữ khóa trong phiên C<a class="headerlink" href="#tim-nguoi-giu-khoa-trong-phien-c" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">waiting_pid</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">pid</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blocker_pid</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">backend_start</span><span class="p">,</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">       </span><span class="n">b</span><span class="p">.</span><span class="n">usename</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">application_name</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">xact_start</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">       </span><span class="n">clock_timestamp</span><span class="p">()</span><span class="o">-</span><span class="n">b</span><span class="p">.</span><span class="n">state_change</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">time_in_state</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="n">a</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">CROSS</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="k">LATERAL</span><span class="w"> </span><span class="k">unnest</span><span class="p">(</span><span class="n">pg_blocking_pids</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">pid</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">pid</span><span class="o">=</span><span class="n">x</span><span class="p">.</span><span class="n">pid</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">datname</span><span class="o">=</span><span class="n">current_database</span><span class="p">()</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">wait_event_type</span><span class="o">=</span><span class="s1">'Lock'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Nếu A đang idle in transaction, ứng dụng phải kết thúc transaction đó bằng COMMIT hoặc ROLLBACK theo kết quả nghiệp vụ. Hủy câu lệnh đã chạy xong không giải phóng khóa. Sau thử nghiệm, chạy <code>RESET lock_timeout;</code> ở B và xác nhận truy vấn trên không còn cặp A, B.</p>
 <p>Tham khảo: <a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a>, <a href="https://www.postgresql.org/docs/current/monitoring-stats.html">Monitoring</a>.</p>
 
 

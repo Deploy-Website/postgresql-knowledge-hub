@@ -4456,6 +4456,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tinh-ty-le-loi-tu-so-em-ung-tang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tính tỷ lệ lỗi từ số đếm đúng tầng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tinh-ty-le-loi-tu-so-em-ung-tang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tính tỷ lệ lỗi từ số đếm đúng tầng
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8242,6 +8264,17 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Chụp hai lần cách nhau 60 giây trong autocommit. Nếu commit tăng 540 và rollback tăng 60, tốc độ là 10 transaction mỗi giây, tỷ lệ rollback 10%. Ghép với p95 HTTP, hàng đợi pool và CPU để xác định điểm nghẽn.</p>
+<h2 id="tinh-ty-le-loi-tu-so-em-ung-tang">Tính tỷ lệ lỗi từ số đếm đúng tầng<a class="headerlink" href="#tinh-ty-le-loi-tu-so-em-ung-tang" title="Permanent link">&para;</a></h2>
+<p>Giả sử endpoint tạo đơn có hai instance trong cùng một phút. Instance A nhận 990 yêu cầu và 9 lỗi, B nhận 10 yêu cầu và 1 lỗi. Tính tỷ lệ chung trên tổng số yêu cầu thay vì lấy trung bình hai tỷ lệ.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">WITH</span><span class="w"> </span><span class="n">api</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span><span class="w"> </span><span class="n">requests</span><span class="p">,</span><span class="w"> </span><span class="n">errors</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span><span class="mi">990</span><span class="p">,</span><span class="mi">9</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">requests</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">traffic</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="mi">100</span><span class="p">.</span><span class="mi">0</span><span class="o">*</span><span class="k">sum</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span><span class="o">/</span><span class="k">NULLIF</span><span class="p">(</span><span class="k">sum</span><span class="p">(</span><span class="n">requests</span><span class="p">),</span><span class="mi">0</span><span class="p">),</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">error_pct</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">api</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Kết quả 1000 yêu cầu, lỗi 1%. Khi p95 tăng nhưng tỷ lệ lỗi chưa đổi, kiểm tra số request đang chờ kết nối, transaction giữ khóa và mức bão hòa CPU. Nếu hàng đợi tăng trong lúc CPU thấp, cần xác minh giới hạn pool và lock trước khi mở rộng máy.</p>
+<p>Dùng histogram cùng định nghĩa bucket để tổng hợp latency giữa instance. Tách nhóm thành công và thất bại vì một lỗi trả về ngay có thể làm latency chung trông tốt hơn. So theo endpoint và phiên bản triển khai.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Rollback chủ động có thể hợp lệ. Loại khoảng đo có stats_reset thay đổi. Không suy ra p95 từ trung bình hoặc cộng các percentile giữa instance.</p>

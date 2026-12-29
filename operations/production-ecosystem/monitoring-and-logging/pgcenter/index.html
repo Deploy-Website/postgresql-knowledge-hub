@@ -5460,6 +5460,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#oi-chieu-mot-pid-voi-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đối chiếu một PID với SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#oi-chieu-mot-pid-voi-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đối chiếu một PID với SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8240,6 +8262,15 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Dùng trợ giúp trong giao diện để chuyển giữa activity và thống kê database theo bản cài. Ghi PID, thời gian, wait event qua ba chu kỳ. Nếu các phiên cùng chờ Lock, xác định blocker bằng pg_blocking_pids.</p>
+<h2 id="oi-chieu-mot-pid-voi-sql">Đối chiếu một PID với SQL<a class="headerlink" href="#oi-chieu-mot-pid-voi-sql" title="Permanent link">&para;</a></h2>
+<p>Trong psql lab, đặt application_name để dễ nhận diện và giữ truy vấn đủ lâu cho vài lượt lấy mẫu. Mở pgCenter bên cạnh, chọn đúng database và bộ lọc ứng dụng.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SET</span><span class="w"> </span><span class="n">application_name</span><span class="o">=</span><span class="s1">'pgcenter_probe'</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_backend_pid</span><span class="p">();</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_sleep</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">RESET</span><span class="w"> </span><span class="n">application_name</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trong khoảng 10 giây, ghi PID, state và wait event. Ở phiên quan sát, truy vấn <code>SELECT pid, state, wait_event_type, wait_event FROM pg_stat_activity WHERE application_name='pgcenter_probe';</code>. Kỳ vọng active đi kèm Timeout và PgSleep. Đây là ví dụ một session active gần như không dùng CPU.</p>
+<p>Nếu chỉ thấy tên role và thiếu query, kiểm tra quyền xem thống kê. Nếu không thấy mẫu nào, đối chiếu chu kỳ refresh, database và bộ lọc. Không cần hủy phiên thử vì lệnh tự kết thúc.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Phiên ngắn có thể kết thúc giữa hai mẫu. PID có thể được tái sử dụng, đối chiếu backend_start. Tránh thao tác hủy truy vấn từ giao diện trong bước quan sát.</p>

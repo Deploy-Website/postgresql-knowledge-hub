@@ -3684,6 +3684,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ieu-chinh-rieng-bang-co-toc-o-cap-nhat-cao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Điều chỉnh riêng bảng có tốc độ cập nhật cao
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ieu-chinh-rieng-bang-co-toc-o-cap-nhat-cao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Điều chỉnh riêng bảng có tốc độ cập nhật cao
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8276,6 +8298,15 @@
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Một xmin rất cũ là tín hiệu để tra cứu thêm. Nếu không thấy phiên phù hợp, kiểm tra pg_replication_slots và pg_prepared_xacts. Chỉ kết thúc phiên sau khi đánh giá tác động nghiệp vụ.</p>
+<h2 id="ieu-chinh-rieng-bang-co-toc-o-cap-nhat-cao">Điều chỉnh riêng bảng có tốc độ cập nhật cao<a class="headerlink" href="#ieu-chinh-rieng-bang-co-toc-o-cap-nhat-cao" title="Permanent link">&para;</a></h2>
+<p>Giả sử một bảng hàng đợi có khoảng 2 triệu hàng và mục tiêu thử là kích hoạt vacuum sau khoảng 41000 hàng thay đổi do UPDATE hoặc DELETE. Trên lab, lưu reloptions ban đầu rồi đặt ngưỡng 1000 cộng hệ số 0,02.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">reloptions</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_class</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">oid</span><span class="o">=</span><span class="s1">'public.queue_lab'</span><span class="p">::</span><span class="n">regclass</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">public</span><span class="p">.</span><span class="n">queue_lab</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">autovacuum_vacuum_threshold</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="n">autovacuum_vacuum_scale_factor</span><span class="o">=</span><span class="mi">0</span><span class="p">.</span><span class="mi">02</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">);</span>
+</span></code></pre></div>
+<p>Bảng thử phải là bảng thường do tài khoản lab sở hữu. Phép tính dùng reltuples và không cam kết worker bắt đầu ngay. Theo dõi n_dead_tup, last_autovacuum, số lượt vacuum và I/O qua một chu kỳ tải. Với bảng chủ yếu INSERT cần kiểm tra ngưỡng insert riêng.</p>
+<p>Nếu hai tùy chọn trước đó chưa được đặt, hoàn nguyên bằng <code>ALTER TABLE public.queue_lab RESET (autovacuum_vacuum_threshold, autovacuum_vacuum_scale_factor);</code>. Nếu đã có giá trị riêng, khôi phục đúng hai giá trị cũ. Theo dõi thời gian chờ khóa của DDL.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Số hàng chỉ là ước lượng. Snapshot dài, slot hoặc transaction chuẩn bị có thể giữ lại hàng chết. Giảm hệ số từng bảng sau khi đo tốc độ phát sinh và tốc độ dọn.</p>

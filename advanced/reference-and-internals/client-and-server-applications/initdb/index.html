@@ -6661,6 +6661,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kiem-tra-cluster-truoc-khi-ang-ky-dich-vu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra cluster trước khi đăng ký dịch vụ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kiem-tra-cluster-truoc-khi-ang-ky-dich-vu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra cluster trước khi đăng ký dịch vụ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8240,6 +8262,15 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Chọn thư mục mới trên volume còn trống. Nhập mật khẩu khi được hỏi. Sau khi lệnh thành công, kiểm tra PG_VERSION và hai file postgresql.conf, pg_hba.conf trước khi khởi động bằng pg_ctl.</p>
+<h2 id="kiem-tra-cluster-truoc-khi-ang-ky-dich-vu">Kiểm tra cluster trước khi đăng ký dịch vụ<a class="headerlink" href="#kiem-tra-cluster-truoc-khi-ang-ky-dich-vu" title="Permanent link">&para;</a></h2>
+<p>Hãy chạy bằng đúng tài khoản đã tạo thư mục, dùng pg_controldata cùng major version với initdb. Trên máy có nhiều bộ binary, kiểm tra cả đường dẫn và phiên bản để tránh khởi động nhầm cluster bằng dịch vụ mặc định.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>initdb<span class="w"> </span>pg_ctl<span class="w"> </span>pg_controldata
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>pg_controldata<span class="w"> </span>./lab-data
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>cat<span class="w"> </span>./lab-data/PG_VERSION
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>postgres<span class="w"> </span>-D<span class="w"> </span>./lab-data<span class="w"> </span>-C<span class="w"> </span>port
+</span></code></pre></div>
+<p>Ghi lại Database system identifier, trạng thái cluster, kích thước WAL segment và Data page checksum version. Sau initdb thành công và trước khi start, cluster ở trạng thái shut down. Giá trị port đọc từ file có thể khác cổng mà pg_ctl truyền khi start.</p>
+<p>Nếu initdb báo thư mục không rỗng, dừng tại đây. Kiểm tra mount, owner và PG_VERSION. Với volume chứa lost+found, tạo thư mục con thuộc tài khoản dịch vụ. Nếu cần checksum, xác định mặc định theo phiên bản và chọn tùy chọn khi khởi tạo trước khi nạp dữ liệu.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Locale C sắp theo byte, có thể khác thứ tự tiếng Việt mong muốn. Nếu dịch vụ đã có dữ liệu, kiểm tra đường dẫn mount trước khi khởi tạo.</p>

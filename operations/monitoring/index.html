@@ -4410,6 +4410,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#o-thoi-gian-giu-giao-dich" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đo thời gian giữ giao dịch
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8216,6 +8227,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#o-thoi-gian-giu-giao-dich" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đo thời gian giữ giao dịch
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8266,6 +8288,17 @@
 <li>Nếu idle in transaction có thời điểm bắt đầu cũ, tra luồng xử lý thiếu commit hoặc rollback.</li>
 </ul>
 <p>Lấy lại mẫu trong autocommit. Với phiên đã idle, query_start là lúc bắt đầu câu lệnh gần nhất. Dùng state_change để tính thời gian ở trạng thái hiện tại.</p>
+<h2 id="o-thoi-gian-giu-giao-dich">Đo thời gian giữ giao dịch<a class="headerlink" href="#o-thoi-gian-giu-giao-dich" title="Permanent link">&para;</a></h2>
+<p>Một phiên chỉ mất vài mili giây cho SELECT cuối nhưng vẫn có thể giữ transaction từ đầu request. So ba mốc dưới đây trên cùng một mẫu để phân biệt câu lệnh đang chạy với thời gian ứng dụng bỏ trống kết nối.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">()</span><span class="o">-</span><span class="n">xact_start</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">tx_age</span><span class="p">,</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">       </span><span class="n">clock_timestamp</span><span class="p">()</span><span class="o">-</span><span class="n">state_change</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">time_in_state</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">       </span><span class="n">pg_blocking_pids</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">blocked_by</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="o">=</span><span class="n">current_database</span><span class="p">()</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">xact_start</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">pid</span><span class="o">&lt;&gt;</span><span class="n">pg_backend_pid</span><span class="p">()</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">xact_start</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Nếu tx_age là 12 phút và time_in_state là 11 phút ở trạng thái idle in transaction, điều tra lần gọi dịch vụ ngoài nằm giữa BEGIN và COMMIT. Nếu mảng blocked_by rỗng, phiên vẫn có thể là bên chặn người khác.</p>
+<p>Mở phiên khác để quan sát trong khi tái hiện một request. Ghi PID kèm backend_start, vì pool có thể trả backend cho request khác. Xác minh sau sửa bằng số phiên cùng trạng thái trong một khoảng tải tương đương.</p>
 <p>Tham khảo: <a href="https://www.postgresql.org/docs/current/monitoring-stats.html">Monitoring database activity</a>.</p>
 
 

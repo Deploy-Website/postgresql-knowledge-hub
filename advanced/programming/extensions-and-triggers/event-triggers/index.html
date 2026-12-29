@@ -6368,17 +6368,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#18-cau-hinh-material-for-mkdocs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        18. Cấu hình Material for MkDocs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#19-tai-lieu-tham-khao" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8647,17 +8636,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#18-cau-hinh-material-for-mkdocs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        18. Cấu hình Material for MkDocs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#19-tai-lieu-tham-khao" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -9234,25 +9212,6 @@
 <p class="admonition-title">Ghi nhớ</p>
 <p>Event Trigger phù hợp để quản trị DDL, không thay thế DML Trigger, phân quyền hoặc audit bên ngoài. Command-end không phải commit. sql_drop nhận diện object mất trực tiếp lẫn gián tiếp. table_rewrite giúp cảnh báo migration nhưng không bao phủ mọi rewrite. Login trigger cần kiểm soát đặc biệt vì nguy cơ lockout.</p>
 </div>
-<h2 id="18-cau-hinh-material-for-mkdocs">18. Cấu hình Material for MkDocs<a class="headerlink" href="#18-cau-hinh-material-for-mkdocs" title="Permanent link">&para;</a></h2>
-<p>Gộp các extension sau vào <code>mkdocs.yml</code> hiện tại (không tạo khóa markdown_extensions trùng):</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nt">markdown_extensions</span><span class="p">:</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admonition</span>
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">attr_list</span>
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tables</span>
-</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.details</span>
-</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.highlight</span>
-</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.superfences</span><span class="p">:</span>
-</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="w">      </span><span class="nt">custom_fences</span><span class="p">:</span>
-</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
-</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a><span class="w">          </span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mermaid</span>
-</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a><span class="w">          </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="kt">!!python/name:pymdownx.superfences.fence_code_format</span>
-</span><span id="__span-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tabbed</span><span class="p">:</span>
-</span><span id="__span-22-13"><a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a><span class="w">      </span><span class="nt">alternate_style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-22-14"><a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tasklist</span><span class="p">:</span>
-</span><span id="__span-22-15"><a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a><span class="w">      </span><span class="nt">custom_checkbox</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span></code></pre></div>
-<p>Admonition và content tab phải thụt 4 dấu cách, có dòng trống trước nội dung. Nếu cần nút tải trên website, copy bản Markdown vào <code>docs/downloads/postgresql-event-triggers.md</code> hoặc thư mục static được cấu hình và dùng link tương đối phù hợp; lưu ý MkDocs có thể render file .md thành HTML, nên cấu hình static download hoặc dùng file ZIP nếu cần tải nguyên bản.</p>
 <h2 id="19-tai-lieu-tham-khao">19. Tài liệu tham khảo<a class="headerlink" href="#19-tai-lieu-tham-khao" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://www.postgresql.org/docs/18/event-triggers.html">PostgreSQL 18 – Event Triggers</a></li>
@@ -9262,7 +9221,6 @@
 <li><a href="https://www.postgresql.org/docs/16/event-trigger-definition.html">PostgreSQL 16 – Event Trigger Behavior</a></li>
 <li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Appendix.PostgreSQL.CommonDBATasks.Roles.rds_superuser.html">AWS – rds_superuser</a></li>
 <li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora_delegated_ext.html">AWS – Delegated Extension Support</a></li>
-<li><a href="https://squidfunk.github.io/mkdocs-material/reference/">Material for MkDocs – Reference</a></li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Phạm vi kiểm chứng</p>

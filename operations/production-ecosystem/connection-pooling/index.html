@@ -8126,10 +8126,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bai-thuc-hanh-lien-quan" class="md-nav__link">
+  <a href="#chon-bai-theo-loi-quan-sat-o-ung-dung" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bài thực hành liên quan
+        Chọn bài theo lỗi quan sát ở ứng dụng
       
     </span>
   </a>
@@ -8176,12 +8176,29 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Ví dụ 2 proxy, mỗi proxy có 3 pool tối đa 10 backend sẽ dùng tới 60 kết nối nếu cùng đạt trần. Cộng cả reserve pool, migration, monitoring và đường kết nối trực tiếp.</p>
-<h2 id="bai-thuc-hanh-lien-quan">Bài thực hành liên quan<a class="headerlink" href="#bai-thuc-hanh-lien-quan" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="odyssey/">Odyssey</a></li>
-<li><a href="pgbouncer/">PgBouncer</a></li>
-<li><a href="pgpool-ii/">Pgpool-II</a></li>
-</ul>
+<h2 id="chon-bai-theo-loi-quan-sat-o-ung-dung">Chọn bài theo lỗi quan sát ở ứng dụng<a class="headerlink" href="#chon-bai-theo-loi-quan-sat-o-ung-dung" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bài thực hành</th>
+<th>Việc cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="pgbouncer/">PgBouncer</a></td>
+<td>Client chờ trong khi PostgreSQL chưa thấy câu SQL, đối chiếu số client đợi và backend bận theo pool</td>
+</tr>
+<tr>
+<td><a href="odyssey/">Odyssey</a></td>
+<td>Chỉ một tenant bị chậm, kiểm tra route, user ánh xạ và giới hạn kết nối theo database</td>
+</tr>
+<tr>
+<td><a href="pgpool-ii/">Pgpool-II</a></td>
+<td>Vừa ghi đã đọc ra giá trị cũ, xác minh đường đọc và độ trễ replay trên node được chọn</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition tip">
 <p class="admonition-title">Bài tập tự kiểm tra</p>
 <p>Thử tải có transaction dài và ghi lại thời gian chờ pool. Khi backend bận vì khóa, tăng pool có thể làm tăng số phiên chờ cùng một blocker.</p>

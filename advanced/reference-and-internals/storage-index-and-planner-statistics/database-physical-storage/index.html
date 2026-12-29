@@ -7000,6 +7000,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#o-kich-thuoc-tung-thanh-phan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đo kích thước từng thành phần
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#o-kich-thuoc-tung-thanh-phan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Đo kích thước từng thành phần
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8271,6 +8293,15 @@
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_relation_size</span><span class="p">(</span><span class="s1">'payloads'</span><span class="p">),</span><span class="w"> </span><span class="n">pg_total_relation_size</span><span class="p">(</span><span class="s1">'payloads'</span><span class="p">);</span>
 </span></code></pre></div>
 <p>Nếu tổng lớn hơn heap, kiểm tra thêm reltoastrelid trong pg_class. Khi API chỉ hiển thị danh sách, thử chọn riêng i để tránh truyền cả body qua mạng.</p>
+<h2 id="o-kich-thuoc-tung-thanh-phan">Đo kích thước từng thành phần<a class="headerlink" href="#o-kich-thuoc-tung-thanh-phan" title="Permanent link">&para;</a></h2>
+<p>Sau khi tạo payloads, tìm đúng quan hệ TOAST qua catalog thay vì tự đoán tên file. Câu sau gồm cả kích thước index phục vụ truy cập dữ liệu TOAST.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">oid</span><span class="p">::</span><span class="n">regclass</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">heap</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">reltoastrelid</span><span class="p">::</span><span class="n">regclass</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">toast</span><span class="p">,</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">       </span><span class="n">pg_relation_size</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">oid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">heap_bytes</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">       </span><span class="n">pg_total_relation_size</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">reltoastrelid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">toast_bytes</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_class</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">oid</span><span class="o">=</span><span class="s1">'payloads'</span><span class="p">::</span><span class="n">regclass</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Ghi hai số đo trước và sau khi UPDATE body trong bảng thử. Tăng dung lượng sau UPDATE có thể do phiên bản cũ của giá trị lớn chưa được dọn. So lại sau VACUUM và thêm một đợt ghi tương đương để quan sát tái sử dụng trang.</p>
+<p>TOAST có thể nén trước khi đưa dữ liệu ra ngoài heap. Độ dài chuỗi trả về cho client không phản ánh trực tiếp số byte trên đĩa. Không cộng toast_bytes vào pg_total_relation_size của bảng mẹ lần thứ hai.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Đường dẫn có thể đổi sau thao tác ghi lại bảng. Không can thiệp trực tiếp file. Với bảng phân vùng, cộng dung lượng từng leaf từ pg_partition_tree.</p>

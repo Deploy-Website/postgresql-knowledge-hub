@@ -676,6 +676,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#xac-nhan-dich-vu-sau-cai-at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xác nhận dịch vụ sau cài đặt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#xac-nhan-dich-vu-sau-cai-at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xác nhận dịch vụ sau cài đặt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8243,6 +8265,15 @@
 </span></code></pre></div>
 <h2 id="oc-ket-qua">Đọc kết quả<a class="headerlink" href="#oc-ket-qua" title="Permanent link">&para;</a></h2>
 <p>Đọc cột Port và Status. Nếu có nhiều cluster, thêm -p với cổng tương ứng. Trên cấu hình peer mặc định cho socket, tài khoản hệ điều hành postgres có thể đăng nhập cùng tên mà không nhập mật khẩu.</p>
+<h2 id="xac-nhan-dich-vu-sau-cai-at">Xác nhận dịch vụ sau cài đặt<a class="headerlink" href="#xac-nhan-dich-vu-sau-cai-at" title="Permanent link">&para;</a></h2>
+<p>Trên Ubuntu có postgresql-common, cùng máy có thể chạy nhiều cluster. Chọn đúng cặp version và tên trong pg_lsclusters. Ví dụ dưới giả định dòng 16 main online ở cổng 5432.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>systemctl<span class="w"> </span>status<span class="w"> </span>postgresql@16-main<span class="w"> </span>--no-pager
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span><span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SHOW data_directory"</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span><span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SHOW config_file"</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span><span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SHOW hba_file"</span>
+</span></code></pre></div>
+<p>Ghi lại ba đường dẫn để phân biệt nơi lưu dữ liệu với cấu hình của gói Ubuntu. Nếu unit chung postgresql ở trạng thái active (exited), vẫn cần kiểm tra unit cụ thể. Khi startup lỗi, dùng <code>journalctl -u postgresql@16-main -n 50</code> và file log theo pg_lsclusters.</p>
+<p>Thử kết nối TCP bằng role ứng dụng sau khi tạo database. Đăng nhập qua socket bằng sudo chỉ kiểm tra đường local. Nếu TCP từ chối kết nối, xem port và listen_addresses trước khi sửa HBA.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>Nếu trạng thái down, xem file log mà pg_lsclusters liệt kê. Nếu peer thất bại, kiểm tra user hệ điều hành và quy tắc HBA đầu tiên khớp. Không mở cổng ra Internet để sửa lỗi local.</p>

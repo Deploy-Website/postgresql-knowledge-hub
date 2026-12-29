@@ -8112,6 +8112,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#vi-du-ban-giao-mot-ca-truc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ví dụ bàn giao một ca trực
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -8168,6 +8179,35 @@
 </tbody>
 </table>
 <p>Ghi thời điểm kèm múi giờ, phiên bản ứng dụng, database, mã lỗi SQLSTATE nếu có và thao tác cuối thành công. Sau xử lý, thử lại từ cùng client và đối chiếu tỷ lệ lỗi trong khoảng tải tương đương. Xóa tham số nhạy cảm trước khi chia sẻ log.</p>
+<h2 id="vi-du-ban-giao-mot-ca-truc">Ví dụ bàn giao một ca trực<a class="headerlink" href="#vi-du-ban-giao-mot-ca-truc" title="Permanent link">&para;</a></h2>
+<p>Ghi nhận sự cố theo thứ tự thời gian để người tiếp nhận tái tạo được phép đo.</p>
+<table>
+<thead>
+<tr>
+<th>Mốc minh họa</th>
+<th>Bằng chứng</th>
+<th>Quyết định</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09 giờ 12</td>
+<td>API tạo đơn timeout, kiểm tra đăng nhập thành công từ máy ứng dụng</td>
+<td>Chuyển sang kiểm tra transaction thay vì đổi HBA</td>
+</tr>
+<tr>
+<td>09 giờ 13</td>
+<td>12 phiên chờ Lock, cùng một blocker idle in transaction</td>
+<td>Xác nhận chủ phiên và transaction với nhóm ứng dụng</td>
+</tr>
+<tr>
+<td>09 giờ 15</td>
+<td>Ứng dụng rollback transaction dở, không còn blocker</td>
+<td>Gửi đơn thử có mã chống trùng rồi đối chiếu dữ liệu</td>
+</tr>
+</tbody>
+</table>
+<p>Ghi riêng biện pháp giảm tác động và việc ngăn tái diễn. Trong ví dụ này, cần tìm nhánh xử lý lỗi đã trả connection về pool khi transaction còn mở.</p>
 
 
 

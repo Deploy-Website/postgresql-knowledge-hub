@@ -6835,6 +6835,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#truy-tu-rang-buoc-toi-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Truy từ ràng buộc tới index
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8228,6 +8239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#truy-tu-rang-buoc-toi-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Truy từ ràng buộc tới index
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lien-quan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8274,6 +8296,16 @@
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Lọc attnum dương để loại cột hệ thống. Điều kiện attisdropped loại vị trí còn lưu trong catalog sau khi xóa cột. Đây là lý do số thứ tự có thể gián đoạn.</p>
+<h2 id="truy-tu-rang-buoc-toi-index">Truy từ ràng buộc tới index<a class="headerlink" href="#truy-tu-rang-buoc-toi-index" title="Permanent link">&para;</a></h2>
+<p>Khi phát hiện một index có vẻ trùng, kiểm tra nó có đang bảo vệ một constraint không. Ví dụ tạo bảng với cả khóa chính và mã nghiệp vụ duy nhất rồi tra pg_constraint.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">TEMP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">item_code</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">int</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">sku</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">UNIQUE</span><span class="p">);</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">conname</span><span class="p">,</span><span class="w"> </span><span class="n">contype</span><span class="p">,</span><span class="w"> </span><span class="n">conindid</span><span class="p">::</span><span class="n">regclass</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">backing_index</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">       </span><span class="n">pg_get_constraintdef</span><span class="p">(</span><span class="n">oid</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">definition</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">pg_constraint</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">conrelid</span><span class="o">=</span><span class="s1">'item_code'</span><span class="p">::</span><span class="n">regclass</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">contype</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'p'</span><span class="p">,</span><span class="s1">'u'</span><span class="p">)</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">conname</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Hai dòng p và u chỉ ra hai index khác nhau. Một index dù có idx_scan thấp vẫn có thể bắt buộc để bảo đảm duy nhất khi INSERT. Dùng pg_get_constraintdef để đọc thứ tự cột thay vì đoán từ tên.</p>
+<p>Với khóa ngoại, conindid trỏ tới index hỗ trợ ở phía được tham chiếu. PostgreSQL không tự tạo index phía cột tham chiếu chỉ vì thêm FOREIGN KEY. Đánh giá riêng nhu cầu tìm và xóa theo khóa cha.</p>
 <div class="admonition warning">
 <p class="admonition-title">Lưu ý khi áp dụng</p>
 <p>reltuples là ước lượng, -1 biểu thị chưa có thống kê. OID có thể thay đổi sau restore. Dùng DDL để thay đổi đối tượng.</p>
