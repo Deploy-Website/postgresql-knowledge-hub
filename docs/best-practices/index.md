@@ -1,6 +1,12 @@
 # Best Practices
 
-Nơi lưu trữ các quy trình PostgreSQL đã áp dụng và kiểm chứng trong dự án.
+Các hướng dẫn chọn kiến trúc, thử nghiệm và vận hành PostgreSQL. Mỗi bài nêu điều kiện áp dụng và cách kiểm tra kết quả trước khi đưa vào production.
+
+## Bài theo tình huống
+
+- [Chọn và vận hành database cho ứng dụng web trên AWS](chon-database-cho-ung-dung-web-tren-aws.md) hướng dẫn chọn giữa RDS, Aurora và DynamoDB cho website bán hàng, triển khai RDS PostgreSQL Multi-AZ, đặt cảnh báo và diễn tập khôi phục đơn hàng.
+- [Pagination với keyset](pagination.md) minh họa cách đọc trang tiếp theo khi các bản ghi có cùng thời điểm tạo.
+- [Xử lý bẫy idle in transaction](issues/xu-ly-bay-idle-in-transaction.md) giúp tìm phiên giữ transaction mở và sửa cách sử dụng kết nối trong ứng dụng.
 
 ## Mẫu ghi chép tình huống
 
@@ -14,10 +20,6 @@ Kết quả đo lại:
 Rủi ro / Giới hạn:
 Nguồn tham khảo:
 ```
-
-## Bài hiện có
-
-- [Pagination với keyset](pagination.md)
 
 ## Lộ trình theo kết quả cần đạt
 | Giai đoạn | Sản phẩm thực hành | Tiêu chí tự kiểm tra |

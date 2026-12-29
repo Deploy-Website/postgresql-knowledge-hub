@@ -292,6 +292,7 @@ nav:
           - Planner Statistics: advanced/reference-and-internals/storage-index-and-planner-statistics/planner-statistics.md
   - Best Practices:
       - Tổng quan: best-practices/index.md
+      - Chọn và vận hành database cho ứng dụng web trên AWS: best-practices/chon-database-cho-ung-dung-web-tren-aws.md
       - Giai đoạn 1 · Nền tảng SQL và cài đặt:
           - Tổng quan: best-practices/learning-path/01-sql-and-setup/index.md
           - Cài PostgreSQL trên Linux hoặc Docker: best-practices/learning-path/01-sql-and-setup/cai-postgresql-tren-linux-hoac-docker.md
